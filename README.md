@@ -75,3 +75,23 @@ Para verificar la integridad de todos los datos y enlaces:
 node tests/validate-project.mjs
 ```
 El test valida la coherencia de las 7 misiones, 11 personajes, habilidades requeridas, destinos de opciones, selectores del DOM y seguridad de guardado JSON.
+
+---
+
+## ✨ Novedades: tu personaje, continuidad y dificultad
+
+- **Tu propio personaje (OC).** Al empezar eliges nombre, si eres **chica o chico** y tu historia:
+  - Una chica o un chico normal.
+  - Hija o hijo de Flynn y Baird, que viene del futuro.
+  - Hermana o hermano de Cassandra.
+  - Novia o novio de Ezekiel.
+  - Amiga o amigo de Jacob Stone.
+  - Aspirante a Bibliotecaria o Bibliotecario.
+
+  Cada origen tiene sus habilidades y **su propia historia en las 7 misiones**, que aparece al empezar cada una. Puedes cambiar tu ficha en *Equipo de Expedición → Editar mi personaje*.
+- **Continuidad.** La Biblioteca te lleva por su Puerta de Traslación a los momentos clave de su historia. Antes de cada misión eliges **hasta 3 compañeros**, pero solo los que existen en esa época: en las películas no aparecen Eve, Jenkins ni los nuevos Bibliotecarios.
+- **Puzles con letras reales.** Se acabaron los cifrados de letras al azar. Completas la palabra tocando fichas.
+- **Dificultad creciente.** Va de ★☆☆ en las películas a ★★★ al final de la serie: cada vez se ocultan más letras y las ayudas cuestan más de ver.
+- **Más justo.** El primer fallo de cada puzle no cuenta, y fallar una palabra nunca quita corazones.
+- **Artefactos completos.** Excalibur y el Libro de los Recortes ya se pueden conseguir (en la temporada 1).
+- **Validador ampliado.** `tests/validate-project.mjs` comprueba también la continuidad de personajes y habilidades por época.
