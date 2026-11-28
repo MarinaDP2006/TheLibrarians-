@@ -1,225 +1,1170 @@
-/* =========================================================
-   CRÓNICAS DEL ANEXO — motor del juego
-   ========================================================= */
-const KEY='cronicas_anexo_v1';
-let S=cargar();
-let V={pantalla:'portada',tab:'misiones',mision:null,escena:null,equipo:[],corazones:3,ganado:0,puzle:null};
-const $=q=>document.querySelector(q);
-const app=()=>$('#app');
+// En entorno Node.js, importar datos.js si no estan definidos globalmente
+if (typeof DATOS_JUEGO === 'undefined' && typeof require !== 'undefined') {
+  try {
+    globalThis.DATOS_JUEGO = require('./datos.js');
+  } catch (e) {}
+}
+/**
+ * THE LIBRARIANS: CRÓNICAS DEL ANEXO
+ * Motor principal del juego, gestión de estado, puzles, habilidades y guardado.
+ */
 
-function nuevo(){return{nombre:'',hechas:[],artefactos:['libro'],conocimiento:0,mejores:{}};}
-function cargar(){try{return Object.assign(nuevo(),JSON.parse(localStorage.getItem(KEY))||{});}catch(e){return nuevo();}}
-function guardar(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 -]/g,'').replace(/\s+/g,' ').trim();
-function toast(m,ms=2400){document.querySelectorAll('.toast').forEach(t=>t.remove());const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),ms);}
-function chispas(n=18){for(let i=0;i<n;i++){const s=document.createElement('div');s.className='spark';s.textContent=['✦','✧','★','📖'][i%4];
-  s.style.left=(window.innerWidth/2)+'px';s.style.top=(window.innerHeight/2)+'px';s.style.setProperty('--dx',(Math.random()*400-200)+'px');s.style.setProperty('--dy',(Math.random()*400-200)+'px');
-  document.body.appendChild(s);setTimeout(()=>s.remove(),1300);}}
-function vibrar(ms){try{navigator.vibrate&&navigator.vibrate(ms);}catch(e){}}
-
-/* Imagen con respaldo: si el archivo no existe, se oculta y queda el diseño por defecto */
-const img=src=>src?`<img src="${src}" alt="" onerror="this.remove()">`:'';
-const inicial=n=>esc(n.split(' ').map(w=>w[0]).slice(0,2).join(''));
-const desbloqueada=i=>i===0||S.hechas.includes(MISIONES[i-1].id);
-const habilidadesEquipo=()=>new Set(V.equipo.map(id=>PERSONAJES[id]?.hab));
-const nombreHab=h=>Object.values(PERSONAJES).find(p=>p.hab===h)?.habTxt.split(' · ')[0]||h;
-const quienTiene=h=>Object.values(PERSONAJES).filter(p=>p.hab===h).map(p=>p.nombre.split(' ')[0]).join(' o ');
-function personajesDesbloqueados(){const s=new Set(['flynn','judson','charlene']);
-  MISIONES.forEach((m,i)=>{if(desbloqueada(i)){m.equipo.forEach(x=>s.add(x));(m.candidatos||[]).forEach(x=>s.add(x));}});return s;}
-
-/* ---------------- RENDER ---------------- */
-function render(){
-  if(V.pantalla==='portada')return portada();
-  if(V.pantalla==='equipo')return elegirEquipo();
-  if(V.pantalla==='escena')return escena();
-  anexo();
+// Icono SVG del juego (definidos en index.html)
+function icono(nombre, clase = "") {
+  return `<svg class="ico ${clase}" aria-hidden="true"><use href="#i-${nombre}"/></svg>`;
 }
 
-function portada(){
-  app().innerHTML=`<div class="title fade"><div class="rays"></div>
-   <svg class="book" viewBox="0 0 120 120"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0d79c"/><stop offset="1" stop-color="#8e6a30"/></linearGradient></defs>
-    <path d="M60 30 C45 20 25 20 12 26 V96 C25 90 45 90 60 100 C75 90 95 90 108 96 V26 C95 20 75 20 60 30Z" fill="#2a1b11" stroke="url(#g)" stroke-width="3"/>
-    <path d="M60 30 V100" stroke="url(#g)" stroke-width="2"/>
-    <path d="M22 40 C32 37 44 37 52 42 M22 52 C32 49 44 49 52 54 M22 64 C32 61 44 61 52 66 M68 42 C76 37 88 37 98 40 M68 54 C76 49 88 49 98 52 M68 66 C76 61 88 61 98 64" stroke="#d4ad6288" stroke-width="2" fill="none"/>
-    <circle cx="60" cy="14" r="5" fill="#f0d79c"><animate attributeName="opacity" values="1;.3;1" dur="2s" repeatCount="indefinite"/></circle></svg>
-   <div class="kick">Fan game · inspirado en The Librarians</div>
-   <h1>Crónicas<br>del Anexo</h1>
-   <p class="sub">La Biblioteca te ha elegido. Recupera los artefactos, protege el conocimiento y salva el mundo… otra vez.</p>
-   ${S.nombre?`<button class="btn" onclick="V.pantalla='anexo';render()">Continuar, ${esc(S.nombre)}</button>
-     <button class="btn ghost" onclick="if(confirm('¿Empezar de cero? Se borra tu progreso.')){S=nuevo();guardar();render()}">Nueva partida</button>`
-    :`<div style="width:100%;max-width:380px;margin-top:22px"><input id="nom" placeholder="Tu nombre de Bibliotecaria" maxlength="24" onkeydown="if(event.key==='Enter')empezar()"></div>
-     <button class="btn" onclick="empezar()">Aceptar la invitación</button>`}
-   <p class="quote">"La Biblioteca te ha elegido."</p>
-   <p class="disc">Fan game sin ánimo de lucro, hecho para uso personal. The Librarians y sus personajes pertenecen a sus creadores.</p></div>`;
-  puertas();
+// Escapar texto del usuario antes de meterlo en HTML
+function escHTML(t) {
+  return String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
-function puertas(){if(V.puertasVistas)return;V.puertasVistas=true;const d=document.createElement('div');d.className='puertas';
-  d.innerHTML=`<div class="luz"></div><div class="hoja izq"><span class="pomo"></span></div><div class="hoja der"><span class="pomo"></span></div>
-   <div class="rotulo">LA BIBLIOTECA<b>te ha elegido</b></div><div class="toca">Toca para abrir las puertas</div>`;
-  const abrir=()=>{if(d.classList.contains('abiertas'))return;d.classList.add('abiertas');vibrar(30);setTimeout(()=>d.remove(),1500);};
-  d.onclick=abrir;document.body.appendChild(d);setTimeout(abrir,4500);}
-function empezar(){const n=$('#nom').value.trim();if(!n)return toast('Escribe tu nombre');S.nombre=n;guardar();V.pantalla='anexo';render();chispas();}
 
-/* ---------- ANEXO ---------- */
-function anexo(){
-  const hechas=S.hechas.length,tot=MISIONES.length;
-  app().innerHTML=`<div class="hud"><div class="ttl">El Anexo</div><div class="stat">📖 ${S.conocimiento}</div><div class="stat">🏺 ${S.artefactos.length}</div></div>
-   <div class="annex-head fade"><h2>${{misiones:'Libro de Misiones',equipo:'El Equipo',vitrina:'La Vitrina',villanos:'Archivo de Villanos',info:'Tu Biblioteca'}[V.tab]}</h2>
-   <p>${V.tab==='misiones'?`Bibliotecaria ${esc(S.nombre)} · ${hechas}/${tot} misiones`:V.tab==='equipo'?'Toca un personaje para ver su ficha':V.tab==='vitrina'?'Artefactos recuperados':V.tab==='villanos'?'Conoce a tu enemigo':'Ajustes e imágenes'}</p></div>
-   ${V.tab==='misiones'?`<div class="prog"><i style="width:${hechas/tot*100}%"></i></div>`:''}
-   <div class="fade">${({misiones:tabMisiones,equipo:tabEquipo,vitrina:tabVitrina,villanos:tabVillanos,info:tabInfo})[V.tab]()}</div>
-   <nav class="tabs">${[['misiones','📚','Misiones'],['equipo','👥','Equipo'],['vitrina','🏺','Vitrina'],['villanos','🐍','Villanos'],['info','⚙️','Más']].map(([k,i,l])=>`<button class="${V.tab===k?'on':''}" onclick="V.tab='${k}';render();scrollTo(0,0)"><span>${i}</span>${l}</button>`).join('')}</nav>`;
+// Estado global y reactivo del juego
+const EstadoJuego = {
+  CLAVE_STORAGE: "TheLibrarians_Partida_v1",
+  
+  // Datos predeterminados de un nuevo perfil
+  datosPorDefecto: {
+    perfil: {
+      nombre: "Bibliotecaria Aspirante",
+      rango: "Iniciada del Anexo",
+      fechaCreacion: new Date().toISOString()
+    },
+    misionesCompletadas: [],
+    artefactosObtenidos: [],
+    conocimiento: 0,
+    corazones: 5,
+    corazonesMax: 5,
+    misionActual: null,
+    escenaActual: "inicio",
+    equipoSeleccionado: ["flynn", "nicole"],
+    personajeActivo: "flynn",
+    historial: [],
+    puzlesResueltos: [],
+    escenasVisitadas: [],
+    recordConocimiento: 0
+  },
+
+  // Estado activo en memoria
+  estado: null,
+  temporizadorActivo: null,
+  estaProcesandoPuzle: false,
+  secuenciaJugador: [],
+
+  // Inicialización
+  iniciar() {
+    this.cargarPartida();
+    this.normalizarPartida();
+    this.vincularEventosGlobales();
+    this.renderizarPantallaSegunEstado();
+    if (!this.estado.perfil.oc) this.mostrarCreadorOC(true);
+  },
+
+  // Completa partidas antiguas con los campos nuevos sin perder progreso
+  normalizarPartida() {
+    const e = this.estado;
+    e.perfil = e.perfil || { nombre: "Bibliotecaria Aspirante" };
+    if (e.perfil.oc === undefined) e.perfil.oc = null;
+    ["historial", "puzlesResueltos", "escenasVisitadas", "misionesCompletadas", "artefactosObtenidos", "equipoSeleccionado"].forEach(k => {
+      if (!Array.isArray(e[k])) e[k] = [];
+    });
+    e.equipoSeleccionado = e.equipoSeleccionado.filter(id => DATOS_JUEGO.personajes[id]).slice(0, 3);
+    if (typeof e.corazonesMax !== "number") e.corazonesMax = 5;
+    if (typeof e.recordConocimiento !== "number") e.recordConocimiento = e.conocimiento || 0;
+  },
+
+  // ==========================================
+  // TU PERSONAJE (OC)
+  // ==========================================
+  oc() { return this.estado && this.estado.perfil ? this.estado.perfil.oc : null; },
+
+  // Cambia [masculino|femenino] y {nombre} en los textos
+  texto(t) {
+    if (!t) return "";
+    const oc = this.oc();
+    const fem = !oc || oc.genero !== "chico";
+    return String(t)
+      .replace(/\[([^|\]]*)\|([^\]]*)\]/g, (m, masc, f) => (fem ? f : masc))
+      .replace(/\{nombre\}/g, oc ? oc.nombre : "Bibliotecaria");
+  },
+
+  tituloBibliotecaria() { return this.texto("[Bibliotecario|Bibliotecaria]"); },
+
+  personajeOC() {
+    const oc = this.oc();
+    if (!oc) return null;
+    const origen = DATOS_JUEGO.origenesOC[oc.origen] || DATOS_JUEGO.origenesOC.normal;
+    return {
+      id: "oc",
+      nombre: oc.nombre,
+      rol: this.texto(origen.titulo),
+      habilidades: origen.habilidades,
+      descripcion: this.texto(origen.descripcion),
+      imagen: oc.foto || "",
+      epoca: "Viaja por toda la historia de la Biblioteca"
+    };
+  },
+
+  pj(id) { return id === "oc" ? this.personajeOC() : DATOS_JUEGO.personajes[id]; },
+
+  miembrosActivos() {
+    const lista = this.oc() ? ["oc"] : [];
+    return lista.concat(this.estado ? this.estado.equipoSeleccionado : []);
+  },
+
+  mostrarCreadorOC(esNueva) {
+    const oc = this.oc() || {};
+    const sel = { nombre: oc.nombre || "", genero: oc.genero || "chica", origen: oc.origen || "normal" };
+    const capa = document.createElement("div");
+    capa.className = "capa-modal";
+    capa.id = "creador-oc";
+    const dibujar = () => {
+      const fem = sel.genero !== "chico";
+      const t = x => String(x).replace(/\[([^|\]]*)\|([^\]]*)\]/g, (m, a, b) => (fem ? b : a));
+      capa.innerHTML = `
+        <div class="modal-pergamino">
+          <p class="modal-kicker">${esNueva ? "La Biblioteca te ha elegido" : "Tu ficha en la Biblioteca"}</p>
+          <h2>${esNueva ? "Crea tu personaje" : "Editar tu personaje"}</h2>
+          <label class="oc-label">Tu nombre</label>
+          <input id="oc-nombre" class="input-pergamino" maxlength="24" placeholder="¿Cómo te llamas?" value="${escHTML(sel.nombre)}">
+          <label class="oc-label">Eres…</label>
+          <div class="oc-genero">
+            <button class="oc-chip ${fem ? "activo" : ""}" data-genero="chica">Chica</button>
+            <button class="oc-chip ${!fem ? "activo" : ""}" data-genero="chico">Chico</button>
+          </div>
+          <label class="oc-label">Tu historia</label>
+          <div class="oc-origenes">
+            ${Object.values(DATOS_JUEGO.origenesOC).map(o => `
+              <button class="oc-origen ${sel.origen === o.id ? "activo" : ""}" data-origen="${o.id}">
+                <span class="oc-emoji">${icono(o.icono)}</span>
+                <span class="oc-titulo">${t(o.titulo)}</span>
+                <span class="oc-resumen">${t(o.resumen)}</span>
+              </button>`).join("")}
+          </div>
+          <div class="oc-detalle">
+            <p>${t(DATOS_JUEGO.origenesOC[sel.origen].descripcion)}</p>
+            <p class="oc-habs">Habilidades: ${DATOS_JUEGO.origenesOC[sel.origen].habilidades.map(h => `<span class="tag-hab">${h}</span>`).join(" ")}</p>
+          </div>
+          <button id="oc-confirmar" class="boton-dorado oc-confirmar">${esNueva ? "Cruzar la Puerta de Traslación" : "Guardar cambios"}</button>
+          ${esNueva ? "" : `<button id="oc-cancelar" class="boton-secundario oc-confirmar">Cancelar</button>`}
+        </div>`;
+      const inp = capa.querySelector("#oc-nombre");
+      inp.addEventListener("input", () => { sel.nombre = inp.value; });
+      capa.querySelectorAll("[data-genero]").forEach(b => b.addEventListener("click", () => { sel.genero = b.dataset.genero; dibujar(); }));
+      capa.querySelectorAll("[data-origen]").forEach(b => b.addEventListener("click", () => { sel.origen = b.dataset.origen; dibujar(); }));
+      capa.querySelector("#oc-confirmar").addEventListener("click", () => {
+        const nombre = sel.nombre.trim();
+        if (!nombre) { inp.focus(); inp.classList.add("input-error"); return; }
+        this.estado.perfil.oc = { nombre, genero: sel.genero, origen: sel.origen };
+        this.estado.perfil.nombre = nombre;
+        this.estado.perfil.rango = this.texto(DATOS_JUEGO.origenesOC[sel.origen].titulo);
+        this.registrarHistorial(`${nombre} se une a la Biblioteca como ${this.estado.perfil.rango}.`);
+        this.guardarPartida();
+        capa.remove();
+        this.irAlAnexo();
+      });
+      const cancelar = capa.querySelector("#oc-cancelar");
+      if (cancelar) cancelar.addEventListener("click", () => capa.remove());
+    };
+    document.querySelectorAll("#creador-oc").forEach(n => n.remove());
+    dibujar();
+    document.body.appendChild(capa);
+  },
+
+  // ==========================================
+  // PREPARAR LA EXPEDICIÓN (compañeros por misión, máx. 3)
+  // ==========================================
+  mostrarPreparacion(mision) {
+    const disponibles = mision.disponibles || Object.keys(DATOS_JUEGO.personajes);
+    let sel = (mision.equipoPorDefecto || []).filter(id => disponibles.includes(id)).slice(0, 3);
+    const capa = document.createElement("div");
+    capa.className = "capa-modal";
+    const oc = this.personajeOC();
+    const dibujar = () => {
+      capa.innerHTML = `
+        <div class="modal-pergamino">
+          <p class="modal-kicker">${escHTML(mision.peliculaSerie)}</p>
+          <h2>${escHTML(mision.titulo)}</h2>
+          <p class="prep-intro">${escHTML(mision.introduccion)}</p>
+          <p class="prep-dificultad">Dificultad de los enigmas: ${"★".repeat(mision.dificultad || 1)}${"☆".repeat(3 - (mision.dificultad || 1))}</p>
+          <h3 class="prep-sub">Elige hasta 3 compañeros <span>(${sel.length}/3)</span></h3>
+          <div class="prep-equipo">
+            ${oc ? `<div class="prep-pj fijo"><span class="prep-ini">${escHTML(oc.nombre[0].toUpperCase())}</span><b>${escHTML(oc.nombre)}</b><small>Tú · ${oc.habilidades.join(", ")}</small></div>` : ""}
+            ${disponibles.map(id => {
+              const p = DATOS_JUEGO.personajes[id];
+              const on = sel.includes(id);
+              return `<button class="prep-pj ${on ? "activo" : ""}" data-id="${id}">
+                <span class="prep-ini">${escHTML(p.nombre[0])}</span><b>${escHTML(p.nombre)}</b><small>${p.habilidades.join(", ")}</small></button>`;
+            }).join("")}
+          </div>
+          <p class="prep-nota">Solo aparecen los personajes que existen en esta época de la historia.</p>
+          <button id="prep-ir" class="boton-dorado oc-confirmar" ${sel.length ? "" : "disabled"}>Abrir la Puerta de Traslación</button>
+          <button id="prep-cancelar" class="boton-secundario oc-confirmar">Volver al Anexo</button>
+        </div>`;
+      capa.querySelectorAll("[data-id]").forEach(b => b.addEventListener("click", () => {
+        const id = b.dataset.id;
+        if (sel.includes(id)) sel = sel.filter(x => x !== id);
+        else if (sel.length < 3) sel.push(id);
+        else { b.classList.add("lleno"); setTimeout(() => b.classList.remove("lleno"), 400); return; }
+        dibujar();
+      }));
+      capa.querySelector("#prep-ir").addEventListener("click", () => {
+        if (!sel.length) return;
+        this.estado.equipoSeleccionado = sel.slice();
+        capa.remove();
+        this.iniciarMision(mision.id);
+      });
+      capa.querySelector("#prep-cancelar").addEventListener("click", () => capa.remove());
+    };
+    dibujar();
+    document.body.appendChild(capa);
+  },
+
+  // ==========================================
+  // SISTEMA DE GUARDADO, IMPORTACIÓN Y EXPORTACIÓN
+  // ==========================================
+  guardarPartida() {
+    try {
+      if (!this.estado) return;
+      if (this.estado.conocimiento > this.estado.recordConocimiento) {
+        this.estado.recordConocimiento = this.estado.conocimiento;
+      }
+      const serializado = JSON.stringify(this.estado);
+      localStorage.setItem(this.CLAVE_STORAGE, serializado);
+      // El aviso de guardado sale como mucho una vez cada 20 segundos para no tapar el juego
+      const ahora = Date.now();
+      if (!this.ultimoAvisoGuardado || ahora - this.ultimoAvisoGuardado > 20000) {
+        this.ultimoAvisoGuardado = ahora;
+        this.mostrarNotificacionGuardado("Partida guardada automáticamente");
+      }
+    } catch (e) {
+      console.warn("No se pudo guardar en localStorage:", e);
+    }
+  },
+
+  cargarPartida() {
+    try {
+      const guardado = localStorage.getItem(this.CLAVE_STORAGE);
+      if (guardado) {
+        const datosParseados = JSON.parse(guardado);
+        if (this.validarEstructuraPartida(datosParseados)) {
+          this.estado = datosParseados;
+          return true;
+        }
+      }
+    } catch (e) {
+      console.error("Error al cargar partida de localStorage:", e);
+    }
+    // Si no hay datos válidos, iniciar nuevo estado
+    this.estado = JSON.parse(JSON.stringify(this.datosPorDefecto));
+    return false;
+  },
+
+  validarEstructuraPartida(obj) {
+    if (!obj || typeof obj !== 'object') return false;
+    // Validaciones estrictas de tipos
+    const tienePerfil = obj.perfil && typeof obj.perfil.nombre === 'string';
+    const tieneArrays = Array.isArray(obj.misionesCompletadas) &&
+                        Array.isArray(obj.artefactosObtenidos) &&
+                        Array.isArray(obj.equipoSeleccionado);
+    const tieneNumeros = typeof obj.conocimiento === 'number' &&
+                         typeof obj.corazones === 'number';
+    return Boolean(tienePerfil && tieneArrays && tieneNumeros);
+  },
+
+  exportarPartidaJSON() {
+    this.guardarPartida();
+    const blob = new Blob([JSON.stringify(this.estado, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `TheLibrarians_Save_${this.estado.perfil.nombre.replace(/\s+/g, '_')}_${Date.now()}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    this.mostrarNotificacionGuardado("Archivo JSON de partida exportado");
+  },
+
+  importarPartidaJSON(archivo) {
+    const lector = new FileReader();
+    lector.onload = (evento) => {
+      try {
+        const contenido = JSON.parse(evento.target.result);
+        if (this.validarEstructuraPartida(contenido)) {
+          this.estado = contenido;
+          this.guardarPartida();
+          this.renderizarPantallaSegunEstado();
+          alert("¡Partida restaurada con éxito desde archivo JSON!");
+        } else {
+          alert("El archivo no tiene una estructura de guardado válida de The Librarians.");
+        }
+      } catch (err) {
+        alert("Error al leer el archivo JSON: archivo corrupto o inválido.");
+      }
+    };
+    lector.readAsText(archivo);
+  },
+
+  reiniciarPartida() {
+    if (confirm("¿Estás seguro de reiniciar tu partida? Se borrará todo tu progreso actual.")) {
+      this.detenerTemporizadores();
+      this.estado = JSON.parse(JSON.stringify(this.datosPorDefecto));
+      this.guardarPartida();
+      this.irAlAnexo();
+    }
+  },
+
+  // ==========================================
+  // GESTIÓN DE PANTALLAS Y NAVEGACIÓN
+  // ==========================================
+  cambiarPantalla(idPantalla) {
+    this.detenerTemporizadores();
+    this.estaProcesandoPuzle = false;
+    document.querySelectorAll(".pantalla").forEach(p => p.classList.remove("activa"));
+    const objetivo = document.getElementById(idPantalla);
+    if (objetivo) {
+      objetivo.classList.add("activa");
+      window.scrollTo(0, 0);
+    }
+    this.actualizarBarraSuperior();
+  },
+
+  renderizarPantallaSegunEstado() {
+    if (this.estado.misionActual !== null) {
+      const mision = DATOS_JUEGO.misiones.find(m => m.id === this.estado.misionActual);
+      if (mision && mision.escenas[this.estado.escenaActual]) {
+        this.mostrarMision(mision, this.estado.escenaActual);
+        return;
+      }
+    }
+    this.irAlAnexo();
+  },
+
+  irAlAnexo() {
+    this.detenerTemporizadores();
+    this.estado.misionActual = null;
+    this.estado.escenaActual = "inicio";
+    this.guardarPartida();
+    this.cambiarPantalla("pantalla-anexo");
+    this.renderizarEstanteriaMisiones();
+    this.renderizarVitrinaArtefactos();
+    this.renderizarArchivoVillanos();
+    this.renderizarSelectorEquipo();
+    this.renderizarBitacora();
+    this.comprobarCertificadoFinal();
+  },
+
+  // ==========================================
+  // GESTIÓN DE EQUIPO Y HABILIDADES
+  // ==========================================
+  tieneHabilidad(idPersonaje, habilidadBuscada) {
+    if (!idPersonaje || !habilidadBuscada) return false;
+    const pj = this.pj(idPersonaje);
+    if (!pj || !pj.habilidades) return false;
+    return pj.habilidades.map(h => h.toLowerCase()).includes(habilidadBuscada.toLowerCase());
+  },
+
+  equipoTieneHabilidad(habilidadBuscada) {
+    if (!this.estado || !this.estado.equipoSeleccionado) return false;
+    return this.miembrosActivos().some(id => this.tieneHabilidad(id, habilidadBuscada));
+  },
+
+  quienTieneHabilidad(habilidadBuscada) {
+    if (!this.estado || !this.estado.equipoSeleccionado) return null;
+    return this.miembrosActivos().find(id => this.tieneHabilidad(id, habilidadBuscada));
+  },
+
+  alternarMiembroEquipo(idPersonaje) {
+    const idx = this.estado.equipoSeleccionado.indexOf(idPersonaje);
+    if (idx >= 0) {
+      if (this.estado.equipoSeleccionado.length <= 1) {
+        alert("Debes llevar al menos a un miembro en el equipo de expedición.");
+        return;
+      }
+      this.estado.equipoSeleccionado.splice(idx, 1);
+    } else {
+      if (this.estado.equipoSeleccionado.length >= 3) {
+        alert("El equipo de expedición solo puede llevar un máximo de 3 miembros.");
+        return;
+      }
+      this.estado.equipoSeleccionado.push(idPersonaje);
+    }
+    this.guardarPartida();
+    this.renderizarSelectorEquipo();
+  },
+
+  seleccionarPersonajeActivo(idPersonaje) {
+    if (this.estado.equipoSeleccionado.includes(idPersonaje)) {
+      this.estado.personajeActivo = idPersonaje;
+      this.guardarPartida();
+      this.actualizarBarraSuperior();
+    }
+  },
+
+  // ==========================================
+  // FLUJO DE MISIONES Y ESCENAS
+  // ==========================================
+  iniciarMision(idMision) {
+    const mision = DATOS_JUEGO.misiones.find(m => m.id === idMision);
+    if (!mision) return;
+
+    this.detenerTemporizadores();
+    this.estaProcesandoPuzle = false;
+    this.estado.misionActual = idMision;
+    this.estado.escenaActual = "inicio";
+    this.estado.corazones = this.estado.corazonesMax; // Restablecer corazones al iniciar
+    this.registrarHistorial(`Iniciada misión: ${mision.titulo}`);
+    this.guardarPartida();
+    this.mostrarMision(mision, "inicio");
+  },
+
+  mostrarMision(mision, idEscena) {
+    const escena = mision.escenas[idEscena];
+    if (!escena) {
+      console.error(`Escena ${idEscena} no encontrada en misión ${mision.id}`);
+      this.irAlAnexo();
+      return;
+    }
+
+    this.detenerTemporizadores();
+    this.estaProcesandoPuzle = false;
+    this.estado.escenaActual = idEscena;
+    const claveEscena = `m${mision.id}_${idEscena}`;
+    if (!this.estado.escenasVisitadas.includes(claveEscena)) {
+      this.estado.escenasVisitadas.push(claveEscena);
+    }
+    this.guardarPartida();
+    this.cambiarPantalla("pantalla-mision");
+
+    // Elementos del DOM
+    const elTituloMision = document.getElementById("mision-titulo");
+    const elSubtituloMision = document.getElementById("mision-subtitulo");
+    const elTituloEscena = document.getElementById("escena-titulo");
+    const elTextoEscena = document.getElementById("escena-texto");
+    const elImagenEscena = document.getElementById("escena-imagen");
+    const elContenedorOpciones = document.getElementById("escena-opciones");
+    const elContenedorPuzle = document.getElementById("escena-puzle");
+
+    elTituloMision.textContent = mision.titulo;
+    elSubtituloMision.textContent = `${mision.subtitulo} · (${mision.peliculaSerie})`;
+    elTituloEscena.textContent = this.texto(escena.titulo);
+    elTextoEscena.textContent = this.texto(escena.texto);
+    document.querySelectorAll(".historia-oc").forEach(n => n.remove());
+    const oc = this.oc();
+    const historia = oc && DATOS_JUEGO.historiasOC[oc.origen] && DATOS_JUEGO.historiasOC[oc.origen][mision.id];
+    if (idEscena === "inicio" && historia) {
+      const caja = document.createElement("aside");
+      caja.className = "historia-oc";
+      caja.innerHTML = `<span class="historia-oc-titulo">Tu historia · ${escHTML(oc.nombre)}</span><p>${escHTML(this.texto(historia))}</p>`;
+      elTextoEscena.parentNode.insertBefore(caja, elTextoEscena);
+    }
+
+    // Asignar imagen o fondo
+    if (elImagenEscena) {
+      elImagenEscena.src = escena.imagen || mision.imagenFondo || "imagenes/escenarios/m1-biblioteca.jpg";
+      elImagenEscena.alt = escena.titulo;
+      elImagenEscena.onerror = () => {
+        elImagenEscena.src = "data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%22800%22%20height%3D%22450%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%232c1d11%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23d4af37%22%20font-family%3D%22Cinzel%2C%20serif%22%20font-size%3D%2224%22%20text-anchor%3D%22middle%22%3E" + encodeURIComponent(escena.titulo) + "%3C%2Ftext%3E%3C%2Fsvg%3E";
+      };
+    }
+
+    // Gestionar Puzle
+    if (escena.puzle) {
+      elContenedorPuzle.style.display = "block";
+      this.renderizarPuzle(escena.puzle, mision, escena);
+      elContenedorOpciones.style.display = "none";
+    } else {
+      elContenedorPuzle.style.display = "none";
+      elContenedorOpciones.style.display = "flex";
+      this.renderizarOpciones(escena.opciones || [], mision, escena);
+    }
+
+    // Si es escena final de misión
+    if (escena.fin) {
+      this.procesarVictoriaMision(mision, escena);
+    }
+  },
+
+  renderizarOpciones(opciones, mision, escena) {
+    const contenedor = document.getElementById("escena-opciones");
+    contenedor.innerHTML = "";
+
+    opciones.forEach((opc, index) => {
+      const boton = document.createElement("button");
+      boton.className = "boton-opcion";
+      boton.setAttribute("tabindex", "0");
+
+      let tieneHabilidadRequerida = true;
+      let portadorHabilidad = null;
+
+      if (opc.nec) {
+        portadorHabilidad = this.quienTieneHabilidad(opc.nec);
+        tieneHabilidadRequerida = Boolean(portadorHabilidad);
+      }
+
+      // Etiqueta de habilidad
+      let badgeHabilidad = "";
+      if (opc.nec) {
+        const nombreHabilidad = opc.nec;
+        if (tieneHabilidadRequerida && portadorHabilidad) {
+          const nombrePj = escHTML(portadorHabilidad === "oc" ? "Tú" : this.pj(portadorHabilidad).nombre);
+          badgeHabilidad = `<span class="badge-habilidad disponible">${icono("chispa")} ${nombrePj} · ${nombreHabilidad.toLowerCase()}</span>`;
+        } else {
+          badgeHabilidad = `<span class="badge-habilidad no-disponible">${icono("candado")} Necesita ${nombreHabilidad.toLowerCase()}</span>`;
+        }
+      }
+
+      boton.innerHTML = `
+        <span class="opcion-texto">${this.texto(opc.texto)}</span>
+        ${badgeHabilidad}
+      `;
+
+      // CORRECCIÓN TÉCNICA OBLIGATORIA:
+      // Las opciones que requieren habilidades que el equipo no posee
+      // se deshabilitan visualmente Y se bloquean estrictamente desde JS.
+      if (opc.nec && !tieneHabilidadRequerida) {
+        boton.disabled = true;
+        boton.classList.add("opcion-bloqueada");
+        boton.setAttribute("aria-disabled", "true");
+        boton.setAttribute("title", `Opción bloqueada: Ningún miembro activo posee la habilidad "${opc.nec}".`);
+      } else {
+        boton.addEventListener("click", () => {
+          // Doble verificación estricta en el controlador de eventos
+          if (opc.nec && !this.equipoTieneHabilidad(opc.nec)) {
+            console.warn("Intento de ejecutar opción bloqueada evitado por seguridad de motor.");
+            return;
+          }
+          this.ejecutarOpcion(opc, mision, escena);
+        });
+      }
+
+      contenedor.appendChild(boton);
+    });
+  },
+
+  ejecutarOpcion(opc, mision, escena) {
+    if (this.estaProcesandoPuzle) return;
+
+    // Coste de corazones
+    if (opc.coste) {
+      this.modificarCorazones(-opc.coste);
+      if (this.estado.corazones <= 0) {
+        this.procesarDerrota(mision);
+        return;
+      }
+    }
+
+    // Ganancia de conocimiento (evitando duplicaciones mediante registro de escenas)
+    const claveRecompensa = `recompensa_m${mision.id}_${escena.id}_${opc.ir}`;
+    if (opc.gana && !this.estado.puzlesResueltos.includes(claveRecompensa)) {
+      this.modificarConocimiento(opc.gana);
+      this.estado.puzlesResueltos.push(claveRecompensa);
+    }
+
+    this.registrarHistorial(`Decisión en ${escena.titulo}: "${opc.texto}"`);
+    this.mostrarMision(mision, opc.ir);
+  },
+
+  // ==========================================
+  // SISTEMA DE PUZLES BLINDADO
+  // ==========================================
+  renderizarPuzle(puzle, mision, escena) {
+    const contenedor = document.getElementById("escena-puzle");
+    contenedor.innerHTML = "";
+    this.estaProcesandoPuzle = false;
+    this.detenerTemporizadores();
+
+    const clavePuzle = `puzle_m${mision.id}_${escena.id}`;
+    const yaResuelto = this.estado.puzlesResueltos.includes(clavePuzle);
+
+    const tarjeta = document.createElement("div");
+    tarjeta.className = "tarjeta-puzle";
+
+    const dif = mision.dificultad || 1;
+    const nombresTipo = { acertijo: "Acertijo", cifrado: "Cifrado", secuencia: "Secuencia", test: "Pregunta", palabra: "Completa la palabra" };
+    this.fallosPuzle = 0;
+    let contenidoHTML = `
+      <div class="puzle-cabecera">
+        <span class="puzle-tipo-badge">${icono("pieza")} ${nombresTipo[puzle.tipo] || puzle.tipo}</span>
+        <span class="puzle-dificultad" title="Dificultad">${"★".repeat(dif)}${"☆".repeat(3 - dif)}</span>
+      </div>
+    `;
+
+    if (puzle.tipo === "palabra") {
+      this.prepararPalabra(puzle, dif);
+      contenidoHTML += `
+        <p class="puzle-enunciado">${this.texto(puzle.pregunta)}</p>
+        <div id="palabra-zona">${yaResuelto ? `<div class="fichas"><span class="palabra-grupo">${[...puzle.solucion].map(c => `<span class="ficha fija">${c}</span>`).join("")}</span></div>` : this.htmlPalabra()}</div>
+        ${puzle.pista ? `<p class="puzle-pista oculta" id="pista-palabra">${icono("vela")} Pista: <em>${puzle.pista}</em></p>` : ""}
+      `;
+    } else if (puzle.tipo === "acertijo") {
+      contenidoHTML += `
+        <p class="puzle-enunciado">${puzle.pregunta}</p>
+        <div class="puzle-input-area">
+          <input type="text" id="input-puzle-acertijo" class="input-pergamino" placeholder="Escribe tu respuesta..." ${yaResuelto ? 'disabled value="' + puzle.solucion + '"' : ''}>
+          <button id="btn-resolver-acertijo" class="boton-dorado" ${yaResuelto ? 'disabled' : ''}>Comprobar</button>
+        </div>
+        ${puzle.pista ? `<p class="puzle-pista">${icono("vela")} Pista del Libro: <em>${puzle.pista}</em></p>` : ''}
+      `;
+    } else if (puzle.tipo === "cifrado") {
+      contenidoHTML += `
+        <p class="puzle-enunciado">Texto Cifrado: <strong class="texto-cifrado">${puzle.cifrado}</strong> (Desplazamiento César: ${puzle.desplazamiento})</p>
+        <div class="puzle-input-area">
+          <input type="text" id="input-puzle-cifrado" class="input-pergamino" placeholder="Palabra descifrada..." ${yaResuelto ? 'disabled value="' + puzle.solucion + '"' : ''}>
+          <button id="btn-resolver-cifrado" class="boton-dorado" ${yaResuelto ? 'disabled' : ''}>Descifrar</button>
+        </div>
+        ${puzle.pista ? `<p class="puzle-pista">${icono("vela")} Pista de Jenkins: <em>${puzle.pista}</em></p>` : ''}
+      `;
+    } else if (puzle.tipo === "secuencia") {
+      contenidoHTML += `
+        <p class="puzle-enunciado">Selecciona los elementos en el orden ritual correcto:</p>
+        <div class="secuencia-display" id="secuencia-display">Secuencia ingresada: [ ]</div>
+        <div class="secuencia-botones" id="secuencia-botones">
+          ${puzle.opcionesDisponibles.map(op => `<button class="btn-secuencia boton-dorado-sm" data-val="${op}" ${yaResuelto ? 'disabled' : ''}>${op.toUpperCase()}</button>`).join(" ")}
+        </div>
+        <div style="margin-top:10px;">
+          <button id="btn-limpiar-secuencia" class="boton-secundario-sm" ${yaResuelto ? 'disabled' : ''}>Borrar Secuencia</button>
+          <button id="btn-comprobar-secuencia" class="boton-dorado-sm" ${yaResuelto ? 'disabled' : ''}>Verificar Secuencia</button>
+        </div>
+        ${puzle.ayuda ? `<p class="puzle-pista ${puzle.ayudaSiempre || dif <= 1 ? "" : "oculta"}" id="ayuda-secuencia">${icono("vela")} Ayuda: <em>${puzle.ayuda}</em></p>` : ''}
+      `;
+    } else if (puzle.tipo === "test") {
+      contenidoHTML += `
+        <p class="puzle-enunciado">${puzle.pregunta}</p>
+        <div class="test-opciones">
+          ${puzle.opciones.map((op, idx) => `
+            <button class="boton-opcion-test" data-idx="${idx}" ${yaResuelto ? 'disabled' : ''}>
+              ${op}
+            </button>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    contenidoHTML += `<div id="puzle-feedback" class="puzle-feedback"></div>`;
+    tarjeta.innerHTML = contenidoHTML;
+    contenedor.appendChild(tarjeta);
+
+    if (yaResuelto) {
+      const fb = document.getElementById("puzle-feedback");
+      fb.className = "puzle-feedback exito";
+      fb.textContent = "Este enigma ya está resuelto y registrado en el Anexo.";
+      this.mostrarOpcionesTrasPuzle(mision, escena);
+      return;
+    }
+
+    // Vincular lógica de puzles con protección antirrebote
+    if (puzle.tipo === "palabra") {
+      this.vincularPalabra(puzle, mision, escena);
+    } else if (puzle.tipo === "acertijo") {
+      const btn = document.getElementById("btn-resolver-acertijo");
+      const input = document.getElementById("input-puzle-acertijo");
+      btn.addEventListener("click", () => {
+        if (this.estaProcesandoPuzle) return;
+        const resp = input.value.trim().toLowerCase();
+        const esCorrecto = puzle.respuestasPosibles.map(r => r.toLowerCase()).includes(resp);
+        this.procesarResultadoPuzle(esCorrecto, mision, escena, puzle);
+      });
+      input.addEventListener("keypress", (e) => {
+        if (e.key === "Enter") btn.click();
+      });
+    } else if (puzle.tipo === "cifrado") {
+      const btn = document.getElementById("btn-resolver-cifrado");
+      const input = document.getElementById("input-puzle-cifrado");
+      btn.addEventListener("click", () => {
+        if (this.estaProcesandoPuzle) return;
+        const resp = input.value.trim().toUpperCase();
+        const esCorrecto = resp === puzle.solucion.toUpperCase();
+        this.procesarResultadoPuzle(esCorrecto, mision, escena, puzle);
+      });
+      input.addEventListener("keypress", (e) => {
+        if (e.key === "Enter") btn.click();
+      });
+    } else if (puzle.tipo === "secuencia") {
+      this.secuenciaJugador = [];
+      const display = document.getElementById("secuencia-display");
+      document.querySelectorAll(".btn-secuencia").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          if (this.estaProcesandoPuzle) return;
+          const val = e.target.getAttribute("data-val");
+          this.secuenciaJugador.push(val);
+          display.textContent = `Secuencia ingresada: [ ${this.secuenciaJugador.join(" → ")} ]`;
+        });
+      });
+      document.getElementById("btn-limpiar-secuencia").addEventListener("click", () => {
+        if (this.estaProcesandoPuzle) return;
+        this.secuenciaJugador = [];
+        display.textContent = `Secuencia ingresada: [ ]`;
+      });
+      document.getElementById("btn-comprobar-secuencia").addEventListener("click", () => {
+        if (this.estaProcesandoPuzle) return;
+        const esCorrecto = JSON.stringify(this.secuenciaJugador) === JSON.stringify(puzle.patron);
+        this.procesarResultadoPuzle(esCorrecto, mision, escena, puzle);
+      });
+    } else if (puzle.tipo === "test") {
+      document.querySelectorAll(".boton-opcion-test").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          if (this.estaProcesandoPuzle) return;
+          const idx = parseInt(e.currentTarget.getAttribute("data-idx"), 10);
+          const esCorrecto = idx === puzle.respuestaCorrecta;
+          this.procesarResultadoPuzle(esCorrecto, mision, escena, puzle);
+        });
+      });
+    }
+  },
+
+  procesarResultadoPuzle(esCorrecto, mision, escena, puzle) {
+    this.estaProcesandoPuzle = true;
+    const fb = document.getElementById("puzle-feedback");
+
+    // Deshabilitar botones para evitar clics duplicados
+    document.querySelectorAll(".tarjeta-puzle button, .tarjeta-puzle input").forEach(el => el.disabled = true);
+
+    if (esCorrecto) {
+      fb.className = "puzle-feedback exito";
+      fb.textContent = "¡Resolución Brillante! Has descifrado el mecanismo del Anexo (+5 Conocimiento).";
+      
+      const clavePuzle = `puzle_m${mision.id}_${escena.id}`;
+      if (!this.estado.puzlesResueltos.includes(clavePuzle)) {
+        this.estado.puzlesResueltos.push(clavePuzle);
+        this.modificarConocimiento(5);
+      }
+
+      this.temporizadorActivo = setTimeout(() => {
+        this.estaProcesandoPuzle = false;
+        this.mostrarOpcionesTrasPuzle(mision, escena);
+      }, 1200);
+
+    } else {
+      this.fallosPuzle = (this.fallosPuzle || 0) + 1;
+      const ayuda = document.getElementById("ayuda-secuencia");
+      if (ayuda) ayuda.classList.remove("oculta");
+      fb.className = "puzle-feedback error";
+      if (this.fallosPuzle === 1) {
+        fb.textContent = "¡Casi! Este primer fallo no cuenta. Inténtalo otra vez.";
+        this.temporizadorActivo = setTimeout(() => {
+          this.estaProcesandoPuzle = false;
+          document.querySelectorAll(".tarjeta-puzle button, .tarjeta-puzle input").forEach(el => el.disabled = false);
+          if (puzle.tipo === "secuencia") { this.secuenciaJugador = []; const d = document.getElementById("secuencia-display"); if (d) d.textContent = "Secuencia ingresada: [ ]"; }
+        }, 900);
+        return;
+      }
+      fb.textContent = "Mecanismo fallido: la trampa arcana se activa y pierdes un corazón. Inténtalo de nuevo.";
+      this.modificarCorazones(-1);
+
+      if (this.estado.corazones <= 0) {
+        this.temporizadorActivo = setTimeout(() => {
+          this.estaProcesandoPuzle = false;
+          this.procesarDerrota(mision);
+        }, 1200);
+        return;
+      }
+
+      this.temporizadorActivo = setTimeout(() => {
+        this.estaProcesandoPuzle = false;
+        // Reactivar botones para reintentar
+        document.querySelectorAll(".tarjeta-puzle button, .tarjeta-puzle input").forEach(el => el.disabled = false);
+      }, 1000);
+    }
+  },
+
+  // ---------- Puzle de palabra con fichas de letras reales ----------
+  prepararPalabra(puzle, dif) {
+    const palabra = puzle.solucion.toUpperCase();
+    const esLetra = c => /[A-ZÁÉÍÓÚÜÑ]/.test(c);
+    // Cuantas más estrellas, más letras ocultas (la primera siempre se ve)
+    const oculta = (i) => (dif <= 1 ? i % 3 === 1 : dif === 2 ? i % 2 === 1 : i % 3 !== 0);
+    let n = 0;
+    this.palabra = {
+      huecos: [...palabra].map(c => {
+        if (!esLetra(c)) return { fijo: c };
+        const idx = n++;
+        return oculta(idx) ? { ok: c, v: "" } : { fijo: c };
+      })
+    };
+    if (!this.palabra.huecos.some(h => h.ok)) this.palabra.huecos[1] = { ok: this.palabra.huecos[1].fijo, v: "" };
+    const faltan = this.palabra.huecos.filter(h => h.ok).map(h => h.ok);
+    const extra = [..."AEIOURSNLTCMD"].filter(c => !faltan.includes(c)).sort(() => Math.random() - 0.5).slice(0, dif + 1);
+    this.palabra.letras = faltan.concat(extra).sort(() => Math.random() - 0.5).map(c => ({ c, usada: false }));
+  },
+
+  htmlPalabra() {
+    const P = this.palabra;
+    const grupos = [[]];
+    P.huecos.forEach((h, i) => {
+      if (h.fijo === " ") { grupos.push([]); return; }
+      grupos[grupos.length - 1].push(h.fijo != null
+        ? `<span class="ficha fija">${h.fijo}</span>`
+        : `<button class="ficha hueco ${h.v ? "llena" : ""} ${h.mal ? "mal" : ""}" data-hueco="${i}">${h.v || ""}</button>`);
+    });
+    const larga = Math.max(...grupos.map(g => g.length));
+    return `<div class="fichas" style="--n:${larga}">${grupos.map(g => `<span class="palabra-grupo">${g.join("")}</span>`).join("")}</div>
+      <div class="letras">${P.letras.map((l, i) => `<button class="letra ${l.usada ? "usada" : ""}" data-letra="${i}" ${l.usada ? "disabled" : ""}>${l.c}</button>`).join("")}</div>
+      <div class="palabra-acciones"><button class="boton-secundario-sm" id="palabra-borrar">Borrar</button><button class="boton-secundario-sm" id="palabra-pista">${icono("vela")} Pista</button></div>`;
+  },
+
+  vincularPalabra(puzle, mision, escena) {
+    const zona = document.getElementById("palabra-zona");
+    const P = this.palabra;
+    const refrescar = () => { zona.innerHTML = this.htmlPalabra(); enlazar(); };
+    const comprobar = () => {
+      const mal = P.huecos.filter(h => h.ok && h.v !== h.ok);
+      if (!mal.length) { this.procesarResultadoPuzle(true, mision, escena, puzle); return; }
+      // Fallar una palabra nunca quita corazones
+      mal.forEach(h => (h.mal = true));
+      refrescar();
+      const fb = document.getElementById("puzle-feedback");
+      fb.className = "puzle-feedback error";
+      fb.textContent = "Alguna letra no encaja. ¡Sin perder corazones, prueba otra vez!";
+      this.fallosPuzle = (this.fallosPuzle || 0) + 1;
+      if (this.fallosPuzle >= 2) { const p = document.getElementById("pista-palabra"); if (p) p.classList.remove("oculta"); }
+      setTimeout(() => { mal.forEach(h => { P.letras[h.de].usada = false; h.v = ""; h.mal = false; }); refrescar(); }, 900);
+    };
+    const enlazar = () => {
+      zona.querySelectorAll("[data-letra]").forEach(b => b.addEventListener("click", () => {
+        const l = P.letras[+b.dataset.letra];
+        const h = P.huecos.find(x => x.ok && !x.v);
+        if (!h || l.usada) return;
+        h.v = l.c; h.de = +b.dataset.letra; l.usada = true;
+        if (P.huecos.every(x => !x.ok || x.v)) { refrescar(); setTimeout(comprobar, 250); } else refrescar();
+      }));
+      zona.querySelectorAll("[data-hueco]").forEach(b => b.addEventListener("click", () => {
+        const h = P.huecos[+b.dataset.hueco];
+        if (!h.v) return;
+        P.letras[h.de].usada = false; h.v = ""; refrescar();
+      }));
+      const borrar = zona.querySelector("#palabra-borrar");
+      if (borrar) borrar.addEventListener("click", () => { P.huecos.forEach(h => { if (h.ok) h.v = ""; }); P.letras.forEach(l => (l.usada = false)); refrescar(); });
+      const pista = zona.querySelector("#palabra-pista");
+      if (pista) pista.addEventListener("click", () => { const p = document.getElementById("pista-palabra"); if (p) p.classList.remove("oculta"); });
+    };
+    enlazar();
+  },
+
+  mostrarOpcionesTrasPuzle(mision, escena) {
+    const elContenedorOpciones = document.getElementById("escena-opciones");
+    elContenedorOpciones.style.display = "flex";
+    this.renderizarOpciones(escena.opciones || [], mision, escena);
+  },
+
+  detenerTemporizadores() {
+    if (this.temporizadorActivo) {
+      clearTimeout(this.temporizadorActivo);
+      clearInterval(this.temporizadorActivo);
+      this.temporizadorActivo = null;
+    }
+  },
+
+  // ==========================================
+  // GESTIÓN DE RECOMPENSAS, DERROTA Y VICTORIA
+  // ==========================================
+  modificarCorazones(delta) {
+    this.estado.corazones = Math.max(0, Math.min(this.estado.corazonesMax, this.estado.corazones + delta));
+    this.actualizarBarraSuperior();
+    this.guardarPartida();
+  },
+
+  modificarConocimiento(puntos) {
+    this.estado.conocimiento += puntos;
+    if (this.estado.conocimiento > this.estado.recordConocimiento) {
+      this.estado.recordConocimiento = this.estado.conocimiento;
+    }
+    this.actualizarBarraSuperior();
+    this.guardarPartida();
+  },
+
+  procesarDerrota(mision) {
+    this.detenerTemporizadores();
+    alert("¡Tus corazones se han agotado! Jenkins ha tenido que intervenir mediante la Puerta de Traslación para evacuar al equipo al Anexo. Puedes reorganizar tu equipo y reintentar la misión.");
+    this.estado.corazones = this.estado.corazonesMax;
+    this.registrarHistorial(`Derrota en misión ${mision.titulo}. Evacuación de emergencia.`);
+    this.irAlAnexo();
+  },
+
+  procesarVictoriaMision(mision, escena) {
+    if (!this.estado.misionesCompletadas.includes(mision.id)) {
+      this.estado.misionesCompletadas.push(mision.id);
+      this.modificarConocimiento(20);
+    }
+    [escena.artefactoObtenido].concat(escena.artefactosExtra || []).forEach(a => {
+      if (a && !this.estado.artefactosObtenidos.includes(a)) this.estado.artefactosObtenidos.push(a);
+    });
+    this.registrarHistorial(`¡Misión completada con éxito! ${mision.titulo}. Artefacto rescatado.`);
+    this.guardarPartida();
+
+    const contenedorOpciones = document.getElementById("escena-opciones");
+    contenedorOpciones.innerHTML = `
+      <div class="mision-completada-banner">
+        <div class="sello-victoria">${icono("sello")}</div>
+        <h3>Misión completada y artefacto asegurado</h3>
+        <p>${escHTML(this.texto("{nombre}, has asegurado la reliquia en el Anexo y protegido al mundo de la magia desatada."))}</p>
+        <button id="btn-volver-anexo-victoria" class="boton-dorado">Regresar al Anexo Central</button>
+      </div>
+    `;
+    document.getElementById("btn-volver-anexo-victoria").addEventListener("click", () => {
+      this.irAlAnexo();
+    });
+  },
+
+  comprobarCertificadoFinal() {
+    const totalMisiones = DATOS_JUEGO.misiones.length;
+    const completadas = this.estado.misionesCompletadas.length;
+    const banner = document.getElementById("banner-certificado");
+    if (!banner) return;
+
+    if (completadas >= totalMisiones) {
+      banner.style.display = "block";
+      banner.innerHTML = `
+        <div class="certificado-marco">
+          <h2>Certificado maestro de ${this.tituloBibliotecaria().toLowerCase()}</h2>
+          <p>Por la presente, la Biblioteca Metropolitana y el Anexo de Portland confieren a:</p>
+          <h3 class="nombre-certificado">${escHTML(this.estado.perfil.nombre)}</h3>
+          <p>El título supremo de <strong>${this.texto("[Bibliotecario Plenipotenciario|Bibliotecaria Plenipotenciaria]")}</strong>, habiendo completado las 7 crónicas de la Biblioteca y derrotado a las fuerzas del Caos.</p>
+          <div class="sello-biblioteca">${icono("sello")} Sello del primer Bibliotecario, custodia eterna</div>
+        </div>
+      `;
+    } else {
+      banner.style.display = "none";
+    }
+  },
+
+  // ==========================================
+  // RENDERIZADO DEL ANEXO
+  // ==========================================
+  renderizarEstanteriaMisiones() {
+    const contenedor = document.getElementById("estanteria-misiones");
+    if (!contenedor) return;
+    contenedor.innerHTML = "";
+
+    DATOS_JUEGO.misiones.forEach((mision, index) => {
+      const estaCompletada = this.estado.misionesCompletadas.includes(mision.id);
+      // Misiones disponibles: la 1 siempre; las siguientes si la anterior está completada
+      const estaDesbloqueada = index === 0 || this.estado.misionesCompletadas.includes(DATOS_JUEGO.misiones[index - 1].id);
+
+      const libro = document.createElement("div");
+      libro.className = `tomo-mision ${estaCompletada ? 'completada' : ''} ${!estaDesbloqueada ? 'bloqueada' : ''}`;
+      libro.innerHTML = `
+        <div class="lomo-libro">
+          <span class="numero-tomo">Tomo ${mision.id}</span>
+          <span class="titulo-tomo">${mision.titulo.replace(/^Misión \d+:\s*/, '')}</span>
+          <span class="icono-estado">${estaCompletada ? icono("hecho") + " Asegurado" : (estaDesbloqueada ? icono("libro") + " Abierto" : icono("candado") + " Sellado")}</span>
+        </div>
+        <div class="detalle-libro">
+          <p class="subtitulo-libro">${mision.subtitulo}</p>
+          <p class="origen-libro">${mision.peliculaSerie}</p>
+          <button class="boton-abrir-mision boton-dorado" ${!estaDesbloqueada ? 'disabled' : ''}>
+            ${estaCompletada ? 'Rejugar Misión' : 'Emprender Misión'}
+          </button>
+        </div>
+      `;
+
+      if (estaDesbloqueada) {
+        libro.querySelector(".boton-abrir-mision").addEventListener("click", () => {
+          if (!this.oc()) { this.mostrarCreadorOC(true); return; }
+          this.mostrarPreparacion(mision);
+        });
+      }
+
+      contenedor.appendChild(libro);
+    });
+  },
+
+  renderizarVitrinaArtefactos() {
+    const contenedor = document.getElementById("vitrina-artefactos");
+    if (!contenedor) return;
+    contenedor.innerHTML = "";
+
+    Object.values(DATOS_JUEGO.artefactos).forEach(art => {
+      const obtenido = this.estado.artefactosObtenidos.includes(art.id);
+      const card = document.createElement("div");
+      card.className = `tarjeta-artefacto ${obtenido ? 'obtenido' : 'bloqueado'}`;
+      card.innerHTML = `
+        <div class="marco-artefacto">
+          <img src="${art.imagen}" alt="${art.nombre}" onerror="this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%22150%22%20height%3D%22150%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%232c1d11%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23d4af37%22%20font-size%3D%2212%22%20text-anchor%3D%22middle%22%3E${encodeURIComponent(art.nombre)}%3C%2Ftext%3E%3C%2Fsvg%3E'">
+        </div>
+        <h4>${art.nombre}</h4>
+        <p class="origen-artefacto">${obtenido ? art.origen : 'Ubicación desconocida'}</p>
+        <p class="poder-artefacto">${obtenido ? art.poder : 'Bloqueado. Completa su misión para asegurar la reliquia.'}</p>
+      `;
+      contenedor.appendChild(card);
+    });
+  },
+
+  renderizarArchivoVillanos() {
+    const contenedor = document.getElementById("archivo-villanos");
+    if (!contenedor) return;
+    contenedor.innerHTML = "";
+
+    Object.values(DATOS_JUEGO.villanos).forEach(v => {
+      const card = document.createElement("div");
+      card.className = "tarjeta-villano";
+      card.innerHTML = `
+        <div class="marco-villano">
+          <img src="${v.imagen}" alt="${v.nombre}" onerror="this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%22150%22%20height%3D%22200%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%231b120c%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23d4af37%22%20font-size%3D%2212%22%20text-anchor%3D%22middle%22%3E${encodeURIComponent(v.nombre)}%3C%2Ftext%3E%3C%2Fsvg%3E'">
+        </div>
+        <h4>${v.nombre}</h4>
+        <span class="titulo-villano">${v.titulo}</span>
+        <p class="desc-villano">${v.descripcion}</p>
+      `;
+      contenedor.appendChild(card);
+    });
+  },
+
+  renderizarSelectorEquipo() {
+    const contenedor = document.getElementById("selector-equipo");
+    if (!contenedor) return;
+    contenedor.innerHTML = "";
+
+    const ocPj = this.personajeOC();
+    if (ocPj) {
+      const cardOC = document.createElement("div");
+      cardOC.className = "tarjeta-personaje seleccionado tarjeta-oc";
+      cardOC.innerHTML = `
+        <div class="marco-pj marco-oc"><span class="inicial-oc">${escHTML(ocPj.nombre[0].toUpperCase())}</span></div>
+        <h4>${escHTML(ocPj.nombre)}</h4>
+        <span class="rol-pj">${escHTML(ocPj.rol)}</span>
+        <div class="habilidades-pj">${ocPj.habilidades.map(h => `<span class="tag-hab">${h}</span>`).join(" ")}</div>
+        <p class="desc-pj">${escHTML(ocPj.descripcion)}</p>
+        <button class="btn-editar-oc boton-dorado-sm">${icono("pluma")} Editar mi personaje</button>`;
+      cardOC.querySelector(".btn-editar-oc").addEventListener("click", () => this.mostrarCreadorOC(false));
+      contenedor.appendChild(cardOC);
+    }
+
+    Object.values(DATOS_JUEGO.personajes).forEach(pj => {
+      const enEquipo = this.estado.equipoSeleccionado.includes(pj.id);
+      const card = document.createElement("div");
+      card.className = `tarjeta-personaje ${enEquipo ? 'seleccionado' : ''}`;
+      card.innerHTML = `
+        <div class="marco-pj">
+          <img src="${pj.imagen}" alt="${pj.nombre}" onerror="this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%22150%22%20height%3D%22200%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%232c1d11%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23d4af37%22%20font-size%3D%2212%22%20text-anchor%3D%22middle%22%3E${encodeURIComponent(pj.nombre)}%3C%2Ftext%3E%3C%2Fsvg%3E'">
+        </div>
+        <h4>${pj.nombre}</h4>
+        <span class="rol-pj">${pj.rol}</span>
+        <div class="habilidades-pj">
+          ${pj.habilidades.map(h => `<span class="tag-hab">${h}</span>`).join(" ")}
+        </div>
+        <p class="desc-pj">${pj.descripcion}</p>
+        <p class="epoca-pj">${icono("reloj")} ${pj.epoca || ""}</p>
+      `;
+
+      contenedor.appendChild(card);
+    });
+  },
+
+  renderizarBitacora() {
+    const lista = document.getElementById("lista-bitacora");
+    if (!lista) return;
+    lista.innerHTML = "";
+
+    if (this.estado.historial.length === 0) {
+      lista.innerHTML = `<li>No hay registros todavía. Emprende tu primera misión en el Libro de Misiones.</li>`;
+      return;
+    }
+
+    this.estado.historial.slice(-10).reverse().forEach(h => {
+      const item = document.createElement("li");
+      item.textContent = `${h.fecha} — ${h.evento}`;
+      lista.appendChild(item);
+    });
+  },
+
+  registrarHistorial(evento) {
+    const entrada = {
+      fecha: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      evento: evento
+    };
+    this.estado.historial.push(entrada);
+  },
+
+  // ==========================================
+  // BARRA SUPERIOR Y ESTADO DEL JUGADOR
+  // ==========================================
+  actualizarBarraSuperior() {
+    const elNombre = document.getElementById("stat-nombre");
+    const elCorazones = document.getElementById("stat-corazones");
+    const elConocimiento = document.getElementById("stat-conocimiento");
+    const elEquipo = document.getElementById("stat-equipo");
+
+    if (elNombre) elNombre.textContent = this.estado.perfil.nombre;
+    if (elCorazones) {
+      let corazonesIconos = "";
+      for (let i = 0; i < this.estado.corazonesMax; i++) {
+        corazonesIconos += icono("corazon", i < this.estado.corazones ? "lleno" : "vacio");
+      }
+      elCorazones.innerHTML = corazonesIconos;
+      elCorazones.setAttribute("aria-label", `${this.estado.corazones} de ${this.estado.corazonesMax} corazones`);
+    }
+    if (elConocimiento) elConocimiento.innerHTML = `${icono("libro")} <span class="num">${this.estado.conocimiento}</span>`;
+    if (elEquipo) {
+      const nombresEquipo = (this.oc() ? ["Tú"] : []).concat(this.estado.equipoSeleccionado
+        .map(id => DATOS_JUEGO.personajes[id] ? DATOS_JUEGO.personajes[id].nombre.split(" ")[0] : id))
+        .join(", ");
+      elEquipo.innerHTML = `${icono("equipo")} ${escHTML(nombresEquipo)}`;
+    }
+  },
+
+  mostrarNotificacionGuardado(texto) {
+    const notif = document.getElementById("notificacion-toast");
+    if (!notif) return;
+    notif.textContent = texto;
+    notif.classList.add("visible");
+    setTimeout(() => {
+      notif.classList.remove("visible");
+    }, 2500);
+  },
+
+  // ==========================================
+  // VINCULACIÓN DE EVENTOS DEL DOM
+  // ==========================================
+  vincularEventosGlobales() {
+    // Pestañas del Anexo
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        const objetivo = e.currentTarget.getAttribute("data-tab");
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("activa"));
+        document.querySelectorAll(".seccion-anexo").forEach(s => s.classList.remove("activa"));
+        e.currentTarget.classList.add("activa");
+        const seccion = document.getElementById(objetivo);
+        if (seccion) seccion.classList.add("activa");
+      });
+    });
+
+    // Guardado manual y reinicio
+    const btnExportar = document.getElementById("btn-exportar-json");
+    if (btnExportar) btnExportar.addEventListener("click", () => this.exportarPartidaJSON());
+
+    const inputImportar = document.getElementById("input-importar-json");
+    if (inputImportar) {
+      inputImportar.addEventListener("change", (e) => {
+        if (e.target.files.length > 0) {
+          this.importarPartidaJSON(e.target.files[0]);
+        }
+      });
+    }
+
+    const btnReiniciar = document.getElementById("btn-reiniciar-partida");
+    if (btnReiniciar) btnReiniciar.addEventListener("click", () => this.reiniciarPartida());
+
+    const btnVolverAnexo = document.getElementById("btn-volver-anexo");
+    if (btnVolverAnexo) btnVolverAnexo.addEventListener("click", () => this.irAlAnexo());
+
+    // Edición de nombre de perfil
+    const btnEditarNombre = document.getElementById("btn-editar-nombre");
+    if (btnEditarNombre) {
+      btnEditarNombre.addEventListener("click", () => this.mostrarCreadorOC(!this.oc()));
+    }
+  }
+};
+
+// Autoarranque al cargar el DOM en el navegador
+if (typeof document !== 'undefined') {
+  document.addEventListener("DOMContentLoaded", () => {
+    EstadoJuego.iniciar();
+  });
 }
-function tabMisiones(){
-  const lomo=(m,i)=>{const lock=!desbloqueada(i),done=S.hechas.includes(m.id);
-    return`<div class="spine ${lock?'locked':''} ${done?'done':''}" style="background:linear-gradient(90deg,${m.color},${m.color}cc 40%,${m.color})" onclick="${lock?"toast('Completa la misión anterior')":`fichaMision(${i})`}">
-      <div class="n">${i+1}</div><div class="ic">${lock?'🔒':m.icono}</div><div class="v">${esc(m.titulo)}</div></div>`;};
-  return`<div class="sec">Películas</div><div class="shelf"><div class="spines">${MISIONES.slice(0,3).map((m,i)=>lomo(m,i)).join('')}</div></div>
-   <div class="sec">Serie</div><div class="shelf"><div class="spines">${MISIONES.slice(3).map((m,i)=>lomo(m,i+3)).join('')}</div></div>
-   ${S.hechas.length===MISIONES.length?`<div class="sec">Final</div><div style="padding:0 14px"><button class="btn" onclick="certificado()">📜 Ver tu certificado</button></div>`:''}
-   <div class="sec">Siguiente</div><div style="padding:0 14px">${(()=>{const i=MISIONES.findIndex(m=>!S.hechas.includes(m.id));return i<0?'<p class="info">¡Has completado todas las misiones! Puedes repetirlas para mejorar tu conocimiento.</p>':`<button class="btn" onclick="fichaMision(${i})">${MISIONES[i].icono} ${esc(MISIONES[i].titulo)}</button>`;})()}</div>`;
+
+// Exportación para entornos de prueba Node.js
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = EstadoJuego;
 }
-function fichaMision(i){const m=MISIONES[i],vil=VILLANOS[m.villano],a=ARTEFACTOS[m.premio];
-  modal(`<div class="glow"></div><div class="cab"><span>${esc(m.origen)}</span><span>Misión ${i+1} de ${MISIONES.length}</span></div>
-   <div class="diario">El Libro de los Recortes</div>
-   <h2>${esc(m.titulo)}</h2><div class="ent">${m.icono} Se detecta actividad mágica · La Biblioteca te necesita</div>
-   <p>${esc(m.resumen)}</p>
-   <div class="datos"><div><b>${vil.e}</b>${esc(vil.nombre)}</div><div><b>${a.e}</b>${esc(a.nombre)}</div>${S.mejores[m.id]!=null?`<div><b>📖 ${S.mejores[m.id]}</b>Tu récord</div>`:''}</div>
-   <button class="btn" onclick="cerrar();prepararEquipo(${i})">Abrir la puerta</button><button class="btn ghost" onclick="cerrar()">Cerrar el libro</button>`,'recorte');}
-function fichaPersonaje(id,esVillano){const p=esVillano?VILLANOS[id]:PERSONAJES[id];
-  modal(`<div class="ph" style="--grad:${p.grad||'linear-gradient(160deg,#3a1a1a,#100808)'}"><span class="mono">${esVillano?p.e:inicial(p.nombre)}</span>${img(p.img)}</div>
-   <div class="meta">${esc(p.rol)}</div><h2>${esc(p.nombre)}</h2><p>${esc(p.bio)}</p>${p.habTxt?`<p class="ab">✦ ${esc(p.habTxt)}</p>`:''}
-   <button class="btn ghost" onclick="cerrar()">Cerrar</button>`);}
-function tarjeta(id,{sel=false,lock=false,onclick=''}={}){const p=PERSONAJES[id];
-  return`<div class="pc ${sel?'sel':''} ${lock?'lock':''}" onclick="${onclick}"><div class="ph" style="--grad:${p.grad}"><span class="mono">${inicial(p.nombre)}</span>${img(p.img)}<div class="role">${esc(p.rol)}</div></div><div class="nm">${lock?'???':esc(p.nombre)}</div></div>`;}
-function tabEquipo(){const des=personajesDesbloqueados();
-  return`<div class="grid">${Object.keys(PERSONAJES).map(id=>tarjeta(id,{lock:!des.has(id),onclick:des.has(id)?`fichaPersonaje('${id}')`:"toast('Se desbloquea avanzando en las misiones')"})).join('')}</div>`;}
-function tabVillanos(){return`<div class="grid">${Object.entries(VILLANOS).map(([id,v],i)=>{const visto=MISIONES.some((m,j)=>m.villano===id&&desbloqueada(j));
-  return`<div class="pc ${visto?'':'lock'}" onclick="${visto?`fichaPersonaje('${id}',true)`:"toast('Aún no te has cruzado con él')"}"><div class="ph" style="--grad:linear-gradient(160deg,#3a1414,#0c0606)"><span class="mono" style="font-size:46px">${v.e}</span>${visto?img(v.img):''}<div class="role">${esc(v.rol)}</div></div><div class="nm">${visto?esc(v.nombre):'???'}</div></div>`;}).join('')}</div>`;}
-function tabVitrina(){return`<div class="vitrina">${Object.entries(ARTEFACTOS).map(([id,a])=>{const t=S.artefactos.includes(id);
-  return`<div class="art ${t?'':'no'}" onclick="${t?`fichaArtefacto('${id}')`:"toast('Todavía no lo has recuperado')"}"><span class="e">${a.e}</span>${t?img(a.img):''}<small>${t?esc(a.nombre):'???'}</small></div>`;}).join('')}</div>`;}
-function fichaArtefacto(id){const a=ARTEFACTOS[id];modal(`<div class="big">${a.e}</div><div class="meta">Artefacto</div><h2>${esc(a.nombre)}</h2><p>${esc(a.desc)}</p><button class="btn ghost" onclick="cerrar()">Cerrar</button>`);}
-function tabInfo(){return`<div class="info">
-   <p><b>Cómo se juega:</b> elige una misión, forma tu equipo y decide. Algunas opciones necesitan una habilidad concreta (<em>Combate</em>, <em>Cálculo</em>, <em>Arte</em>…): lleva a la persona adecuada. Los acertijos dan 📖 conocimiento; los fallos cuestan ❤️. Sin corazones, la misión se reinicia.</p>
-   <p style="margin-top:10px"><b>Tus imágenes:</b> copia tus fotos en la carpeta <code>imagenes/</code> con el nombre indicado en <code>imagenes/LEEME.md</code> y aparecerán solas en personajes, villanos, escenarios y artefactos.</p></div>
-   <div style="padding:14px"><button class="btn ghost" onclick="V.pantalla='portada';render()">Volver a la portada</button>
-   <button class="btn ghost" onclick="if(confirm('¿Borrar todo el progreso?')){S=nuevo();guardar();V.pantalla='portada';render()}">Borrar progreso</button></div>`;}
-
-/* ---------- EQUIPO PARA LA MISIÓN ---------- */
-function prepararEquipo(i){V.mision=i;const m=MISIONES[i];V.equipo=[...m.equipo];
-  if(!m.elegir)return iniciarMision();V.pantalla='equipo';render();scrollTo(0,0);}
-function elegirEquipo(){const m=MISIONES[V.mision];const elegidos=V.equipo.filter(x=>!m.equipo.includes(x));
-  app().innerHTML=`<div class="hud"><button class="back" onclick="V.pantalla='anexo';render()">‹</button><div class="ttl">${esc(m.titulo)}</div></div>
-   <div class="annex-head fade"><h2>Forma tu equipo</h2><p>Van seguro: ${m.equipo.map(x=>PERSONAJES[x].nombre.split(' ')[0]).join(' y ')}. Elige ${m.elegir} más (${elegidos.length}/${m.elegir}).</p></div>
-   <div class="grid fade">${m.candidatos.map(id=>tarjeta(id,{sel:V.equipo.includes(id),onclick:`toggleMiembro('${id}')`})).join('')}</div>
-   <div class="sec">Habilidades del equipo</div><div class="info">${V.equipo.map(id=>`✦ <b>${esc(PERSONAJES[id].nombre)}</b> — ${esc(PERSONAJES[id].habTxt)}`).join('<br>')}</div>
-   <div style="padding:16px"><button class="btn" ${elegidos.length<m.elegir?'style="opacity:.5"':''} onclick="${elegidos.length<m.elegir?`toast('Elige ${m.elegir} compañeros')`:'iniciarMision()'}">¡A la misión!</button></div>`;}
-function toggleMiembro(id){const m=MISIONES[V.mision];const elegidos=V.equipo.filter(x=>!m.equipo.includes(x));
-  if(V.equipo.includes(id))V.equipo=V.equipo.filter(x=>x!==id);else if(elegidos.length<m.elegir)V.equipo.push(id);else return toast('Ya tienes '+m.elegir+'. Quita a alguien primero');render();}
-function iniciarMision(){const m=MISIONES[V.mision];V.escena=m.inicio;V.corazones=3;V.ganado=0;V.puzle=null;V.pantalla='escena';
-  const t=document.createElement('div');t.className='traslacion';t.innerHTML=`<div class="marco"></div><span>${esc(m.escenas[m.inicio].lugar)}</span>`;document.body.appendChild(t);setTimeout(()=>t.remove(),1300);
-  render();scrollTo(0,0);}
-
-/* ---------- ESCENA ---------- */
-function corazones(){return`<span class="hearts">${[0,1,2].map(i=>i<V.corazones?'♥':'<span class="off">♥</span>').join('')}</span>`;}
-function escena(){const m=MISIONES[V.mision],e=m.escenas[V.escena],habs=habilidadesEquipo();
-  const claves=Object.keys(m.escenas),idx=claves.indexOf(V.escena)+1;
-  app().innerHTML=`<div class="hud"><button class="back" onclick="if(confirm('¿Abandonar la misión?')){V.pantalla='anexo';render()}">‹</button><div class="ttl">${esc(m.titulo)}</div><div class="stat">${corazones()}</div><div class="stat">📖 ${V.ganado}</div></div>
-   <div class="prog"><i style="width:${idx/claves.length*100}%"></i></div>
-   <div class="scene-bg fade" style="--sbg:radial-gradient(circle at 50% 40%,${m.color},#0d0906 85%);margin-top:10px"><div class="em">${e.e}</div>${img(e.img)}<div class="ov"></div><div class="pl"><b>${esc(e.lugar)}</b><small>${esc(m.origen)} · Escena ${idx}/${claves.length}</small></div></div>
-   <div class="page fade">${e.txt}</div>
-   <div id="zona">${V.puzle?puzleHTML():`<div class="choices">${e.op.map((o,i)=>{const falta=o.nec&&!habs.has(o.nec);
-     return`<button class="ch ${falta?'dis':''}" onclick="elegir(${i})"><span class="k">${'ABCD'[i]}</span><span>${esc(o.t)}${o.nec?`<span class="tag">${esc(nombreHab(o.nec))}</span>`:''}${o.coste?`<span class="tag warn">−${o.coste} ♥</span>`:''}${falta?`<br><small style="color:var(--muted)">Necesitas a ${esc(quienTiene(o.nec))} en el equipo</small>`:''}</span></button>`;}).join('')}</div>`}</div>`;
-  if(V.puzle&&V.puzle.tipo==='secuencia')setTimeout(mostrarSecuencia,600);}
-function elegir(i){const m=MISIONES[V.mision],o=m.escenas[V.escena].op[i];
-  if(o.puzle){V.puzle=Object.assign({op:i,intentos:0,pista:false,paso:[]},o.puzle);if(o.puzle.tipo==='palabra')prepararPalabra(V.puzle);render();setTimeout(()=>$('#zona')?.scrollIntoView({behavior:'smooth',block:'start'}),50);return;}
-  avanzar(o);}
-function avanzar(o){if(o.coste){perder(o.coste);if(V.corazones<=0)return;}
-  if(o.gana){V.ganado+=o.gana;}
-  V.puzle=null;
-  if(o.fin)return completar();
-  V.escena=o.ir;render();scrollTo({top:0,behavior:'smooth'});}
-function perder(n){V.corazones-=n;vibrar(200);document.body.classList.add('shake');setTimeout(()=>document.body.classList.remove('shake'),400);
-  if(V.corazones<=0){modal(`<div class="big">💔</div><h2>La misión ha fallado</h2><p>Hasta los mejores Bibliotecarios necesitan un segundo intento.</p><button class="btn" onclick="cerrar();iniciarMision()">Reintentar</button><button class="btn ghost" onclick="cerrar();V.pantalla='anexo';render()">Volver al Anexo</button>`);}
-  else toast('−'+n+' ♥');}
-function completar(){const m=MISIONES[V.mision],a=ARTEFACTOS[m.premio];
-  if(!S.hechas.includes(m.id))S.hechas.push(m.id);if(!S.artefactos.includes(m.premio))S.artefactos.push(m.premio);
-  if(m.id==='m4'&&!S.artefactos.includes('excalibur'))S.artefactos.push('excalibur');
-  const total=V.ganado+V.corazones;S.conocimiento+=total;S.mejores[m.id]=Math.max(S.mejores[m.id]||0,total);guardar();chispas(30);vibrar([60,40,60]);
-  const sig=MISIONES[V.mision+1];
-  modal(`<div class="meta">Misión completada</div><div class="sello"><span class="e">${a.e}</span><small>Recuperado</small></div><h2 style="margin-top:30px">${esc(a.nombre)}</h2><p>${esc(m.final)}</p>
-   <p class="ab">📖 +${V.ganado} conocimiento · ❤️ +${V.corazones} por corazones intactos</p>
-   ${sig?`<p style="color:var(--gold2)">🔓 Desbloqueada: <b>${esc(sig.titulo)}</b></p>`:''}
-   <button class="btn" onclick="cerrar();V.pantalla='anexo';V.tab='${sig?'misiones':'vitrina'}';render()">Volver al Anexo</button>`);}
-function certificado(){modal(`<div class="big">📜</div><div class="meta">La Biblioteca certifica que</div><h2>${esc(S.nombre)}</h2>
-  <p>ha recuperado ${S.artefactos.length} artefactos, completado ${S.hechas.length} misiones y reunido <b>${S.conocimiento}</b> puntos de conocimiento.</p>
-  <p style="font-style:italic;color:var(--gold2)">Es, oficialmente, Bibliotecaria.</p><button class="btn ghost" onclick="cerrar()">Cerrar</button>`);chispas(40);}
-
-/* ---------- PUZLES ---------- */
-function puzleHTML(){const p=V.puzle;
-  const tit={acertijo:'Acertijo',cifrado:'Cifrado',secuencia:'Secuencia',test:'Pregunta',palabra:'Completa la palabra',numero:'¿Qué número sigue?'}[p.tipo];
-  let body='';
-  if(p.tipo==='palabra'){
-    const ficha=(h,i)=>h.fijo!=null?`<span class="tile fix">${esc(h.fijo)}</span>`:`<button class="tile hole ${h.v?'full':''} ${h.mal?'bad':''}" onclick="quitarLetra(${i})">${esc(h.v||'')}</button>`;
-    const grupos=[[]];p.huecos.forEach((h,i)=>{if(h.fijo===' ')grupos.push([]);else grupos[grupos.length-1].push(ficha(h,i));});
-    const larga=Math.max(...grupos.map(g=>g.length));
-    body=`<div class="tiles" id="tiles" style="--n:${larga}">${grupos.map(g=>`<span class="palabra">${g.join('')}</span>`).join('')}</div>
-     <div class="pool">${p.pool.map((l,i)=>`<button class="lt ${l.usada?'used':''}" onclick="ponerLetra(${i})" ${l.usada?'disabled':''}>${esc(l.c)}</button>`).join('')}</div>
-     <div class="row"><button class="btn ghost" onclick="pista()">💡 Pista</button><button class="btn ghost" onclick="borrarLetras()">↺ Borrar</button></div>
-     ${p.pistaVista?`<div class="hint">✦ ${esc(p.pista)}</div>`:''}`;}
-  if(p.tipo==='numero'){body=`<div class="nums">${p.o.map((o,i)=>`<button id="op${i}" onclick="responder(${i})">${esc(o)}</button>`).join('')}</div>
-     <div class="row"><button class="btn ghost" onclick="pista()">💡 Pista</button></div>${p.pistaVista?`<div class="hint">✦ ${esc(p.pista)}</div>`:''}`;}
-  if(p.tipo==='acertijo'||p.tipo==='cifrado'){
-    body=`${p.code?`<div class="code">${esc(p.code)}</div>`:''}<input id="resp" placeholder="Tu respuesta" autocomplete="off" onkeydown="if(event.key==='Enter')comprobar()">
-     <div class="row"><button class="btn" onclick="comprobar()">Comprobar</button>${p.pista?`<button class="btn ghost" onclick="pista()">💡 Pista</button>`:''}</div>
-     ${p.pistaVista?`<div class="hint">✦ ${esc(p.pista)}</div>`:''}`;}
-  else if(p.tipo==='test'){body=`<div class="opts">${p.o.map((o,i)=>`<button id="op${i}" onclick="responder(${i})">${'ABCD'[i]}. ${esc(o)}</button>`).join('')}</div>`;}
-  else if(p.tipo==='secuencia'){body=`<div class="seqbar" id="seqbar">Observa…</div><div class="seqstep" id="seqstep">${p.orden.length} pasos</div><div class="syms">${p.s.map((s,i)=>`<button class="sym" id="sy${i}" onclick="pulsar(${i})" disabled>${s}</button>`).join('')}</div>
-     <div class="row"><button class="btn ghost" onclick="V.puzle.paso=[];mostrarSecuencia()">Ver otra vez</button></div>`;}
-  return`<div class="puz fade"><h3>✦ ${tit}</h3><div class="q">${esc(p.q)}</div>${body}<div class="row"><button class="btn ghost small" style="margin-top:10px" onclick="V.puzle=null;render()">‹ Otra opción</button></div></div>`;}
-function comprobar(){const p=V.puzle,v=norm($('#resp').value);if(!v)return;
-  if(p.r.map(norm).includes(v))return acierto();fallo();}
-function pista(){if(V.puzle.pistaVista)return;V.puzle.pistaVista=true;render();}
-function responder(i){const p=V.puzle;$('#op'+i).classList.add(i===p.c?'good':'bad');if(i===p.c)setTimeout(acierto,500);else{setTimeout(fallo,300);}}
-/* --- Palabra con fichas de letras reales --- */
-const ES_LETRA=/[A-ZÁÉÍÓÚÜÑ]/;
-function prepararPalabra(p){const w=p.w.toUpperCase();let n=0;
-  p.huecos=[...w].map(ch=>{if(!ES_LETRA.test(ch))return{fijo:ch};const ocultar=(n++%2===1);return ocultar?{ok:ch,v:''}:{fijo:ch};});
-  const faltan=p.huecos.filter(h=>h.ok).map(h=>h.ok);
-  const extra=[...'AEIOURSNLTCMD'].filter(c=>!faltan.includes(c)).sort(()=>Math.random()-.5).slice(0,Math.min(3,Math.max(2,Math.ceil(faltan.length/2))));
-  p.pool=faltan.concat(extra).sort(()=>Math.random()-.5).map(c=>({c,usada:false}));}
-function ponerLetra(i){const p=V.puzle,l=p.pool[i];if(l.usada)return;const h=p.huecos.find(h=>h.ok&&!h.v);if(!h)return;
-  h.v=l.c;h.de=i;h.mal=false;l.usada=true;vibrar(15);
-  if(p.huecos.every(h=>!h.ok||h.v))return comprobarPalabra();refrescarPuzle();}
-function quitarLetra(i){const p=V.puzle,h=p.huecos[i];if(!h||!h.v)return;p.pool[h.de].usada=false;h.v='';h.mal=false;refrescarPuzle();}
-function borrarLetras(){const p=V.puzle;p.huecos.forEach(h=>{if(h.ok){h.v='';h.mal=false;}});p.pool.forEach(l=>l.usada=false);refrescarPuzle();}
-function comprobarPalabra(){const p=V.puzle;const mal=p.huecos.filter(h=>h.ok&&h.v!==h.ok);
-  if(!mal.length){refrescarPuzle();return setTimeout(acierto,350);}
-  p.intentos++;mal.forEach(h=>h.mal=true);refrescarPuzle();vibrar(80);toast('Alguna letra no encaja. ¡Sin perder vidas, prueba otra vez!');
-  if(p.intentos>=2)p.pistaVista=true;
-  setTimeout(()=>{mal.forEach(h=>{p.pool[h.de].usada=false;h.v='';h.mal=false;});refrescarPuzle();},900);}
-function refrescarPuzle(){const z=$('#zona');if(z)z.innerHTML=puzleHTML();}
-let seqTimer=null;
-function mostrarSecuencia(){const p=V.puzle;if(!p||p.tipo!=='secuencia')return;clearTimeout(seqTimer);p.paso=[];
-  const btns=p.s.map((_,i)=>$('#sy'+i));btns.forEach(b=>b&&(b.disabled=true));const bar=$('#seqbar');if(bar)bar.textContent='Observa…';
-  let k=0;const step=()=>{btns.forEach(b=>b&&b.classList.remove('lit'));if(k>=p.orden.length){btns.forEach(b=>b&&(b.disabled=false));if(bar)bar.textContent='¡Tu turno!';return;}
-    const b=btns[p.orden[k]];const st=$('#seqstep');if(st)st.textContent='Paso '+(k+1)+' de '+p.orden.length;seqTimer=setTimeout(()=>{b&&b.classList.add('lit');k++;seqTimer=setTimeout(step,800);},320);};step();}
-function pulsar(i){const p=V.puzle,b=$('#sy'+i);p.paso.push(i);const pos=p.paso.length-1;
-  if(p.orden[pos]!==i){p.paso=[];fallo(true);return;}
-  b.classList.add('lit');setTimeout(()=>b.classList.remove('lit'),200);$('#seqbar').textContent=p.paso.map(x=>p.s[x]).join(' ');const st=$('#seqstep');if(st)st.textContent=p.paso.length+' de '+p.orden.length;
-  if(p.paso.length===p.orden.length)setTimeout(acierto,300);}
-function acierto(){const m=MISIONES[V.mision],o=m.escenas[V.escena].op[V.puzle.op];toast('✦ ¡Correcto!');chispas(12);avanzar(o);}
-function fallo(seq){V.puzle.intentos++;
-  if(V.puzle.intentos===1){toast('¡Casi! Prueba otra vez (este fallo no cuenta)');vibrar(80);}
-  else{perder(1);if(V.corazones<=0)return;}
-  if(V.puzle.intentos>=2&&V.puzle.pista&&!V.puzle.pistaVista){V.puzle.pistaVista=true;if(!seq&&V.puzle.tipo!=='palabra'){const z=$('#zona');if(z)z.insertAdjacentHTML('beforeend',`<div class="puz" style="margin-top:8px"><div class="hint">✦ ${esc(V.puzle.pista)}</div></div>`);}}
-  if(seq){$('#seqbar').textContent='¡Fallaste! Mira otra vez';setTimeout(mostrarSecuencia,900);}
-  else if(V.puzle.tipo==='test'||V.puzle.tipo==='numero'){setTimeout(()=>{V.puzle.o.forEach((_,i)=>$('#op'+i)?.classList.remove('bad'));},700);}
-  else{const r=$('#resp');if(r){r.value='';r.focus();}}}
-
-/* ---------- MODAL ---------- */
-function modal(html,clase=''){cerrar();const d=document.createElement('div');d.className='modal';d.onclick=e=>{if(e.target===d)cerrar();};d.innerHTML=`<div class="card fade ${clase}" style="position:relative">${html}</div>`;document.body.appendChild(d);}
-function cerrar(){document.querySelectorAll('.modal').forEach(m=>m.remove());}
-
-render();
