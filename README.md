@@ -39,22 +39,20 @@
 ##  Estructura del Repositorio
 ```text
 TheLibrarians/
-├── index.html                  # Punto de entrada y estructura semántica HTML5
+├── index.html                  
 ├── css/
-│   └── estilo.css              # Hoja de estilos (Dark academia, responsive, botones)
+│   └── estilo.css              
 ├── js/
 │   ├── datos.js                # Base de datos de misiones, personajes, villanos y reliquias
 │   └── juego.js                # Motor del juego, guardado JSON, puzles y habilidades
-├── imagenes/                   # Directorio de recursos gráficos
-│   ├── LEEME.md                # Manifiesto general de proporciones y formatos
-│   ├── personajes/             # Fotografías 3:4 de los 11 personajes
-│   ├── villanos/               # Fotografías 3:4 de los 9 antagonistas
-│   ├── artefactos/             # Imágenes cuadradas 1:1 de los 9 artefactos
-│   └── escenarios/             # Fondos panorámicos 16:9 de las 7 misiones
+├── imagenes/                  
+│   ├── personajes/             
+│   ├── villanos/           
+│   ├── artefactos/            
+│   └── escenarios/             
 ├── tests/
 │   └── validate-project.mjs    # Suite de pruebas automatizadas en NodeJS
-├── README.md                   # Esta documentación
-└── GUIA-SUBIDA-Y-RENDER.md     # Guía paso a paso para GitHub y Render
+├── README.md                     
 ```
 
 ##  Novedades: tu personaje, continuidad y dificultad
