@@ -6,7 +6,7 @@ Fan game web inmersivo inspirado en las películas (2004-2008) y la serie *The L
 
 ---
 
-## 🏛️ Cómo es el juego
+## Cómo es el juego
 
 - **Intro cinemática:** las puertas de la Biblioteca se abren entre estanterías en 3D y libros que vuelan, con música.
 - **Crea tu personaje** con foto, nombre, edad, chico o chica, y uno de estos orígenes:
@@ -32,7 +32,7 @@ Fan game web inmersivo inspirado en las películas (2004-2008) y la serie *The L
 - **Música y sonidos** compuestos en tiempo real (WebAudio, sin archivos): uno para la intro, otro para el Anexo, para las misiones, para los relatos y para los finales.
 - **Animaciones 2D y 3D:** libros 3D en la estantería, artefactos girando, paso de página, transición de la Puerta Trasera y fondos desenfocados para que las imágenes se vean enteras.
 
-## 💾 Guardar y cargar partida (.json)
+## Guardar y cargar partida (.json)
 
 El juego **no guarda nada solo**, ni en el navegador ni en ningún dispositivo.
 
@@ -40,7 +40,7 @@ El juego **no guarda nada solo**, ni en el navegador ni en ningún dispositivo.
 2. Para seguir otro día, en la pantalla de inicio pulsa **Cargar partida (.json)** y elige ese archivo. Funciona en cualquier móvil u ordenador.
 3. Un punto rojo en el icono de descarga avisa de que tienes cambios sin exportar. Si cierras la pestaña con cambios, el navegador te avisa.
 
-## 🚀 Instalación y publicación
+## Instalación y publicación
 
 **Para jugar en local:**
 1. Descarga el repositorio: *Code → Download ZIP* y descomprímelo.
@@ -55,22 +55,29 @@ El juego **no guarda nada solo**, ni en el navegador ni en ningún dispositivo.
    - Publish Directory: `.`
 3. Cada vez que hagas merge en `main`, Render vuelve a publicar solo.
 
-Tienes más detalles en `GUIA-SUBIDA-Y-RENDER.md`.
+## Estructura
 
-## 📁 Estructura
-
+```text
+TheLibrarians/
+├── index.html
+├── css/
+│   ├── tokens.css
+│   ├── base.css
+│   └── estilo.css
+├── js/
+│   ├── datos.js
+│   └── juego.js
+├── imagenes/
+│   ├── personajes/
+│   ├── villanos/
+│   ├── artefactos/
+│   └── escenarios/
+├── tests/
+│   └── validate-project.mjs
+└── README.md
 ```
-index.html              Intro, Anexo, misiones, radio
-css/tokens.css          Paleta y escalas (Hallmark)
-css/base.css            Base tipográfica
-css/estilo.css          Diseño del juego, intro 3D, confianza, radio
-js/datos.js             Personajes, orígenes, misiones, finales, radio
-js/juego.js             Motor: escenas, puzles, confianza, atrás, música, guardado .json
-imagenes/               personajes, villanos, artefactos y escenarios
-tests/validate-project.mjs  Validador automático (también en GitHub Actions)
-```
 
-## 🧪 Pruebas
+## Pruebas
 
 ```bash
 node tests/validate-project.mjs
@@ -78,6 +85,6 @@ node tests/validate-project.mjs
 
 Comprueba que todas las escenas enlazan bien, que cada habilidad la tiene alguien de esa parte de la historia, la estructura del guardado y los elementos de la página. Las 7 misiones y los 6 finales se han jugado de principio a fin con un bot, también jugando como Eve.
 
-## 📝 Créditos
+## Créditos
 
 The Librarians pertenece a Electric Entertainment y TNT. Esto es un fan game sin ánimo de lucro. Las imágenes son de uso de fan y no se usan con fines comerciales.

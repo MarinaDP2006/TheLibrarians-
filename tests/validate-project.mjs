@@ -40,7 +40,6 @@ const archivosRequeridos = [
   'js/datos.js',
   'js/juego.js',
   'README.md',
-  'GUIA-SUBIDA-Y-RENDER.md'
 ];
 
 archivosRequeridos.forEach(relPath => {
