@@ -14,7 +14,7 @@ assert.equal(Object.keys(data.ARTEFACTOS).length, 9, "Deben existir 9 artefactos
 assert.equal(data.MISIONES.length, 7, "Deben existir 7 misiones.");
 
 const imagePaths = new Set();
-const puzzleTypes = new Set(["acertijo", "cifrado", "secuencia", "test"]);
+const puzzleTypes = new Set(["acertijo", "cifrado", "secuencia", "test", "palabra", "numero"]);
 const missionIds = new Set(data.MISIONES.map((mission) => mission.id));
 assert.equal(missionIds.size, data.MISIONES.length, "Los IDs de misión deben ser únicos.");
 
@@ -80,7 +80,21 @@ for (const mission of data.MISIONES) {
             "Secuencia mal configurada: " + mission.id + "/" + sceneId);
         }
 
-        if (["acertijo", "cifrado"].includes(puzzle.tipo)) {
+        if (puzzle.tipo === "palabra") {
+          assert.ok(typeof puzzle.w === "string" && puzzle.w.length > 1,
+            "Palabra sin texto: " + mission.id + "/" + sceneId);
+          const plana = (t) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+          assert.ok(puzzle.r.map(plana).includes(plana(puzzle.w)),
+            "La palabra no está entre las respuestas: " + mission.id + "/" + sceneId);
+        }
+
+        if (puzzle.tipo === "numero") {
+          assert.ok(Array.isArray(puzzle.o) && Number.isInteger(puzzle.c) &&
+            puzzle.c >= 0 && puzzle.c < puzzle.o.length,
+            "Número mal configurado: " + mission.id + "/" + sceneId);
+        }
+
+        if (["acertijo", "cifrado", "palabra"].includes(puzzle.tipo)) {
           assert.ok(Array.isArray(puzzle.r) && puzzle.r.length > 0,
             "Puzle sin respuestas: " + mission.id + "/" + sceneId);
         }
