@@ -80,10 +80,8 @@
     <section id="pantalla-anexo" class="pantalla activa" aria-labelledby="titulo-anexo">
       <div class="anexo-portada">
         <h2 id="titulo-anexo" class="anexo-titulo">Sala Principal del Anexo de Portland</h2>
-        <p class="anexo-bajada">
-          Te damos la bienvenida al santuario de lo arcano. Desde aquí coordinas las expediciones, organizas el equipo,
-          custodias las reliquias en la vitrina e investigas a los adversarios que amenazan el tejido de la realidad.
-        </p>
+        <p class="anexo-bajada">Te damos la bienvenida al santuario de lo arcano. Desde aquí coordinas las expediciones, organizas el equipo,
+          custodias las reliquias en la vitrina e investigas a los adversarios que amenazan el tejido de la realidad.</p>
 
         <!-- Banner del Certificado Final de Bibliotecaria (se activa con 7 misiones) -->
         <div id="banner-certificado" class="banner-certificado-secreto" style="display: none;" role="region" aria-live="polite"></div>
@@ -114,18 +112,15 @@
       <!-- SECCIÓN: ESTANTERÍA DE MISIONES -->
       <div id="tab-misiones" class="seccion-anexo activa" role="tabpanel" aria-labelledby="tab-misiones">
         <h3 class="seccion-titulo">Tomos de las 7 Crónicas Sagradas</h3>
-        <p class="seccion-intro">
-          Selecciona un tomo de la estantería mágica para abrir la Puerta de Traslación e iniciar la expedición.
-        </p>
+        <p class="seccion-intro">Selecciona un tomo de la estantería mágica para abrir la Puerta de Traslación e iniciar la expedición.</p>
         <div id="estanteria-misiones" class="cuadricula-tomos"></div>
       </div>
 
       <!-- SECCIÓN: SELECCIÓN DE EQUIPO -->
       <div id="tab-equipo" class="seccion-anexo" role="tabpanel" aria-labelledby="tab-equipo">
         <h3 class="seccion-titulo">Personal de la Biblioteca y el Anexo</h3>
-        <p class="seccion-intro">
-          Tu personaje y el elenco de la Biblioteca. Antes de cada misión eliges hasta 3 compañeros entre los que existen en esa época;
-          sus talentos (Combate, Cálculo, Alquimia…) desbloquean resoluciones únicas en cada escenario.
+        <p class="seccion-intro">Tu personaje y la Biblioteca. Antes de cada misión eliges hasta 3 compañeros entre los que existen en esa época;
+          sus talentos desbloquean resoluciones únicas.
         </p>
         <div id="selector-equipo" class="cuadricula-personajes"></div>
       </div>
@@ -133,39 +128,33 @@
       <!-- SECCIÓN: VITRINA DE ARTEFACTOS -->
       <div id="tab-artefactos" class="seccion-anexo" role="tabpanel" aria-labelledby="tab-artefactos">
         <h3 class="seccion-titulo">Cámara Acorazada de Reliquias Míticas</h3>
-        <p class="seccion-intro">
-          Artefactos recuperados y neutralizados por los Bibliotecarios para evitar el colapso del mundo.
-        </p>
+        <p class="seccion-intro">Artefactos recuperados y neutralizados por los Bibliotecarios para evitar el colapso del mundo.</p>
         <div id="vitrina-artefactos" class="cuadricula-artefactos"></div>
       </div>
 
       <!-- SECCIÓN: ARCHIVO DE VILLANOS -->
       <div id="tab-villanos" class="seccion-anexo" role="tabpanel" aria-labelledby="tab-villanos">
         <h3 class="seccion-titulo">Expedientes de la Hermandad y Entidades Oscuras</h3>
-        <p class="seccion-intro">
-          Investigaciones clasificadas de Jenkins sobre los conspiradores que codician la magia pura.
-        </p>
+        <p class="seccion-intro">Investigaciones clasificadas de Jenkins sobre los conspiradores que codician la magia pura.</p>
         <div id="archivo-villanos" class="cuadricula-villanos"></div>
       </div>
 
       <!-- SECCIÓN: BITÁCORA -->
       <div id="tab-bitacora" class="seccion-anexo" role="tabpanel" aria-labelledby="tab-bitacora">
-        <h3 class="seccion-titulo">Registro Histórico del Telar</h3>
+        <h3 class="seccion-titulo">Registro Histórico </h3>
         <p class="seccion-intro">Historial de decisiones tomadas, misterios descubiertos y expediciones cursadas.</p>
         <ul id="lista-bitacora" class="bitacora-lista"></ul>
       </div>
 
       <!-- SECCIÓN: GUARDADO Y OPCIONES -->
       <div id="tab-guardado" class="seccion-anexo" role="tabpanel" aria-labelledby="tab-guardado">
-        <h3 class="seccion-titulo">Custodia de Partida (JSON y LocalStorage)</h3>
+        <h3 class="seccion-titulo">Custodia de Partida</h3>
         <p class="seccion-intro">
-          El juego guarda tu progreso de forma automática tras cada decisión. También puedes exportar e importar tu partida
-          en un archivo JSON para continuar en otro ordenador o móvil.
+          El juego guarda tu progreso de forma automática tras cada decisión. También puedes exportar e importar tu partida en un archivo JSON para continuar en otro ordenador o móvil.
         </p>
         <div class="panel-guardado">
           <div class="guardado-card">
             <h4>Exportar Partida</h4>
-            <p>Descarga un archivo JSON cifrado con tus misiones, estadísticas, récord y artefactos.</p>
             <button id="btn-exportar-json" class="boton-dorado">Descargar Archivo JSON</button>
           </div>
 
@@ -177,7 +166,7 @@
 
           <div class="guardado-card peligro">
             <h4>Reiniciar Progreso</h4>
-            <p>Borra el registro actual de la memoria y comienza una nueva crónica desde cero.</p>
+            <p>Borra el registro y comienza una nueva crónica</p>
             <button id="btn-reiniciar-partida" class="boton-peligro">Reiniciar Partida</button>
           </div>
         </div>
@@ -216,14 +205,8 @@
 
   </main>
 
-  <!-- Notificación Toast de Guardado -->
   <aside id="notificacion-toast" class="toast-guardado" aria-live="polite"></aside>
-
   <footer class="pie-pagina" role="contentinfo">
-    <div class="pie-contenido">
-      <p>The Librarians: Crónicas del Anexo · Fan Game Web de Tributo</p>
-      <p class="pie-creditos">Inspirado en el universo de Electric Entertainment y TNT. Diseñado para PC, Tablet y Móvil.</p>
-    </div>
   </footer>
 
   <!-- Scripts del juego -->
