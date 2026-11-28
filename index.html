@@ -24,6 +24,9 @@
       <symbol id="i-pluma" viewBox="0 0 24 24"><path d="M20 4C12 5 7 10 5.5 19M20 4c-.5 6-5 10-11 10M4 21l1.5-2"/></symbol>
       <symbol id="i-puerta" viewBox="0 0 24 24"><path d="M6 21V4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21M3.5 21h17M14.5 12.5v.5"/></symbol>
       <symbol id="i-pieza" viewBox="0 0 24 24"><path d="M9 4h3.5a2 2 0 1 1 4 0H19v5a2 2 0 1 1 0 4v6h-5.5a2 2 0 1 0-4 0H5v-6a2 2 0 1 0 0-4V4z"/></symbol>
+      <symbol id="i-radio" viewBox="0 0 24 24"><path d="M4 9h16v11H4zM7 9l10-5M8 13h4M8 16h4"/><circle cx="16" cy="14.5" r="2"/></symbol>
+      <symbol id="i-sonido" viewBox="0 0 24 24"><path d="M4 10h4l5-4v12l-5-4H4zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></symbol>
+      <symbol id="i-silencio" viewBox="0 0 24 24"><path d="M4 10h4l5-4v12l-5-4H4zM16 10l5 5M21 10l-5 5"/></symbol>
       <symbol id="i-vela" viewBox="0 0 24 24"><path d="M12 3c1.5 2 2 3 2 4a2 2 0 0 1-4 0c0-1 .5-2 2-4zM9.5 11h5v10h-5zM7 21h10"/></symbol>
       <symbol id="i-hecho" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5L19.5 7"/></symbol>
       <symbol id="i-candado" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="1.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
@@ -59,6 +62,9 @@
           <span class="stat-etiqueta">Saber:</span>
           <span id="stat-conocimiento" class="stat-valor">0</span>
         </div>
+
+        <button id="btn-sonido" class="btn-micro btn-sonido" aria-pressed="false" aria-label="Activar sonido ambiente" title="Sonido ambiente"><svg class="ico" aria-hidden="true"><use href="#i-silencio"/></svg></button>
+
         <div class="stat-item equipo-item">
           <span class="stat-etiqueta">Equipo:</span>
           <span id="stat-equipo" class="stat-valor">Tú</span>
@@ -127,10 +133,10 @@
       </div>
       <!-- SECCIÓN: BITÁCORA -->
       <div id="tab-bitacora" class="seccion-anexo" role="tabpanel" aria-labelledby="tab-bitacora">
-        <h3 class="seccion-titulo">Registro Histórico </h3>
-        <p class="seccion-intro">
-          Historial de decisiones tomadas, misterios descubiertos y expediciones cursadas.
-        </p>
+        <h3 class="seccion-titulo">Registro Histórico del Telar</h3>
+        <p class="seccion-intro">Lo que has hecho deja huella. El Vínculo crece cuando el equipo trabaja unido; el Caos, cuando vas a lo bruto o fallas trampas. Los dos deciden qué finales se abren en la última crónica.</p>
+        <div id="panel-destino" class="panel-destino"></div>
+        <h4 class="subtitulo-bitacora">Últimas decisiones</h4>
         <ul id="lista-bitacora" class="bitacora-lista"></ul>
       </div>
       <!-- SECCIÓN: GUARDADO Y OPCIONES -->
@@ -182,6 +188,20 @@
       </article>
     </section>
   </main>
+  <button id="btn-radio" class="btn-radio" aria-haspopup="dialog" aria-controls="panel-radio" aria-expanded="false">
+    <svg class="ico" aria-hidden="true"><use href="#i-radio"/></svg><span>Radio</span>
+  </button>
+  <aside id="panel-radio" class="panel-radio" role="dialog" aria-modal="false" aria-labelledby="radio-titulo" hidden>
+    <div class="radio-cabecera">
+      <h2 id="radio-titulo">Radio del Anexo</h2>
+      <button id="btn-cerrar-radio" class="btn-micro" aria-label="Cerrar la radio">✕</button>
+    </div>
+    <p class="radio-intro">¿Te has atascado? Llama a quien quieras. Te ayudará hasta que salgas, sin perder nada.</p>
+    <div id="radio-voces" class="radio-voces"></div>
+    <div id="radio-mensajes" class="radio-mensajes" aria-live="polite"></div>
+  </aside>
+
+  <!-- Notificación Toast de Guardado -->
   <aside id="notificacion-toast" class="toast-guardado" aria-live="polite"></aside>
   <!-- Scripts del juego -->
   <script src="js/datos.js"></script>

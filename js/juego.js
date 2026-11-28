@@ -71,6 +71,52 @@ const EstadoJuego = {
     e.equipoSeleccionado = e.equipoSeleccionado.filter(id => DATOS_JUEGO.personajes[id]).slice(0, 3);
     if (typeof e.corazonesMax !== "number") e.corazonesMax = 5;
     if (typeof e.recordConocimiento !== "number") e.recordConocimiento = e.conocimiento || 0;
+    // Consecuencias que viajan entre misiones
+    const d = e.destino || {};
+    e.destino = {
+      vinculo: typeof d.vinculo === "number" ? d.vinculo : 0,
+      caos: typeof d.caos === "number" ? d.caos : 0,
+      compasion: Boolean(d.compasion),
+      firmeza: Boolean(d.firmeza)
+    };
+    if (!Array.isArray(e.finalesVistos)) e.finalesVistos = [];
+    if (!e.decisiones || typeof e.decisiones !== "object") e.decisiones = {};
+    if (typeof e.sonido !== "boolean") e.sonido = false;
+  },
+
+  // ==========================================
+  // DESTINO: VÍNCULO, CAOS Y DECISIONES
+  // ==========================================
+  cambiarDestino(clave, delta) {
+    const d = this.estado.destino;
+    d[clave] = Math.max(0, Math.min(10, d[clave] + delta));
+  },
+
+  aplicarEfectos(ef) {
+    if (!ef) return;
+    const d = this.estado.destino;
+    if (ef.vinculo) this.cambiarDestino("vinculo", ef.vinculo);
+    if (ef.caos) this.cambiarDestino("caos", ef.caos);
+    if (ef.compasion) { d.compasion = true; d.firmeza = false; }
+    if (ef.firmeza) { d.firmeza = true; d.compasion = false; }
+  },
+
+  // Devuelve null si se cumple, o el motivo por el que no
+  motivoReq(req) {
+    if (!req) return null;
+    const d = this.estado.destino;
+    const faltas = [];
+    if (req.vinculo && d.vinculo < req.vinculo) faltas.push(`Vínculo ${req.vinculo} (tienes ${d.vinculo})`);
+    if (req.compasion && !d.compasion) faltas.push("haber sido compasiva con Nicole".replace("compasiva", this.texto("[compasivo|compasiva]")));
+    return faltas.length ? "Necesita " + faltas.join(" y ") : null;
+  },
+
+  ecoDestino(mision) {
+    if (mision.id < 2 || !DATOS_JUEGO.ecos) return null;
+    const d = this.estado.destino;
+    const tipo = d.caos >= 5 && d.caos > d.vinculo ? "caosAlto" : d.vinculo >= 4 && d.vinculo > d.caos ? "vinculoAlto" : "equilibrio";
+    const lista = DATOS_JUEGO.ecos[tipo];
+    return { tipo, frase: lista[mision.id % lista.length] };
   },
 
   // ==========================================
@@ -420,7 +466,12 @@ const EstadoJuego = {
   },
 
   mostrarMision(mision, idEscena) {
-    const escena = mision.escenas[idEscena];
+    let escena = mision.escenas[idEscena];
+    // Si el Caos acumulado es demasiado, el Telar no espera a que elijas
+    if (escena && escena.caosMaximo && this.estado.destino.caos >= escena.caosMaximo && mision.escenas[escena.escenaCaos]) {
+      idEscena = escena.escenaCaos;
+      escena = mision.escenas[idEscena];
+    }
     if (!escena) {
       console.error(`Escena ${idEscena} no encontrada en misión ${mision.id}`);
       this.irAlAnexo();
@@ -450,13 +501,20 @@ const EstadoJuego = {
     elSubtituloMision.textContent = `${mision.subtitulo} · (${mision.peliculaSerie})`;
     elTituloEscena.textContent = this.texto(escena.titulo);
     elTextoEscena.textContent = this.texto(escena.texto);
-    document.querySelectorAll(".historia-oc").forEach(n => n.remove());
+    document.querySelectorAll(".historia-oc, .aviso-tiempo").forEach(n => n.remove());
     const oc = this.oc();
     const historia = oc && DATOS_JUEGO.historiasOC[oc.origen] && DATOS_JUEGO.historiasOC[oc.origen][mision.id];
     if (idEscena === "inicio" && historia) {
       const caja = document.createElement("aside");
       caja.className = "historia-oc";
       caja.innerHTML = `<span class="historia-oc-titulo">Tu historia · ${escHTML(oc.nombre)}</span><p>${escHTML(this.texto(historia))}</p>`;
+      elTextoEscena.parentNode.insertBefore(caja, elTextoEscena);
+    }
+    const eco = idEscena === "inicio" ? this.ecoDestino(mision) : null;
+    if (eco) {
+      const caja = document.createElement("aside");
+      caja.className = `historia-oc eco-destino eco-${eco.tipo}`;
+      caja.innerHTML = `<span class="historia-oc-titulo">${icono(eco.tipo === "caosAlto" ? "serpiente" : "chispa")} Ecos de tus decisiones</span><p>${escHTML(eco.frase)}</p>`;
       elTextoEscena.parentNode.insertBefore(caja, elTextoEscena);
     }
 
@@ -479,6 +537,15 @@ const EstadoJuego = {
       elContenedorOpciones.style.display = "flex";
       this.renderizarOpciones(escena.opciones || [], mision, escena);
     }
+
+    if (escena.decisionMoral) {
+      const aviso = document.createElement("aside");
+      aviso.className = "historia-oc eco-destino";
+      aviso.innerHTML = `<span class="historia-oc-titulo">${icono("pergamino")} Decisión con consecuencias</span><p>Lo que elijas aquí cambia el Vínculo o el Caos, y la última crónica lo recordará. No hay prisa.</p>`;
+      elContenedorOpciones.parentNode.insertBefore(aviso, elContenedorOpciones);
+    }
+
+    if (escena.cuentaAtras) this.iniciarCuentaAtras(escena.cuentaAtras, mision, elContenedorOpciones);
 
     // Si es escena final de misión
     if (escena.fin) {
@@ -515,15 +582,28 @@ const EstadoJuego = {
         }
       }
 
+      const motivo = this.motivoReq(opc.req);
+      if (opc.req) {
+        badgeHabilidad += motivo
+          ? `<span class="badge-habilidad no-disponible">${icono("candado")} ${escHTML(motivo)}</span>`
+          : `<span class="badge-habilidad disponible">${icono("estrella")} Tus decisiones lo han abierto</span>`;
+      }
+      if (opc.coste) badgeHabilidad += `<span class="badge-habilidad riesgo">${icono("corazon")} A lo bruto: −${opc.coste} y más Caos</span>`;
+
       boton.innerHTML = `
-        <span class="opcion-texto">${this.texto(opc.texto)}</span>
+        <span class="opcion-texto">${escHTML(this.texto(opc.texto))}</span>
         ${badgeHabilidad}
       `;
 
       // CORRECCIÓN TÉCNICA OBLIGATORIA:
       // Las opciones que requieren habilidades que el equipo no posee
       // se deshabilitan visualmente Y se bloquean estrictamente desde JS.
-      if (opc.nec && !tieneHabilidadRequerida) {
+      if (motivo) {
+        boton.disabled = true;
+        boton.classList.add("opcion-bloqueada");
+        boton.setAttribute("aria-disabled", "true");
+        boton.setAttribute("title", `Opción bloqueada: ${motivo}.`);
+      } else if (opc.nec && !tieneHabilidadRequerida) {
         boton.disabled = true;
         boton.classList.add("opcion-bloqueada");
         boton.setAttribute("aria-disabled", "true");
@@ -531,7 +611,7 @@ const EstadoJuego = {
       } else {
         boton.addEventListener("click", () => {
           // Doble verificación estricta en el controlador de eventos
-          if (opc.nec && !this.equipoTieneHabilidad(opc.nec)) {
+          if ((opc.nec && !this.equipoTieneHabilidad(opc.nec)) || this.motivoReq(opc.req)) {
             console.warn("Intento de ejecutar opción bloqueada evitado por seguridad de motor.");
             return;
           }
@@ -545,6 +625,23 @@ const EstadoJuego = {
 
   ejecutarOpcion(opc, mision, escena) {
     if (this.estaProcesandoPuzle) return;
+
+    // Consecuencias: el trabajo en equipo une, ir a lo bruto desata Caos
+    if (opc.nec) this.cambiarDestino("vinculo", 1);
+    if (opc.coste) this.cambiarDestino("caos", opc.coste);
+    if (escena.decisionMoral) {
+      // Al repetir una misión, la decisión nueva sustituye a la antigua
+      const prev = this.estado.decisiones[escena.id];
+      if (prev && prev.efectos) {
+        if (prev.efectos.vinculo) this.cambiarDestino("vinculo", -prev.efectos.vinculo);
+        if (prev.efectos.caos) this.cambiarDestino("caos", -prev.efectos.caos);
+      }
+      this.estado.decisiones[escena.id] = { texto: this.texto(opc.texto), efectos: opc.efectos || {}, mision: mision.id };
+      const ef = opc.efectos || {};
+      const partes = [ef.vinculo ? `+${ef.vinculo} Vínculo` : "", ef.caos ? `+${ef.caos} Caos` : ""].filter(Boolean).join(" · ");
+      if (partes) this.mostrarNotificacionGuardado(`La Biblioteca lo recordará: ${partes}`, 3500);
+    }
+    this.aplicarEfectos(opc.efectos);
 
     // Coste de corazones
     if (opc.coste) {
@@ -580,6 +677,7 @@ const EstadoJuego = {
 
     const tarjeta = document.createElement("div");
     tarjeta.className = "tarjeta-puzle";
+    this.puzleActual = yaResuelto ? null : { puzle, mision, escena, pistas: 0 };
 
     const dif = mision.dificultad || 1;
     const nombresTipo = { acertijo: "Acertijo", cifrado: "Cifrado", secuencia: "Secuencia", test: "Pregunta", palabra: "Completa la palabra" };
@@ -722,6 +820,7 @@ const EstadoJuego = {
     document.querySelectorAll(".tarjeta-puzle button, .tarjeta-puzle input").forEach(el => el.disabled = true);
 
     if (esCorrecto) {
+      this.puzleActual = null;
       fb.className = "puzle-feedback exito";
       fb.textContent = "¡Resolución Brillante! Has descifrado el mecanismo del Anexo (+5 Conocimiento).";
       
@@ -750,7 +849,8 @@ const EstadoJuego = {
         }, 900);
         return;
       }
-      fb.textContent = "Mecanismo fallido: la trampa arcana se activa y pierdes un corazón. Inténtalo de nuevo.";
+      fb.textContent = "Mecanismo fallido: la trampa arcana se activa y pierdes un corazón. Usa la radio si necesitas ayuda.";
+      this.cambiarDestino("caos", 1);
       this.modificarCorazones(-1);
 
       if (this.estado.corazones <= 0) {
@@ -808,6 +908,18 @@ const EstadoJuego = {
     const zona = document.getElementById("palabra-zona");
     const P = this.palabra;
     const refrescar = () => { zona.innerHTML = this.htmlPalabra(); enlazar(); };
+    // La radio rellena el siguiente hueco con la letra correcta
+    this.ayudaPalabra = () => {
+      P.huecos.forEach(h => { if (h.ok && h.v && h.v !== h.ok) { P.letras[h.de].usada = false; h.v = ""; } });
+      const h = P.huecos.find(x => x.ok && !x.v);
+      if (!h) return false;
+      const i = P.letras.findIndex(l => !l.usada && l.c === h.ok);
+      if (i < 0) return false;
+      h.v = h.ok; h.de = i; P.letras[i].usada = true; h.radio = true;
+      refrescar();
+      if (P.huecos.every(x => !x.ok || x.v)) setTimeout(comprobar, 400);
+      return true;
+    };
     const comprobar = () => {
       const mal = P.huecos.filter(h => h.ok && h.v !== h.ok);
       if (!mal.length) { this.procesarResultadoPuzle(true, mision, escena, puzle); return; }
@@ -848,7 +960,37 @@ const EstadoJuego = {
     this.renderizarOpciones(escena.opciones || [], mision, escena);
   },
 
+  // La única prisa del juego: siempre avisada en pantalla
+  iniciarCuentaAtras(cfg, mision, antes) {
+    let quedan = cfg.segundos;
+    const caja = document.createElement("aside");
+    caja.className = "aviso-tiempo";
+    caja.setAttribute("role", "timer");
+    const pintar = () => {
+      const m = Math.floor(quedan / 60), sg = String(quedan % 60).padStart(2, "0");
+      caja.innerHTML = `<span>${icono("reloj")} ${escHTML(cfg.aviso)}</span><strong>${m}:${sg}</strong>`;
+    };
+    pintar();
+    antes.parentNode.insertBefore(caja, antes);
+    this.mostrarNotificacionGuardado("Aviso del Telar: esta decisión tiene cuenta atrás.", 4000);
+    this.cuentaAtrasId = setInterval(() => {
+      quedan--;
+      if (quedan <= 0) {
+        this.detenerCuentaAtras();
+        this.registrarHistorial("El tiempo se agotó en el corazón del Telar.");
+        this.mostrarMision(mision, cfg.ir);
+        return;
+      }
+      pintar();
+    }, 1000);
+  },
+
+  detenerCuentaAtras() {
+    if (this.cuentaAtrasId) { clearInterval(this.cuentaAtrasId); this.cuentaAtrasId = null; }
+  },
+
   detenerTemporizadores() {
+    this.detenerCuentaAtras();
     if (this.temporizadorActivo) {
       clearTimeout(this.temporizadorActivo);
       clearInterval(this.temporizadorActivo);
@@ -876,8 +1018,9 @@ const EstadoJuego = {
 
   procesarDerrota(mision) {
     this.detenerTemporizadores();
-    alert("¡Tus corazones se han agotado! Jenkins ha tenido que intervenir mediante la Puerta de Traslación para evacuar al equipo al Anexo. Puedes reorganizar tu equipo y reintentar la misión.");
+    this.cambiarDestino("caos", 2);
     this.estado.corazones = this.estado.corazonesMax;
+    this.mostrarNotificacionGuardado("Sin corazones: Jenkins os ha evacuado al Anexo por la Puerta. El Caos crece. Puedes reintentarlo.", 6000);
     this.registrarHistorial(`Derrota en misión ${mision.titulo}. Evacuación de emergencia.`);
     this.irAlAnexo();
   },
@@ -891,6 +1034,10 @@ const EstadoJuego = {
       if (a && !this.estado.artefactosObtenidos.includes(a)) this.estado.artefactosObtenidos.push(a);
     });
     this.registrarHistorial(`¡Misión completada con éxito! ${mision.titulo}. Artefacto rescatado.`);
+    if (escena.final) {
+      this.mostrarFinal(escena.final);
+      return;
+    }
     this.guardarPartida();
 
     const contenedorOpciones = document.getElementById("escena-opciones");
@@ -906,6 +1053,255 @@ const EstadoJuego = {
       this.irAlAnexo();
     });
   },
+
+  mostrarFinal(idFinal) {
+    const F = DATOS_JUEGO.finales[idFinal];
+    const nuevo = !this.estado.finalesVistos.includes(idFinal);
+    if (nuevo) this.estado.finalesVistos.push(idFinal);
+    this.registrarHistorial(`Final descubierto: ${F.titulo}`);
+    this.guardarPartida();
+    const oc = this.oc();
+    const extraOC = idFinal === "oc" && oc && DATOS_JUEGO.finalesOC[oc.origen] ? `<p class="final-epilogo">${escHTML(this.texto(DATOS_JUEGO.finalesOC[oc.origen]))}</p>` : "";
+    const total = Object.keys(DATOS_JUEGO.finales).length;
+    const tono = ["oc", "caos"].includes(idFinal) ? "final-sombrio" : idFinal === "flynn" || idFinal === "despedida" ? "final-agridulce" : "final-luminoso";
+    const contenedor = document.getElementById("escena-opciones");
+    contenedor.style.display = "flex";
+    contenedor.innerHTML = `
+      <div class="mision-completada-banner final-banner ${tono}">
+        <div class="sello-victoria">${icono(F.icono || "sello")}</div>
+        <span class="final-contador">Final ${this.estado.finalesVistos.length} de ${total} descubiertos${nuevo ? " · ¡nuevo!" : ""}</span>
+        <h3>${escHTML(F.titulo)}</h3>
+        ${extraOC}
+        <p>${escHTML(F.resumen)} En la Bitácora del Destino puedes ver qué otros caminos quedan por abrir.</p>
+        <div class="final-acciones">
+          <button id="btn-rejugar-final" class="boton-secundario">${icono("vela")} Volver a vivir la última crónica</button>
+          <button id="btn-volver-anexo-victoria" class="boton-dorado">Regresar al Anexo</button>
+        </div>
+      </div>
+    `;
+    document.getElementById("btn-volver-anexo-victoria").addEventListener("click", () => this.irAlAnexo());
+    document.getElementById("btn-rejugar-final").addEventListener("click", () => {
+      const m = DATOS_JUEGO.misiones[DATOS_JUEGO.misiones.length - 1];
+      this.mostrarMision(m, "ceremonia_vinculo");
+    });
+  },
+
+  renderizarDestino() {
+    const panel = document.getElementById("panel-destino");
+    if (!panel) return;
+    const d = this.estado.destino;
+    const barra = (nombre, valor, clase, ico) => `
+      <div class="medidor ${clase}">
+        <span class="medidor-nombre">${icono(ico)} ${nombre}</span>
+        <span class="medidor-barra" role="meter" aria-valuemin="0" aria-valuemax="10" aria-valuenow="${valor}" aria-label="${nombre}"><span style="width:${valor * 10}%"></span></span>
+        <span class="medidor-num num">${valor}/10</span>
+      </div>`;
+    const postura = d.compasion ? "Fuiste compasiva con Nicole".replace("compasiva", this.texto("[compasivo|compasiva]")) : d.firmeza ? "Plantaste cara a Nicole" : "Aún no has juzgado a Nicole";
+    const finales = Object.entries(DATOS_JUEGO.finales).map(([id, F]) => {
+      const visto = this.estado.finalesVistos.includes(id);
+      return `<li class="final-ficha ${visto ? "vista" : "oculta-final"}">
+        <span class="final-ficha-icono">${icono(visto ? F.icono : "candado")}</span>
+        <span><strong>${visto ? escHTML(F.titulo) : "Final sin descubrir"}</strong><br><small>${escHTML(visto ? F.resumen : "Pista: " + F.como)}</small></span>
+      </li>`;
+    }).join("");
+    const decis = Object.entries(this.estado.decisiones || {}).sort((a, b) => a[1].mision - b[1].mision).map(([, x]) => {
+      const ef = x.efectos || {};
+      const marca = ef.caos ? `<small class="riesgo">+${ef.caos} Caos</small>` : `<small>+${ef.vinculo || 0} Vínculo</small>`;
+      return `<li class="final-ficha vista"><span class="final-ficha-icono">${icono(ef.caos ? "serpiente" : "equipo")}</span><span><strong>Crónica ${x.mision}</strong><br>${escHTML(x.texto)}<br>${marca}</span></li>`;
+    }).join("");
+    panel.innerHTML = `
+      <div class="medidores">
+        ${barra("Vínculo", d.vinculo, "medidor-vinculo", "equipo")}
+        ${barra("Caos", d.caos, "medidor-caos", "serpiente")}
+        <p class="postura-nicole">${icono("pergamino")} ${escHTML(postura)}</p>
+      </div>
+      <h4 class="subtitulo-bitacora">Decisiones que pesan</h4>
+      <ul class="galeria-finales">${decis || '<li class="final-ficha oculta-final"><span><small>Todavía no has tomado ninguna. Llegan al final de cada crónica.</small></span></li>'}</ul>
+      <h4 class="subtitulo-bitacora">Finales (${this.estado.finalesVistos.length}/${Object.keys(DATOS_JUEGO.finales).length})</h4>
+      <ul class="galeria-finales">${finales}</ul>`;
+  },
+
+  // ==========================================
+  // LA RADIO DEL ANEXO
+  // ==========================================
+  abrirRadio(abrir) {
+    const panel = document.getElementById("panel-radio");
+    const btn = document.getElementById("btn-radio");
+    if (!panel) return;
+    const mostrar = abrir === undefined ? panel.hidden : abrir;
+    panel.hidden = !mostrar;
+    btn.setAttribute("aria-expanded", String(mostrar));
+    if (mostrar) this.renderizarVocesRadio();
+  },
+
+  renderizarVocesRadio() {
+    const cont = document.getElementById("radio-voces");
+    cont.innerHTML = Object.entries(DATOS_JUEGO.radio).map(([id, v]) => {
+      const p = DATOS_JUEGO.personajes[id];
+      const img = p && p.imagen ? `<img src="${p.imagen}" alt="" loading="lazy">` : icono("persona");
+      return `<button class="voz-radio" data-voz="${id}">${img}<span>${escHTML(v.nombre)}</span></button>`;
+    }).join("");
+    cont.querySelectorAll("[data-voz]").forEach(b => b.addEventListener("click", () => this.pedirAyuda(b.dataset.voz)));
+  },
+
+  mensajeRadio(id, texto) {
+    const v = DATOS_JUEGO.radio[id];
+    const caja = document.getElementById("radio-mensajes");
+    const linea = document.createElement("p");
+    linea.className = "radio-linea";
+    linea.innerHTML = `<strong>${escHTML(v.nombre)}:</strong> ${escHTML(this.texto(texto))}`;
+    caja.appendChild(linea);
+    while (caja.children.length > 6) caja.removeChild(caja.firstChild);
+    caja.scrollTop = caja.scrollHeight;
+    this.sonarChispa();
+  },
+
+  pedirAyuda(id) {
+    const v = DATOS_JUEGO.radio[id];
+    this.ultimaVoz = id;
+    const estilo = v.estilo[Math.floor(Math.random() * v.estilo.length)];
+    const enMision = document.getElementById("pantalla-mision").classList.contains("activa");
+    if (!enMision) {
+      const siguiente = DATOS_JUEGO.misiones.find(m => !this.estado.misionesCompletadas.includes(m.id));
+      this.mensajeRadio(id, siguiente
+        ? `${v.saludo} ${estilo} el siguiente tomo es "${siguiente.titulo}". Elige compañeros con talentos distintos: cuantas más habilidades, más caminos se abren y más crece el Vínculo.`
+        : `${v.saludo} Has cerrado las siete crónicas. Mira la Bitácora del Destino: quedan finales por descubrir.`);
+      return;
+    }
+    const P = this.puzleActual;
+    if (P && document.getElementById("escena-puzle").style.display !== "none") {
+      this.mensajeRadio(id, `${estilo} ${this.pistaPuzle(P)}`);
+      return;
+    }
+    // Sin puzle: aconseja la mejor decisión disponible
+    const botones = [...document.querySelectorAll("#escena-opciones .boton-opcion")];
+    const mision = DATOS_JUEGO.misiones.find(m => m.id === this.estado.misionActual);
+    const escena = mision && mision.escenas[this.estado.escenaActual];
+    const opciones = (escena && escena.opciones) || [];
+    if (!botones.length || !opciones.length) {
+      this.mensajeRadio(id, `${v.saludo} Aquí ya está todo hecho. Vuelve al Anexo cuando quieras.`);
+      return;
+    }
+    let mejor = opciones.findIndex(o => o.req && !this.motivoReq(o.req));
+    if (mejor < 0) mejor = opciones.findIndex(o => o.nec && this.equipoTieneHabilidad(o.nec));
+    if (mejor < 0) mejor = opciones.findIndex(o => !o.coste && !this.motivoReq(o.req) && !o.nec);
+    if (mejor < 0) mejor = opciones.findIndex(o => !this.motivoReq(o.req) && (!o.nec || this.equipoTieneHabilidad(o.nec)));
+    botones.forEach(b => b.classList.remove("radio-marca"));
+    if (mejor >= 0 && botones[mejor]) {
+      botones[mejor].classList.add("radio-marca");
+      const o = opciones[mejor];
+      const por = o.nec ? ` Usa ${o.nec.toLowerCase()}: trabajar en equipo os une.` : o.coste ? " Cuesta corazones y suma Caos, pero no queda otra." : "";
+      this.mensajeRadio(id, `${estilo} yo iría por "${this.texto(o.texto)}".${por} Te la he marcado.`);
+    } else {
+      this.mensajeRadio(id, `${estilo} ahora mismo no veo salida con este equipo. Vuelve al Anexo y elige otros compañeros.`);
+    }
+  },
+
+  pistaPuzle(P) {
+    const { puzle } = P;
+    P.pistas++;
+    if (puzle.tipo === "palabra") {
+      if (P.pistas === 1 && puzle.pista) return `${this.texto(puzle.pista)} Si sigues sin verlo, vuelve a llamar y te pongo una letra.`;
+      return this.ayudaPalabra && this.ayudaPalabra() ? "Te he puesto la siguiente letra en su sitio. Llama otra vez si quieres más." : "La palabra ya está completa: compruébala.";
+    }
+    if (puzle.tipo === "secuencia") {
+      const hecho = this.secuenciaJugador || [];
+      const bien = hecho.every((x, i) => x === puzle.patron[i]);
+      document.querySelectorAll(".btn-secuencia").forEach(b => b.classList.remove("radio-marca"));
+      if (!bien) return "Algo de lo que has marcado no va ahí. Pulsa «Borrar Secuencia» y vuelve a llamarme.";
+      if (hecho.length >= puzle.patron.length) return "¡Ya la tienes! Pulsa «Verificar Secuencia».";
+      const sig = puzle.patron[hecho.length];
+      const b = document.querySelector(`.btn-secuencia[data-val="${CSS.escape(sig)}"]`);
+      if (b) b.classList.add("radio-marca");
+      return `el paso ${hecho.length + 1} es ${sig.toUpperCase()}. Te lo he iluminado.`;
+    }
+    if (puzle.tipo === "test") {
+      const malos = [...document.querySelectorAll(".boton-opcion-test")].filter(b => +b.dataset.idx !== puzle.respuestaCorrecta && !b.classList.contains("descartada"));
+      if (malos.length > 1) {
+        malos[0].classList.add("descartada"); malos[0].disabled = true;
+        return `"${malos[0].textContent.trim()}" seguro que no es. Lo he tachado.`;
+      }
+      const buena = document.querySelector(`.boton-opcion-test[data-idx="${puzle.respuestaCorrecta}"]`);
+      if (buena) buena.classList.add("radio-marca");
+      return puzle.pista ? `${puzle.pista} Es la que te he marcado.` : "Es la que te he marcado.";
+    }
+    // Acertijo o cifrado: se revela la solución letra a letra
+    const sol = String(puzle.solucion);
+    const n = Math.min(sol.length, P.pistas);
+    const input = document.getElementById(puzle.tipo === "cifrado" ? "input-puzle-cifrado" : "input-puzle-acertijo");
+    if (input) input.value = sol.slice(0, n);
+    return n >= sol.length ? `la respuesta es ${sol.toUpperCase()}. Pulsa comprobar.` : `empieza por "${sol.slice(0, n).toUpperCase()}". Te lo he escrito.`;
+  },
+
+  // ==========================================
+  // SONIDO AMBIENTE (WebAudio, sin archivos)
+  // ==========================================
+  alternarSonido() {
+    this.estado.sonido = !this.estado.sonido;
+    this.guardarPartida();
+    this.aplicarSonido();
+  },
+
+  aplicarSonido() {
+    const btn = document.getElementById("btn-sonido");
+    const on = this.estado.sonido;
+    if (btn) {
+      btn.setAttribute("aria-pressed", String(on));
+      btn.setAttribute("aria-label", on ? "Silenciar sonido ambiente" : "Activar sonido ambiente");
+      btn.innerHTML = `<svg class="ico" aria-hidden="true"><use href="#i-${on ? "sonido" : "silencio"}"/></svg>`;
+    }
+    const AC = typeof window !== "undefined" && (window.AudioContext || window.webkitAudioContext);
+    if (!AC) return;
+    if (on) {
+      if (!this.audio) {
+        const ctx = new AC();
+        const maestro = ctx.createGain();
+        maestro.gain.value = 0;
+        maestro.connect(ctx.destination);
+        // Zumbido cálido de biblioteca: dos notas graves muy suaves
+        [55, 82.4].forEach((f, i) => {
+          const o = ctx.createOscillator(); const g = ctx.createGain();
+          o.type = "sine"; o.frequency.value = f; g.gain.value = i ? 0.05 : 0.08;
+          const lfo = ctx.createOscillator(); const lg = ctx.createGain();
+          lfo.frequency.value = 0.07 + i * 0.05; lg.gain.value = 0.03;
+          lfo.connect(lg); lg.connect(g.gain); lfo.start();
+          o.connect(g); g.connect(maestro); o.start();
+        });
+        // Aire de sala grande: ruido filtrado
+        const buf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+        const datos = buf.getChannelData(0);
+        for (let i = 0; i < datos.length; i++) datos[i] = Math.random() * 2 - 1;
+        const ruido = ctx.createBufferSource(); ruido.buffer = buf; ruido.loop = true;
+        const filtro = ctx.createBiquadFilter(); filtro.type = "lowpass"; filtro.frequency.value = 380;
+        const gr = ctx.createGain(); gr.gain.value = 0.025;
+        ruido.connect(filtro); filtro.connect(gr); gr.connect(maestro); ruido.start();
+        this.audio = { ctx, maestro };
+        // Campanillas mágicas de vez en cuando
+        this.campanillas = setInterval(() => {
+          if (!this.estado.sonido || document.hidden) return;
+          const notas = [523.25, 659.25, 783.99, 987.77];
+          this.tocarNota(notas[Math.floor(Math.random() * notas.length)], 0.035, 2.5);
+        }, 9000);
+      }
+      this.audio.ctx.resume();
+      this.audio.maestro.gain.setTargetAtTime(1, this.audio.ctx.currentTime, 1.2);
+    } else if (this.audio) {
+      this.audio.maestro.gain.setTargetAtTime(0, this.audio.ctx.currentTime, 0.3);
+    }
+  },
+
+  tocarNota(freq, vol, dur) {
+    if (!this.audio || !this.estado.sonido) return;
+    const { ctx, maestro } = this.audio;
+    const o = ctx.createOscillator(); const g = ctx.createGain();
+    o.type = "triangle"; o.frequency.value = freq;
+    g.gain.setValueAtTime(0, ctx.currentTime);
+    g.gain.linearRampToValueAtTime(vol, ctx.currentTime + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + dur);
+    o.connect(g); g.connect(maestro); o.start(); o.stop(ctx.currentTime + dur);
+  },
+
+  sonarChispa() { this.tocarNota(880, 0.04, 0.8); setTimeout(() => this.tocarNota(1318.5, 0.03, 1), 120); },
 
   comprobarCertificadoFinal() {
     const totalMisiones = DATOS_JUEGO.misiones.length;
@@ -1053,6 +1449,7 @@ const EstadoJuego = {
   },
 
   renderizarBitacora() {
+    this.renderizarDestino();
     const lista = document.getElementById("lista-bitacora");
     if (!lista) return;
     lista.innerHTML = "";
@@ -1104,14 +1501,14 @@ const EstadoJuego = {
     }
   },
 
-  mostrarNotificacionGuardado(texto) {
+  mostrarNotificacionGuardado(texto, ms) {
     const notif = document.getElementById("notificacion-toast");
     if (!notif) return;
     notif.textContent = texto;
     notif.classList.add("visible");
     setTimeout(() => {
       notif.classList.remove("visible");
-    }, 2500);
+    }, ms || 2500);
   },
 
   // ==========================================
@@ -1148,6 +1545,21 @@ const EstadoJuego = {
 
     const btnVolverAnexo = document.getElementById("btn-volver-anexo");
     if (btnVolverAnexo) btnVolverAnexo.addEventListener("click", () => this.irAlAnexo());
+
+    // Radio y sonido
+    const btnRadio = document.getElementById("btn-radio");
+    if (btnRadio) btnRadio.addEventListener("click", () => this.abrirRadio());
+    const btnCerrarRadio = document.getElementById("btn-cerrar-radio");
+    if (btnCerrarRadio) btnCerrarRadio.addEventListener("click", () => this.abrirRadio(false));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") this.abrirRadio(false); });
+    const btnSonido = document.getElementById("btn-sonido");
+    if (btnSonido) btnSonido.addEventListener("click", () => this.alternarSonido());
+    // Los navegadores solo dejan sonar tras un toque: si estaba activado, arranca al primero
+    if (this.estado.sonido) {
+      this.aplicarSonido();
+      const arrancar = () => { this.aplicarSonido(); document.removeEventListener("pointerdown", arrancar); };
+      document.addEventListener("pointerdown", arrancar);
+    }
 
     // Edición de nombre de perfil
     const btnEditarNombre = document.getElementById("btn-editar-nombre");
