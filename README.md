@@ -3,7 +3,6 @@
 
 ---
 
-## 🏛️ Descripción del Proyecto
 **Crónicas del Anexo** es una aventura narrativa y juego de rol por misiones desarrollado en JavaScript y CSS puros, ambientado en la estética *Dark Academia* de la Biblioteca Metropolitana y el Anexo de Portland. El jugador encarna a una nueva Bibliotecaria que organiza expediciones reclutando a personajes icónicos, resolviendo enigmas ancestrales, descifrando acertijos y enfrentándose a villanos para salvaguardar los artefactos mágicos del mundo.
 
 ---
