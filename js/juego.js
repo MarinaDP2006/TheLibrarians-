@@ -938,6 +938,23 @@ const EstadoJuego = {
     }
     this.aplicarEfectos(opc.efectos);
 
+    // Consecuencias: el trabajo en equipo une, ir a lo bruto desata Caos
+    if (opc.nec) this.cambiarDestino("vinculo", 1);
+    if (opc.coste) this.cambiarDestino("caos", opc.coste);
+    if (escena.decisionMoral) {
+      // Al repetir una misión, la decisión nueva sustituye a la antigua
+      const prev = this.estado.decisiones[escena.id];
+      if (prev && prev.efectos) {
+        if (prev.efectos.vinculo) this.cambiarDestino("vinculo", -prev.efectos.vinculo);
+        if (prev.efectos.caos) this.cambiarDestino("caos", -prev.efectos.caos);
+      }
+      this.estado.decisiones[escena.id] = { texto: this.texto(opc.texto), efectos: opc.efectos || {}, mision: mision.id };
+      const ef = opc.efectos || {};
+      const partes = [ef.vinculo ? `+${ef.vinculo} Vínculo` : "", ef.caos ? `+${ef.caos} Caos` : ""].filter(Boolean).join(" · ");
+      if (partes) this.mostrarNotificacionGuardado(`La Biblioteca lo recordará: ${partes}`, 3500);
+    }
+    this.aplicarEfectos(opc.efectos);
+
     // Coste de corazones
     if (opc.coste) {
       this.modificarCorazones(-opc.coste);
