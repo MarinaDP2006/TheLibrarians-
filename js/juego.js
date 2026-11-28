@@ -53,6 +53,9 @@ const EstadoJuego = {
   // Estado activo en memoria
   estado: null,
   temporizadorActivo: null,
+  temporizadoresPendientes: [],
+  tokenEscena: 0,
+  intervaloAtasco: null,
   estaProcesandoPuzle: false,
   secuenciaJugador: [],
 
@@ -64,8 +67,9 @@ const EstadoJuego = {
     this.pilaAtras = [];
     this.vincularEventosGlobales();
     this.mostrarIntro();
-    // Ayuda automática: si pasas 2 minutos en la misma escena, te llaman por radio
-    setInterval(() => this.vigilarAtasco(), 5000);
+    // Ayuda automática: un único vigilante global durante toda la sesión.
+    if (this.intervaloAtasco) clearInterval(this.intervaloAtasco);
+    this.intervaloAtasco = setInterval(() => this.vigilarAtasco(), 5000);
   },
 
   // Completa partidas antiguas con los campos nuevos sin perder progreso
@@ -911,7 +915,9 @@ const EstadoJuego = {
   },
 
   ejecutarOpcion(opc, mision, escena) {
-    if (this.estaProcesandoPuzle) return;
+    if (this.estaProcesandoPuzle || !opc || !mision || !escena) return;
+    if (opc.nec && !this.equipoTieneHabilidad(opc.nec)) return;
+    if (opc.req && this.motivoReq(opc.req)) return;
     this.guardarPasoAtras(mision, escena.id);
     this.sonido("clic");
 
@@ -938,22 +944,7 @@ const EstadoJuego = {
     }
     this.aplicarEfectos(opc.efectos);
 
-    // Consecuencias: el trabajo en equipo une, ir a lo bruto desata Caos
-    if (opc.nec) this.cambiarDestino("vinculo", 1);
-    if (opc.coste) this.cambiarDestino("caos", opc.coste);
-    if (escena.decisionMoral) {
-      // Al repetir una misión, la decisión nueva sustituye a la antigua
-      const prev = this.estado.decisiones[escena.id];
-      if (prev && prev.efectos) {
-        if (prev.efectos.vinculo) this.cambiarDestino("vinculo", -prev.efectos.vinculo);
-        if (prev.efectos.caos) this.cambiarDestino("caos", -prev.efectos.caos);
-      }
-      this.estado.decisiones[escena.id] = { texto: this.texto(opc.texto), efectos: opc.efectos || {}, mision: mision.id };
-      const ef = opc.efectos || {};
-      const partes = [ef.vinculo ? `+${ef.vinculo} Vínculo` : "", ef.caos ? `+${ef.caos} Caos` : ""].filter(Boolean).join(" · ");
-      if (partes) this.mostrarNotificacionGuardado(`La Biblioteca lo recordará: ${partes}`, 3500);
-    }
-    this.aplicarEfectos(opc.efectos);
+    
 
     // Coste de corazones
     if (opc.coste) {
@@ -1143,7 +1134,7 @@ const EstadoJuego = {
         this.modificarConocimiento(5);
       }
 
-      this.temporizadorActivo = setTimeout(() => {
+      this.programarTemporizadorEscena(() => {
         this.estaProcesandoPuzle = false;
         this.mostrarOpcionesTrasPuzle(mision, escena);
       }, 1200);
@@ -1155,7 +1146,7 @@ const EstadoJuego = {
       fb.className = "puzle-feedback error";
       if (this.fallosPuzle === 1) {
         fb.textContent = "¡Casi! Este primer fallo no cuenta. Inténtalo otra vez.";
-        this.temporizadorActivo = setTimeout(() => {
+        this.programarTemporizadorEscena(() => {
           this.estaProcesandoPuzle = false;
           document.querySelectorAll(".tarjeta-puzle button, .tarjeta-puzle input").forEach(el => el.disabled = false);
           if (puzle.tipo === "secuencia") { this.secuenciaJugador = []; const d = document.getElementById("secuencia-display"); if (d) d.textContent = "Secuencia ingresada: [ ]"; }
@@ -1169,14 +1160,14 @@ const EstadoJuego = {
       this.modificarCorazones(-1);
 
       if (this.estado.corazones <= 0) {
-        this.temporizadorActivo = setTimeout(() => {
+        this.programarTemporizadorEscena(() => {
           this.estaProcesandoPuzle = false;
           this.procesarDerrota(mision);
         }, 1200);
         return;
       }
 
-      this.temporizadorActivo = setTimeout(() => {
+      this.programarTemporizadorEscena(() => {
         this.estaProcesandoPuzle = false;
         // Reactivar botones para reintentar
         document.querySelectorAll(".tarjeta-puzle button, .tarjeta-puzle input").forEach(el => el.disabled = false);
@@ -1232,7 +1223,7 @@ const EstadoJuego = {
       if (i < 0) return false;
       h.v = h.ok; h.de = i; P.letras[i].usada = true; h.radio = true;
       refrescar();
-      if (P.huecos.every(x => !x.ok || x.v)) setTimeout(comprobar, 400);
+      if (P.huecos.every(x => !x.ok || x.v)) this.programarTemporizadorEscena(comprobar, 400);
       return true;
     };
     const comprobar = () => {
@@ -1246,7 +1237,7 @@ const EstadoJuego = {
       fb.textContent = "Alguna letra no encaja. ¡Sin perder corazones, prueba otra vez!";
       this.fallosPuzle = (this.fallosPuzle || 0) + 1;
       if (this.fallosPuzle >= 2) { const p = document.getElementById("pista-palabra"); if (p) p.classList.remove("oculta"); }
-      setTimeout(() => { mal.forEach(h => { P.letras[h.de].usada = false; h.v = ""; h.mal = false; }); refrescar(); }, 900);
+      this.programarTemporizadorEscena(() => { mal.forEach(h => { P.letras[h.de].usada = false; h.v = ""; h.mal = false; }); refrescar(); }, 900);
     };
     const enlazar = () => {
       zona.querySelectorAll("[data-letra]").forEach(b => b.addEventListener("click", () => {
@@ -1254,7 +1245,7 @@ const EstadoJuego = {
         const h = P.huecos.find(x => x.ok && !x.v);
         if (!h || l.usada) return;
         h.v = l.c; h.de = +b.dataset.letra; l.usada = true;
-        if (P.huecos.every(x => !x.ok || x.v)) { refrescar(); setTimeout(comprobar, 250); } else refrescar();
+        if (P.huecos.every(x => !x.ok || x.v)) { refrescar(); this.programarTemporizadorEscena(comprobar, 250); } else refrescar();
       }));
       zona.querySelectorAll("[data-hueco]").forEach(b => b.addEventListener("click", () => {
         const h = P.huecos[+b.dataset.hueco];
@@ -1304,7 +1295,23 @@ const EstadoJuego = {
     if (this.cuentaAtrasId) { clearInterval(this.cuentaAtrasId); this.cuentaAtrasId = null; }
   },
 
+  // Programa callbacks vinculados a la escena actual. Al navegar, todos se invalidan.
+  programarTemporizadorEscena(callback, demora) {
+    const token = this.tokenEscena;
+    const id = setTimeout(() => {
+      this.temporizadoresPendientes = this.temporizadoresPendientes.filter(x => x !== id);
+      if (token !== this.tokenEscena) return;
+      callback();
+    }, demora);
+    this.temporizadoresPendientes.push(id);
+    return id;
+  },
+
   detenerTemporizadores() {
+    // Invalida también callbacks que ya estuvieran encolados por el navegador.
+    this.tokenEscena++;
+    this.temporizadoresPendientes.forEach(id => clearTimeout(id));
+    this.temporizadoresPendientes = [];
     this.detenerCuentaAtras();
     if (this.temporizadorActivo) {
       clearTimeout(this.temporizadorActivo);
@@ -1594,6 +1601,32 @@ const EstadoJuego = {
     return this.audio;
   },
 
+  prepararMusicaWeb() {
+    if (this.musicaWeb) return this.musicaWeb;
+    if (typeof document === "undefined") return null;
+    let el = document.getElementById("musica-web");
+    if (!el && typeof Audio !== "undefined") {
+      el = new Audio("Intro-web.mp3");
+    }
+    if (!el) return null;
+    el.loop = true;
+    el.volume = 0.42;
+    el.addEventListener("error", () => {
+      this.musicaWebFallida = true;
+      if (this.estado && this.estado.sonido && this.audio) this.arrancarSecuenciador();
+    });
+    if (!this.vigilanteVisibilidadAudio) {
+      this.vigilanteVisibilidadAudio = () => {
+        if (!this.musicaWeb || !this.estado || !this.estado.sonido) return;
+        if (document.hidden) this.musicaWeb.pause();
+        else this.musicaWeb.play().catch(() => {});
+      };
+      document.addEventListener("visibilitychange", this.vigilanteVisibilidadAudio);
+    }
+    this.musicaWeb = el;
+    return el;
+  },
+
   aplicarSonido() {
     const btn = document.getElementById("btn-sonido");
     const on = Boolean(this.estado && this.estado.sonido);
@@ -1603,13 +1636,20 @@ const EstadoJuego = {
       btn.innerHTML = `<svg class="ico" aria-hidden="true"><use href="#i-${on ? "musica" : "silencio"}"/></svg>`;
     }
     const A = this.prepararAudio();
-    if (!A) return;
+    const M = this.prepararMusicaWeb();
     if (on) {
-      A.ctx.resume();
-      A.maestro.gain.setTargetAtTime(0.9, A.ctx.currentTime, 0.6);
-      this.arrancarSecuenciador();
+      if (A) {
+        A.ctx.resume();
+        A.maestro.gain.setTargetAtTime(0.9, A.ctx.currentTime, 0.6);
+      }
+      if (M && !this.musicaWebFallida) {
+        M.play().catch(() => {});
+      } else if (A) {
+        this.arrancarSecuenciador();
+      }
     } else {
-      A.maestro.gain.setTargetAtTime(0, A.ctx.currentTime, 0.2);
+      if (M) M.pause();
+      if (A) A.maestro.gain.setTargetAtTime(0, A.ctx.currentTime, 0.2);
     }
   },
 

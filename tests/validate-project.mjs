@@ -61,6 +61,13 @@ assert(Object.keys(DATOS.personajes).length === 11, `Existen exactamente 11 pers
 assert(Object.keys(DATOS.villanos).length === 9, `Existen exactamente 9 villanos (Encontrados: ${Object.keys(DATOS.villanos).length})`);
 assert(Object.keys(DATOS.artefactos).length === 9, `Existen exactamente 9 artefactos (Encontrados: ${Object.keys(DATOS.artefactos).length})`);
 
+["decision_lanza", "decision_salomon", "decision_caliz"].forEach(id => {
+  const coincidencias = [...contenidoDatos.matchAll(new RegExp(`["']?${id}["']?\\s*:`, "g"))];
+  assert(coincidencias.length === 1, `La escena '${id}' está definida una sola vez en el archivo fuente`);
+});
+assert(DATOS.misiones[0].escenas.decision_lanza.capitulo === "Relato de Flynn",
+  "La escena decision_lanza conserva su etiqueta narrativa de Relato de Flynn");
+
 // Obtener todas las habilidades que poseen los 11 personajes
 const todasLasHabilidades = new Set();
 Object.values(DATOS.personajes).forEach(p => {
@@ -167,10 +174,25 @@ idsRequeridos.forEach(id => {
 // -----------------------------------------------------------------
 console.log("\n4. Validación de lógica del motor y seguridad de guardado:");
 const rutaJuego = path.join(baseDir, 'js/juego.js');
+const contenidoJuego = fs.readFileSync(rutaJuego, 'utf-8');
 const juegoMod = await import(`file://${rutaJuego}`);
 const EstadoJuego = juegoMod.default || juegoMod;
 
 assert(typeof EstadoJuego.validarEstructuraPartida === 'function', "EstadoJuego contiene función de validación de partidas");
+
+const inicioEjecutarOpcion = contenidoJuego.indexOf("  ejecutarOpcion(opc, mision, escena) {");
+const finEjecutarOpcion = contenidoJuego.indexOf("  // ==========================================\n  // SISTEMA DE PUZLES BLINDADO", inicioEjecutarOpcion);
+const bloqueEjecutarOpcion = contenidoJuego.slice(inicioEjecutarOpcion, finEjecutarOpcion);
+assert((bloqueEjecutarOpcion.match(/this\.aplicarEfectos\(opc\.efectos\);/g) || []).length === 1,
+  "ejecutarOpcion aplica los efectos de una decisión una sola vez");
+assert(bloqueEjecutarOpcion.includes("confianza: opc.confianza || null"),
+  "Las decisiones morales conservan la confianza asociada al volver a elegir");
+assert(contenidoJuego.includes("programarTemporizadorEscena(callback, demora)"),
+  "El motor dispone de temporizadores vinculados a la escena activa");
+assert(contenidoJuego.includes("this.temporizadoresPendientes.forEach(id => clearTimeout(id))"),
+  "Los callbacks pendientes se cancelan al abandonar una escena");
+assert(contenidoJuego.includes("if (token !== this.tokenEscena) return;"),
+  "Los callbacks antiguos quedan invalidados aunque ya estén encolados");
 
 // Probar validador con objeto correcto
 const partidaValida = {

@@ -181,7 +181,8 @@ button:disabled { cursor: not-allowed; }
   border: 2px solid var(--color-accent); box-shadow: var(--shadow-raised);
   transform-style: preserve-3d;
 }
-.tarjeta-artefacto.obtenido .marco-artefacto img { animation: girar 14s linear infinite; }
+.tarjeta-artefacto.obtenido .marco-artefacto img { box-shadow: var(--shadow-raised), 0 0 24px -6px color-mix(in oklab, var(--color-accent) 45%, transparent); transition: transform var(--dur-long) var(--ease-out); }
+.tarjeta-artefacto.obtenido:hover .marco-artefacto img { transform: translateY(-3px); }
 .tarjeta-artefacto.bloqueado .marco-artefacto img { filter: grayscale(1) brightness(0.4); border-color: var(--color-rule); }
 @keyframes girar { from { transform: rotateY(0deg); } to { transform: rotateY(360deg); } }
 .tarjeta-artefacto h4 { margin: 0; font-family: var(--font-display); font-size: var(--text-lg); color: var(--color-ink); line-height: 1.15; overflow-wrap: break-word; min-width: 0; }

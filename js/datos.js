@@ -801,18 +801,7 @@ const DATOS_JUEGO = {
           ],
           "capitulo": "Relato de Flynn"
         },
-        "decision_lanza": {
-          id: "decision_lanza",
-          titulo: "La Lanza y el Ladrón",
-          texto: "Edward Wilde está atado y la Lanza del Destino, reunida, late en tus manos. Flynn y Eve te miran: queda una decisión antes de volver.",
-          imagen: "imagenes/escenarios/m1-final.jpg",
-          decisionMoral: true,
-          opciones: [
-            { texto: "Entregar la Lanza entera al Anexo y a Wilde a las autoridades. Como manda la Biblioteca.", ir: "victoria", efectos: {"vinculo": 2} },
-            { texto: "Guardarte en secreto una esquirla de la Lanza 'por si acaso'.", ir: "victoria", efectos: {"caos": 2} },
-            { texto: "Dejar escapar a Wilde a cambio de los nombres de la Hermandad de la Serpiente.", ir: "victoria", efectos: {"caos": 1, "vinculo": 1} }
-          ]
-        },
+        
         "victoria": {
           "id": "victoria",
           "titulo": "La Lanza del Destino Custodiada",
@@ -1009,18 +998,7 @@ const DATOS_JUEGO = {
           ],
           "capitulo": "Relato de Flynn"
         },
-        "decision_salomon": {
-          id: "decision_salomon",
-          titulo: "El Tesoro del Rey",
-          texto: "Las minas del rey Salomón brillan con oro suficiente para comprar un país. El Anexo solo necesita la llave. El resto… nadie lo contaría.",
-          imagen: "imagenes/escenarios/m2-minas.jpg",
-          decisionMoral: true,
-          opciones: [
-            { texto: "Sellar la mina con todo dentro. El tesoro pertenece a la leyenda.", ir: "victoria_salomon", efectos: {"vinculo": 1} },
-            { texto: "Coger un diamante 'para gastos del Anexo'. Jenkins nunca tiene presupuesto.", ir: "victoria_salomon", efectos: {"caos": 2} },
-            { texto: "Dejar que tu equipo decida en voz alta y acatar lo que diga.", ir: "victoria_salomon", efectos: {"vinculo": 2} }
-          ]
-        },
+        
         "victoria_salomon": {
           "id": "victoria_salomon",
           "titulo": "El Saber de Salomón Resguardado",
@@ -1189,18 +1167,7 @@ const DATOS_JUEGO = {
           ],
           "capitulo": "Relato de Flynn"
         },
-        "decision_caliz": {
-          id: "decision_caliz",
-          titulo: "El Precio de Judas",
-          texto: "El Cáliz está a salvo en su caja. Dentro queda una gota oscura que promete inmortalidad a quien la pruebe. Simone, la cazadora, os observa agotada.",
-          imagen: "imagenes/escenarios/m3-cripta.jpg",
-          decisionMoral: true,
-          opciones: [
-            { texto: "Ayudar a Simone a descansar por fin en paz.", ir: "victoria_caliz", efectos: {"vinculo": 2} },
-            { texto: "Probar la gota del Cáliz. Solo una.", ir: "victoria_caliz", efectos: {"caos": 3} },
-            { texto: "Vaciar la gota en la tierra consagrada y cerrar la caja.", ir: "victoria_caliz", efectos: {"vinculo": 1} }
-          ]
-        },
+        
         "victoria_caliz": {
           "id": "victoria_caliz",
           "titulo": "El Cáliz de Judas Purificado",
