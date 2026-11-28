@@ -4,7 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The Librarians · Crónicas del Anexo</title>
-  <meta name="description" content="Fan game web y aventura interactiva basada en las películas y la serie The Librarians. Explora misiones, resuelve puzles y custodia los artefactos míticos.">
+  <meta name="description" content="Fan game web inmersivo de The Librarians: crea tu personaje o juega como alguien del equipo, vive los relatos de Flynn y las cuatro temporadas, pide ayuda por radio y descubre seis finales.">
+  <meta name="theme-color" content="#1c140c">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
@@ -27,6 +28,11 @@
       <symbol id="i-radio" viewBox="0 0 24 24"><path d="M4 9h16v11H4zM7 9l10-5M8 13h4M8 16h4"/><circle cx="16" cy="14.5" r="2"/></symbol>
       <symbol id="i-sonido" viewBox="0 0 24 24"><path d="M4 10h4l5-4v12l-5-4H4zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></symbol>
       <symbol id="i-silencio" viewBox="0 0 24 24"><path d="M4 10h4l5-4v12l-5-4H4zM16 10l5 5M21 10l-5 5"/></symbol>
+      <symbol id="i-atras" viewBox="0 0 24 24"><path d="M10 6l-6 6 6 6M4.5 12H20"/></symbol>
+      <symbol id="i-descarga" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
+      <symbol id="i-subida" viewBox="0 0 24 24"><path d="M12 15V4M7 8.5l5-5 5 5M5 20h14"/></symbol>
+      <symbol id="i-musica" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></symbol>
+      <symbol id="i-camara" viewBox="0 0 24 24"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
       <symbol id="i-vela" viewBox="0 0 24 24"><path d="M12 3c1.5 2 2 3 2 4a2 2 0 0 1-4 0c0-1 .5-2 2-4zM9.5 11h5v10h-5zM7 21h10"/></symbol>
       <symbol id="i-hecho" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5L19.5 7"/></symbol>
       <symbol id="i-candado" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="1.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
@@ -41,6 +47,39 @@
       <symbol id="i-sello" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7.5l1.4 2.9 3.1.4-2.3 2.2.6 3.1L12 14.6l-2.8 1.5.6-3.1-2.3-2.2 3.1-.4z"/></symbol>
     </defs>
   </svg>
+
+  <!-- INTRO: las puertas de la Biblioteca -->
+  <section id="pantalla-intro" class="intro" aria-label="Bienvenida a la Biblioteca">
+    <div class="intro-polvo" aria-hidden="true"></div>
+    <div class="intro-escena" aria-hidden="true">
+      <div class="intro-estanteria intro-izq"></div>
+      <div class="intro-estanteria intro-der"></div>
+      <div class="intro-puertas">
+        <div class="intro-hoja intro-hoja-izq"><span class="intro-aldaba"></span></div>
+        <div class="intro-hoja intro-hoja-der"><span class="intro-aldaba"></span></div>
+        <div class="intro-luz"></div>
+      </div>
+      <div class="intro-libros"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    </div>
+    <div class="intro-texto">
+      <p class="intro-lema">Proteger al mundo de la magia… y a la magia del mundo.</p>
+      <h1 class="intro-titulo">The Librarians</h1>
+      <p class="intro-sub">Crónicas del Anexo</p>
+      <div class="intro-menu" id="intro-menu">
+        <button id="btn-intro-entrar" class="boton-dorado intro-entrar">Abrir las puertas</button>
+      </div>
+      <div class="intro-menu intro-menu-final" id="intro-menu-final" hidden>
+        <button id="btn-intro-nueva" class="boton-dorado">Nueva partida</button>
+        <label class="boton-secundario intro-cargar" for="input-intro-cargar"><svg class="ico" aria-hidden="true"><use href="#i-subida"/></svg> Cargar partida (.json)</label>
+        <input type="file" id="input-intro-cargar" accept=".json,application/json" class="oculto-visual">
+        <p class="intro-nota">Tu partida no se guarda sola en ningún dispositivo: expórtala a un archivo .json cuando quieras y cárgala para seguir.</p>
+      </div>
+    </div>
+    <button id="btn-intro-saltar" class="intro-saltar">Saltar intro</button>
+  </section>
+
+  <!-- Transición de la Puerta Trasera -->
+  <div id="transicion-puerta" class="transicion-puerta" aria-hidden="true"></div>
 
   <!-- Barra de estado y HUD de Bibliotecaria -->
   <header class="hud-superior" role="banner">
@@ -67,7 +106,8 @@
           <span id="stat-conocimiento" class="stat-valor">0</span>
         </div>
 
-        <button id="btn-sonido" class="btn-micro btn-sonido" aria-pressed="false" aria-label="Activar sonido ambiente" title="Sonido ambiente"><svg class="ico" aria-hidden="true"><use href="#i-silencio"/></svg></button>
+        <button id="btn-sonido" class="btn-micro btn-sonido" aria-pressed="false" aria-label="Activar música y sonido" title="Música y sonido"><svg class="ico" aria-hidden="true"><use href="#i-silencio"/></svg></button>
+        <button id="btn-exportar-hud" class="btn-micro btn-exportar-hud" aria-label="Exportar partida a .json" title="Exportar partida (.json)"><svg class="ico" aria-hidden="true"><use href="#i-descarga"/></svg><span id="aviso-sin-guardar" class="punto-sin-guardar" hidden></span></button>
 
         <div class="stat-item equipo-item">
           <span class="stat-etiqueta">Equipo:</span>
@@ -120,7 +160,7 @@
       <div id="tab-misiones" class="seccion-anexo activa" role="tabpanel" aria-labelledby="tab-misiones">
         <h3 class="seccion-titulo">Tomos de las 7 Crónicas Sagradas</h3>
         <p class="seccion-intro">
-          Selecciona un tomo de la estantería mágica para abrir la Puerta de Traslación e iniciar la expedición.
+          Los tres primeros tomos son los Relatos de Flynn: te los cuenta él y los juegas como él. Después empiezan las cuatro temporadas, y ahí juegas tú.
         </p>
         <div id="estanteria-misiones" class="cuadricula-tomos"></div>
       </div>
@@ -164,27 +204,27 @@
 
       <!-- SECCIÓN: GUARDADO Y OPCIONES -->
       <div id="tab-guardado" class="seccion-anexo" role="tabpanel" aria-labelledby="tab-guardado">
-        <h3 class="seccion-titulo">Custodia de Partida (JSON y LocalStorage)</h3>
+        <h3 class="seccion-titulo">Custodia de Partida (.json)</h3>
         <p class="seccion-intro">
-          El juego guarda tu progreso de forma automática tras cada decisión. También puedes exportar e importar tu partida
-          en un archivo JSON para continuar en otro ordenador o móvil.
+          Nada se guarda solo: ni en este navegador ni en ningún dispositivo. Cuando quieras conservar tu progreso, exporta la partida a un archivo .json.
+          Para seguir otro día, aquí o en otro móvil u ordenador, cárgala con «Cargar partida».
         </p>
         <div class="panel-guardado">
           <div class="guardado-card">
             <h4>Exportar Partida</h4>
-            <p>Descarga un archivo JSON cifrado con tus misiones, estadísticas, récord y artefactos.</p>
+            <p>Descarga un archivo .json con tu personaje (foto incluida), misiones, confianza, decisiones y artefactos.</p>
             <button id="btn-exportar-json" class="boton-dorado">Descargar Archivo JSON</button>
           </div>
 
           <div class="guardado-card">
-            <h4>Importar Partida</h4>
+            <h4>Cargar Partida</h4>
             <p>Restaura tu progreso subiendo un archivo JSON previamente exportado.</p>
             <input type="file" id="input-importar-json" accept=".json" class="input-archivo" aria-label="Cargar archivo JSON">
           </div>
 
           <div class="guardado-card peligro">
             <h4>Reiniciar Progreso</h4>
-            <p>Borra el registro actual de la memoria y comienza una nueva crónica desde cero.</p>
+            <p>Empieza una crónica nueva desde cero. Si no has exportado, perderás lo que llevas.</p>
             <button id="btn-reiniciar-partida" class="boton-peligro">Reiniciar Partida</button>
           </div>
         </div>
@@ -200,7 +240,10 @@
           <h2 id="mision-titulo" class="mision-titulo-texto">Misión</h2>
           <span id="mision-subtitulo" class="mision-subtitulo-texto">Subtítulo</span>
         </div>
+        <div class="mision-acciones">
+        <button id="btn-atras" class="boton-secundario" title="Volver a la escena anterior" disabled><svg class="ico" aria-hidden="true"><use href="#i-atras"/></svg> Atrás</button>
         <button id="btn-volver-anexo" class="boton-secundario" title="Regresar al Anexo"><svg class="ico" aria-hidden="true"><use href="#i-puerta"/></svg> Regresar al Anexo</button>
+        </div>
       </div>
 
       <article class="pergamino-escena">
@@ -209,6 +252,7 @@
         </div>
 
         <div class="escena-cuerpo">
+          <p id="escena-capitulo" class="escena-capitulo"></p>
           <h3 id="escena-titulo" class="escena-titulo">Título de la Escena</h3>
           <p id="escena-texto" class="escena-texto">Texto narrativo…</p>
 
@@ -219,6 +263,8 @@
           <div id="escena-opciones" class="escena-opciones-contenedor"></div>
         </div>
       </article>
+
+      <aside id="panel-confianza" class="panel-confianza" aria-label="Confianza del equipo en ti"></aside>
     </section>
 
   </main>
@@ -232,7 +278,7 @@
       <h2 id="radio-titulo">Radio del Anexo</h2>
       <button id="btn-cerrar-radio" class="btn-micro" aria-label="Cerrar la radio">✕</button>
     </div>
-    <p class="radio-intro">¿Te has atascado? Llama a quien quieras. Te ayudará hasta que salgas, sin perder nada.</p>
+    <p class="radio-intro">¿Te has atascado? Llama a quien quieras: te ayudará poco a poco hasta que salgas, sin perder nada. Si pasas 2 minutos en el mismo sitio, alguien de tu equipo te llamará.</p>
     <div id="radio-voces" class="radio-voces"></div>
     <div id="radio-mensajes" class="radio-mensajes" aria-live="polite"></div>
   </aside>
@@ -243,7 +289,7 @@
   <footer class="pie-pagina" role="contentinfo">
     <div class="pie-contenido">
       <p>The Librarians: Crónicas del Anexo · Fan Game Web de Tributo</p>
-      <p class="pie-creditos">Inspirado en el universo de Electric Entertainment y TNT. Diseñado para PC, Tablet y Móvil.</p>
+      <p class="pie-creditos">Fan game sin ánimo de lucro inspirado en las películas (2004-2008) y la serie (2014-2018) de Electric Entertainment y TNT. Para PC, tablet y móvil.</p>
     </div>
   </footer>
 

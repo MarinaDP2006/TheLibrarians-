@@ -1,97 +1,83 @@
 # THE LIBRARIANS: CRÓNICAS DEL ANEXO
-> Fan game web y aventura interactiva basada en el universo de *The Librarians* (las películas y la serie de televisión).
+
+Fan game web inmersivo inspirado en las películas (2004-2008) y la serie *The Librarians* (2014-2018). Es gratis, no tiene ánimo de lucro y funciona en PC, Mac, tablet y móvil sin instalar nada.
+
+> **Versión preliminar 2.0.** Seguirá cambiando hasta que la versión final esté pulida.
 
 ---
 
-## 🏛️ Descripción del Proyecto
-**Crónicas del Anexo** es una aventura narrativa y juego de rol por misiones desarrollado en JavaScript y CSS puros (sin dependencias pesadas externas), ambientado en la estética *Dark Academia* de la Biblioteca Metropolitana y el Anexo de Portland.
+## 🏛️ Cómo es el juego
 
-El jugador encarna a una nueva Bibliotecaria que organiza expediciones reclutando a personajes icónicos, resolviendo enigmas ancestrales, descifrando acertijos y enfrentándose a villanos para salvaguardar los artefactos mágicos del mundo.
+- **Intro cinemática:** las puertas de la Biblioteca se abren entre estanterías en 3D y libros que vuelan, con música.
+- **Crea tu personaje** con foto, nombre, edad, chico o chica, y uno de estos orígenes:
+  - chica o chico normal,
+  - hija o hijo adoptivo de Flynn y Eve (Flynn te crió entre libros; pelo moreno, ojos grises, miedosa y sin saber luchar),
+  - hermana o hermano de Cassandra,
+  - novia o novio de Ezekiel,
+  - amiga o amigo de Jacob Stone,
+  - aspirante a Bibliotecaria o Bibliotecario.
 
----
+  O **juega como alguien del equipo**: Flynn, Eve, Jenkins, Cassandra, Stone o Ezekiel.
+- **Cada personaje te conoce según tu historia.** Los tuyos te tratan como familia desde el principio; si eres aspirante, nadie te conoce y tendrás que ganarte su confianza.
+- **Fiel al canon, sin viajes en el tiempo.** Las tres películas son *Los Relatos de Flynn*: él te los cuenta en el Anexo y los juegas como él. Desde la serie juegas tú.
+- **Misiones largas** basadas en los casos de cada temporada:
+  - T1: la Corona del rey Arturo, Excalibur, el Anexo, el Minotauro, la Casa y el Telar del Destino.
+  - T2: Próspero y Moriarty.
+  - T3: Apep, la D.O.S.A. y la Caja de Pandora.
+  - T4: las piedras de Alejandría, el juicio del uno y Nicole Noone.
+- **Confianza:** cada personaje tiene un medidor de confianza en ti que sube o baja según lo que hagas en cada misión. Al terminar ves cuánto ha cambiado.
+- **Consecuencias y 6 finales.** El Vínculo y el Caos acumulan tus decisiones. En uno de los finales muere Flynn y eliges sucesor; en otro eres tú quien no lo logra; en otro la Biblioteca pide una despedida; en otro todo acaba bien. Además están el de Nicole y el del Caos.
+- **Radio del Anexo:** pide ayuda a cualquier Bibliotecario cuando quieras. Si pasas 2 minutos en la misma escena, alguien de tu equipo te llama y te va guiando hasta que salgas. No hay límite de tiempo, salvo una única cuenta atrás que el juego te avisa en pantalla.
+- **Botón Atrás** en cada misión: vuelves a la escena anterior y se deshace lo que pasó después.
+- **Música y sonidos** compuestos en tiempo real (WebAudio, sin archivos): uno para la intro, otro para el Anexo, para las misiones, para los relatos y para los finales.
+- **Animaciones 2D y 3D:** libros 3D en la estantería, artefactos girando, paso de página, transición de la Puerta Trasera y fondos desenfocados para que las imágenes se vean enteras.
 
-## 🌟 Características Principales
+## 💾 Guardar y cargar partida (.json)
 
-### 1. Las 7 Crónicas Canónicas
-- **Misión 1: La Lanza del Destino** *(Película 1: En busca de la lanza perdida)* — Contra Edward Wilde y la Hermandad de la Serpiente.
-- **Misión 2: Las Minas del Rey Salomón** *(Película 2)* — En el Valle del Rift contra el General Samir.
-- **Misión 3: La Maldición del Cáliz de Judas** *(Película 3)* — En Nueva Orleans contra el Profesor Lazlo y las huestes vampíricas.
-- **Misión 4: El Árbol del Conocimiento** *(Serie: Temporada 1)* — La caída de la Biblioteca original, reclutamiento en el Anexo y duelo con Dulaque.
-- **Misión 5: La Tempestad de Próspero** *(Serie: Temporada 2)* — Entidades de ficción liberadas por Próspero y conspiración con Moriarty.
-- **Misión 6: El Dios del Caos** *(Serie: Temporada 3)* — La plaga de Apep, la Caja de Pandora y el asedio de la D.O.S.A.
-- **Misión 7: El Vínculo** *(Serie: Temporada 4)* — El regreso de Nicole Noone tras 500 años y el ritual de anclaje permanente de la Biblioteca.
+El juego **no guarda nada solo**, ni en el navegador ni en ningún dispositivo.
 
-### 2. El Elenco (11 Personajes)
-- **Flynn Carsen**: Magia, Arqueología, Idiomas.
-- **Eve Baird**: Combate, Táctica, Liderazgo.
-- **Jenkins (Sir Galahad)**: Alquimia, Historia, Magia.
-- **Cassandra Cillian**: Cálculo, Geometría, Sinestesia.
-- **Jacob Stone**: Arte, Arquitectura, Historia.
-- **Ezekiel Jones**: Robo, Tecnología, Infiltración.
-- **Nicole Noone**: Combate, Supervivencia, Sigilo.
-- **Judson**: Sabiduría, Mentoría, Magia.
-- **Charlene**: Gestión, Recursos, Táctica.
-- **Emily Davenport**: Idiomas, Antropología, Historia.
-- **Simone Renoir**: Música, Ocultismo, Combate.
+1. Para guardar, pulsa el icono de descarga de la barra superior o ve a *Archivo y Guardado → Descargar*. Se descarga un archivo `TheLibrarians_TuNombre_fecha.json` que incluye tu foto.
+2. Para seguir otro día, en la pantalla de inicio pulsa **Cargar partida (.json)** y elige ese archivo. Funciona en cualquier móvil u ordenador.
+3. Un punto rojo en el icono de descarga avisa de que tienes cambios sin exportar. Si cierras la pestaña con cambios, el navegador te avisa.
 
-### 3. Villanos (9 Amenazas) y Vitrina (9 Artefactos)
-- Edward Wilde, General Samir, Profesor Lazlo, Dulaque, Morgan le Fay, Próspero, James Moriarty, Apep y Nicole Noone (Inmortal).
-- La Lanza del Destino, Mapa de las Minas de Salomón, Cáliz de Judas, Árbol del Conocimiento, Excalibur, Báculo de Próspero, Caja de Pandora, El Vínculo y el Libro de Recortes.
+## 🚀 Instalación y publicación
 
-### 4. Correcciones Técnicas Implementadas
-- **Bloqueo estricto de habilidades**: Las opciones que requieren talentos que el equipo no posee quedan deshabilitadas visualmente y bloqueadas en JavaScript para evitar ejecuciones ilegítimas.
-- **Motor de puzles blindado**: Protección antirrebote para evitar doble clic o procesamiento múltiple de respuestas; control estricto de temporizadores limpios; prevención de recompensas duplicadas.
-- **Sistema de guardado seguro**: Guardado reactivo en `localStorage` (perfil, misiones, artefactos, escena actual, corazones, récords) y soporte completo para exportar e importar partidas en archivos JSON con validación de estructura.
-- **Diseño responsive Dark Academia**: Optimizado para pantallas de PC, portátiles, tablets y móviles sin desbordamientos ni botones inaccesibles.
+**Para jugar en local:**
+1. Descarga el repositorio: *Code → Download ZIP* y descomprímelo.
+2. Abre `index.html` con Chrome, Edge, Firefox o Safari.
+   - Si las imágenes no cargan al abrirlo directamente, abre una terminal en la carpeta y ejecuta `python3 -m http.server 8000`.
+   - Después entra en `http://localhost:8000`.
 
----
+**En Render (gratis):**
+1. En Render, crea un *New → Static Site* y conecta el repositorio `TheLibrarians-`.
+2. Rellena:
+   - Build Command: vacío.
+   - Publish Directory: `.`
+3. Cada vez que hagas merge en `main`, Render vuelve a publicar solo.
 
-## 📁 Estructura del Repositorio
-```text
-TheLibrarians/
-├── index.html                  # Punto de entrada y estructura semántica HTML5
-├── css/
-│   └── estilo.css              # Hoja de estilos (Dark academia, responsive, botones)
-├── js/
-│   ├── datos.js                # Base de datos de misiones, personajes, villanos y reliquias
-│   └── juego.js                # Motor del juego, guardado JSON, puzles y habilidades
-├── imagenes/                   # Directorio de recursos gráficos
-│   ├── LEEME.md                # Manifiesto general de proporciones y formatos
-│   ├── personajes/             # Fotografías 3:4 de los 11 personajes
-│   ├── villanos/               # Fotografías 3:4 de los 9 antagonistas
-│   ├── artefactos/             # Imágenes cuadradas 1:1 de los 9 artefactos
-│   └── escenarios/             # Fondos panorámicos 16:9 de las 7 misiones
-├── tests/
-│   └── validate-project.mjs    # Suite de pruebas automatizadas en NodeJS
-├── README.md                   # Esta documentación
-└── GUIA-SUBIDA-Y-RENDER.md     # Guía paso a paso para GitHub y Render
+Tienes más detalles en `GUIA-SUBIDA-Y-RENDER.md`.
+
+## 📁 Estructura
+
+```
+index.html              Intro, Anexo, misiones, radio
+css/tokens.css          Paleta y escalas (Hallmark)
+css/base.css            Base tipográfica
+css/estilo.css          Diseño del juego, intro 3D, confianza, radio
+js/datos.js             Personajes, orígenes, misiones, finales, radio
+js/juego.js             Motor: escenas, puzles, confianza, atrás, música, guardado .json
+imagenes/               personajes, villanos, artefactos y escenarios
+tests/validate-project.mjs  Validador automático (también en GitHub Actions)
 ```
 
----
+## 🧪 Pruebas
 
-## 🧪 Ejecución de Pruebas Automatizadas
-Para verificar la integridad de todos los datos y enlaces:
 ```bash
 node tests/validate-project.mjs
 ```
-El test valida la coherencia de las 7 misiones, 11 personajes, habilidades requeridas, destinos de opciones, selectores del DOM y seguridad de guardado JSON.
 
----
+Comprueba que todas las escenas enlazan bien, que cada habilidad la tiene alguien de esa parte de la historia, la estructura del guardado y los elementos de la página. Las 7 misiones y los 6 finales se han jugado de principio a fin con un bot, también jugando como Eve.
 
-## ✨ Novedades: tu personaje, continuidad y dificultad
+## 📝 Créditos
 
-- **Tu propio personaje (OC).** Al empezar eliges nombre, si eres **chica o chico** y tu historia:
-  - Una chica o un chico normal.
-  - Hija o hijo de Flynn y Baird, que viene del futuro.
-  - Hermana o hermano de Cassandra.
-  - Novia o novio de Ezekiel.
-  - Amiga o amigo de Jacob Stone.
-  - Aspirante a Bibliotecaria o Bibliotecario.
-
-  Cada origen tiene sus habilidades y **su propia historia en las 7 misiones**, que aparece al empezar cada una. Puedes cambiar tu ficha en *Equipo de Expedición → Editar mi personaje*.
-- **Continuidad.** La Biblioteca te lleva por su Puerta de Traslación a los momentos clave de su historia. Antes de cada misión eliges **hasta 3 compañeros**, pero solo los que existen en esa época: en las películas no aparecen Eve, Jenkins ni los nuevos Bibliotecarios.
-- **Puzles con letras reales.** Se acabaron los cifrados de letras al azar. Completas la palabra tocando fichas.
-- **Dificultad creciente.** Va de ★☆☆ en las películas a ★★★ al final de la serie: cada vez se ocultan más letras y las ayudas cuestan más de ver.
-- **Más justo.** El primer fallo de cada puzle no cuenta, y fallar una palabra nunca quita corazones.
-- **Artefactos completos.** Excalibur y el Libro de los Recortes ya se pueden conseguir (en la temporada 1).
-- **Validador ampliado.** `tests/validate-project.mjs` comprueba también la continuidad de personajes y habilidades por época.
+The Librarians pertenece a Electric Entertainment y TNT. Esto es un fan game sin ánimo de lucro. Las imágenes son de uso de fan y no se usan con fines comerciales.
