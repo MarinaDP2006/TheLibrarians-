@@ -1,16 +1,14 @@
 # THE LIBRARIANS: CRÓNICAS DEL ANEXO
-> Fan game web y aventura interactiva basada en el universo de *The Librarians* (las películas y la serie de televisión).
+> Fan game web y aventura interactiva basada en el universo de *The Librarians*
 
 ---
 
 ## 🏛️ Descripción del Proyecto
-**Crónicas del Anexo** es una aventura narrativa y juego de rol por misiones desarrollado en JavaScript y CSS puros (sin dependencias pesadas externas), ambientado en la estética *Dark Academia* de la Biblioteca Metropolitana y el Anexo de Portland.
-
-El jugador encarna a una nueva Bibliotecaria que organiza expediciones reclutando a personajes icónicos, resolviendo enigmas ancestrales, descifrando acertijos y enfrentándose a villanos para salvaguardar los artefactos mágicos del mundo.
+**Crónicas del Anexo** es una aventura narrativa y juego de rol por misiones desarrollado en JavaScript y CSS puros, ambientado en la estética *Dark Academia* de la Biblioteca Metropolitana y el Anexo de Portland. El jugador encarna a una nueva Bibliotecaria que organiza expediciones reclutando a personajes icónicos, resolviendo enigmas ancestrales, descifrando acertijos y enfrentándose a villanos para salvaguardar los artefactos mágicos del mundo.
 
 ---
 
-## 🌟 Características Principales
+## Características Principales
 
 ### 1. Las 7 Crónicas Canónicas
 - **Misión 1: La Lanza del Destino** *(Película 1: En busca de la lanza perdida)* — Contra Edward Wilde y la Hermandad de la Serpiente.
@@ -46,7 +44,7 @@ El jugador encarna a una nueva Bibliotecaria que organiza expediciones reclutand
 
 ---
 
-## 📁 Estructura del Repositorio
+##  Estructura del Repositorio
 ```text
 TheLibrarians/
 ├── index.html                  # Punto de entrada y estructura semántica HTML5
@@ -69,7 +67,7 @@ TheLibrarians/
 
 ---
 
-## 🧪 Ejecución de Pruebas Automatizadas
+##  Ejecución de Pruebas Automatizadas
 Para verificar la integridad de todos los datos y enlaces:
 ```bash
 node tests/validate-project.mjs
@@ -78,17 +76,9 @@ El test valida la coherencia de las 7 misiones, 11 personajes, habilidades reque
 
 ---
 
-## ✨ Novedades: tu personaje, continuidad y dificultad
+##  Novedades: tu personaje, continuidad y dificultad
 
-- **Tu propio personaje (OC).** Al empezar eliges nombre, si eres **chica o chico** y tu historia:
-  - Una chica o un chico normal.
-  - Hija o hijo de Flynn y Baird, que viene del futuro.
-  - Hermana o hermano de Cassandra.
-  - Novia o novio de Ezekiel.
-  - Amiga o amigo de Jacob Stone.
-  - Aspirante a Bibliotecaria o Bibliotecario.
-
-  Cada origen tiene sus habilidades y **su propia historia en las 7 misiones**, que aparece al empezar cada una. Puedes cambiar tu ficha en *Equipo de Expedición → Editar mi personaje*.
+- **Tu propio personaje (OC).** Al empezar eliges nombre, si eres **chica o chico** y tu historia.  Cada origen tiene sus habilidades y **su propia historia en las 7 misiones**, que aparece al empezar cada una. Puedes cambiar tu ficha en *Equipo de Expedición → Editar mi personaje*.
 - **Continuidad.** La Biblioteca te lleva por su Puerta de Traslación a los momentos clave de su historia. Antes de cada misión eliges **hasta 3 compañeros**, pero solo los que existen en esa época: en las películas no aparecen Eve, Jenkins ni los nuevos Bibliotecarios.
 - **Puzles con letras reales.** Se acabaron los cifrados de letras al azar. Completas la palabra tocando fichas.
 - **Dificultad creciente.** Va de ★☆☆ en las películas a ★★★ al final de la serie: cada vez se ocultan más letras y las ayudas cuestan más de ver.
