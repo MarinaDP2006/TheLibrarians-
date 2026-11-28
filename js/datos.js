@@ -368,6 +368,60 @@ const DATOS_JUEGO = {
     }
   },
 
+  // =========================================================
+  // LOS 6 FINALES (galería del Anexo)
+  // =========================================================
+  finales: {
+    feliz:     { titulo: "La Biblioteca Sigue Abierta", resumen: "Todo acaba bien y el equipo sigue resolviendo lo imposible.", icono: "libro", como: "Llega al final con mucho Vínculo en el equipo." },
+    nicole:    { titulo: "La Guardiana Perdida", resumen: "Nicole Noone es redimida y vuelve a la Biblioteca.", icono: "sello", como: "Sé compasiva con Nicole y cuida el Vínculo." },
+    flynn:     { titulo: "El Último Bibliotecario", resumen: "Flynn se sacrifica y la Biblioteca elige sucesor.", icono: "vela", como: "Deja que Flynn sostenga el Telar." },
+    oc:        { titulo: "Una Página que se Cierra", resumen: "Tú no lo logras, pero salvas la Biblioteca.", icono: "pluma", como: "Ocupa el lugar de Flynn." },
+    despedida: { titulo: "Más Allá de la Última Estantería", resumen: "Alguien se despide para siempre de este mundo.", icono: "puerta", como: "Acepta el precio de la Biblioteca." },
+    caos:      { titulo: "El Caos Desatado", resumen: "El Telar se rompe y la Biblioteca se pierde.", icono: "serpiente", como: "Acumula demasiado Caos a lo largo de la historia." }
+  },
+
+  // Lo que tu personaje vive si es quien no lo logra (final "oc"), según su origen
+  finalesOC: {
+    "normal": "Nadie fuera de la Biblioteca sabrá nunca lo que hiciste. Dentro, nadie lo olvidará.",
+    "hija-flynn-eve": "Años después, en el futuro que salvaste, Flynn y Eve tienen [un hijo|una hija]. Le ponen tu nombre sin saber muy bien por qué. Tú sí lo sabes.",
+    "hermana-cassandra": "Cassandra resuelve cada noche la misma ecuación imposible: la que debería traerte de vuelta. Algún día le saldrá.",
+    "novia-ezekiel": "Ezekiel deja de robar. Del todo. Cuando le preguntan por qué, solo dice que ya no hay nada en el mundo que quiera.",
+    "amiga-jacob": "Jacob Stone vuelve a Oklahoma una vez, solo para grabar vuestras iniciales en el viejo pozo de petróleo.",
+    "aspirante": "Tu nombre queda en el registro de los Bibliotecarios, justo debajo del de Flynn Carsen. Ya no eres aspirante. Nunca lo fuiste."
+  },
+
+  // Cómo reacciona el equipo a tus decisiones (aparece al empezar las misiones 2 a 7)
+  ecos: {
+    caosAlto: [
+      "Jenkins deja el té sin probarlo: 'La magia está inquieta. Cada atajo deja una grieta, y empiezo a ver demasiadas'.",
+      "Eve te aparta un momento: 'Últimamente vamos a lo bruto. Así es como se pierde gente'.",
+      "Judson habla desde un espejo, más serio que nunca: 'El Telar recuerda cada error. Ten cuidado'."
+    ],
+    vinculoAlto: [
+      "Flynn sonríe al veros entrar juntos: '¡Oh! Somos un equipo de verdad. Eso es más raro que cualquier artefacto'.",
+      "Eve te da una palmada en el hombro: 'Empezamos a funcionar. Se nota'.",
+      "Jenkins pone una taza más en la mesa sin que nadie se lo pida."
+    ],
+    equilibrio: [
+      "El Libro de los Recortes se abre solo. La Biblioteca no juzga: espera a ver qué haces.",
+      "Charlene revisa tu expediente y levanta una ceja: 'Interesante. Sigue así… o mejor'."
+    ]
+  },
+
+  // =========================================================
+  // LA RADIO DEL ANEXO: cada voz ayuda a su manera
+  // =========================================================
+  radio: {
+    flynn:     { nombre: "Flynn",     saludo: "¡Oh! ¡Hola! Sí, te oigo. A ver, a ver…", estilo: ["¡Oh! ¡Oh! Mira esto:", "Vale, piensa como un Bibliotecario:", "Te doy una pista, pero no se lo digas a Jenkins:"] },
+    eve:       { nombre: "Eve",       saludo: "Aquí Baird. Respira. Te escucho.", estilo: ["Concéntrate en lo esencial:", "Paso a paso, soldado:", "Escúchame bien:"] },
+    jenkins:   { nombre: "Jenkins",   saludo: "Anexo al habla. Lamento la interrupción de mi té, pero adelante.", estilo: ["Si me permite la observación:", "Con el debido respeto, es evidente que:", "Un caballero no hace trampas, pero sí da pistas:"] },
+    cassandra: { nombre: "Cassandra", saludo: "¡Hola! Estoy aquí. ¡Lo veo en colores!", estilo: ["¡El patrón brilla en violeta!", "Mira, los números no mienten:", "Vale, respira, esto suena así:"] },
+    stone:     { nombre: "Stone",     saludo: "Stone al aparato. ¿Qué tienes?", estilo: ["Fíjate en los detalles:", "Esto es como leer un edificio:", "Te lo digo claro:"] },
+    ezekiel:   { nombre: "Ezekiel",   saludo: "Ezekiel Jones. Sí, el mejor. ¿En qué lío estás?", estilo: ["Fácil, mira:", "Esto lo abro con los ojos cerrados:", "Confía en mí, que nunca fallo:"] },
+    judson:    { nombre: "Judson",    saludo: "La respuesta ya está en ti. Pero te acompaño.", estilo: ["Recuerda:", "La Biblioteca susurra que:", "Mira con calma:"] },
+    charlene:  { nombre: "Charlene",  saludo: "Charlene. Que sea rápido, tengo formularios.", estilo: ["Sin rodeos:", "Para que no gastes recursos:", "Te lo resumo:"] }
+  },
+
   misiones: [
     {
       id: 1,
@@ -521,27 +575,39 @@ const DATOS_JUEGO = {
             {
               texto: "Usar magia de resonancia para separar los fragmentos",
               nec: "magia",
-              ir: "victoria",
+              ir: "decision_lanza",
               gana: 5
             },
             {
               texto: "Desarmar a Wilde mediante una maniobra de combate cerrada",
               nec: "combate",
-              ir: "victoria",
+              ir: "decision_lanza",
               gana: 5
             },
             {
               texto: "Recordar el consejo de Judson y separar las piezas de la Lanza",
               nec: "sabiduria",
-              ir: "victoria",
+              ir: "decision_lanza",
               gana: 5
             },
             {
               texto: "Arremeter cuerpo a cuerpo a la desesperada",
-              ir: "victoria",
+              ir: "decision_lanza",
               coste: 2,
               gana: 2
             }
+          ]
+        },
+        "decision_lanza": {
+          id: "decision_lanza",
+          titulo: "La Lanza y el Ladrón",
+          texto: "Edward Wilde está atado y la Lanza del Destino, reunida, late en tus manos. Flynn y Eve te miran: queda una decisión antes de volver.",
+          imagen: "imagenes/escenarios/m1-final.jpg",
+          decisionMoral: true,
+          opciones: [
+            { texto: "Entregar la Lanza entera al Anexo y a Wilde a las autoridades. Como manda la Biblioteca.", ir: "victoria", efectos: {"vinculo": 2} },
+            { texto: "Guardarte en secreto una esquirla de la Lanza 'por si acaso'.", ir: "victoria", efectos: {"caos": 2} },
+            { texto: "Dejar escapar a Wilde a cambio de los nombres de la Hermandad de la Serpiente.", ir: "victoria", efectos: {"caos": 1, "vinculo": 1} }
           ]
         },
         "victoria": {
@@ -661,27 +727,39 @@ const DATOS_JUEGO = {
             {
               texto: "Desactivar los detonadores con la precisión de un arqueólogo",
               nec: "arqueologia",
-              ir: "victoria_salomon",
+              ir: "decision_salomon",
               gana: 5
             },
             {
               texto: "Leer las advertencias de Salomón grabadas en las columnas y encontrar la palanca de seguridad",
               nec: "idiomas",
-              ir: "victoria_salomon",
+              ir: "decision_salomon",
               gana: 5
             },
             {
               texto: "Neutralizar a Samir en combate directo antes de que apriete el gatillo",
               nec: "combate",
-              ir: "victoria_salomon",
+              ir: "decision_salomon",
               gana: 5
             },
             {
               texto: "Cortar los cables al azar arriesgando una explosión parcial",
-              ir: "victoria_salomon",
+              ir: "decision_salomon",
               coste: 2,
               gana: 1
             }
+          ]
+        },
+        "decision_salomon": {
+          id: "decision_salomon",
+          titulo: "El Tesoro del Rey",
+          texto: "Las minas del rey Salomón brillan con oro suficiente para comprar un país. El Anexo solo necesita la llave. El resto… nadie lo contaría.",
+          imagen: "imagenes/escenarios/m2-minas.jpg",
+          decisionMoral: true,
+          opciones: [
+            { texto: "Sellar la mina con todo dentro. El tesoro pertenece a la leyenda.", ir: "victoria_salomon", efectos: {"vinculo": 1} },
+            { texto: "Coger un diamante 'para gastos del Anexo'. Jenkins nunca tiene presupuesto.", ir: "victoria_salomon", efectos: {"caos": 2} },
+            { texto: "Dejar que tu equipo decida en voz alta y acatar lo que diga.", ir: "victoria_salomon", efectos: {"vinculo": 2} }
           ]
         },
         "victoria_salomon": {
@@ -781,27 +859,39 @@ const DATOS_JUEGO = {
             {
               texto: "Recitar la antigua oración que Simone aprendió para debilitar a los vampiros",
               nec: "ocultismo",
-              ir: "victoria_caliz",
+              ir: "decision_caliz",
               gana: 5
             },
             {
               texto: "Clavar una estaca de roble directamente en el corazón de la bestia",
               nec: "combate",
-              ir: "victoria_caliz",
+              ir: "decision_caliz",
               gana: 5
             },
             {
               texto: "Recordar la leyenda y reflejar la primera luz del amanecer con los espejos de la cripta",
               nec: "arqueologia",
-              ir: "victoria_caliz",
+              ir: "decision_caliz",
               gana: 4
             },
             {
               texto: "Luchar a mano limpia con crucifijos comunes",
-              ir: "victoria_caliz",
+              ir: "decision_caliz",
               coste: 2,
               gana: 2
             }
+          ]
+        },
+        "decision_caliz": {
+          id: "decision_caliz",
+          titulo: "El Precio de Judas",
+          texto: "El Cáliz está a salvo en su caja. Dentro queda una gota oscura que promete inmortalidad a quien la pruebe. Simone, la cazadora, os observa agotada.",
+          imagen: "imagenes/escenarios/m3-cripta.jpg",
+          decisionMoral: true,
+          opciones: [
+            { texto: "Ayudar a Simone a descansar por fin en paz.", ir: "victoria_caliz", efectos: {"vinculo": 2} },
+            { texto: "Probar la gota del Cáliz. Solo una.", ir: "victoria_caliz", efectos: {"caos": 3} },
+            { texto: "Vaciar la gota en la tierra consagrada y cerrar la caja.", ir: "victoria_caliz", efectos: {"vinculo": 1} }
           ]
         },
         "victoria_caliz": {
@@ -901,27 +991,39 @@ const DATOS_JUEGO = {
             {
               texto: "Apoyar a Jenkins con fórmulas alquímicas que rompan la invulnerabilidad de Dulaque",
               nec: "alquimia",
-              ir: "victoria_arbol",
+              ir: "decision_arbol",
               gana: 5
             },
             {
               texto: "Desarmar a Dulaque con una combinación de esgrima y derribo militar",
               nec: "liderazgo",
-              ir: "victoria_arbol",
+              ir: "decision_arbol",
               gana: 5
             },
             {
               texto: "Calcular la parábola de rebote para hacerle caer una columna dórica encima",
               nec: "calculo",
-              ir: "victoria_arbol",
+              ir: "decision_arbol",
               gana: 5
             },
             {
               texto: "Distraer a Dulaque gritando y arrojando libros",
-              ir: "victoria_arbol",
+              ir: "decision_arbol",
               coste: 2,
               gana: 1
             }
+          ]
+        },
+        "decision_arbol": {
+          id: "decision_arbol",
+          titulo: "La Despedida de Excalibur",
+          texto: "El Árbol del Conocimiento vuelve a dormir. Excalibur, herida, se apaga en el suelo y Flynn se arrodilla a su lado. Dulaque huye entre las sombras.",
+          imagen: "imagenes/escenarios/m4-anexo.jpg",
+          decisionMoral: true,
+          opciones: [
+            { texto: "Quedarte junto a Flynn mientras se despide de su espada.", ir: "victoria_arbol", efectos: {"vinculo": 2} },
+            { texto: "Perseguir a Dulaque tú [solo|sola], sin avisar a nadie.", ir: "victoria_arbol", efectos: {"caos": 2} },
+            { texto: "Pedir a Jenkins que cuide de Flynn y asegurar la zona con el equipo.", ir: "victoria_arbol", efectos: {"vinculo": 1} }
           ]
         },
         "victoria_arbol": {
@@ -1022,27 +1124,39 @@ const DATOS_JUEGO = {
             {
               texto: "Robar el orbe de cristal del báculo en pleno vuelo",
               nec: "robo",
-              ir: "victoria_prospero",
+              ir: "decision_prospero",
               gana: 5
             },
             {
               texto: "Calcular el vector de disipación de la masa de aire",
               nec: "geometria",
-              ir: "victoria_prospero",
+              ir: "decision_prospero",
               gana: 5
             },
             {
               texto: "Neutralizar el báculo con una descarga de artillería dirigida",
               nec: "tactica",
-              ir: "victoria_prospero",
+              ir: "decision_prospero",
               gana: 4
             },
             {
               texto: "Intentar sujetar a Próspero por la espalda",
-              ir: "victoria_prospero",
+              ir: "decision_prospero",
               coste: 2,
               gana: 1
             }
+          ]
+        },
+        "decision_prospero": {
+          id: "decision_prospero",
+          titulo: "El Trato de Moriarty",
+          texto: "Próspero ha vuelto a su libro. Moriarty, libre por fin de su autor, te ofrece un trato: información sobre cualquier enemigo a cambio de 'un favor futuro'.",
+          imagen: "imagenes/escenarios/m5-moriarty.jpg",
+          decisionMoral: true,
+          opciones: [
+            { texto: "Rechazar el trato. Con los villanos de ficción no se firma nada.", ir: "victoria_prospero", efectos: {"vinculo": 1} },
+            { texto: "Aceptarlo. Un favor futuro no puede ser para tanto.", ir: "victoria_prospero", efectos: {"caos": 2} },
+            { texto: "Devolverlo con cortesía a su libro antes de que lo pida otra vez.", ir: "victoria_prospero", efectos: {"vinculo": 2} }
           ]
         },
         "victoria_prospero": {
@@ -1141,27 +1255,39 @@ const DATOS_JUEGO = {
             {
               texto: "Pronunciar el conjuro solar de Ra que disuelve la oscuridad",
               nec: "magia",
-              ir: "victoria_apep",
+              ir: "decision_apep",
               gana: 5
             },
             {
               texto: "Concentrar la luz del amanecer con el prisma sagrado de Jenkins",
               nec: "alquimia",
-              ir: "victoria_apep",
+              ir: "decision_apep",
               gana: 5
             },
             {
               texto: "Ejecutar la maniobra combinada de distracción y captura",
               nec: "combate",
-              ir: "victoria_apep",
+              ir: "decision_apep",
               gana: 5
             },
             {
               texto: "Gritarle a la serpiente para llamar su atención",
-              ir: "victoria_apep",
+              ir: "decision_apep",
               coste: 2,
               gana: 1
             }
+          ]
+        },
+        "decision_apep": {
+          id: "decision_apep",
+          titulo: "La Voz de la Caja",
+          texto: "La Caja de Pandora está casi cerrada. Desde dentro, Apep susurra tu nombre y promete enseñarte el futuro. Solo tienes que escuchar un segundo.",
+          imagen: "imagenes/escenarios/m6-final.jpg",
+          decisionMoral: true,
+          opciones: [
+            { texto: "Cerrarla de golpe sin escuchar.", ir: "victoria_apep", efectos: {"vinculo": 1} },
+            { texto: "Escuchar un segundo. Solo uno.", ir: "victoria_apep", efectos: {"caos": 3} },
+            { texto: "Contárselo al equipo y cerrarla todos juntos.", ir: "victoria_apep", efectos: {"vinculo": 2} }
           ]
         },
         "victoria_apep": {
@@ -1223,35 +1349,42 @@ const DATOS_JUEGO = {
         "encuentro_nicole": {
           id: "encuentro_nicole",
           titulo: "El Juicio de Nicole Noone",
-          texto: "Nicole aparece entre la niebla del tiempo. No es una villana vulgar: está herida por cinco siglos de olvido y dolor. Exige saber por qué esta nueva generación merece el regalo que a ella le fue negado.",
+          texto: "Nicole aparece entre la niebla del tiempo. No es una villana vulgar: está herida por cinco siglos de olvido. 'Yo también protegí al Bibliotecario. Yo también lo di todo. Y la Biblioteca me dejó atrás.' Os mira uno a uno, esperando una respuesta.",
           imagen: "imagenes/escenarios/m7-recuerdos.jpg",
           opciones: [
             {
-              texto: "Responder a la prueba filosófica de la verdadera labor de un Bibliotecario",
-              ir: "puzle_juicio"
+              texto: "Escuchar su historia y reconocer su dolor: 'Nadie debería quedarse sola tanto tiempo'",
+              ir: "puzle_juicio",
+              efectos: { compasion: true, vinculo: 1 }
+            },
+            {
+              texto: "Plantarle cara: 'Tu dolor no te da derecho a destruir la Biblioteca'",
+              ir: "puzle_juicio",
+              efectos: { firmeza: true }
             }
           ]
         },
         "puzle_juicio": {
           id: "puzle_juicio",
           titulo: "El Juramento de la Biblioteca",
-          texto: "¿Cuál es el propósito fundamental de la Biblioteca según las enseñanzas transmitidas por Judson, Charlene y Flynn Carsen?",
+          texto: "Nicole alza la mano y los hilos del Telar se detienen. 'Demostradme que sabéis lo que sois. ¿Para qué existe la Biblioteca?'",
           imagen: "imagenes/escenarios/m7-recuerdos.jpg",
           puzle: {
             tipo: "test",
-            pregunta: "¿Cuál es la misión suprema de los Bibliotecarios?",
+            pregunta: "¿Cuál es la misión de los Bibliotecarios?",
             opciones: [
-              "Proteger al mundo de la magia... y proteger a la magia del mundo.",
-              "Acumular todos los tesoros para dominar a las naciones mortales.",
-              "Destruir cualquier rastro de misterio para imponer la ciencia estricta.",
-              "Vender los artefactos mágicos al mejor postor de antigüedades."
+              "Proteger al mundo de la magia… y proteger a la magia del mundo.",
+              "Acumular todos los tesoros para dominar a las naciones.",
+              "Destruir cualquier rastro de misterio para imponer la ciencia.",
+              "Vender los artefactos mágicos al mejor postor."
             ],
             respuestaCorrecta: 0,
-            explicacion: "El lema canónico es: 'Proteger al mundo de la magia y proteger a la magia del mundo'."
+            pista: "Es el lema que Judson le enseñó a Flynn: protege en las dos direcciones.",
+            explicacion: "El lema es: 'Proteger al mundo de la magia y proteger a la magia del mundo'."
           },
           opciones: [
             {
-              texto: "Proceder a la unión del Vínculo sagrado",
+              texto: "Bajar al corazón del Telar",
               ir: "ceremonia_vinculo",
               gana: 5
             }
@@ -1259,43 +1392,170 @@ const DATOS_JUEGO = {
         },
         "ceremonia_vinculo": {
           id: "ceremonia_vinculo",
-          titulo: "La Ceremonia de las Cuatro Almas",
-          texto: "Nicole comprende que ya no está sola. Flynn y Eve unen sus manos sobre el pedestal del Vínculo, respaldados por Cassandra, Stone, Ezekiel, Jenkins y por ti. La Biblioteca decide acogeros a todos como su familia.",
+          titulo: "El Último Hilo",
+          texto: "En el corazón del Telar, los hilos de luz se deshacen uno a uno. Flynn y Eve unen sus manos sobre el pedestal, pero el Vínculo no se cierra: la Biblioteca pide algo más. Nicole observa en silencio. Todo lo que habéis hecho hasta aquí pesa ahora en la balanza.",
           imagen: "imagenes/escenarios/m7-anexo.jpg",
+          cuentaAtras: { segundos: 120, ir: "final_flynn", aviso: "El Telar se deshace. Tienes dos minutos para decidir. Si nadie elige, Flynn lo sostendrá él solo." },
+          caosMaximo: 8,
+          escenaCaos: "final_caos",
           opciones: [
             {
-              texto: "Consagrar el pacto con la magia de la Biblioteca",
-              nec: "magia",
-              ir: "victoria_vinculo",
-              gana: 5
+              texto: "Unir a todo el equipo en el Vínculo, como la familia que sois",
+              req: { vinculo: 7 },
+              ir: "final_feliz"
             },
             {
-              texto: "Coordinar el enlace psíquico y táctico de todo el equipo",
-              nec: "liderazgo",
-              ir: "victoria_vinculo",
-              gana: 5
+              texto: "Tender la mano a Nicole y ofrecerle un lugar en la Biblioteca",
+              req: { compasion: true, vinculo: 5 },
+              ir: "final_nicole"
             },
             {
-              texto: "Sellar la matriz geométrica del nuevo Anexo permanente",
-              nec: "geometria",
-              ir: "victoria_vinculo",
-              gana: 5
+              texto: "Dejar que Flynn sostenga el Telar él solo",
+              ir: "final_flynn"
             },
             {
-              texto: "Apretar el sello con determinación inquebrantable",
-              ir: "victoria_vinculo",
-              coste: 1,
-              gana: 3
+              texto: "Ocupar tú el lugar de Flynn en el corazón del Telar",
+              ir: "final_oc"
+            },
+            {
+              texto: "Aceptar el precio de la Biblioteca: alguien debe despedirse",
+              ir: "final_despedida"
             }
           ]
         },
-        "victoria_vinculo": {
-          id: "victoria_vinculo",
-          titulo: "El Vínculo Eterno Sellado",
-          texto: "Las puertas de la Biblioteca y del Anexo se sincronizan para siempre. La magia fluye en armonía, el Libro de Recortes descansa en su atril y tu nombre queda escrito para siempre en el registro de la Biblioteca.",
+
+        // ---------- FINAL 4: todo acaba bien ----------
+        "final_feliz": {
+          id: "final_feliz",
+          titulo: "La Biblioteca Sigue Abierta",
+          texto: "Una mano tras otra se posan sobre el pedestal: Flynn, Eve, Jenkins, Cassandra, Stone, Ezekiel y tú. El Vínculo no pide un sacrificio, pide un equipo, y lo encuentra. Las puertas de la Biblioteca y del Anexo se sincronizan para siempre. A la mañana siguiente, el Libro de los Recortes se abre solo con una nueva noticia imposible. Jenkins suspira, Flynn grita '¡Oh! ¡Oh! ¡Esto es increíble!' y vosotros ya estáis cogiendo las chaquetas. El trabajo nunca termina. Y es perfecto.",
           imagen: "imagenes/escenarios/m7-final.jpg",
           fin: true,
+          final: "feliz",
           artefactoObtenido: "vinculo"
+        },
+
+        // ---------- FINAL 5: la Guardiana perdida vuelve ----------
+        "final_nicole": {
+          id: "final_nicole",
+          titulo: "La Guardiana Perdida",
+          texto: "Le tiendes la mano a Nicole. Durante un segundo eterno no se mueve. Después, con cinco siglos de cansancio, la coge. El Telar brilla como nunca: la Biblioteca no pedía un sacrificio, pedía que nadie más se quedara atrás. Nicole llora por primera vez en quinientos años. Flynn la abraza sin decir nada. Desde ese día, el Anexo tiene dos Guardianas, y Eve finge que le molesta.",
+          imagen: "imagenes/escenarios/m7-final.jpg",
+          fin: true,
+          final: "nicole",
+          artefactoObtenido: "vinculo"
+        },
+
+        // ---------- FINAL 1: Flynn muere y la Biblioteca elige ----------
+        "final_flynn": {
+          id: "final_flynn",
+          titulo: "El Último Bibliotecario",
+          texto: "Flynn te mira, sonríe como el primer día en la Biblioteca y suelta tu mano. 'Te quiero más que al aprendizaje en sí… y eso, para mí, es decirlo todo', le susurra a Eve. Sostiene el Telar él solo hasta que la luz se lo lleva. El Vínculo se cierra. La Biblioteca queda en silencio y, por primera vez en siglos, necesita un nuevo Bibliotecario. Sobre el pedestal aparece una carta en blanco esperando un nombre.",
+          imagen: "imagenes/escenarios/m7-biblioteca.jpg",
+          opciones: [
+            { texto: "La Biblioteca elige a Cassandra", ir: "sucesor_cassandra" },
+            { texto: "La Biblioteca elige a Jacob Stone", ir: "sucesor_stone" },
+            { texto: "La Biblioteca elige a Ezekiel Jones", ir: "sucesor_ezekiel" },
+            { texto: "La Biblioteca te elige a ti, {nombre}", ir: "sucesor_oc" }
+          ]
+        },
+        "sucesor_cassandra": {
+          id: "sucesor_cassandra",
+          titulo: "La Bibliotecaria de los Números",
+          texto: "La carta se llena de colores que solo Cassandra puede ver. Acepta el puesto con lágrimas y una ecuación en la cabeza: la de cómo seguir sin Flynn. Eve se queda a su lado como Guardiana. Cada noche, Cassandra deja un libro abierto en el escritorio de Flynn, por si acaso.",
+          imagen: "imagenes/escenarios/m7-biblioteca.jpg",
+          fin: true, final: "flynn", artefactoObtenido: "vinculo"
+        },
+        "sucesor_stone": {
+          id: "sucesor_stone",
+          titulo: "El Bibliotecario de Oklahoma",
+          texto: "Jacob Stone mira la carta mucho tiempo antes de firmarla. 'Él lo habría hecho mejor', dice. Eve le contesta que por eso mismo tiene que hacerlo bien. Stone cuelga el sombrero de Flynn en la entrada de la Biblioteca y nunca deja que nadie lo toque.",
+          imagen: "imagenes/escenarios/m7-biblioteca.jpg",
+          fin: true, final: "flynn", artefactoObtenido: "vinculo"
+        },
+        "sucesor_ezekiel": {
+          id: "sucesor_ezekiel",
+          titulo: "El Bibliotecario Ladrón",
+          texto: "Ezekiel Jones, que juró que nunca le pasaba nada, firma la carta con la mano temblando. Por primera vez no presume. Esa noche roba la única cosa que se permite llevarse de la Biblioteca: las gafas de Flynn. Las lleva siempre en el bolsillo de la chaqueta.",
+          imagen: "imagenes/escenarios/m7-biblioteca.jpg",
+          fin: true, final: "flynn", artefactoObtenido: "vinculo"
+        },
+        "sucesor_oc": {
+          id: "sucesor_oc",
+          titulo: "[El Nuevo Bibliotecario|La Nueva Bibliotecaria]",
+          texto: "Tu nombre, {nombre}, aparece escrito en la carta con la letra apresurada de Flynn, como si lo hubiera dejado preparado. Judson te habla desde un espejo: 'Él sabía que estarías aquí'. Aceptas. La Biblioteca se ilumina de nuevo, y tú sigues adelante con su historia, como él habría querido.",
+          imagen: "imagenes/escenarios/m7-biblioteca.jpg",
+          fin: true, final: "flynn", artefactoObtenido: "vinculo"
+        },
+
+        // ---------- FINAL 2: tú no lo logras ----------
+        "final_oc": {
+          id: "final_oc",
+          titulo: "Una Página que se Cierra",
+          texto: "Te colocas en el corazón del Telar antes de que Flynn pueda impedirlo. La luz te atraviesa y lo sientes todo: cada misión, cada acertijo, cada risa en el Anexo. El Vínculo se cierra y la Biblioteca se salva. Tú no vuelves. Jenkins escribe tu nombre en el registro de los Bibliotecarios con su mejor caligrafía, y Flynn se niega a que nadie más ocupe tu silla.",
+          imagen: "imagenes/escenarios/m7-recuerdos.jpg",
+          fin: true,
+          final: "oc"
+        },
+
+        // ---------- FINAL 3: la despedida ----------
+        "final_despedida": {
+          id: "final_despedida",
+          titulo: "El Precio de la Biblioteca",
+          texto: "La voz de la Biblioteca suena por primera vez, como un eco entre estanterías infinitas: 'Para que la magia permanezca en este mundo, alguien debe dejarlo. No morirá: vivirá en otro mundo, lejos de vosotros, para siempre'. Todos se miran. Nadie quiere elegir.",
+          imagen: "imagenes/escenarios/m7-anexo.jpg",
+          opciones: [
+            { texto: "Ofrecerte tú: te despides de este mundo", ir: "despedida_oc" },
+            { texto: "Cassandra da un paso al frente", ir: "despedida_cassandra" },
+            { texto: "Jacob Stone da un paso al frente", ir: "despedida_stone" },
+            { texto: "Ezekiel Jones da un paso al frente", ir: "despedida_ezekiel" },
+            { texto: "Jenkins da un paso al frente", ir: "despedida_jenkins" }
+          ]
+        },
+        "despedida_oc": {
+          id: "despedida_oc",
+          titulo: "Más Allá de la Última Estantería",
+          texto: "Abrazas a cada uno. Flynn no encuentra palabras, por una vez. Cruzas la última puerta de la Biblioteca hacia un mundo donde la magia es el aire que se respira. A veces, en el Anexo, el Libro de los Recortes muestra una noticia imposible firmada con tu inicial. Es tu forma de decir que sigues ahí.",
+          imagen: "imagenes/escenarios/m7-final.jpg",
+          fin: true, final: "despedida", artefactoObtenido: "vinculo"
+        },
+        "despedida_cassandra": {
+          id: "despedida_cassandra",
+          titulo: "Más Allá de la Última Estantería",
+          texto: "Cassandra sonríe: 'Siempre quise ver un mundo donde los números cantan de verdad'. Se despide de todos con un abrazo largo y cruza la puerta. Desde entonces, cuando Stone resuelve un problema imposible, jura que oye una risa entre los números.",
+          imagen: "imagenes/escenarios/m7-final.jpg",
+          fin: true, final: "despedida", artefactoObtenido: "vinculo"
+        },
+        "despedida_stone": {
+          id: "despedida_stone",
+          titulo: "Más Allá de la Última Estantería",
+          texto: "Jacob Stone se ajusta la chaqueta: 'Siempre quise ver arquitectura que nadie ha dibujado'. Da la mano a Flynn, abraza a Eve y cruza. El Anexo se queda más callado sin sus discusiones sobre el gótico, y nadie se atreve a sentarse en su sillón.",
+          imagen: "imagenes/escenarios/m7-final.jpg",
+          fin: true, final: "despedida", artefactoObtenido: "vinculo"
+        },
+        "despedida_ezekiel": {
+          id: "despedida_ezekiel",
+          titulo: "Más Allá de la Última Estantería",
+          texto: "Ezekiel Jones guiña un ojo: 'Un mundo entero sin cerraduras que no pueda abrir. Me ofende, pero acepto'. Se va como hace las cosas: sin despedirse del todo. A la mañana siguiente, cada uno encuentra en su bolsillo algo que creía perdido.",
+          imagen: "imagenes/escenarios/m7-final.jpg",
+          fin: true, final: "despedida", artefactoObtenido: "vinculo"
+        },
+        "despedida_jenkins": {
+          id: "despedida_jenkins",
+          titulo: "Más Allá de la Última Estantería",
+          texto: "Jenkins deja la tetera sobre la mesa por última vez. 'Llevo mil quinientos años cuidando de otros. Creo que me he ganado un mundo nuevo'. Sir Galahad cruza la puerta con la espalda recta. El té del Anexo nunca vuelve a saber igual.",
+          imagen: "imagenes/escenarios/m7-final.jpg",
+          fin: true, final: "despedida", artefactoObtenido: "vinculo"
+        },
+
+        // ---------- FINAL 6: el Caos desatado (forzado si el Caos es demasiado alto) ----------
+        "final_caos": {
+          id: "final_caos",
+          titulo: "El Caos Desatado",
+          texto: "Cada atajo, cada golpe a ciegas y cada trampa activada dejaron una grieta en el Telar. Ahora todas se abren a la vez. Los hilos se rompen antes de que nadie pueda elegir. La Biblioteca se desvanece entre las estrellas y la magia salvaje inunda el mundo. Flynn, Eve y el equipo despiertan en un Anexo vacío y silencioso. 'La recuperaremos', dice Flynn. 'Como siempre.' Pero esta vez nadie sabe cómo.",
+          imagen: "imagenes/escenarios/m6-final.jpg",
+          fin: true,
+          final: "caos"
         }
       }
     }
