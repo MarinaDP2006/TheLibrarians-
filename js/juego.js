@@ -52,7 +52,13 @@ function portada(){
      <button class="btn" onclick="empezar()">Aceptar la invitación</button>`}
    <p class="quote">"La Biblioteca te ha elegido."</p>
    <p class="disc">Fan game sin ánimo de lucro, hecho para uso personal. The Librarians y sus personajes pertenecen a sus creadores.</p></div>`;
+  puertas();
 }
+function puertas(){if(V.puertasVistas)return;V.puertasVistas=true;const d=document.createElement('div');d.className='puertas';
+  d.innerHTML=`<div class="luz"></div><div class="hoja izq"><span class="pomo"></span></div><div class="hoja der"><span class="pomo"></span></div>
+   <div class="rotulo">LA BIBLIOTECA<b>te ha elegido</b></div><div class="toca">Toca para abrir las puertas</div>`;
+  const abrir=()=>{if(d.classList.contains('abiertas'))return;d.classList.add('abiertas');vibrar(30);setTimeout(()=>d.remove(),1500);};
+  d.onclick=abrir;document.body.appendChild(d);setTimeout(abrir,4500);}
 function empezar(){const n=$('#nom').value.trim();if(!n)return toast('Escribe tu nombre');S.nombre=n;guardar();V.pantalla='anexo';render();chispas();}
 
 /* ---------- ANEXO ---------- */
@@ -75,9 +81,12 @@ function tabMisiones(){
    <div class="sec">Siguiente</div><div style="padding:0 14px">${(()=>{const i=MISIONES.findIndex(m=>!S.hechas.includes(m.id));return i<0?'<p class="info">¡Has completado todas las misiones! Puedes repetirlas para mejorar tu conocimiento.</p>':`<button class="btn" onclick="fichaMision(${i})">${MISIONES[i].icono} ${esc(MISIONES[i].titulo)}</button>`;})()}</div>`;
 }
 function fichaMision(i){const m=MISIONES[i],vil=VILLANOS[m.villano],a=ARTEFACTOS[m.premio];
-  modal(`<div class="big">${m.icono}</div><div class="meta">${esc(m.origen)}</div><h2>${esc(m.titulo)}</h2><p>${esc(m.resumen)}</p>
-   <p class="ab">Villano: <b>${esc(vil.nombre)}</b> ${vil.e}<br>Artefacto: <b>${esc(a.nombre)}</b> ${a.e}${S.mejores[m.id]!=null?`<br>Tu mejor resultado: 📖 ${S.mejores[m.id]}`:''}</p>
-   <button class="btn" onclick="cerrar();prepararEquipo(${i})">Empezar misión</button><button class="btn ghost" onclick="cerrar()">Volver</button>`);}
+  modal(`<div class="glow"></div><div class="cab"><span>${esc(m.origen)}</span><span>Misión ${i+1} de ${MISIONES.length}</span></div>
+   <div class="diario">El Libro de los Recortes</div>
+   <h2>${esc(m.titulo)}</h2><div class="ent">${m.icono} Se detecta actividad mágica · La Biblioteca te necesita</div>
+   <p>${esc(m.resumen)}</p>
+   <div class="datos"><div><b>${vil.e}</b>${esc(vil.nombre)}</div><div><b>${a.e}</b>${esc(a.nombre)}</div>${S.mejores[m.id]!=null?`<div><b>📖 ${S.mejores[m.id]}</b>Tu récord</div>`:''}</div>
+   <button class="btn" onclick="cerrar();prepararEquipo(${i})">Abrir la puerta</button><button class="btn ghost" onclick="cerrar()">Cerrar el libro</button>`,'recorte');}
 function fichaPersonaje(id,esVillano){const p=esVillano?VILLANOS[id]:PERSONAJES[id];
   modal(`<div class="ph" style="--grad:${p.grad||'linear-gradient(160deg,#3a1a1a,#100808)'}"><span class="mono">${esVillano?p.e:inicial(p.nombre)}</span>${img(p.img)}</div>
    <div class="meta">${esc(p.rol)}</div><h2>${esc(p.nombre)}</h2><p>${esc(p.bio)}</p>${p.habTxt?`<p class="ab">✦ ${esc(p.habTxt)}</p>`:''}
@@ -108,7 +117,9 @@ function elegirEquipo(){const m=MISIONES[V.mision];const elegidos=V.equipo.filte
    <div style="padding:16px"><button class="btn" ${elegidos.length<m.elegir?'style="opacity:.5"':''} onclick="${elegidos.length<m.elegir?`toast('Elige ${m.elegir} compañeros')`:'iniciarMision()'}">¡A la misión!</button></div>`;}
 function toggleMiembro(id){const m=MISIONES[V.mision];const elegidos=V.equipo.filter(x=>!m.equipo.includes(x));
   if(V.equipo.includes(id))V.equipo=V.equipo.filter(x=>x!==id);else if(elegidos.length<m.elegir)V.equipo.push(id);else return toast('Ya tienes '+m.elegir+'. Quita a alguien primero');render();}
-function iniciarMision(){const m=MISIONES[V.mision];V.escena=m.inicio;V.corazones=3;V.ganado=0;V.puzle=null;V.pantalla='escena';render();scrollTo(0,0);}
+function iniciarMision(){const m=MISIONES[V.mision];V.escena=m.inicio;V.corazones=3;V.ganado=0;V.puzle=null;V.pantalla='escena';
+  const t=document.createElement('div');t.className='traslacion';t.innerHTML=`<div class="marco"></div><span>${esc(m.escenas[m.inicio].lugar)}</span>`;document.body.appendChild(t);setTimeout(()=>t.remove(),1300);
+  render();scrollTo(0,0);}
 
 /* ---------- ESCENA ---------- */
 function corazones(){return`<span class="hearts">${[0,1,2].map(i=>i<V.corazones?'♥':'<span class="off">♥</span>').join('')}</span>`;}
@@ -122,7 +133,7 @@ function escena(){const m=MISIONES[V.mision],e=m.escenas[V.escena],habs=habilida
      return`<button class="ch ${falta?'dis':''}" onclick="elegir(${i})"><span class="k">${'ABCD'[i]}</span><span>${esc(o.t)}${o.nec?`<span class="tag">${esc(nombreHab(o.nec))}</span>`:''}${o.coste?`<span class="tag warn">−${o.coste} ♥</span>`:''}${falta?`<br><small style="color:var(--muted)">Necesitas a ${esc(quienTiene(o.nec))} en el equipo</small>`:''}</span></button>`;}).join('')}</div>`}</div>`;
   if(V.puzle&&V.puzle.tipo==='secuencia')setTimeout(mostrarSecuencia,600);}
 function elegir(i){const m=MISIONES[V.mision],o=m.escenas[V.escena].op[i];
-  if(o.puzle){V.puzle=Object.assign({op:i,intentos:0,pista:false,paso:[]},o.puzle);render();setTimeout(()=>$('#zona')?.scrollIntoView({behavior:'smooth',block:'start'}),50);return;}
+  if(o.puzle){V.puzle=Object.assign({op:i,intentos:0,pista:false,paso:[]},o.puzle);if(o.puzle.tipo==='palabra')prepararPalabra(V.puzle);render();setTimeout(()=>$('#zona')?.scrollIntoView({behavior:'smooth',block:'start'}),50);return;}
   avanzar(o);}
 function avanzar(o){if(o.coste){perder(o.coste);if(V.corazones<=0)return;}
   if(o.gana){V.ganado+=o.gana;}
@@ -137,7 +148,7 @@ function completar(){const m=MISIONES[V.mision],a=ARTEFACTOS[m.premio];
   if(m.id==='m4'&&!S.artefactos.includes('excalibur'))S.artefactos.push('excalibur');
   const total=V.ganado+V.corazones;S.conocimiento+=total;S.mejores[m.id]=Math.max(S.mejores[m.id]||0,total);guardar();chispas(30);vibrar([60,40,60]);
   const sig=MISIONES[V.mision+1];
-  modal(`<div class="meta">Misión completada</div><div class="big">${a.e}</div><h2>${esc(a.nombre)}</h2><p>${esc(m.final)}</p>
+  modal(`<div class="meta">Misión completada</div><div class="sello"><span class="e">${a.e}</span><small>Recuperado</small></div><h2 style="margin-top:30px">${esc(a.nombre)}</h2><p>${esc(m.final)}</p>
    <p class="ab">📖 +${V.ganado} conocimiento · ❤️ +${V.corazones} por corazones intactos</p>
    ${sig?`<p style="color:var(--gold2)">🔓 Desbloqueada: <b>${esc(sig.titulo)}</b></p>`:''}
    <button class="btn" onclick="cerrar();V.pantalla='anexo';V.tab='${sig?'misiones':'vitrina'}';render()">Volver al Anexo</button>`);}
@@ -147,37 +158,68 @@ function certificado(){modal(`<div class="big">📜</div><div class="meta">La Bi
 
 /* ---------- PUZLES ---------- */
 function puzleHTML(){const p=V.puzle;
-  const tit={acertijo:'Acertijo',cifrado:'Cifrado',secuencia:'Secuencia',test:'Pregunta'}[p.tipo];
+  const tit={acertijo:'Acertijo',cifrado:'Cifrado',secuencia:'Secuencia',test:'Pregunta',palabra:'Completa la palabra',numero:'¿Qué número sigue?'}[p.tipo];
   let body='';
+  if(p.tipo==='palabra'){
+    const ficha=(h,i)=>h.fijo!=null?`<span class="tile fix">${esc(h.fijo)}</span>`:`<button class="tile hole ${h.v?'full':''} ${h.mal?'bad':''}" onclick="quitarLetra(${i})">${esc(h.v||'')}</button>`;
+    const grupos=[[]];p.huecos.forEach((h,i)=>{if(h.fijo===' ')grupos.push([]);else grupos[grupos.length-1].push(ficha(h,i));});
+    const larga=Math.max(...grupos.map(g=>g.length));
+    body=`<div class="tiles" id="tiles" style="--n:${larga}">${grupos.map(g=>`<span class="palabra">${g.join('')}</span>`).join('')}</div>
+     <div class="pool">${p.pool.map((l,i)=>`<button class="lt ${l.usada?'used':''}" onclick="ponerLetra(${i})" ${l.usada?'disabled':''}>${esc(l.c)}</button>`).join('')}</div>
+     <div class="row"><button class="btn ghost" onclick="pista()">💡 Pista</button><button class="btn ghost" onclick="borrarLetras()">↺ Borrar</button></div>
+     ${p.pistaVista?`<div class="hint">✦ ${esc(p.pista)}</div>`:''}`;}
+  if(p.tipo==='numero'){body=`<div class="nums">${p.o.map((o,i)=>`<button id="op${i}" onclick="responder(${i})">${esc(o)}</button>`).join('')}</div>
+     <div class="row"><button class="btn ghost" onclick="pista()">💡 Pista</button></div>${p.pistaVista?`<div class="hint">✦ ${esc(p.pista)}</div>`:''}`;}
   if(p.tipo==='acertijo'||p.tipo==='cifrado'){
     body=`${p.code?`<div class="code">${esc(p.code)}</div>`:''}<input id="resp" placeholder="Tu respuesta" autocomplete="off" onkeydown="if(event.key==='Enter')comprobar()">
-     <div class="row"><button class="btn" onclick="comprobar()">Comprobar</button>${p.pista?`<button class="btn ghost" onclick="pista()">Pista (−1 📖)</button>`:''}</div>
+     <div class="row"><button class="btn" onclick="comprobar()">Comprobar</button>${p.pista?`<button class="btn ghost" onclick="pista()">💡 Pista</button>`:''}</div>
      ${p.pistaVista?`<div class="hint">✦ ${esc(p.pista)}</div>`:''}`;}
   else if(p.tipo==='test'){body=`<div class="opts">${p.o.map((o,i)=>`<button id="op${i}" onclick="responder(${i})">${'ABCD'[i]}. ${esc(o)}</button>`).join('')}</div>`;}
-  else if(p.tipo==='secuencia'){body=`<div class="seqbar" id="seqbar">Observa…</div><div class="syms">${p.s.map((s,i)=>`<button class="sym" id="sy${i}" onclick="pulsar(${i})" disabled>${s}</button>`).join('')}</div>
+  else if(p.tipo==='secuencia'){body=`<div class="seqbar" id="seqbar">Observa…</div><div class="seqstep" id="seqstep">${p.orden.length} pasos</div><div class="syms">${p.s.map((s,i)=>`<button class="sym" id="sy${i}" onclick="pulsar(${i})" disabled>${s}</button>`).join('')}</div>
      <div class="row"><button class="btn ghost" onclick="V.puzle.paso=[];mostrarSecuencia()">Ver otra vez</button></div>`;}
   return`<div class="puz fade"><h3>✦ ${tit}</h3><div class="q">${esc(p.q)}</div>${body}<div class="row"><button class="btn ghost small" style="margin-top:10px" onclick="V.puzle=null;render()">‹ Otra opción</button></div></div>`;}
 function comprobar(){const p=V.puzle,v=norm($('#resp').value);if(!v)return;
   if(p.r.map(norm).includes(v))return acierto();fallo();}
-function pista(){if(V.puzle.pistaVista)return;V.puzle.pistaVista=true;V.ganado=Math.max(0,V.ganado-1);render();}
+function pista(){if(V.puzle.pistaVista)return;V.puzle.pistaVista=true;render();}
 function responder(i){const p=V.puzle;$('#op'+i).classList.add(i===p.c?'good':'bad');if(i===p.c)setTimeout(acierto,500);else{setTimeout(fallo,300);}}
+/* --- Palabra con fichas de letras reales --- */
+const ES_LETRA=/[A-ZÁÉÍÓÚÜÑ]/;
+function prepararPalabra(p){const w=p.w.toUpperCase();let n=0;
+  p.huecos=[...w].map(ch=>{if(!ES_LETRA.test(ch))return{fijo:ch};const ocultar=(n++%2===1);return ocultar?{ok:ch,v:''}:{fijo:ch};});
+  const faltan=p.huecos.filter(h=>h.ok).map(h=>h.ok);
+  const extra=[...'AEIOURSNLTCMD'].filter(c=>!faltan.includes(c)).sort(()=>Math.random()-.5).slice(0,Math.min(3,Math.max(2,Math.ceil(faltan.length/2))));
+  p.pool=faltan.concat(extra).sort(()=>Math.random()-.5).map(c=>({c,usada:false}));}
+function ponerLetra(i){const p=V.puzle,l=p.pool[i];if(l.usada)return;const h=p.huecos.find(h=>h.ok&&!h.v);if(!h)return;
+  h.v=l.c;h.de=i;h.mal=false;l.usada=true;vibrar(15);
+  if(p.huecos.every(h=>!h.ok||h.v))return comprobarPalabra();refrescarPuzle();}
+function quitarLetra(i){const p=V.puzle,h=p.huecos[i];if(!h||!h.v)return;p.pool[h.de].usada=false;h.v='';h.mal=false;refrescarPuzle();}
+function borrarLetras(){const p=V.puzle;p.huecos.forEach(h=>{if(h.ok){h.v='';h.mal=false;}});p.pool.forEach(l=>l.usada=false);refrescarPuzle();}
+function comprobarPalabra(){const p=V.puzle;const mal=p.huecos.filter(h=>h.ok&&h.v!==h.ok);
+  if(!mal.length){refrescarPuzle();return setTimeout(acierto,350);}
+  p.intentos++;mal.forEach(h=>h.mal=true);refrescarPuzle();vibrar(80);toast('Alguna letra no encaja. ¡Sin perder vidas, prueba otra vez!');
+  if(p.intentos>=2)p.pistaVista=true;
+  setTimeout(()=>{mal.forEach(h=>{p.pool[h.de].usada=false;h.v='';h.mal=false;});refrescarPuzle();},900);}
+function refrescarPuzle(){const z=$('#zona');if(z)z.innerHTML=puzleHTML();}
 let seqTimer=null;
 function mostrarSecuencia(){const p=V.puzle;if(!p||p.tipo!=='secuencia')return;clearTimeout(seqTimer);p.paso=[];
   const btns=p.s.map((_,i)=>$('#sy'+i));btns.forEach(b=>b&&(b.disabled=true));const bar=$('#seqbar');if(bar)bar.textContent='Observa…';
   let k=0;const step=()=>{btns.forEach(b=>b&&b.classList.remove('lit'));if(k>=p.orden.length){btns.forEach(b=>b&&(b.disabled=false));if(bar)bar.textContent='¡Tu turno!';return;}
-    const b=btns[p.orden[k]];seqTimer=setTimeout(()=>{b&&b.classList.add('lit');k++;seqTimer=setTimeout(step,520);},180);};step();}
+    const b=btns[p.orden[k]];const st=$('#seqstep');if(st)st.textContent='Paso '+(k+1)+' de '+p.orden.length;seqTimer=setTimeout(()=>{b&&b.classList.add('lit');k++;seqTimer=setTimeout(step,800);},320);};step();}
 function pulsar(i){const p=V.puzle,b=$('#sy'+i);p.paso.push(i);const pos=p.paso.length-1;
   if(p.orden[pos]!==i){p.paso=[];fallo(true);return;}
-  b.classList.add('lit');setTimeout(()=>b.classList.remove('lit'),200);$('#seqbar').textContent=p.paso.map(x=>p.s[x]).join(' ');
+  b.classList.add('lit');setTimeout(()=>b.classList.remove('lit'),200);$('#seqbar').textContent=p.paso.map(x=>p.s[x]).join(' ');const st=$('#seqstep');if(st)st.textContent=p.paso.length+' de '+p.orden.length;
   if(p.paso.length===p.orden.length)setTimeout(acierto,300);}
 function acierto(){const m=MISIONES[V.mision],o=m.escenas[V.escena].op[V.puzle.op];toast('✦ ¡Correcto!');chispas(12);avanzar(o);}
-function fallo(seq){V.puzle.intentos++;perder(1);if(V.corazones<=0)return;
+function fallo(seq){V.puzle.intentos++;
+  if(V.puzle.intentos===1){toast('¡Casi! Prueba otra vez (este fallo no cuenta)');vibrar(80);}
+  else{perder(1);if(V.corazones<=0)return;}
+  if(V.puzle.intentos>=2&&V.puzle.pista&&!V.puzle.pistaVista){V.puzle.pistaVista=true;if(!seq&&V.puzle.tipo!=='palabra'){const z=$('#zona');if(z)z.insertAdjacentHTML('beforeend',`<div class="puz" style="margin-top:8px"><div class="hint">✦ ${esc(V.puzle.pista)}</div></div>`);}}
   if(seq){$('#seqbar').textContent='¡Fallaste! Mira otra vez';setTimeout(mostrarSecuencia,900);}
-  else if(V.puzle.tipo==='test'){setTimeout(()=>{V.puzle.o.forEach((_,i)=>$('#op'+i)?.classList.remove('bad'));},700);}
+  else if(V.puzle.tipo==='test'||V.puzle.tipo==='numero'){setTimeout(()=>{V.puzle.o.forEach((_,i)=>$('#op'+i)?.classList.remove('bad'));},700);}
   else{const r=$('#resp');if(r){r.value='';r.focus();}}}
 
 /* ---------- MODAL ---------- */
-function modal(html){cerrar();const d=document.createElement('div');d.className='modal';d.onclick=e=>{if(e.target===d)cerrar();};d.innerHTML=`<div class="card fade">${html}</div>`;document.body.appendChild(d);}
+function modal(html,clase=''){cerrar();const d=document.createElement('div');d.className='modal';d.onclick=e=>{if(e.target===d)cerrar();};d.innerHTML=`<div class="card fade ${clase}" style="position:relative">${html}</div>`;document.body.appendChild(d);}
 function cerrar(){document.querySelectorAll('.modal').forEach(m=>m.remove());}
 
 render();
