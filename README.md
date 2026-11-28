@@ -1,13 +1,10 @@
 # THE LIBRARIANS: CRÓNICAS DEL ANEXO
-
-Fan game web inmersivo inspirado en las películas (2004-2008) y la serie *The Librarians* (2014-2018). Es gratis, no tiene ánimo de lucro y funciona en PC, Mac, tablet y móvil sin instalar nada.
+Fan game web inmersivo inspirado en *The Librarians*
 
 > **Versión preliminar 2.0.** Seguirá cambiando hasta que la versión final esté pulida.
 
----
 
 ## Cómo es el juego
-
 - **Intro cinemática:** las puertas de la Biblioteca se abren entre estanterías en 3D y libros que vuelan, con música.
 - **Crea tu personaje** con foto, nombre, edad, chico o chica, y uno de estos orígenes:
   - chica o chico normal,
@@ -16,7 +13,6 @@ Fan game web inmersivo inspirado en las películas (2004-2008) y la serie *The L
   - novia o novio de Ezekiel,
   - amiga o amigo de Jacob Stone,
   - aspirante a Bibliotecaria o Bibliotecario.
-
   O **juega como alguien del equipo**: Flynn, Eve, Jenkins, Cassandra, Stone o Ezekiel.
 - **Cada personaje te conoce según tu historia.** Los tuyos te tratan como familia desde el principio; si eres aspirante, nadie te conoce y tendrás que ganarte su confianza.
 - **Fiel al canon, sin viajes en el tiempo.** Las tres películas son *Los Relatos de Flynn*: él te los cuenta en el Anexo y los juegas como él. Desde la serie juegas tú.
@@ -33,15 +29,12 @@ Fan game web inmersivo inspirado en las películas (2004-2008) y la serie *The L
 - **Animaciones 2D y 3D:** libros 3D en la estantería, artefactos girando, paso de página, transición de la Puerta Trasera y fondos desenfocados para que las imágenes se vean enteras.
 
 ## Guardar y cargar partida (.json)
-
 El juego **no guarda nada solo**, ni en el navegador ni en ningún dispositivo.
-
 1. Para guardar, pulsa el icono de descarga de la barra superior o ve a *Archivo y Guardado → Descargar*. Se descarga un archivo `TheLibrarians_TuNombre_fecha.json` que incluye tu foto.
 2. Para seguir otro día, en la pantalla de inicio pulsa **Cargar partida (.json)** y elige ese archivo. Funciona en cualquier móvil u ordenador.
 3. Un punto rojo en el icono de descarga avisa de que tienes cambios sin exportar. Si cierras la pestaña con cambios, el navegador te avisa.
 
 ## Instalación y publicación
-
 **Para jugar en local:**
 1. Descarga el repositorio: *Code → Download ZIP* y descomprímelo.
 2. Abre `index.html` con Chrome, Edge, Firefox o Safari.
@@ -56,7 +49,6 @@ El juego **no guarda nada solo**, ni en el navegador ni en ningún dispositivo.
 3. Cada vez que hagas merge en `main`, Render vuelve a publicar solo.
 
 ## Estructura
-
 ```text
 TheLibrarians/
 ├── index.html
@@ -78,7 +70,6 @@ TheLibrarians/
 ```
 
 ## Pruebas
-
 ```bash
 node tests/validate-project.mjs
 ```
