@@ -1,0 +1,27 @@
+:root {
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.75rem; --text-sm: 0.875rem; --text-md: 1.125rem; --text-lg: 1.2rem; --text-xl: 1.44rem; --text-2xl: 1.728rem; --text-3xl: 2.074rem;
+  --text-display-s: 1.44rem; --text-display: 1.728rem; --text-section: 1.2rem; --text-title: 1rem; --text-lead: 1rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+  --color-paper: oklch(15% 0.018 60); --color-paper-2: oklch(20% 0.024 58); --color-paper-3: oklch(26% 0.03 58);
+  --color-ink: oklch(93% 0.025 85); --color-ink-2: oklch(84% 0.035 82); --color-muted: oklch(72% 0.035 78);
+  --color-rule: oklch(38% 0.04 70);
+  --color-accent: oklch(80% 0.12 84); --color-accent-ink: oklch(19% 0.03 60); --color-focus: oklch(88% 0.14 92);
+  --font-display: "Cinzel", ui-serif, serif; --font-body: "EB Garamond", ui-serif, Georgia, serif; --font-outlier: var(--font-body);
+  --radius-card: 6px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
+  --tracking-display: -0.02em;
+
+  /* Superficies y colores propios del juego */
+  --color-parchment: oklch(93% 0.035 86); --color-parchment-2: oklch(86% 0.045 82); --color-parchment-ink: oklch(24% 0.03 55); --color-parchment-muted: oklch(42% 0.04 60);
+  --color-brass-deep: oklch(58% 0.11 75); --color-ruby: oklch(52% 0.17 27); --color-ruby-soft: oklch(75% 0.09 30); --color-emerald: oklch(58% 0.12 155);
+  --color-shadow: oklch(8% 0.01 60);
+  --leather-1: oklch(38% 0.11 40); --leather-2: oklch(42% 0.09 75); --leather-3: oklch(30% 0.09 350); --leather-4: oklch(34% 0.08 150); --leather-5: oklch(32% 0.07 260); --leather-6: oklch(36% 0.08 55); --leather-7: oklch(30% 0.05 30);
+  --shadow-book: 0 18px 30px -12px var(--color-shadow), 0 6px 10px -4px var(--color-shadow);
+  --shadow-raised: 0 12px 28px -10px var(--color-shadow);
+  --radius-control: 8px;
+  --display-weight: 700;
+}

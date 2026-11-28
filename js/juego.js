@@ -9,6 +9,11 @@ if (typeof DATOS_JUEGO === 'undefined' && typeof require !== 'undefined') {
  * Motor principal del juego, gestión de estado, puzles, habilidades y guardado.
  */
 
+// Icono SVG del juego (definidos en index.html)
+function icono(nombre, clase = "") {
+  return `<svg class="ico ${clase}" aria-hidden="true"><use href="#i-${nombre}"/></svg>`;
+}
+
 // Escapar texto del usuario antes de meterlo en HTML
 function escHTML(t) {
   return String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -131,7 +136,7 @@ const EstadoJuego = {
           <div class="oc-origenes">
             ${Object.values(DATOS_JUEGO.origenesOC).map(o => `
               <button class="oc-origen ${sel.origen === o.id ? "activo" : ""}" data-origen="${o.id}">
-                <span class="oc-emoji">${o.emoji}</span>
+                <span class="oc-emoji">${icono(o.icono)}</span>
                 <span class="oc-titulo">${t(o.titulo)}</span>
                 <span class="oc-resumen">${t(o.resumen)}</span>
               </button>`).join("")}
@@ -501,12 +506,12 @@ const EstadoJuego = {
       // Etiqueta de habilidad
       let badgeHabilidad = "";
       if (opc.nec) {
-        const nombreHabilidad = opc.nec.toUpperCase();
+        const nombreHabilidad = opc.nec;
         if (tieneHabilidadRequerida && portadorHabilidad) {
           const nombrePj = escHTML(portadorHabilidad === "oc" ? "Tú" : this.pj(portadorHabilidad).nombre);
-          badgeHabilidad = `<span class="badge-habilidad disponible">✨ ${nombrePj} (${nombreHabilidad})</span>`;
+          badgeHabilidad = `<span class="badge-habilidad disponible">${icono("chispa")} ${nombrePj} · ${nombreHabilidad.toLowerCase()}</span>`;
         } else {
-          badgeHabilidad = `<span class="badge-habilidad no-disponible">🔒 Requiere: ${nombreHabilidad}</span>`;
+          badgeHabilidad = `<span class="badge-habilidad no-disponible">${icono("candado")} Necesita ${nombreHabilidad.toLowerCase()}</span>`;
         }
       }
 
@@ -581,7 +586,7 @@ const EstadoJuego = {
     this.fallosPuzle = 0;
     let contenidoHTML = `
       <div class="puzle-cabecera">
-        <span class="puzle-tipo-badge">🧩 ${nombresTipo[puzle.tipo] || puzle.tipo}</span>
+        <span class="puzle-tipo-badge">${icono("pieza")} ${nombresTipo[puzle.tipo] || puzle.tipo}</span>
         <span class="puzle-dificultad" title="Dificultad">${"★".repeat(dif)}${"☆".repeat(3 - dif)}</span>
       </div>
     `;
@@ -591,7 +596,7 @@ const EstadoJuego = {
       contenidoHTML += `
         <p class="puzle-enunciado">${this.texto(puzle.pregunta)}</p>
         <div id="palabra-zona">${yaResuelto ? `<div class="fichas"><span class="palabra-grupo">${[...puzle.solucion].map(c => `<span class="ficha fija">${c}</span>`).join("")}</span></div>` : this.htmlPalabra()}</div>
-        ${puzle.pista ? `<p class="puzle-pista oculta" id="pista-palabra">💡 Pista: <em>${puzle.pista}</em></p>` : ""}
+        ${puzle.pista ? `<p class="puzle-pista oculta" id="pista-palabra">${icono("vela")} Pista: <em>${puzle.pista}</em></p>` : ""}
       `;
     } else if (puzle.tipo === "acertijo") {
       contenidoHTML += `
@@ -600,7 +605,7 @@ const EstadoJuego = {
           <input type="text" id="input-puzle-acertijo" class="input-pergamino" placeholder="Escribe tu respuesta..." ${yaResuelto ? 'disabled value="' + puzle.solucion + '"' : ''}>
           <button id="btn-resolver-acertijo" class="boton-dorado" ${yaResuelto ? 'disabled' : ''}>Comprobar</button>
         </div>
-        ${puzle.pista ? `<p class="puzle-pista">💡 Pista del Libro: <em>${puzle.pista}</em></p>` : ''}
+        ${puzle.pista ? `<p class="puzle-pista">${icono("vela")} Pista del Libro: <em>${puzle.pista}</em></p>` : ''}
       `;
     } else if (puzle.tipo === "cifrado") {
       contenidoHTML += `
@@ -609,7 +614,7 @@ const EstadoJuego = {
           <input type="text" id="input-puzle-cifrado" class="input-pergamino" placeholder="Palabra descifrada..." ${yaResuelto ? 'disabled value="' + puzle.solucion + '"' : ''}>
           <button id="btn-resolver-cifrado" class="boton-dorado" ${yaResuelto ? 'disabled' : ''}>Descifrar</button>
         </div>
-        ${puzle.pista ? `<p class="puzle-pista">💡 Pista de Jenkins: <em>${puzle.pista}</em></p>` : ''}
+        ${puzle.pista ? `<p class="puzle-pista">${icono("vela")} Pista de Jenkins: <em>${puzle.pista}</em></p>` : ''}
       `;
     } else if (puzle.tipo === "secuencia") {
       contenidoHTML += `
@@ -622,7 +627,7 @@ const EstadoJuego = {
           <button id="btn-limpiar-secuencia" class="boton-secundario-sm" ${yaResuelto ? 'disabled' : ''}>Borrar Secuencia</button>
           <button id="btn-comprobar-secuencia" class="boton-dorado-sm" ${yaResuelto ? 'disabled' : ''}>Verificar Secuencia</button>
         </div>
-        ${puzle.ayuda ? `<p class="puzle-pista ${puzle.ayudaSiempre || dif <= 1 ? "" : "oculta"}" id="ayuda-secuencia">💡 Ayuda: <em>${puzle.ayuda}</em></p>` : ''}
+        ${puzle.ayuda ? `<p class="puzle-pista ${puzle.ayudaSiempre || dif <= 1 ? "" : "oculta"}" id="ayuda-secuencia">${icono("vela")} Ayuda: <em>${puzle.ayuda}</em></p>` : ''}
       `;
     } else if (puzle.tipo === "test") {
       contenidoHTML += `
@@ -644,7 +649,7 @@ const EstadoJuego = {
     if (yaResuelto) {
       const fb = document.getElementById("puzle-feedback");
       fb.className = "puzle-feedback exito";
-      fb.textContent = "✓ Este enigma ya ha sido resuelto y registrado en el Anexo.";
+      fb.textContent = "Este enigma ya está resuelto y registrado en el Anexo.";
       this.mostrarOpcionesTrasPuzle(mision, escena);
       return;
     }
@@ -745,7 +750,7 @@ const EstadoJuego = {
         }, 900);
         return;
       }
-      fb.textContent = "Mecanismo fallido: la trampa arcana se activa (-1 ❤️ Corazón). Inténtalo de nuevo.";
+      fb.textContent = "Mecanismo fallido: la trampa arcana se activa y pierdes un corazón. Inténtalo de nuevo.";
       this.modificarCorazones(-1);
 
       if (this.estado.corazones <= 0) {
@@ -796,7 +801,7 @@ const EstadoJuego = {
     const larga = Math.max(...grupos.map(g => g.length));
     return `<div class="fichas" style="--n:${larga}">${grupos.map(g => `<span class="palabra-grupo">${g.join("")}</span>`).join("")}</div>
       <div class="letras">${P.letras.map((l, i) => `<button class="letra ${l.usada ? "usada" : ""}" data-letra="${i}" ${l.usada ? "disabled" : ""}>${l.c}</button>`).join("")}</div>
-      <div class="palabra-acciones"><button class="boton-secundario-sm" id="palabra-borrar">↺ Borrar</button><button class="boton-secundario-sm" id="palabra-pista">💡 Pista</button></div>`;
+      <div class="palabra-acciones"><button class="boton-secundario-sm" id="palabra-borrar">Borrar</button><button class="boton-secundario-sm" id="palabra-pista">${icono("vela")} Pista</button></div>`;
   },
 
   vincularPalabra(puzle, mision, escena) {
@@ -891,7 +896,8 @@ const EstadoJuego = {
     const contenedorOpciones = document.getElementById("escena-opciones");
     contenedorOpciones.innerHTML = `
       <div class="mision-completada-banner">
-        <h3>🎉 ¡Misión Completada y Artefacto Asegurado!</h3>
+        <div class="sello-victoria">${icono("sello")}</div>
+        <h3>Misión completada y artefacto asegurado</h3>
         <p>${escHTML(this.texto("{nombre}, has asegurado la reliquia en el Anexo y protegido al mundo de la magia desatada."))}</p>
         <button id="btn-volver-anexo-victoria" class="boton-dorado">Regresar al Anexo Central</button>
       </div>
@@ -911,11 +917,11 @@ const EstadoJuego = {
       banner.style.display = "block";
       banner.innerHTML = `
         <div class="certificado-marco">
-          <h2>📜 CERTIFICADO MAESTRO DE ${this.tituloBibliotecaria().toUpperCase()}</h2>
+          <h2>Certificado maestro de ${this.tituloBibliotecaria().toLowerCase()}</h2>
           <p>Por la presente, la Biblioteca Metropolitana y el Anexo de Portland confieren a:</p>
           <h3 class="nombre-certificado">${escHTML(this.estado.perfil.nombre)}</h3>
           <p>El título supremo de <strong>${this.texto("[Bibliotecario Plenipotenciario|Bibliotecaria Plenipotenciaria]")}</strong>, habiendo completado las 7 crónicas de la Biblioteca y derrotado a las fuerzas del Caos.</p>
-          <div class="sello-biblioteca">⚜️ SELLO DEL PRIMER BIBLIOTECARIO · CUSTODIA ETERNA ⚜️</div>
+          <div class="sello-biblioteca">${icono("sello")} Sello del primer Bibliotecario, custodia eterna</div>
         </div>
       `;
     } else {
@@ -942,7 +948,7 @@ const EstadoJuego = {
         <div class="lomo-libro">
           <span class="numero-tomo">Tomo ${mision.id}</span>
           <span class="titulo-tomo">${mision.titulo.replace(/^Misión \d+:\s*/, '')}</span>
-          <span class="icono-estado">${estaCompletada ? '✓ Asegurado' : (estaDesbloqueada ? '📖 Abierto' : '🔒 Sellado')}</span>
+          <span class="icono-estado">${estaCompletada ? icono("hecho") + " Asegurado" : (estaDesbloqueada ? icono("libro") + " Abierto" : icono("candado") + " Sellado")}</span>
         </div>
         <div class="detalle-libro">
           <p class="subtitulo-libro">${mision.subtitulo}</p>
@@ -1020,7 +1026,7 @@ const EstadoJuego = {
         <span class="rol-pj">${escHTML(ocPj.rol)}</span>
         <div class="habilidades-pj">${ocPj.habilidades.map(h => `<span class="tag-hab">${h}</span>`).join(" ")}</div>
         <p class="desc-pj">${escHTML(ocPj.descripcion)}</p>
-        <button class="btn-editar-oc boton-dorado-sm">✏️ Editar mi personaje</button>`;
+        <button class="btn-editar-oc boton-dorado-sm">${icono("pluma")} Editar mi personaje</button>`;
       cardOC.querySelector(".btn-editar-oc").addEventListener("click", () => this.mostrarCreadorOC(false));
       contenedor.appendChild(cardOC);
     }
@@ -1039,7 +1045,7 @@ const EstadoJuego = {
           ${pj.habilidades.map(h => `<span class="tag-hab">${h}</span>`).join(" ")}
         </div>
         <p class="desc-pj">${pj.descripcion}</p>
-        <p class="epoca-pj">🕰️ ${pj.epoca || ""}</p>
+        <p class="epoca-pj">${icono("reloj")} ${pj.epoca || ""}</p>
       `;
 
       contenedor.appendChild(card);
@@ -1084,16 +1090,17 @@ const EstadoJuego = {
     if (elCorazones) {
       let corazonesIconos = "";
       for (let i = 0; i < this.estado.corazonesMax; i++) {
-        corazonesIconos += i < this.estado.corazones ? "❤️" : "🖤";
+        corazonesIconos += icono("corazon", i < this.estado.corazones ? "lleno" : "vacio");
       }
-      elCorazones.textContent = corazonesIconos;
+      elCorazones.innerHTML = corazonesIconos;
+      elCorazones.setAttribute("aria-label", `${this.estado.corazones} de ${this.estado.corazonesMax} corazones`);
     }
-    if (elConocimiento) elConocimiento.textContent = `📖 ${this.estado.conocimiento}`;
+    if (elConocimiento) elConocimiento.innerHTML = `${icono("libro")} <span class="num">${this.estado.conocimiento}</span>`;
     if (elEquipo) {
       const nombresEquipo = (this.oc() ? ["Tú"] : []).concat(this.estado.equipoSeleccionado
         .map(id => DATOS_JUEGO.personajes[id] ? DATOS_JUEGO.personajes[id].nombre.split(" ")[0] : id))
         .join(", ");
-      elEquipo.textContent = `👥 ${nombresEquipo}`;
+      elEquipo.innerHTML = `${icono("equipo")} ${escHTML(nombresEquipo)}`;
     }
   },
 

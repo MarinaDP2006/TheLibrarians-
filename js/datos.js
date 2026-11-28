@@ -266,7 +266,7 @@ const DATOS_JUEGO = {
       resumen: "Nunca has visto magia. Hasta hoy.",
       descripcion: "Trabajas, estudias y llevas una vida corriente… hasta que una carta sin remitente te cita en la Biblioteca. No tienes poderes ni títulos, pero sí algo que la Biblioteca valora mucho: no te rindes nunca.",
       habilidades: ["supervivencia", "intuicion"],
-      emoji: "🌟"
+      icono: "estrella"
     },
     "hija-flynn-eve": {
       id: "hija-flynn-eve",
@@ -274,7 +274,7 @@ const DATOS_JUEGO = {
       resumen: "Vienes del futuro. Ellos aún no lo saben.",
       descripcion: "Naciste años después de todo esto, entre libros y entrenamientos de combate. La Biblioteca te ha traído al pasado para proteger su historia… y a tus propios padres, que todavía no saben que existes.",
       habilidades: ["magia", "combate"],
-      emoji: "⚔️"
+      icono: "espada"
     },
     "hermana-cassandra": {
       id: "hermana-cassandra",
@@ -282,7 +282,7 @@ const DATOS_JUEGO = {
       resumen: "Los números también te hablan a ti.",
       descripcion: "Creciste junto a Cassandra resolviendo problemas imposibles en la mesa de la cocina. Tú también ves patrones donde los demás ven caos, y no piensas dejar que se enfrente sola a la magia.",
       habilidades: ["calculo", "geometria"],
-      emoji: "🔢"
+      icono: "sigma"
     },
     "novia-ezekiel": {
       id: "novia-ezekiel",
@@ -290,7 +290,7 @@ const DATOS_JUEGO = {
       resumen: "Ninguna cerradura se te resiste. Ni él.",
       descripcion: "Conociste a Ezekiel Jones intentando robar lo mismo que él… y le ganaste. Desde entonces sois inseparables, aunque él jure que te dejó ganar. Tienes manos rápidas y un corazón aún más rápido.",
       habilidades: ["robo", "tecnologia"],
-      emoji: "🗝️"
+      icono: "llave"
     },
     "amiga-jacob": {
       id: "amiga-jacob",
@@ -298,7 +298,7 @@ const DATOS_JUEGO = {
       resumen: "De Oklahoma a la Biblioteca.",
       descripcion: "Te criaste en Oklahoma con Jacob Stone, discutiendo de arte y arquitectura entre turnos en los pozos de petróleo. Él es el único que sabe lo mucho que sabes… y te ha traído al equipo.",
       habilidades: ["arte", "arquitectura"],
-      emoji: "🏛️"
+      icono: "columna"
     },
     "aspirante": {
       id: "aspirante",
@@ -306,7 +306,7 @@ const DATOS_JUEGO = {
       resumen: "Tu nombre está en la lista de la Biblioteca.",
       descripcion: "Recibiste la misma invitación que Flynn, Cassandra, Stone y Ezekiel. Hablas varias lenguas, devoras libros de historia y quieres demostrar que mereces tu sitio entre los Bibliotecarios.",
       habilidades: ["idiomas", "historia"],
-      emoji: "📜"
+      icono: "pergamino"
     }
   },
 
@@ -706,7 +706,7 @@ const DATOS_JUEGO = {
       disponibles: ["flynn", "simone", "judson", "charlene"],
       equipoPorDefecto: ["flynn", "simone"],
       imagenFondo: "imagenes/escenarios/m3-nueva-orleans.jpg",
-      introduccion: "En Nueva Orleans, una serie de asesinatos rituales apunta a la resurrección del mismísimo Vlad Drácula mediante la reliquia más oscura: el Cáliz forjado con la plata de Judas Iscariote.",
+      introduccion: "En Nueva Orleans, una serie de ataques nocturnos apunta a alguien muy antiguo que busca la reliquia más oscura: el Cáliz forjado con la plata de Judas Iscariote, capaz de devolverle todo su poder.",
       escenas: {
         "inicio": {
           id: "inicio",
