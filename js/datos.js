@@ -1,602 +1,805 @@
 /**
- * THE LIBRARIANS: CRÓNICAS DEL ANEXO
- * Base de datos narrativa, personajes, villanos, artefactos y misiones.
+ * THE LIBRARIANS: CRÓNICAS DEL ANEXO · 2.0.0-preliminar
+ * Base de datos narrativa: personajes, villanos, artefactos, orígenes, misiones y finales.
+ * Generado desde la cronología de las películas (2004-2008) y la serie (2014-2018).
+ * Las películas son relatos de Flynn: no hay viajes en el tiempo del jugador.
  */
 
 const DATOS_JUEGO = {
-  version: "1.0.0",
-  titulo: "The Librarians: Crónicas del Anexo",
-  
-  personajes: {
+  "version": "2.0.0-preliminar",
+  "titulo": "The Librarians: Crónicas del Anexo",
+  "personajes": {
     "flynn": {
-      id: "flynn",
-      epoca: "Películas y serie",
-      nombre: "Flynn Carsen",
-      rol: "El Bibliotecario Titular",
-      habilidades: ["magia", "arqueologia", "idiomas"],
-      descripcion: "Titular de 22 doctorados. Impulsivo, brillante y capaz de descifrar lenguas muertas en segundos bajo fuego enemigo.",
-      imagen: "imagenes/personajes/flynn.jpg",
-      cita: "¡Es magia, no una ciencia exacta... bueno, en realidad es ambas cosas!"
+      "id": "flynn",
+      "epoca": "Películas y serie",
+      "nombre": "Flynn Carsen",
+      "rol": "El Bibliotecario Titular",
+      "habilidades": [
+        "magia",
+        "arqueologia",
+        "idiomas"
+      ],
+      "descripcion": "Titular de 22 doctorados. Impulsivo, brillante y capaz de descifrar lenguas muertas en segundos bajo fuego enemigo.",
+      "imagen": "imagenes/personajes/flynn.jpg",
+      "cita": "¡Es magia, no una ciencia exacta... bueno, en realidad es ambas cosas!"
     },
     "eve": {
-      id: "eve",
-      epoca: "Serie (desde 2014)",
-      nombre: "Eve Baird",
-      rol: "La Guardiana",
-      habilidades: ["combate", "tactica", "liderazgo"],
-      descripcion: "Excomandante antiterrorista de la OTAN. Protege a los bibliotecarios con disciplina táctica y letal eficacia física.",
-      imagen: "imagenes/personajes/eve.jpg",
-      cita: "Mi trabajo es mantenerte con vida hasta que salves el mundo."
+      "id": "eve",
+      "epoca": "Serie (desde 2014)",
+      "nombre": "Eve Baird",
+      "rol": "La Guardiana",
+      "habilidades": [
+        "combate",
+        "tactica",
+        "liderazgo"
+      ],
+      "descripcion": "Excomandante antiterrorista de la OTAN. Protege a los bibliotecarios con disciplina táctica y letal eficacia física.",
+      "imagen": "imagenes/personajes/eve.jpg",
+      "cita": "Mi trabajo es mantenerte con vida hasta que salves el mundo."
     },
     "jenkins": {
-      id: "jenkins",
-      epoca: "Serie (desde 2014)",
-      nombre: "Jenkins (Sir Galahad)",
-      rol: "El Cuidador del Anexo",
-      habilidades: ["alquimia", "historia", "magia"],
-      descripcion: "Caballero inmortal de la Mesa Redonda. Maestro cervecero de pociones alquímicas y custodio enciclopédico de lo arcano.",
-      imagen: "imagenes/personajes/jenkins.jpg",
-      cita: "Lamento interrumpir su entusiasmo, pero ese grimorio podría pulverizar este hemisferio."
+      "id": "jenkins",
+      "epoca": "Serie (desde 2014)",
+      "nombre": "Jenkins (Sir Galahad)",
+      "rol": "El Cuidador del Anexo",
+      "habilidades": [
+        "alquimia",
+        "historia",
+        "magia"
+      ],
+      "descripcion": "Caballero inmortal de la Mesa Redonda. Maestro cervecero de pociones alquímicas y custodio enciclopédico de lo arcano.",
+      "imagen": "imagenes/personajes/jenkins.jpg",
+      "cita": "Lamento interrumpir su entusiasmo, pero ese grimorio podría pulverizar este hemisferio."
     },
     "cassandra": {
-      id: "cassandra",
-      epoca: "Serie (desde 2014)",
-      nombre: "Cassandra Cillian",
-      rol: "Bibliotecaria Investigadora",
-      habilidades: ["calculo", "geometria", "sinestesia"],
-      descripcion: "Matemática genial afectada por sinestesia auditiva y espacial. Ve números, sonidos y patrones mágicos como colores flotantes.",
-      imagen: "imagenes/personajes/cassandra.jpg",
-      cita: "Los números no mienten: la trayectoria mágica converge exactamente aquí."
+      "id": "cassandra",
+      "epoca": "Serie (desde 2014)",
+      "nombre": "Cassandra Cillian",
+      "rol": "Bibliotecaria Investigadora",
+      "habilidades": [
+        "calculo",
+        "geometria",
+        "sinestesia"
+      ],
+      "descripcion": "Matemática genial afectada por sinestesia auditiva y espacial. Ve números, sonidos y patrones mágicos como colores flotantes.",
+      "imagen": "imagenes/personajes/cassandra.jpg",
+      "cita": "Los números no mienten: la trayectoria mágica converge exactamente aquí."
     },
     "stone": {
-      id: "stone",
-      epoca: "Serie (desde 2014)",
-      nombre: "Jacob Stone",
-      rol: "Bibliotecario Investigador",
-      habilidades: ["arte", "arquitectura", "historia"],
-      descripcion: "Rudo obrero petrolero de Oklahoma con un coeficiente intelectual de 190 y doctorados ocultos en historia del arte e ingeniería estructural.",
-      imagen: "imagenes/personajes/stone.jpg",
-      cita: "Ese capitel corintio no pertenece a esta época... es una trampa de presión."
+      "id": "stone",
+      "epoca": "Serie (desde 2014)",
+      "nombre": "Jacob Stone",
+      "rol": "Bibliotecario Investigador",
+      "habilidades": [
+        "arte",
+        "arquitectura",
+        "historia"
+      ],
+      "descripcion": "Rudo obrero petrolero de Oklahoma con un coeficiente intelectual de 190 y doctorados ocultos en historia del arte e ingeniería estructural.",
+      "imagen": "imagenes/personajes/stone.jpg",
+      "cita": "Ese capitel corintio no pertenece a esta época... es una trampa de presión."
     },
     "ezekiel": {
-      id: "ezekiel",
-      epoca: "Serie (desde 2014)",
-      nombre: "Ezekiel Jones",
-      rol: "Bibliotecario Investigador",
-      habilidades: ["robo", "tecnologia", "infiltracion"],
-      descripcion: "Ladrón de guante blanco de clase mundial, maestro hacker y escapista. Si algo está cerrado o protegido con láser, es un desafío personal.",
-      imagen: "imagenes/personajes/ezekiel.jpg",
-      cita: "La cerradura más segura del planeta me llevó cuarenta y tres segundos."
+      "id": "ezekiel",
+      "epoca": "Serie (desde 2014)",
+      "nombre": "Ezekiel Jones",
+      "rol": "Bibliotecario Investigador",
+      "habilidades": [
+        "robo",
+        "tecnologia",
+        "infiltracion"
+      ],
+      "descripcion": "Ladrón de guante blanco de clase mundial, maestro hacker y escapista. Si algo está cerrado o protegido con láser, es un desafío personal.",
+      "imagen": "imagenes/personajes/ezekiel.jpg",
+      "cita": "La cerradura más segura del planeta me llevó cuarenta y tres segundos."
     },
     "nicole": {
-      id: "nicole",
-      epoca: "Película 1 (2004)",
-      nombre: "Nicole Noone",
-      rol: "La Primera Guardiana",
-      habilidades: ["combate", "supervivencia", "sigilo"],
-      descripcion: "Intrépida, sarcástica y letal. La primera guardiana de Flynn que domina técnicas de combate cuerpo a cuerpo y supervivencia extrema.",
-      imagen: "imagenes/personajes/nicole.jpg",
-      cita: "Menos discursos académicos y más correr si quieres conservar la cabeza."
+      "id": "nicole",
+      "epoca": "Película 1 (2004)",
+      "nombre": "Nicole Noone",
+      "rol": "La Primera Guardiana",
+      "habilidades": [
+        "combate",
+        "supervivencia",
+        "sigilo"
+      ],
+      "descripcion": "Intrépida, sarcástica y letal. La primera guardiana de Flynn que domina técnicas de combate cuerpo a cuerpo y supervivencia extrema.",
+      "imagen": "imagenes/personajes/nicole.jpg",
+      "cita": "Menos discursos académicos y más correr si quieres conservar la cabeza."
     },
     "judson": {
-      id: "judson",
-      epoca: "Películas y temporada 1",
-      nombre: "Judson",
-      rol: "El Primer Bibliotecario / Guía",
-      habilidades: ["sabiduria", "mentoria", "magia"],
-      descripcion: "Figura legendaria de la Biblioteca original. Su sabiduría sigue guiando a los elegidos a través de los espejos y recortes del destino.",
-      imagen: "imagenes/personajes/judson.jpg",
-      cita: "La Biblioteca elige a quienes tienen el coraje de creer en lo imposible."
+      "id": "judson",
+      "epoca": "Películas y temporada 1",
+      "nombre": "Judson",
+      "rol": "El Primer Bibliotecario / Guía",
+      "habilidades": [
+        "sabiduria",
+        "mentoria",
+        "magia"
+      ],
+      "descripcion": "Figura legendaria de la Biblioteca original. Su sabiduría sigue guiando a los elegidos a través de los espejos y recortes del destino.",
+      "imagen": "imagenes/personajes/judson.jpg",
+      "cita": "La Biblioteca elige a quienes tienen el coraje de creer en lo imposible."
     },
     "charlene": {
-      id: "charlene",
-      epoca: "Películas y temporada 1",
-      nombre: "Charlene",
-      rol: "Administradora de la Biblioteca",
-      habilidades: ["gestion", "recursos", "tactica"],
-      descripcion: "Guardián implacable del presupuesto y de los contratos milenarios. Firma con sangre y exige recibos firmados para cada artefacto.",
-      imagen: "imagenes/personajes/charlene.jpg",
-      cita: "Salva el mundo, pero no te olvides de traer los justificantes de gastos."
+      "id": "charlene",
+      "epoca": "Películas y temporada 1",
+      "nombre": "Charlene",
+      "rol": "Administradora de la Biblioteca",
+      "habilidades": [
+        "gestion",
+        "recursos",
+        "tactica"
+      ],
+      "descripcion": "Guardián implacable del presupuesto y de los contratos milenarios. Firma con sangre y exige recibos firmados para cada artefacto.",
+      "imagen": "imagenes/personajes/charlene.jpg",
+      "cita": "Salva el mundo, pero no te olvides de traer los justificantes de gastos."
     },
     "emily": {
-      id: "emily",
-      epoca: "Película 2 (2006)",
-      nombre: "Emily Davenport",
-      rol: "Arqueóloga y Lingüista",
-      habilidades: ["idiomas", "antropologia", "historia"],
-      descripcion: "Especialista en jeroglíficos predinásticos y dialectos cuneiformes de Mesopotamia. Aguda observadora de costumbres arcaicas.",
-      imagen: "imagenes/personajes/emily.jpg",
-      cita: "Este sello no es una bendición real; es una advertencia para los saqueadores."
+      "id": "emily",
+      "epoca": "Película 2 (2006)",
+      "nombre": "Emily Davenport",
+      "rol": "Arqueóloga y Lingüista",
+      "habilidades": [
+        "idiomas",
+        "antropologia",
+        "historia"
+      ],
+      "descripcion": "Especialista en jeroglíficos predinásticos y dialectos cuneiformes de Mesopotamia. Aguda observadora de costumbres arcaicas.",
+      "imagen": "imagenes/personajes/emily.jpg",
+      "cita": "Este sello no es una bendición real; es una advertencia para los saqueadores."
     },
     "simone": {
-      id: "simone",
-      epoca: "Película 3 (2008)",
-      nombre: "Simone Renoir",
-      rol: "Cantante y Guardiana del Cáliz",
-      habilidades: ["musica", "ocultismo", "combate"],
-      descripcion: "Vampiresa renegada de Nueva Orleans, cantante de jazz y custodia centenaria de la clave musical del Cáliz de Judas.",
-      imagen: "imagenes/personajes/simone.jpg",
-      cita: "La música conecta el mundo de los vivos con los secretos que la tierra intentó olvidar."
+      "id": "simone",
+      "epoca": "Película 3 (2008)",
+      "nombre": "Simone Renoir",
+      "rol": "Cantante y Guardiana del Cáliz",
+      "habilidades": [
+        "musica",
+        "ocultismo",
+        "combate"
+      ],
+      "descripcion": "Vampiresa renegada de Nueva Orleans, cantante de jazz y custodia centenaria de la clave musical del Cáliz de Judas.",
+      "imagen": "imagenes/personajes/simone.jpg",
+      "cita": "La música conecta el mundo de los vivos con los secretos que la tierra intentó olvidar."
     }
   },
-
-  villanos: {
+  "villanos": {
     "edward-wilde": {
-      id: "edward-wilde",
-      nombre: "Edward Wilde",
-      titulo: "Líder de la Hermandad de la Serpiente",
-      descripcion: "Exmiembro caído de la Biblioteca obsesionado con el poder absoluto de la Lanza del Destino.",
-      imagen: "imagenes/villanos/edward-wilde.jpg"
+      "id": "edward-wilde",
+      "nombre": "Edward Wilde",
+      "titulo": "Líder de la Hermandad de la Serpiente",
+      "descripcion": "Exmiembro caído de la Biblioteca obsesionado con el poder absoluto de la Lanza del Destino.",
+      "imagen": "imagenes/villanos/edward-wilde.jpg"
     },
     "general-samir": {
-      id: "general-samir",
-      nombre: "General Samir",
-      titulo: "Señor de la Guerra en África",
-      descripcion: "Comandante implacable decidido a apoderarse de los secretos y el oro místico de las Minas de Salomón.",
-      imagen: "imagenes/villanos/general-samir.jpg"
+      "id": "general-samir",
+      "nombre": "General Samir",
+      "titulo": "Señor de la Guerra en África",
+      "descripcion": "Comandante implacable decidido a apoderarse de los secretos y el oro místico de las Minas de Salomón.",
+      "imagen": "imagenes/villanos/general-samir.jpg"
     },
     "profesor-lazlo": {
-      id: "profesor-lazlo",
-      nombre: "Profesor Lazlo",
-      titulo: "El Señor de la Noche",
-      descripcion: "Amable profesor de Nueva Orleans que en realidad es Vlad Drácula. Busca el Cáliz de Judas para recuperar todo su poder.",
-      imagen: "imagenes/villanos/profesor-lazlo.jpg"
+      "id": "profesor-lazlo",
+      "nombre": "Profesor Lazlo",
+      "titulo": "El Señor de la Noche",
+      "descripcion": "Amable profesor de Nueva Orleans que en realidad es Vlad Drácula. Busca el Cáliz de Judas para recuperar todo su poder.",
+      "imagen": "imagenes/villanos/profesor-lazlo.jpg"
     },
     "dulaque": {
-      id: "dulaque",
-      nombre: "Dulaque (Sir Lancelot)",
-      titulo: "Líder Inmortal de la Serpiente",
-      descripcion: "Antiguo caballero caído de Camelot que intenta desatar la magia pura para restaurar su gloria perdida.",
-      imagen: "imagenes/villanos/dulaque.jpg"
+      "id": "dulaque",
+      "nombre": "Dulaque (Sir Lancelot)",
+      "titulo": "Líder Inmortal de la Serpiente",
+      "descripcion": "Antiguo caballero caído de Camelot que intenta desatar la magia pura para restaurar su gloria perdida.",
+      "imagen": "imagenes/villanos/dulaque.jpg"
     },
     "morgan-le-fay": {
-      id: "morgan-le-fay",
-      nombre: "Morgan le Fay",
-      titulo: "Hechicera de Camelot",
-      descripcion: "Tejedora de ilusiones y magia prohibida, enemiga eterna de Jenkins y de la Biblioteca.",
-      imagen: "imagenes/villanos/morgan-le-fay.jpg"
+      "id": "morgan-le-fay",
+      "nombre": "Morgan le Fay",
+      "titulo": "Hechicera de Camelot",
+      "descripcion": "Tejedora de ilusiones y magia prohibida, enemiga eterna de Jenkins y de la Biblioteca.",
+      "imagen": "imagenes/villanos/morgan-le-fay.jpg"
     },
     "prospero": {
-      id: "prospero",
-      nombre: "Próspero",
-      titulo: "El Mago de la Tempestad",
-      descripcion: "Personaje literario que cobró vida real. Busca recuperar su báculo y desencadenar un cataclismo elemental.",
-      imagen: "imagenes/villanos/prospero.jpg"
+      "id": "prospero",
+      "nombre": "Próspero",
+      "titulo": "El Mago de la Tempestad",
+      "descripcion": "Personaje literario que cobró vida real. Busca recuperar su báculo y desencadenar un cataclismo elemental.",
+      "imagen": "imagenes/villanos/prospero.jpg"
     },
     "moriarty": {
-      id: "moriarty",
-      nombre: "Profesor James Moriarty",
-      titulo: "El Napoleón del Crimen",
-      descripcion: "La mente criminal más brillante de la ficción, aliado maquiavélico de Próspero con planes propios.",
-      imagen: "imagenes/villanos/moriarty.jpg"
+      "id": "moriarty",
+      "nombre": "Profesor James Moriarty",
+      "titulo": "El Napoleón del Crimen",
+      "descripcion": "La mente criminal más brillante de la ficción, aliado maquiavélico de Próspero con planes propios.",
+      "imagen": "imagenes/villanos/moriarty.jpg"
     },
     "apep": {
-      id: "apep",
-      nombre: "Apep",
-      titulo: "El Dios del Caos",
-      descripcion: "Deidad serpiente egipcia liberada para sembrar discordia, odio y el colapso de la civilización.",
-      imagen: "imagenes/villanos/apep.jpg"
+      "id": "apep",
+      "nombre": "Apep",
+      "titulo": "El Dios del Caos",
+      "descripcion": "Deidad serpiente egipcia liberada para sembrar discordia, odio y el colapso de la civilización.",
+      "imagen": "imagenes/villanos/apep.jpg"
     },
     "nicole-inmortal": {
-      id: "nicole-inmortal",
-      nombre: "Nicole Noone (Inmortal)",
-      titulo: "La Dama del Tiempo",
-      descripcion: "Arrojada 500 años al pasado por la explosión de la máquina del tiempo, corrompida por siglos de soledad y rencor.",
-      imagen: "imagenes/villanos/nicole-inmortal.jpg"
+      "id": "nicole-inmortal",
+      "nombre": "Nicole Noone (Inmortal)",
+      "titulo": "La Dama del Tiempo",
+      "descripcion": "Arrojada 500 años al pasado por la explosión de la máquina del tiempo, corrompida por siglos de soledad y rencor.",
+      "imagen": "imagenes/villanos/nicole-inmortal.jpg"
     }
   },
-
-  artefactos: {
+  "artefactos": {
     "lanza-del-destino": {
-      id: "lanza-del-destino",
-      nombre: "La Lanza del Destino",
-      origen: "Gólgota / Roma Antigua",
-      poder: "Otorga el control sobre el destino de los imperios y el mando de ejércitos invencibles.",
-      imagen: "imagenes/artefactos/lanza-del-destino.jpg"
+      "id": "lanza-del-destino",
+      "nombre": "La Lanza del Destino",
+      "origen": "Gólgota / Roma Antigua",
+      "poder": "Otorga el control sobre el destino de los imperios y el mando de ejércitos invencibles.",
+      "imagen": "imagenes/artefactos/lanza-del-destino.jpg"
     },
     "mapa-minas-salomon": {
-      id: "mapa-minas-salomon",
-      nombre: "Mapa de las Minas de Salomón",
-      origen: "Reino de Judá",
-      poder: "Papiro cifrado que revela pasajes secretos y tesoros ocultos en el corazón de África.",
-      imagen: "imagenes/artefactos/mapa-minas-salomon.jpg"
+      "id": "mapa-minas-salomon",
+      "nombre": "Mapa de las Minas de Salomón",
+      "origen": "Reino de Judá",
+      "poder": "Papiro cifrado que revela pasajes secretos y tesoros ocultos en el corazón de África.",
+      "imagen": "imagenes/artefactos/mapa-minas-salomon.jpg"
     },
     "caliz-de-judas": {
-      id: "caliz-de-judas",
-      nombre: "El Cáliz de Judas",
-      origen: "Forjado con las 30 monedas de plata",
-      poder: "Capaz de regenerar o destruir a cualquier criatura vampírica mediante sangre pura.",
-      imagen: "imagenes/artefactos/caliz-de-judas.jpg"
+      "id": "caliz-de-judas",
+      "nombre": "El Cáliz de Judas",
+      "origen": "Forjado con las 30 monedas de plata",
+      "poder": "Capaz de regenerar o destruir a cualquier criatura vampírica mediante sangre pura.",
+      "imagen": "imagenes/artefactos/caliz-de-judas.jpg"
     },
     "arbol-del-conocimiento": {
-      id: "arbol-del-conocimiento",
-      nombre: "El Árbol del Conocimiento",
-      origen: "Jardín del Edén / Plano Mágico",
-      poder: "Fuente primaria del fluir de la magia en la Tierra y raíz de la Biblioteca original.",
-      imagen: "imagenes/artefactos/arbol-del-conocimiento.jpg"
+      "id": "arbol-del-conocimiento",
+      "nombre": "El Árbol del Conocimiento",
+      "origen": "Jardín del Edén / Plano Mágico",
+      "poder": "Fuente primaria del fluir de la magia en la Tierra y raíz de la Biblioteca original.",
+      "imagen": "imagenes/artefactos/arbol-del-conocimiento.jpg"
     },
     "excalibur": {
-      id: "excalibur",
-      nombre: "Excalibur (Caliburn)",
-      origen: "Camelot / Dama del Lago",
-      poder: "Espada viva dotada de conciencia propia, gran amiga de Flynn y cortadora de magia oscura.",
-      imagen: "imagenes/artefactos/excalibur.jpg"
+      "id": "excalibur",
+      "nombre": "Excalibur (Caliburn)",
+      "origen": "Camelot / Dama del Lago",
+      "poder": "Espada viva dotada de conciencia propia, gran amiga de Flynn y cortadora de magia oscura.",
+      "imagen": "imagenes/artefactos/excalibur.jpg"
     },
     "baculo-de-prospero": {
-      id: "baculo-de-prospero",
-      nombre: "Báculo de Próspero",
-      origen: "La Tempestad de Shakespeare",
-      poder: "Canaliza y desata tormentas elementales masivas, controlando el viento y los mares.",
-      imagen: "imagenes/artefactos/baculo-de-prospero.jpg"
+      "id": "baculo-de-prospero",
+      "nombre": "Báculo de Próspero",
+      "origen": "La Tempestad de Shakespeare",
+      "poder": "Canaliza y desata tormentas elementales masivas, controlando el viento y los mares.",
+      "imagen": "imagenes/artefactos/baculo-de-prospero.jpg"
     },
     "caja-de-pandora": {
-      id: "caja-de-pandora",
-      nombre: "La Caja de Pandora",
-      origen: "Mitología Griega",
-      poder: "Contenedor de todos los males primordiales del universo y de la última chispa de Esperanza.",
-      imagen: "imagenes/artefactos/caja-de-pandora.jpg"
+      "id": "caja-de-pandora",
+      "nombre": "La Caja de Pandora",
+      "origen": "Mitología Griega",
+      "poder": "Contenedor de todos los males primordiales del universo y de la última chispa de Esperanza.",
+      "imagen": "imagenes/artefactos/caja-de-pandora.jpg"
     },
     "vinculo": {
-      id: "vinculo",
-      nombre: "El Vínculo del Telar",
-      origen: "El Corazón de la Biblioteca",
-      poder: "Lazo cósmico que ancla la existencia de la Biblioteca, su Guardiana y sus Bibliotecarios al mundo real.",
-      imagen: "imagenes/artefactos/vinculo.jpg"
+      "id": "vinculo",
+      "nombre": "El Vínculo del Telar",
+      "origen": "El Corazón de la Biblioteca",
+      "poder": "Lazo cósmico que ancla la existencia de la Biblioteca, su Guardiana y sus Bibliotecarios al mundo real.",
+      "imagen": "imagenes/artefactos/vinculo.jpg"
     },
     "libro-de-recortes": {
-      id: "libro-de-recortes",
-      nombre: "El Libro de Recortes (Clipping Book)",
-      origen: "El Anexo / Jenkins",
-      poder: "Manifiesta recortes de periódico mágicos en tiempo real indicando dónde irrumpe la magia.",
-      imagen: "imagenes/artefactos/libro-de-recortes.jpg"
+      "id": "libro-de-recortes",
+      "nombre": "El Libro de Recortes (Clipping Book)",
+      "origen": "El Anexo / Jenkins",
+      "poder": "Manifiesta recortes de periódico mágicos en tiempo real indicando dónde irrumpe la magia.",
+      "imagen": "imagenes/artefactos/libro-de-recortes.jpg"
     }
   },
-
-  // =========================================================
-  // TU PERSONAJE (OC)
-  // En los textos: [masculino|femenino] se elige según tu personaje
-  // y {nombre} se cambia por tu nombre.
-  // La Biblioteca te envía por la Puerta de Traslación a los momentos
-  // clave de su historia: por eso puedes estar con Flynn en 2004.
-  // =========================================================
-  origenesOC: {
+  "origenesOC": {
     "normal": {
-      id: "normal",
-      titulo: "[Un chico normal|Una chica normal]",
-      resumen: "Nunca has visto magia. Hasta hoy.",
-      descripcion: "Trabajas, estudias y llevas una vida corriente… hasta que una carta sin remitente te cita en la Biblioteca. No tienes poderes ni títulos, pero sí algo que la Biblioteca valora mucho: no te rindes nunca.",
-      habilidades: ["supervivencia", "intuicion"],
-      icono: "estrella"
+      "id": "normal",
+      "titulo": "[Un chico normal|Una chica normal]",
+      "resumen": "Nunca has visto magia. Hasta hoy.",
+      "descripcion": "Llevas una vida corriente hasta que, en 2014, te cruzas con Flynn Carsen y Eve Baird en plena persecución. Flynn te da una tarjeta y Eve te mira como si fueras un problema. No tienes poderes ni títulos, pero no te rindes nunca.",
+      "habilidades": [
+        "supervivencia",
+        "intuicion"
+      ],
+      "icono": "estrella",
+      "conocen": [
+        "flynn",
+        "eve"
+      ]
     },
     "hija-flynn-eve": {
-      id: "hija-flynn-eve",
-      titulo: "[Hijo|Hija] de Flynn y Baird",
-      resumen: "Vienes del futuro. Ellos aún no lo saben.",
-      descripcion: "Naciste años después de todo esto, entre libros y entrenamientos de combate. La Biblioteca te ha traído al pasado para proteger su historia… y a tus propios padres, que todavía no saben que existes.",
-      habilidades: ["magia", "combate"],
-      icono: "espada"
+      "id": "hija-flynn-eve",
+      "titulo": "[Hijo adoptivo|Hija adoptiva] de Flynn y Eve",
+      "resumen": "Te criaste entre los libros de Flynn.",
+      "descripcion": "Flynn te adoptó de [pequeño|pequeña] y te crió entre estanterías, con la ayuda de su madre Margie. Tienes el pelo moreno y los ojos grises, y todos dicen que eres una mezcla de los dos aunque no compartáis sangre. Cuando Eve llegó a la vida de Flynn, llegó también a la tuya. Eres miedosa y no sabes luchar, pero lo sabes todo de libros.",
+      "habilidades": [
+        "idiomas",
+        "intuicion"
+      ],
+      "icono": "corazon",
+      "rasgos": "Pelo moreno, ojos grises, miedosa, no sabe luchar",
+      "conocen": [
+        "flynn",
+        "eve",
+        "jenkins",
+        "judson",
+        "charlene"
+      ]
     },
     "hermana-cassandra": {
-      id: "hermana-cassandra",
-      titulo: "[Hermano|Hermana] de Cassandra",
-      resumen: "Los números también te hablan a ti.",
-      descripcion: "Creciste junto a Cassandra resolviendo problemas imposibles en la mesa de la cocina. Tú también ves patrones donde los demás ven caos, y no piensas dejar que se enfrente sola a la magia.",
-      habilidades: ["calculo", "geometria"],
-      icono: "sigma"
+      "id": "hermana-cassandra",
+      "titulo": "[Hermano|Hermana] de Cassandra",
+      "resumen": "Los números también te hablan a ti.",
+      "descripcion": "Creciste junto a Cassandra resolviendo problemas imposibles en la mesa de la cocina. Tú también ves patrones donde los demás ven caos, y no piensas dejar que se enfrente sola a la magia.",
+      "habilidades": [
+        "calculo",
+        "geometria"
+      ],
+      "icono": "sigma",
+      "conocen": [
+        "cassandra"
+      ]
     },
     "novia-ezekiel": {
-      id: "novia-ezekiel",
-      titulo: "[Novio|Novia] de Ezekiel",
-      resumen: "Ninguna cerradura se te resiste. Ni él.",
-      descripcion: "Conociste a Ezekiel Jones intentando robar lo mismo que él… y le ganaste. Desde entonces sois inseparables, aunque él jure que te dejó ganar. Tienes manos rápidas y un corazón aún más rápido.",
-      habilidades: ["robo", "tecnologia"],
-      icono: "llave"
+      "id": "novia-ezekiel",
+      "titulo": "[Novio|Novia] de Ezekiel",
+      "resumen": "Ninguna cerradura se te resiste. Ni él.",
+      "descripcion": "Conociste a Ezekiel Jones intentando robar lo mismo que él… y le ganaste. Desde entonces sois inseparables, aunque él jure que te dejó ganar. Tienes manos rápidas y un corazón aún más rápido.",
+      "habilidades": [
+        "robo",
+        "tecnologia"
+      ],
+      "icono": "llave",
+      "conocen": [
+        "ezekiel"
+      ]
     },
     "amiga-jacob": {
-      id: "amiga-jacob",
-      titulo: "[Amigo|Amiga] de Jacob Stone",
-      resumen: "De Oklahoma a la Biblioteca.",
-      descripcion: "Te criaste en Oklahoma con Jacob Stone, discutiendo de arte y arquitectura entre turnos en los pozos de petróleo. Él es el único que sabe lo mucho que sabes… y te ha traído al equipo.",
-      habilidades: ["arte", "arquitectura"],
-      icono: "columna"
+      "id": "amiga-jacob",
+      "titulo": "[Amigo|Amiga] de Jacob Stone",
+      "resumen": "De Oklahoma a la Biblioteca.",
+      "descripcion": "Te criaste en Oklahoma con Jacob Stone, discutiendo de arte y arquitectura entre turnos en los pozos de petróleo. Él es el único que sabe lo mucho que sabes… y te ha traído al equipo.",
+      "habilidades": [
+        "arte",
+        "arquitectura"
+      ],
+      "icono": "columna",
+      "conocen": [
+        "stone"
+      ]
     },
     "aspirante": {
-      id: "aspirante",
-      titulo: "Aspirante a [Bibliotecario|Bibliotecaria]",
-      resumen: "Tu nombre está en la lista de la Biblioteca.",
-      descripcion: "Recibiste la misma invitación que Flynn, Cassandra, Stone y Ezekiel. Hablas varias lenguas, devoras libros de historia y quieres demostrar que mereces tu sitio entre los Bibliotecarios.",
-      habilidades: ["idiomas", "historia"],
-      icono: "pergamino"
+      "id": "aspirante",
+      "titulo": "Aspirante a [Bibliotecario|Bibliotecaria]",
+      "resumen": "Tu nombre está en la lista de la Biblioteca.",
+      "descripcion": "La Biblioteca te envía una invitación cuando busca nuevos candidatos. Nadie te conoce: tendrás que ganarte la confianza de todos desde cero. Hablas varias lenguas y devoras libros de historia.",
+      "habilidades": [
+        "idiomas",
+        "historia"
+      ],
+      "icono": "pergamino",
+      "conocen": []
     }
   },
-
-  // Lo que vive tu personaje en cada misión, según su origen
-  historiasOC: {
+  "historiasOC": {
     "normal": {
-      1: "La Puerta de Traslación te deja en 2004, en mitad de la Biblioteca Metropolitana. Un chico nervioso con demasiados títulos, Flynn Carsen, te mira con la boca abierta: '¿Tú también has recibido la carta?'. No sabes nada de magia, pero acabas de ver brillar una lanza.",
-      2: "Flynn ya te saluda como a una vieja amistad. Charlene, en cambio, te mira de arriba abajo y te tiende un formulario de gastos de viaje. Rumbo a África.",
-      3: "Nueva Orleans huele a jazz y a peligro. Empiezas a darte cuenta de que la gente normal también puede ser valiente: solo hay que dar el primer paso.",
-      4: "La Biblioteca te lleva a 2014. Hay caras nuevas: una coronel, una matemática, un trabajador del petróleo y un ladrón. Flynn te presenta con orgullo: '[Este es|Esta es] {nombre}. Me ha salvado la vida más veces que yo a [él|ella]'.",
-      5: "Jenkins te sirve té sin que lo pidas. Es su forma de decir que ya eres parte de la familia del Anexo.",
-      6: "Apep susurra que no eres nadie especial. Por primera vez, te da igual: aquí nadie es especial solo, sino juntos.",
-      7: "Nicole te mira y se reconoce en ti: alguien corriente a quien la Biblioteca eligió. Ahora sabes por qué te trajo aquí: para demostrar que cualquiera puede proteger la magia."
+      "1": "Una noche, en el Anexo, Flynn te cuenta cómo se convirtió en Bibliotecario. Tú solo escuchas. Esta historia la vivió él, mucho antes de conocerte.",
+      "2": "Flynn sigue con sus historias. 'Las minas del rey Salomón', dice, 'y la mujer que me enseñó a no ir solo'. Tú tomas nota.",
+      "3": "Jenkins se queja de que Flynn exagera. Flynn jura que Drácula existió. Tú decides creerle.",
+      "4": "2014. La primera vez que les ves, Flynn y Eve corren por tu calle perseguidos por gente con tatuajes de serpiente. Flynn te da una tarjeta: 'Si ves algo raro, llama'. Esa misma noche, lo ves.",
+      "5": "Ya tienes llave del Anexo. Jenkins te prepara té sin preguntar cómo lo tomas. Sabe que es su manera de decir que te acepta.",
+      "6": "La general Rockwell no tiene ningún expediente tuyo. 'Eres nadie', te dice. Eve sonríe: 'Por eso es tan buena'.",
+      "7": "Cuando las campanas suenan, Eve te pone la mano en el hombro. 'Pase lo que pase hoy, eres de los nuestros'."
     },
     "hija-flynn-eve": {
-      1: "La Puerta de Traslación te deja en 2004. Ves a un Flynn Carsen joven y torpe, mucho antes de conocer a tu madre. Tienes que morderte la lengua: si le cuentas quién eres, podrías borrar tu propio futuro.",
-      2: "Flynn te cuenta que nunca ha querido tener familia porque la Biblioteca es su vida. Sonríes en silencio. Si él supiera…",
-      3: "Simone te pregunta por qué miras a Flynn con tanto cariño. Le dices que te recuerda a alguien muy importante. No mientes.",
-      4: "2014. Por fin la ves: Eve Baird, la coronel, tu madre, más joven que en tus recuerdos. Cuando os presentan, te estrecha la mano con fuerza y frunce el ceño: 'Qué raro… siento que te conozco'.",
-      5: "Eve te enseña un movimiento de combate que ya conoces de memoria: te lo enseñó ella misma, años en el futuro. Ella se queda impresionada. Tú, al borde de las lágrimas.",
-      6: "Apep intenta usar tu secreto contra ti: si Flynn y Eve se separan, tú dejarás de existir. Tienes que mantenerlos unidos… y salvar el mundo de paso.",
-      7: "Durante el ritual, el Telar del Destino muestra tu rostro a todos. Flynn y Eve se miran, después te miran a ti, y lo entienden. Eve te abraza sin decir nada. Flynn solo consigue balbucear: '¿Eso… eso son mis gafas?'."
+      "1": "Papá te ha contado esta historia mil veces, pero hoy la cuenta para que la vivas. 'Así conocí a la Biblioteca. Yo tenía miedo, igual que tú'.",
+      "2": "'Emily Davenport', dice Flynn con una sonrisa triste. Tú ya sabes que es la historia que le enseñó a dejarse ayudar.",
+      "3": "Te tapas los ojos en la parte de los vampiros. Flynn se ríe: '[Tranquilo|Tranquila], al final gano yo'.",
+      "4": "2014. Papá llega a casa con una coronel de la OTAN que le mira como si fuera a explotar. 'Ella es Eve', te dice. Eve te mira los ojos grises, el pelo moreno, y frunce el ceño: '¿Seguro que no es tuya de verdad?'. Desde ese día, ya no estás sola en las misiones: tienes a los dos.",
+      "5": "Eve intenta enseñarte a defenderte. Tú te escondes detrás de los libros. 'Vale', suspira ella, 'tú piensa, yo pego'. Funciona.",
+      "6": "Cuando Apep amenaza a Flynn, Eve te coge de la mano sin decir nada. Tiemblas. Ella también, aunque no lo admita.",
+      "7": "Las campanas suenan. Flynn y Eve se miran, y después te miran a ti. No hace falta que digan nada: pase lo que pase, os tenéis."
     },
     "hermana-cassandra": {
-      1: "La Puerta de Traslación te deja en 2004, años antes de que Cassandra entre en la Biblioteca. Flynn te ve calcular una trayectoria en segundos y te pregunta si eres de la familia de algún matemático famoso.",
-      2: "En las minas, las ecuaciones de las paredes te hablan en colores. Ahora entiendes un poco mejor lo que Cassandra siente todos los días.",
-      3: "Escribes en tu cuaderno todo lo que aprendes. Algún día se lo contarás a Cassandra, cuando ella también esté aquí.",
-      4: "2014. Cassandra te ve en el Anexo y casi se le cae el café: '¿{nombre}? ¿Qué haces tú aquí?'. Después de la sorpresa llega el abrazo más largo del mundo. Por fin estáis [juntos|juntas] en esto.",
-      5: "Cassandra y tú resolvéis a la vez el mismo patrón y gritáis el resultado al unísono. Stone pone los ojos en blanco: 'Genial, ahora hay dos'.",
-      6: "Cassandra está asustada por lo que se avecina y tú le coges la mano, como cuando erais [pequeños|pequeñas] y había tormenta. 'Lo resolvemos [juntos|juntas]'.",
-      7: "En el ritual, Cassandra y tú calculáis la geometría del Vínculo sin necesidad de hablar. La Biblioteca os acoge [a los dos|a las dos] como lo que siempre habéis sido: un equipo."
+      "1": "Cassandra y tú escucháis a Flynn como cuando erais [pequeños|pequeñas] y vuestra madre os leía cuentos. Ella cuenta las palabras. Tú, las pausas.",
+      "2": "Cassandra te susurra: 'Flynn tiene un patrón: siempre se mete en líos donde hay oro'. Os reís bajito.",
+      "3": "Cassandra te aprieta la mano en la parte del cáliz. A [los|las] dos os dan miedo las cosas que no se pueden medir.",
+      "4": "2014. Cuando Flynn aparece en el hospital, Cassandra te llama temblando: 'Dice que estoy en peligro'. Tú ya vas de camino. Si ella entra en la Biblioteca, tú también.",
+      "5": "Cassandra ve colores en tus ecuaciones y tú los ves en las suyas. Jenkins dice que sois insoportables [juntos|juntas].",
+      "6": "La profecía dice que alguien traicionará al equipo. Cassandra te mira, tú la miras: [vosotros|vosotras] no. Nunca.",
+      "7": "Cassandra te abraza antes del ritual: 'Calcula conmigo. Hasta el final'."
     },
     "novia-ezekiel": {
-      1: "La Puerta de Traslación te deja en 2004, cuando Ezekiel todavía es un ladrón adolescente en algún lugar del mundo. Flynn te pilla mirando una vitrina con demasiado interés: 'Eso no se toca'. 'Solo miraba', mientes.",
-      2: "Abres un candado de las minas en cuatro segundos. Ezekiel tardaría tres y medio y no pararía de presumir. Lo echas de menos.",
-      3: "En Nueva Orleans robas, por pura costumbre, la llave de la cripta del bolsillo de Lazlo. Simone se ríe: 'Me caes bien'.",
-      4: "2014. Ezekiel entra en el Anexo, te ve y se le borra la sonrisa chulesca: '¿Me has seguido hasta una biblioteca mágica?'. 'Te he seguido hasta el fin del mundo, Jones'. Stone finge que vomita.",
-      5: "Ezekiel y tú os retáis a ver quién roba antes el báculo de Próspero. Gana el equipo, que es lo importante… aunque fuiste tú.",
-      6: "Apep le susurra a Ezekiel que lo abandonarás como todo el mundo. Tú le coges la cara con las manos: 'Yo no me voy a ningún sitio'.",
-      7: "Durante el ritual, Ezekiel se pone serio por una vez en su vida: 'Eres lo único que nunca robaría, porque ya es mío… bueno, tú me entiendes'. Te ríes. La Biblioteca también."
+      "1": "Ezekiel bosteza durante la historia de Flynn. 'Lanza del Destino, blablá'. Pero no se pierde ni una palabra. Lo sabes porque te coge la mano en las partes buenas.",
+      "2": "'¿Oro? ¿Diamantes?', pregunta Ezekiel. Tú le das un codazo. Flynn hace como que no lo ha oído.",
+      "3": "Ezekiel jura que él le habría robado el cáliz a Drácula en cinco minutos. Tú le dices que en cuatro.",
+      "4": "2014. Ginebra. Estáis a medio robo cuando un asesino de la Hermandad entra en la cámara. Ezekiel te pone detrás de él sin pensarlo. Cuando Flynn le ofrece la Biblioteca, Ezekiel solo pregunta una cosa: '¿Puede venir?'. Sí puedes.",
+      "5": "Ezekiel queda atrapado en un bucle donde todo se repite. En cada partida, lo primero que hace es buscarte.",
+      "6": "Rockwell te pregunta por tus antecedentes. Ezekiel contesta por ti: 'Limpios. Somos muy buenos'.",
+      "7": "Antes del ritual, Ezekiel te da algo que ha robado: una página de la Biblioteca con vuestros nombres juntos."
     },
     "amiga-jacob": {
-      1: "La Puerta de Traslación te deja en 2004. Flynn se queda alucinando cuando identificas el estilo de la vitrina de Constantino a la primera: 'Eres como un Bibliotecario, pero con botas'.",
-      2: "Las columnas de las minas te recuerdan a los libros de arquitectura que Jacob y tú leíais a escondidas en el pozo de Oklahoma.",
-      3: "En el Barrio Francés señalas cada balcón de hierro forjado y su época. Simone te escucha encantada: nadie le había contado la historia de su propia ciudad.",
-      4: "2014. Jacob Stone entra en el Anexo, te ve y se le ilumina la cara: '¡{nombre}! Te dije que esto era real'. Te da el abrazo de oso de siempre y te presenta a todos como su mejor [amigo|amiga] de la infancia.",
-      5: "Jacob y tú discutís durante diez minutos sobre si una torre es gótica o neogótica. Mientras tanto, Eve ya ha derrotado a los enemigos.",
-      6: "Apep le susurra a Jacob que vuelva a Oklahoma y olvide la Biblioteca. Tú le recuerdas por qué os fuisteis: porque merecíais mucho más.",
-      7: "En el ritual, Jacob te mira con orgullo: 'Dos chavales de Oklahoma salvando la magia del mundo. Quién nos lo iba a decir'."
+      "1": "Stone corrige a Flynn cada dos frases: 'Eso no es gótico, es románico'. Tú te ríes: como en Oklahoma.",
+      "2": "Stone y tú discutís si Salomón tenía buen gusto arquitectónico. Flynn os manda callar.",
+      "3": "En la parte de Nueva Orleans, Stone te susurra el nombre de cada balcón del Barrio Francés.",
+      "4": "2014. Estás con Jacob en el bar de Oklahoma cuando aparece Lamia. Él te empuja detrás de la barra y Eve empieza a repartir golpes. Cuando le ofrecen el puesto, Jacob dice que no. Tú le convences de que sí.",
+      "5": "En la cueva aparecen dos Jacob. Tú sabes cuál es el de verdad: es el que se acuerda de tu cumpleaños.",
+      "6": "Stone pierde los nervios con la D.O.S.A. Tú le recuerdas lo que le decía su padre, y lo odia, pero se calma.",
+      "7": "Stone te da su sombrero antes del ritual: 'Guárdamelo. Por si acaso'."
     },
     "aspirante": {
-      1: "La Puerta de Traslación te deja en 2004, el mismo día en que Flynn hace su entrevista. Charlene os mira a los dos: 'Solo hay un puesto'. Judson sonríe: 'La Biblioteca decidirá'.",
-      2: "Traduces un texto antiguo antes que Flynn y él se pica. Emily se ríe: 'Por fin alguien le gana'.",
-      3: "Judson te deja un libro en la mano sin explicarte nada. Al abrirlo, encuentras subrayada una frase: 'Ser [Bibliotecario|Bibliotecaria] no es un título. Es una elección'.",
-      4: "2014. Recibes la segunda invitación de la Biblioteca, igual que Cassandra, Stone y Ezekiel. Esta vez sí acudes. Flynn te reconoce: 'Sabía que volverías'.",
-      5: "Jenkins te examina con una prueba de idiomas muertos. La pasas. Él suspira: 'Otro más. Pondré otra taza'.",
-      6: "Apep te susurra que nunca serás [un Bibliotecario|una Bibliotecaria] de verdad. Por primera vez sabes con seguridad que se equivoca.",
-      7: "Durante el ritual, la Biblioteca escribe tu nombre en el registro de Bibliotecarios, justo debajo del de Flynn Carsen. Ya no eres aspirante."
+      "1": "Flynn te cuenta su primera misión como si fuera una prueba. Quizá lo es. Nadie te conoce aún, así que escuchas y aprendes.",
+      "2": "Charlene te mira de arriba abajo: 'Otro aspirante. Veremos cuánto duras'.",
+      "3": "Jenkins te deja leer el expediente del cáliz. Es la primera vez que alguien confía en ti aquí.",
+      "4": "2014. Tu nombre aparece en la lista de candidatos que alguien está eliminando. Flynn y Eve te encuentran a tiempo. Nadie te conoce: tendrás que demostrar quién eres.",
+      "5": "Ya no te llaman aspirante. Bueno, Charlene sí, pero Charlene llama así a todo el mundo.",
+      "6": "Rockwell busca tu nombre en sus archivos y no encuentra nada. Eso te convierte en el agente más difícil de vigilar.",
+      "7": "Las campanas suenan. Aquí ya no eres la persona nueva. Te has ganado tu sitio."
     }
   },
-
-  // =========================================================
-  // LOS 6 FINALES (galería del Anexo)
-  // =========================================================
-  finales: {
-    feliz:     { titulo: "La Biblioteca Sigue Abierta", resumen: "Todo acaba bien y el equipo sigue resolviendo lo imposible.", icono: "libro", como: "Llega al final con mucho Vínculo en el equipo." },
-    nicole:    { titulo: "La Guardiana Perdida", resumen: "Nicole Noone es redimida y vuelve a la Biblioteca.", icono: "sello", como: "Sé compasiva con Nicole y cuida el Vínculo." },
-    flynn:     { titulo: "El Último Bibliotecario", resumen: "Flynn se sacrifica y la Biblioteca elige sucesor.", icono: "vela", como: "Deja que Flynn sostenga el Telar." },
-    oc:        { titulo: "Una Página que se Cierra", resumen: "Tú no lo logras, pero salvas la Biblioteca.", icono: "pluma", como: "Ocupa el lugar de Flynn." },
-    despedida: { titulo: "Más Allá de la Última Estantería", resumen: "Alguien se despide para siempre de este mundo.", icono: "puerta", como: "Acepta el precio de la Biblioteca." },
-    caos:      { titulo: "El Caos Desatado", resumen: "El Telar se rompe y la Biblioteca se pierde.", icono: "serpiente", como: "Acumula demasiado Caos a lo largo de la historia." }
+  "finales": {
+    "feliz": {
+      "titulo": "La Biblioteca Sigue Abierta",
+      "resumen": "Todo acaba bien y el equipo sigue resolviendo lo imposible.",
+      "icono": "libro",
+      "como": "Llega al final con mucho Vínculo en el equipo."
+    },
+    "nicole": {
+      "titulo": "La Guardiana Perdida",
+      "resumen": "Nicole Noone es redimida y vuelve a la Biblioteca.",
+      "icono": "sello",
+      "como": "Sé compasiva con Nicole y cuida el Vínculo."
+    },
+    "flynn": {
+      "titulo": "El Último Bibliotecario",
+      "resumen": "Flynn se sacrifica y la Biblioteca elige sucesor.",
+      "icono": "vela",
+      "como": "Deja que Flynn sostenga el Telar."
+    },
+    "oc": {
+      "titulo": "Una Página que se Cierra",
+      "resumen": "Tú no lo logras, pero salvas la Biblioteca.",
+      "icono": "pluma",
+      "como": "Ocupa el lugar de Flynn."
+    },
+    "despedida": {
+      "titulo": "Más Allá de la Última Estantería",
+      "resumen": "Alguien se despide para siempre de este mundo.",
+      "icono": "puerta",
+      "como": "Acepta el precio de la Biblioteca."
+    },
+    "caos": {
+      "titulo": "El Caos Desatado",
+      "resumen": "El Telar se rompe y la Biblioteca se pierde.",
+      "icono": "serpiente",
+      "como": "Acumula demasiado Caos a lo largo de la historia."
+    }
   },
-
-  // Lo que tu personaje vive si es quien no lo logra (final "oc"), según su origen
-  finalesOC: {
+  "finalesOC": {
     "normal": "Nadie fuera de la Biblioteca sabrá nunca lo que hiciste. Dentro, nadie lo olvidará.",
-    "hija-flynn-eve": "Años después, en el futuro que salvaste, Flynn y Eve tienen [un hijo|una hija]. Le ponen tu nombre sin saber muy bien por qué. Tú sí lo sabes.",
+    "hija-flynn-eve": "Flynn guarda tu foto en el bolsillo del chaleco, donde antes llevaba la tarjeta de la Biblioteca. Eve sigue entrenando cada mañana, por si algún día vuelves y necesitas que te defiendan.",
     "hermana-cassandra": "Cassandra resuelve cada noche la misma ecuación imposible: la que debería traerte de vuelta. Algún día le saldrá.",
     "novia-ezekiel": "Ezekiel deja de robar. Del todo. Cuando le preguntan por qué, solo dice que ya no hay nada en el mundo que quiera.",
     "amiga-jacob": "Jacob Stone vuelve a Oklahoma una vez, solo para grabar vuestras iniciales en el viejo pozo de petróleo.",
     "aspirante": "Tu nombre queda en el registro de los Bibliotecarios, justo debajo del de Flynn Carsen. Ya no eres aspirante. Nunca lo fuiste."
   },
-
-  // Cómo reacciona el equipo a tus decisiones (aparece al empezar las misiones 2 a 7)
-  ecos: {
-    caosAlto: [
+  "ecos": {
+    "caosAlto": [
       "Jenkins deja el té sin probarlo: 'La magia está inquieta. Cada atajo deja una grieta, y empiezo a ver demasiadas'.",
       "Eve te aparta un momento: 'Últimamente vamos a lo bruto. Así es como se pierde gente'.",
       "Judson habla desde un espejo, más serio que nunca: 'El Telar recuerda cada error. Ten cuidado'."
     ],
-    vinculoAlto: [
+    "vinculoAlto": [
       "Flynn sonríe al veros entrar juntos: '¡Oh! Somos un equipo de verdad. Eso es más raro que cualquier artefacto'.",
       "Eve te da una palmada en el hombro: 'Empezamos a funcionar. Se nota'.",
       "Jenkins pone una taza más en la mesa sin que nadie se lo pida."
     ],
-    equilibrio: [
+    "equilibrio": [
       "El Libro de los Recortes se abre solo. La Biblioteca no juzga: espera a ver qué haces.",
       "Charlene revisa tu expediente y levanta una ceja: 'Interesante. Sigue así… o mejor'."
     ]
   },
-
-  // =========================================================
-  // LA RADIO DEL ANEXO: cada voz ayuda a su manera
-  // =========================================================
-  radio: {
-    flynn:     { nombre: "Flynn",     saludo: "¡Oh! ¡Hola! Sí, te oigo. A ver, a ver…", estilo: ["¡Oh! ¡Oh! Mira esto:", "Vale, piensa como un Bibliotecario:", "Te doy una pista, pero no se lo digas a Jenkins:"] },
-    eve:       { nombre: "Eve",       saludo: "Aquí Baird. Respira. Te escucho.", estilo: ["Concéntrate en lo esencial:", "Paso a paso, soldado:", "Escúchame bien:"] },
-    jenkins:   { nombre: "Jenkins",   saludo: "Anexo al habla. Lamento la interrupción de mi té, pero adelante.", estilo: ["Si me permite la observación:", "Con el debido respeto, es evidente que:", "Un caballero no hace trampas, pero sí da pistas:"] },
-    cassandra: { nombre: "Cassandra", saludo: "¡Hola! Estoy aquí. ¡Lo veo en colores!", estilo: ["¡El patrón brilla en violeta!", "Mira, los números no mienten:", "Vale, respira, esto suena así:"] },
-    stone:     { nombre: "Stone",     saludo: "Stone al aparato. ¿Qué tienes?", estilo: ["Fíjate en los detalles:", "Esto es como leer un edificio:", "Te lo digo claro:"] },
-    ezekiel:   { nombre: "Ezekiel",   saludo: "Ezekiel Jones. Sí, el mejor. ¿En qué lío estás?", estilo: ["Fácil, mira:", "Esto lo abro con los ojos cerrados:", "Confía en mí, que nunca fallo:"] },
-    judson:    { nombre: "Judson",    saludo: "La respuesta ya está en ti. Pero te acompaño.", estilo: ["Recuerda:", "La Biblioteca susurra que:", "Mira con calma:"] },
-    charlene:  { nombre: "Charlene",  saludo: "Charlene. Que sea rápido, tengo formularios.", estilo: ["Sin rodeos:", "Para que no gastes recursos:", "Te lo resumo:"] }
+  "radio": {
+    "flynn": {
+      "nombre": "Flynn",
+      "saludo": "¡Oh! ¡Hola! Sí, te oigo. A ver, a ver…",
+      "estilo": [
+        "¡Oh! ¡Oh! Mira esto:",
+        "Vale, piensa como un Bibliotecario:",
+        "Te doy una pista, pero no se lo digas a Jenkins:"
+      ]
+    },
+    "eve": {
+      "nombre": "Eve",
+      "saludo": "Aquí Baird. Respira. Te escucho.",
+      "estilo": [
+        "Concéntrate en lo esencial:",
+        "Paso a paso, soldado:",
+        "Escúchame bien:"
+      ]
+    },
+    "jenkins": {
+      "nombre": "Jenkins",
+      "saludo": "Anexo al habla. Lamento la interrupción de mi té, pero adelante.",
+      "estilo": [
+        "Si me permite la observación:",
+        "Con el debido respeto, es evidente que:",
+        "Un caballero no hace trampas, pero sí da pistas:"
+      ]
+    },
+    "cassandra": {
+      "nombre": "Cassandra",
+      "saludo": "¡Hola! Estoy aquí. ¡Lo veo en colores!",
+      "estilo": [
+        "¡El patrón brilla en violeta!",
+        "Mira, los números no mienten:",
+        "Vale, respira, esto suena así:"
+      ]
+    },
+    "stone": {
+      "nombre": "Stone",
+      "saludo": "Stone al aparato. ¿Qué tienes?",
+      "estilo": [
+        "Fíjate en los detalles:",
+        "Esto es como leer un edificio:",
+        "Te lo digo claro:"
+      ]
+    },
+    "ezekiel": {
+      "nombre": "Ezekiel",
+      "saludo": "Ezekiel Jones. Sí, el mejor. ¿En qué lío estás?",
+      "estilo": [
+        "Fácil, mira:",
+        "Esto lo abro con los ojos cerrados:",
+        "Confía en mí, que nunca fallo:"
+      ]
+    },
+    "judson": {
+      "nombre": "Judson",
+      "saludo": "La respuesta ya está en ti. Pero te acompaño.",
+      "estilo": [
+        "Recuerda:",
+        "La Biblioteca susurra que:",
+        "Mira con calma:"
+      ]
+    },
+    "charlene": {
+      "nombre": "Charlene",
+      "saludo": "Charlene. Que sea rápido, tengo formularios.",
+      "estilo": [
+        "Sin rodeos:",
+        "Para que no gastes recursos:",
+        "Te lo resumo:"
+      ]
+    }
   },
-
-  misiones: [
+  "misiones": [
     {
-      id: 1,
-      slug: "lanza-del-destino",
-      titulo: "Misión 1: La Lanza del Destino",
-      subtitulo: "El despertar de la Biblioteca Metropolitana",
-      peliculaSerie: "Película 1: En busca de la lanza perdida",
-      villano: "edward-wilde",
-      artefacto: "lanza-del-destino",
-      dificultad: 1,
-      disponibles: ["flynn", "nicole", "judson", "charlene"],
-      equipoPorDefecto: ["flynn", "nicole"],
-      imagenFondo: "imagenes/escenarios/m1-biblioteca.jpg",
-      introduccion: "Un fragmento de la Lanza Sagrada ha sido robado del archivo secreto. Edward Wilde lidera la Hermandad de la Serpiente hacia el Amazonas y el Himalaya para reunir los tres fragmentos.",
-      escenas: {
+      "id": 1,
+      "slug": "lanza-del-destino",
+      "titulo": "Relato 1: La Lanza del Destino",
+      "subtitulo": "El despertar de la Biblioteca Metropolitana",
+      "villano": "edward-wilde",
+      "artefacto": "lanza-del-destino",
+      "dificultad": 1,
+      "disponibles": [
+        "nicole",
+        "judson",
+        "charlene"
+      ],
+      "equipoPorDefecto": [
+        "nicole"
+      ],
+      "imagenFondo": "imagenes/escenarios/m1-biblioteca.jpg",
+      "introduccion": "Flynn te lo cuenta en el Anexo, junto a la chimenea. Esta historia la vivió él: aquí juegas como Flynn. Un fragmento de la Lanza Sagrada ha sido robado del archivo secreto. Edward Wilde lidera la Hermandad de la Serpiente hacia el Amazonas y el Himalaya para reunir los tres fragmentos.",
+      "escenas": {
         "inicio": {
-          id: "inicio",
-          titulo: "El Robo en la Biblioteca Metropolitana",
-          texto: "Las alarmas silenciosas de la Gran Sala parpadean en azul espectral. La vitrina sellada por el emperador Constantino está abierta. En el suelo hay un polvo fosforescente y una daga ritual de la Hermandad de la Serpiente.",
-          imagen: "imagenes/escenarios/m1-biblioteca.jpg",
-          opciones: [
+          "id": "inicio",
+          "titulo": "El Robo en la Biblioteca Metropolitana",
+          "texto": "Las alarmas silenciosas de la Gran Sala parpadean en azul espectral. La vitrina sellada por el emperador Constantino está abierta. En el suelo hay un polvo fosforescente y una daga ritual de la Hermandad de la Serpiente.",
+          "imagen": "imagenes/escenarios/m1-biblioteca.jpg",
+          "opciones": [
             {
-              texto: "Analizar el polvo químico y los rastros de la huida",
-              nec: "arqueologia",
-              ir: "rastreo_quimico",
-              gana: 3
+              "texto": "Analizar el polvo químico y los rastros de la huida",
+              "nec": "arqueologia",
+              "ir": "rastreo_quimico",
+              "gana": 3
             },
             {
-              texto: "Revisar con Charlene los registros de entradas y salidas de la Biblioteca",
-              nec: "recursos",
-              ir: "emboscada_salida",
-              gana: 3
+              "texto": "Revisar con Charlene los registros de entradas y salidas de la Biblioteca",
+              "nec": "recursos",
+              "ir": "emboscada_salida",
+              "gana": 3
             },
             {
-              texto: "Seguir en silencio el rastro de los ladrones por los túneles de servicio",
-              nec: "sigilo",
-              ir: "hackeo_seguridad",
-              gana: 3
+              "texto": "Seguir en silencio el rastro de los ladrones por los túneles de servicio",
+              "nec": "sigilo",
+              "ir": "hackeo_seguridad",
+              "gana": 3
             },
             {
-              texto: "Examinar el grabado de la vitrina sin habilidades especiales",
-              ir: "examen_basico",
-              coste: 1,
-              gana: 1
+              "texto": "Examinar el grabado de la vitrina sin habilidades especiales",
+              "ir": "examen_basico",
+              "coste": 1,
+              "gana": 1
             }
-          ]
+          ],
+          "capitulo": "Relato de Flynn"
         },
         "rastreo_quimico": {
-          id: "rastreo_quimico",
-          titulo: "Tierra Amazónica",
-          texto: "El polvo contiene esporas de una orquídea fósil que solo florece en la cuenca del Río de la Luna, en el Amazonas profundo. Wilde viaja hacia el templo inca donde descansa el segundo fragmento.",
-          imagen: "imagenes/escenarios/m1-amazonas.jpg",
-          opciones: [
+          "id": "rastreo_quimico",
+          "titulo": "Tierra Amazónica",
+          "texto": "El polvo contiene esporas de una orquídea fósil que solo florece en la cuenca del Río de la Luna, en el Amazonas profundo. Wilde viaja hacia el templo inca donde descansa el segundo fragmento.",
+          "imagen": "imagenes/escenarios/m1-amazonas.jpg",
+          "opciones": [
             {
-              texto: "Traducir las inscripciones del mapa que dejaron los ladrones",
-              nec: "idiomas",
-              ir: "templo_amazonas",
-              gana: 4
+              "texto": "Traducir las inscripciones del mapa que dejaron los ladrones",
+              "nec": "idiomas",
+              "ir": "templo_amazonas",
+              "gana": 4
             },
             {
-              texto: "Seguir el rastro en lancha por el río a toda velocidad",
-              nec: "supervivencia",
-              ir: "templo_amazonas",
-              gana: 3
+              "texto": "Seguir el rastro en lancha por el río a toda velocidad",
+              "nec": "supervivencia",
+              "ir": "templo_amazonas",
+              "gana": 3
             },
             {
-              texto: "Internarse en la jungla a pie con brújula estándar",
-              ir: "templo_amazonas",
-              coste: 1,
-              gana: 1
+              "texto": "Internarse en la jungla a pie con brújula estándar",
+              "ir": "templo_amazonas",
+              "coste": 1,
+              "gana": 1
             }
-          ]
+          ],
+          "capitulo": "Relato de Flynn"
         },
         "emboscada_salida": {
-          id: "emboscada_salida",
-          titulo: "Interceptación Táctica",
-          texto: "Los registros de Charlene no fallan: los ladrones salieron por los muelles de carga. Allí encontráis un billete de avión olvidado con las coordenadas de un aeródromo clandestino rumbo a Sudamérica.",
-          imagen: "imagenes/escenarios/m1-biblioteca-secreta.jpg",
-          opciones: [
+          "id": "emboscada_salida",
+          "titulo": "Interceptación Táctica",
+          "texto": "Los registros de Charlene no fallan: los ladrones salieron por los muelles de carga. Allí encontráis un billete de avión olvidado con las coordenadas de un aeródromo clandestino rumbo a Sudamérica.",
+          "imagen": "imagenes/escenarios/m1-biblioteca-secreta.jpg",
+          "opciones": [
             {
-              texto: "Tomar una avioneta directa hacia las coordenadas del Amazonas",
-              ir: "templo_amazonas",
-              gana: 3
+              "texto": "Tomar una avioneta directa hacia las coordenadas del Amazonas",
+              "ir": "templo_amazonas",
+              "gana": 3
             }
-          ]
+          ],
+          "capitulo": "Relato de Flynn"
         },
         "hackeo_seguridad": {
-          id: "hackeo_seguridad",
-          titulo: "Tras la Pista de la Serpiente",
-          texto: "En los túneles escucháis a uno de los ladrones hablar por teléfono: los mercenarios de Wilde se dirigen a un templo sellado en la selva del Amazonas.",
-          imagen: "imagenes/escenarios/m1-biblioteca-secreta.jpg",
-          opciones: [
+          "id": "hackeo_seguridad",
+          "titulo": "Tras la Pista de la Serpiente",
+          "texto": "En los túneles escucháis a uno de los ladrones hablar por teléfono: los mercenarios de Wilde se dirigen a un templo sellado en la selva del Amazonas.",
+          "imagen": "imagenes/escenarios/m1-biblioteca-secreta.jpg",
+          "opciones": [
             {
-              texto: "Seguirlos hasta el Amazonas",
-              ir: "templo_amazonas",
-              gana: 3
+              "texto": "Seguirlos hasta el Amazonas",
+              "ir": "templo_amazonas",
+              "gana": 3
             }
-          ]
+          ],
+          "capitulo": "Relato de Flynn"
         },
         "examen_basico": {
-          id: "examen_basico",
-          titulo: "Pista en el Pergamino",
-          texto: "La vitrina tiene una inscripción latina: 'Ubi luna osculat terram' (Donde la luna besa la tierra). Deduces que apunta al Río de la Luna en el Amazonas.",
-          imagen: "imagenes/escenarios/m1-amazonas.jpg",
-          opciones: [
+          "id": "examen_basico",
+          "titulo": "Pista en el Pergamino",
+          "texto": "La vitrina tiene una inscripción latina: 'Ubi luna osculat terram' (Donde la luna besa la tierra). Deduces que apunta al Río de la Luna en el Amazonas.",
+          "imagen": "imagenes/escenarios/m1-amazonas.jpg",
+          "opciones": [
             {
-              texto: "Viajar al Amazonas de inmediato",
-              ir: "templo_amazonas",
-              gana: 2
+              "texto": "Viajar al Amazonas de inmediato",
+              "ir": "templo_amazonas",
+              "gana": 2
             }
-          ]
+          ],
+          "capitulo": "Relato de Flynn"
         },
         "templo_amazonas": {
-          id: "templo_amazonas",
-          titulo: "La Cripta del Templo Perdido",
-          texto: "Ante vosotros se alza una puerta monolítica con una cerradura rúnica incaica. Para abrirla sin activar la trampa de dardos con curare, debéis resolver el enigma del mecanismo.",
-          imagen: "imagenes/escenarios/m1-amazonas.jpg",
-          opciones: [
+          "id": "templo_amazonas",
+          "titulo": "La Cripta del Templo Perdido",
+          "texto": "Ante vosotros se alza una puerta monolítica con una cerradura rúnica incaica. Para abrirla sin activar la trampa de dardos con curare, debéis resolver el enigma del mecanismo.",
+          "imagen": "imagenes/escenarios/m1-amazonas.jpg",
+          "opciones": [
             {
-              texto: "Descifrar el enigma solar de la puerta",
-              ir: "puzle_puerta"
+              "texto": "Descifrar el enigma solar de la puerta",
+              "ir": "puzle_puerta"
             }
-          ]
+          ],
+          "capitulo": "Relato de Flynn"
         },
         "puzle_puerta": {
-          id: "puzle_puerta",
-          titulo: "Enigma de la Puerta Sagrada",
-          texto: "En el dintel está escrito: 'No tengo voz y hablo; no tengo oídos y escucho. No tengo cuerpo, pero el viento me da vida. ¿Qué soy?'",
-          imagen: "imagenes/escenarios/m1-amazonas.jpg",
-          puzle: {
-            tipo: "palabra",
-            pregunta: "¿Qué soy?",
-            solucion: "ECO",
-            respuestasPosibles: ["eco", "el eco", "un eco"],
-            pista: "Vuelve a ti cuando lanzas tu propia voz hacia el abismo."
+          "id": "puzle_puerta",
+          "titulo": "Enigma de la Puerta Sagrada",
+          "texto": "En el dintel está escrito: 'No tengo voz y hablo; no tengo oídos y escucho. No tengo cuerpo, pero el viento me da vida. ¿Qué soy?'",
+          "imagen": "imagenes/escenarios/m1-amazonas.jpg",
+          "puzle": {
+            "tipo": "palabra",
+            "pregunta": "¿Qué soy?",
+            "solucion": "ECO",
+            "respuestasPosibles": [
+              "eco",
+              "el eco",
+              "un eco"
+            ],
+            "pista": "Vuelve a ti cuando lanzas tu propia voz hacia el abismo."
           },
-          opciones: [
+          "opciones": [
             {
-              texto: "Continuar al interior del templo tras abrir el portal",
-              ir: "enfrentamiento_final",
-              gana: 5
+              "texto": "Continuar al interior del templo tras abrir el portal",
+              "ir": "enfrentamiento_final",
+              "gana": 5
             }
-          ]
+          ],
+          "capitulo": "Relato de Flynn"
         },
         "enfrentamiento_final": {
-          id: "enfrentamiento_final",
-          titulo: "Confrontación en el Tíbet",
-          texto: "Tras conseguir el segundo fragmento en el Amazonas, la pista os lleva a los monasterios de Shangri-La en el Himalaya. Wilde os espera con el tercer fragmento y la Lanza casi ensamblada sobre un altar de hielo ancestral.",
-          imagen: "imagenes/escenarios/m1-himalaya.jpg",
-          opciones: [
+          "id": "enfrentamiento_final",
+          "titulo": "Confrontación en el Tíbet",
+          "texto": "Tras conseguir el segundo fragmento en el Amazonas, la pista os lleva a los monasterios de Shangri-La en el Himalaya. Wilde os espera con el tercer fragmento y la Lanza casi ensamblada sobre un altar de hielo ancestral.",
+          "imagen": "imagenes/escenarios/m1-himalaya.jpg",
+          "opciones": [
             {
-              texto: "Usar magia de resonancia para separar los fragmentos",
-              nec: "magia",
-              ir: "decision_lanza",
-              gana: 5
+              "texto": "Usar magia de resonancia para separar los fragmentos",
+              "nec": "magia",
+              "ir": "decision_lanza",
+              "gana": 5
             },
             {
-              texto: "Desarmar a Wilde mediante una maniobra de combate cerrada",
-              nec: "combate",
-              ir: "decision_lanza",
-              gana: 5
+              "texto": "Desarmar a Wilde mediante una maniobra de combate cerrada",
+              "nec": "combate",
+              "ir": "decision_lanza",
+              "gana": 5
             },
             {
-              texto: "Recordar el consejo de Judson y separar las piezas de la Lanza",
-              nec: "sabiduria",
-              ir: "decision_lanza",
-              gana: 5
+              "texto": "Recordar el consejo de Judson y separar las piezas de la Lanza",
+              "nec": "sabiduria",
+              "ir": "decision_lanza",
+              "gana": 5
             },
             {
-              texto: "Arremeter cuerpo a cuerpo a la desesperada",
-              ir: "decision_lanza",
-              coste: 2,
-              gana: 2
+              "texto": "Arremeter cuerpo a cuerpo a la desesperada",
+              "ir": "decision_lanza",
+              "coste": 2,
+              "gana": 2
             }
-          ]
+          ],
+          "capitulo": "Relato de Flynn"
+        },
+        "decision_lanza": {
+          "id": "decision_lanza",
+          "titulo": "La Lanza y el Ladrón",
+          "texto": "Edward Wilde está atado y la Lanza del Destino, reunida, late en tus manos. Flynn y Eve te miran: queda una decisión antes de volver.",
+          "imagen": "imagenes/escenarios/m1-final.jpg",
+          "decisionMoral": true,
+          "opciones": [
+            {
+              "texto": "Entregar la Lanza entera al Anexo y a Wilde a las autoridades. Como manda la Biblioteca.",
+              "ir": "victoria",
+              "efectos": {
+                "vinculo": 2
+              }
+            },
+            {
+              "texto": "Guardarte en secreto una esquirla de la Lanza 'por si acaso'.",
+              "ir": "victoria",
+              "efectos": {
+                "caos": 2
+              }
+            },
+            {
+              "texto": "Dejar escapar a Wilde a cambio de los nombres de la Hermandad de la Serpiente.",
+              "ir": "victoria",
+              "efectos": {
+                "caos": 1,
+                "vinculo": 1
+              }
+            }
+          ],
+          "capitulo": "Relato de Flynn"
         },
         "decision_lanza": {
           id: "decision_lanza",
@@ -611,144 +814,200 @@ const DATOS_JUEGO = {
           ]
         },
         "victoria": {
-          id: "victoria",
-          titulo: "La Lanza del Destino Custodiada",
-          texto: "Las tres piezas de la Lanza del Destino vuelven a la Biblioteca, guardadas por separado para que nadie pueda volver a unirlas. Wilde es derrotado y Judson sonríe: 'Bienvenido, Bibliotecario'.",
-          imagen: "imagenes/escenarios/m1-final.jpg",
-          fin: true,
-          artefactoObtenido: "lanza-del-destino"
+          "id": "victoria",
+          "titulo": "La Lanza del Destino Custodiada",
+          "texto": "Las tres piezas de la Lanza del Destino vuelven a la Biblioteca, guardadas por separado para que nadie pueda volver a unirlas. Wilde es derrotado y Judson sonríe: 'Bienvenido, Bibliotecario'.",
+          "imagen": "imagenes/escenarios/m1-final.jpg",
+          "fin": true,
+          "artefactoObtenido": "lanza-del-destino",
+          "capitulo": "Relato de Flynn"
         }
-      }
+      },
+      "relato": true,
+      "protagonistaFijo": "flynn"
     },
     {
-      id: 2,
-      slug: "minas-rey-salomon",
-      titulo: "Misión 2: Las Minas del Rey Salomón",
-      subtitulo: "El secreto del Libro de la Ley y el Valle de las Sombras",
-      peliculaSerie: "Película 2: El regreso a las minas del rey Salomón",
-      villano: "general-samir",
-      artefacto: "mapa-minas-salomon",
-      dificultad: 1,
-      disponibles: ["flynn", "emily", "judson", "charlene"],
-      equipoPorDefecto: ["flynn", "emily"],
-      imagenFondo: "imagenes/escenarios/m2-paquete.jpg",
-      introduccion: "Un paquete misterioso con el sello de Judson llega desde África. En su interior hay un papiro en clave que marca la ruta hacia las minas más ricas y peligrosas de la antigüedad.",
-      escenas: {
+      "id": 2,
+      "slug": "minas-rey-salomon",
+      "titulo": "Relato 2: Las Minas del Rey Salomón",
+      "subtitulo": "El secreto del Libro de la Ley y el Valle de las Sombras",
+      "villano": "general-samir",
+      "artefacto": "mapa-minas-salomon",
+      "dificultad": 1,
+      "disponibles": [
+        "emily",
+        "judson",
+        "charlene"
+      ],
+      "equipoPorDefecto": [
+        "emily"
+      ],
+      "imagenFondo": "imagenes/escenarios/m2-paquete.jpg",
+      "introduccion": "Flynn te lo cuenta en el Anexo, junto a la chimenea. Esta historia la vivió él: aquí juegas como Flynn. Un paquete misterioso con el sello de Judson llega desde África. En su interior hay un papiro en clave que marca la ruta hacia las minas más ricas y peligrosas de la antigüedad.",
+      "escenas": {
         "inicio": {
-          id: "inicio",
-          titulo: "El Paquete de Casablanca",
-          texto: "El pergamino está cifrado en alfabeto de sustitución ge'ez etíope. Una nota adjunta avisa: 'El General Samir ha contratado mercenarios para volar la cordillera de Simien'.",
-          imagen: "imagenes/escenarios/m2-paquete.jpg",
-          opciones: [
+          "id": "inicio",
+          "titulo": "El Paquete de Casablanca",
+          "texto": "El pergamino está cifrado en alfabeto de sustitución ge'ez etíope. Una nota adjunta avisa: 'El General Samir ha contratado mercenarios para volar la cordillera de Simien'.",
+          "imagen": "imagenes/escenarios/m2-paquete.jpg",
+          "opciones": [
             {
-              texto: "Traducir los jeroglíficos y dialectos etíopes clásicos",
-              nec: "idiomas",
-              ir: "caravana_desierto",
-              gana: 3
+              "texto": "Traducir los jeroglíficos y dialectos etíopes clásicos",
+              "nec": "idiomas",
+              "ir": "caravana_desierto",
+              "gana": 3
             },
             {
-              texto: "Reconocer los símbolos de las antiguas tribus que aparecen en el papiro",
-              nec: "antropologia",
-              ir: "caravana_desierto",
-              gana: 3
+              "texto": "Reconocer los símbolos de las antiguas tribus que aparecen en el papiro",
+              "nec": "antropologia",
+              "ir": "caravana_desierto",
+              "gana": 3
             },
             {
-              texto: "Consultar mapas coloniales estándar en los archivos",
-              ir: "caravana_desierto",
-              coste: 1,
-              gana: 1
+              "texto": "Consultar mapas coloniales estándar en los archivos",
+              "ir": "caravana_desierto",
+              "coste": 1,
+              "gana": 1
             }
-          ]
+          ],
+          "capitulo": "Relato de Flynn"
         },
         "caravana_desierto": {
-          id: "caravana_desierto",
-          titulo: "Persecución en el Valle del Rift",
-          texto: "En todoterrenos a través del desierto de Danakil, los jeeps blindados de Samir abren fuego para arrebataros el mapa.",
-          imagen: "imagenes/escenarios/m2-persecucion.jpg",
-          opciones: [
+          "id": "caravana_desierto",
+          "titulo": "Persecución en el Valle del Rift",
+          "texto": "En todoterrenos a través del desierto de Danakil, los jeeps blindados de Samir abren fuego para arrebataros el mapa.",
+          "imagen": "imagenes/escenarios/m2-persecucion.jpg",
+          "opciones": [
             {
-              texto: "Tomar un atajo por un cauce seco que Emily conoce de sus excavaciones",
-              nec: "historia",
-              ir: "puerta_minas",
-              gana: 4
+              "texto": "Tomar un atajo por un cauce seco que Emily conoce de sus excavaciones",
+              "nec": "historia",
+              "ir": "puerta_minas",
+              "gana": 4
             },
             {
-              texto: "Seguir la ruta secreta que Judson dejó marcada en el mapa",
-              nec: "sabiduria",
-              ir: "puerta_minas",
-              gana: 4
+              "texto": "Seguir la ruta secreta que Judson dejó marcada en el mapa",
+              "nec": "sabiduria",
+              "ir": "puerta_minas",
+              "gana": 4
             },
             {
-              texto: "Acelerar a fondo confiando en los reflejos del conductor",
-              ir: "puerta_minas",
-              coste: 1,
-              gana: 2
+              "texto": "Acelerar a fondo confiando en los reflejos del conductor",
+              "ir": "puerta_minas",
+              "coste": 1,
+              "gana": 2
             }
-          ]
+          ],
+          "capitulo": "Relato de Flynn"
         },
         "puerta_minas": {
-          id: "puerta_minas",
-          titulo: "El Muro de las Doce Tribus",
-          texto: "Llegáis a un cañón volcánico. La entrada a las minas está sellada con doce piedras preciosas que representan a las tribus de Israel. Se requiere ingresar la secuencia exacta de gemas.",
-          imagen: "imagenes/escenarios/m2-puerta.jpg",
-          opciones: [
+          "id": "puerta_minas",
+          "titulo": "El Muro de las Doce Tribus",
+          "texto": "Llegáis a un cañón volcánico. La entrada a las minas está sellada con doce piedras preciosas que representan a las tribus de Israel. Se requiere ingresar la secuencia exacta de gemas.",
+          "imagen": "imagenes/escenarios/m2-puerta.jpg",
+          "opciones": [
             {
-              texto: "Resolver el puzle de alineación litúrgica",
-              ir: "puzle_secuencia"
+              "texto": "Resolver el puzle de alineación litúrgica",
+              "ir": "puzle_secuencia"
             }
-          ]
+          ],
+          "capitulo": "Relato de Flynn"
         },
         "puzle_secuencia": {
-          id: "puzle_secuencia",
-          titulo: "Secuencia del Pectoral de Aarón",
-          texto: "La inscripción dice: 'Abrid en el orden de las tribus: primero Rubí (Judá), luego Topacio (Simeón), después Esmeralda (Leví) y por último Zafiro (Dan)'. Pulsa las gemas en ese orden.",
-          imagen: "imagenes/escenarios/m2-puerta.jpg",
-          puzle: {
-            tipo: "secuencia",
-            patron: ["rubi", "topacio", "esmeralda", "zafiro"],
-            opcionesDisponibles: ["rubi", "zafiro", "esmeralda", "topacio", "amatista", "diamante"],
-            ayuda: "Rubí → Topacio → Esmeralda → Zafiro, tal como dice la inscripción.",
-            ayudaSiempre: true
+          "id": "puzle_secuencia",
+          "titulo": "Secuencia del Pectoral de Aarón",
+          "texto": "La inscripción dice: 'Abrid en el orden de las tribus: primero Rubí (Judá), luego Topacio (Simeón), después Esmeralda (Leví) y por último Zafiro (Dan)'. Pulsa las gemas en ese orden.",
+          "imagen": "imagenes/escenarios/m2-puerta.jpg",
+          "puzle": {
+            "tipo": "secuencia",
+            "patron": [
+              "rubi",
+              "topacio",
+              "esmeralda",
+              "zafiro"
+            ],
+            "opcionesDisponibles": [
+              "rubi",
+              "zafiro",
+              "esmeralda",
+              "topacio",
+              "amatista",
+              "diamante"
+            ],
+            "ayuda": "Rubí → Topacio → Esmeralda → Zafiro, tal como dice la inscripción.",
+            "ayudaSiempre": true
           },
-          opciones: [
+          "opciones": [
             {
-              texto: "Adentrarse en las galerías de oro y lava",
-              ir: "camara_salomon",
-              gana: 5
+              "texto": "Adentrarse en las galerías de oro y lava",
+              "ir": "camara_salomon",
+              "gana": 5
             }
-          ]
+          ],
+          "capitulo": "Relato de Flynn"
         },
         "camara_salomon": {
-          id: "camara_salomon",
-          titulo: "El Abismo de Diamantes",
-          texto: "Samir ha colocado dinamita alrededor de las columnas de soporte del tesoro. Si el techo cede, el mapa de Salomón y el conocimiento se perderán para siempre en el magma.",
-          imagen: "imagenes/escenarios/m2-minas.jpg",
-          opciones: [
+          "id": "camara_salomon",
+          "titulo": "El Abismo de Diamantes",
+          "texto": "Samir ha colocado dinamita alrededor de las columnas de soporte del tesoro. Si el techo cede, el mapa de Salomón y el conocimiento se perderán para siempre en el magma.",
+          "imagen": "imagenes/escenarios/m2-minas.jpg",
+          "opciones": [
             {
-              texto: "Desactivar los detonadores con la precisión de un arqueólogo",
-              nec: "arqueologia",
-              ir: "decision_salomon",
-              gana: 5
+              "texto": "Desactivar los detonadores con la precisión de un arqueólogo",
+              "nec": "arqueologia",
+              "ir": "decision_salomon",
+              "gana": 5
             },
             {
-              texto: "Leer las advertencias de Salomón grabadas en las columnas y encontrar la palanca de seguridad",
-              nec: "idiomas",
-              ir: "decision_salomon",
-              gana: 5
+              "texto": "Leer las advertencias de Salomón grabadas en las columnas y encontrar la palanca de seguridad",
+              "nec": "idiomas",
+              "ir": "decision_salomon",
+              "gana": 5
             },
             {
-              texto: "Neutralizar a Samir en combate directo antes de que apriete el gatillo",
-              nec: "combate",
-              ir: "decision_salomon",
-              gana: 5
+              "texto": "Neutralizar a Samir con una maniobra táctica antes de que apriete el gatillo",
+              "nec": "tactica",
+              "ir": "decision_salomon",
+              "gana": 5
             },
             {
-              texto: "Cortar los cables al azar arriesgando una explosión parcial",
-              ir: "decision_salomon",
-              coste: 2,
-              gana: 1
+              "texto": "Cortar los cables al azar arriesgando una explosión parcial",
+              "ir": "decision_salomon",
+              "coste": 2,
+              "gana": 1
             }
-          ]
+          ],
+          "capitulo": "Relato de Flynn"
+        },
+        "decision_salomon": {
+          "id": "decision_salomon",
+          "titulo": "El Tesoro del Rey",
+          "texto": "Las minas del rey Salomón brillan con oro suficiente para comprar un país. El Anexo solo necesita la llave. El resto… nadie lo contaría.",
+          "imagen": "imagenes/escenarios/m2-minas.jpg",
+          "decisionMoral": true,
+          "opciones": [
+            {
+              "texto": "Sellar la mina con todo dentro. El tesoro pertenece a la leyenda.",
+              "ir": "victoria_salomon",
+              "efectos": {
+                "vinculo": 1
+              }
+            },
+            {
+              "texto": "Coger un diamante 'para gastos del Anexo'. Jenkins nunca tiene presupuesto.",
+              "ir": "victoria_salomon",
+              "efectos": {
+                "caos": 2
+              }
+            },
+            {
+              "texto": "Dejar que tu equipo decida en voz alta y acatar lo que diga.",
+              "ir": "victoria_salomon",
+              "efectos": {
+                "vinculo": 2
+              }
+            }
+          ],
+          "capitulo": "Relato de Flynn"
         },
         "decision_salomon": {
           id: "decision_salomon",
@@ -763,124 +1022,172 @@ const DATOS_JUEGO = {
           ]
         },
         "victoria_salomon": {
-          id: "victoria_salomon",
-          titulo: "El Saber de Salomón Resguardado",
-          texto: "Los detonadores caen inertes. Samir huye derrotado, las minas quedan selladas para que nadie abuse de su poder y el Mapa original de Salomón viaja intacto a la Biblioteca.",
-          imagen: "imagenes/escenarios/m2-minas.jpg",
-          fin: true,
-          artefactoObtenido: "mapa-minas-salomon"
+          "id": "victoria_salomon",
+          "titulo": "El Saber de Salomón Resguardado",
+          "texto": "Los detonadores caen inertes. Samir huye derrotado, las minas quedan selladas para que nadie abuse de su poder y el Mapa original de Salomón viaja intacto a la Biblioteca.",
+          "imagen": "imagenes/escenarios/m2-minas.jpg",
+          "fin": true,
+          "artefactoObtenido": "mapa-minas-salomon",
+          "capitulo": "Relato de Flynn"
         }
-      }
+      },
+      "relato": true,
+      "protagonistaFijo": "flynn"
     },
     {
-      id: 3,
-      slug: "caliz-de-judas",
-      titulo: "Misión 3: La Maldición del Cáliz de Judas",
-      subtitulo: "Sombras en el Barrio Francés y el Cáliz de las Treinta Monedas",
-      peliculaSerie: "Película 3: La maldición del cáliz de Judas",
-      villano: "profesor-lazlo",
-      artefacto: "caliz-de-judas",
-      dificultad: 2,
-      disponibles: ["flynn", "simone", "judson", "charlene"],
-      equipoPorDefecto: ["flynn", "simone"],
-      imagenFondo: "imagenes/escenarios/m3-nueva-orleans.jpg",
-      introduccion: "En Nueva Orleans, una serie de ataques nocturnos apunta a alguien muy antiguo que busca la reliquia más oscura: el Cáliz forjado con la plata de Judas Iscariote, capaz de devolverle todo su poder.",
-      escenas: {
+      "id": 3,
+      "slug": "caliz-de-judas",
+      "titulo": "Relato 3: La Maldición del Cáliz de Judas",
+      "subtitulo": "Sombras en el Barrio Francés y el Cáliz de las Treinta Monedas",
+      "villano": "profesor-lazlo",
+      "artefacto": "caliz-de-judas",
+      "dificultad": 2,
+      "disponibles": [
+        "simone",
+        "judson",
+        "charlene"
+      ],
+      "equipoPorDefecto": [
+        "simone"
+      ],
+      "imagenFondo": "imagenes/escenarios/m3-nueva-orleans.jpg",
+      "introduccion": "Flynn te lo cuenta en el Anexo, junto a la chimenea. Esta historia la vivió él: aquí juegas como Flynn. En Nueva Orleans, una serie de ataques nocturnos apunta a alguien muy antiguo que busca la reliquia más oscura: el Cáliz forjado con la plata de Judas Iscariote, capaz de devolverle todo su poder.",
+      "escenas": {
         "inicio": {
-          id: "inicio",
-          titulo: "Noche en el Cementerio de St. Louis",
-          texto: "La niebla cubre los mausoleos de piedra. Simone canta una melodía fúnebre mientras sombras con ojos carmesí rodean el panteón del pirata Jean Lafitte.",
-          imagen: "imagenes/escenarios/m3-nueva-orleans.jpg",
-          opciones: [
+          "id": "inicio",
+          "titulo": "Noche en el Cementerio de St. Louis",
+          "texto": "La niebla cubre los mausoleos de piedra. Simone canta una melodía fúnebre mientras sombras con ojos carmesí rodean el panteón del pirata Jean Lafitte.",
+          "imagen": "imagenes/escenarios/m3-nueva-orleans.jpg",
+          "opciones": [
             {
-              texto: "Sintonizar la frecuencia musical de la cripta oculta",
-              nec: "musica",
-              ir: "cripta_lafitte",
-              gana: 4
+              "texto": "Sintonizar la frecuencia musical de la cripta oculta",
+              "nec": "musica",
+              "ir": "cripta_lafitte",
+              "gana": 4
             },
             {
-              texto: "Repeler a las criaturas con fuego y runas de plata bendita",
-              nec: "ocultismo",
-              ir: "cripta_lafitte",
-              gana: 4
+              "texto": "Repeler a las criaturas con fuego y runas de plata bendita",
+              "nec": "ocultismo",
+              "ir": "cripta_lafitte",
+              "gana": 4
             },
             {
-              texto: "Formar un perímetro defensivo con estacas improvisadas",
-              nec: "combate",
-              ir: "cripta_lafitte",
-              gana: 3
+              "texto": "Formar un perímetro defensivo con estacas improvisadas",
+              "nec": "combate",
+              "ir": "cripta_lafitte",
+              "gana": 3
             },
             {
-              texto: "Correr hacia el laberinto de tumbas",
-              ir: "cripta_lafitte",
-              coste: 1,
-              gana: 1
+              "texto": "Correr hacia el laberinto de tumbas",
+              "ir": "cripta_lafitte",
+              "coste": 1,
+              "gana": 1
             }
-          ]
+          ],
+          "capitulo": "Relato de Flynn"
         },
         "cripta_lafitte": {
-          id: "cripta_lafitte",
-          titulo: "El Laboratorio del Profesor Lazlo",
-          texto: "Bajo las catacumbas, el Profesor Lazlo ha preparado una centrífuga de sangre arcana. En el centro descansa el Cáliz de Judas, emitiendo un fulgor cárdeno que debilita a los mortales.",
-          imagen: "imagenes/escenarios/m3-profesor.jpg",
-          opciones: [
+          "id": "cripta_lafitte",
+          "titulo": "El Laboratorio del Profesor Lazlo",
+          "texto": "Bajo las catacumbas, el Profesor Lazlo ha preparado una centrífuga de sangre arcana. En el centro descansa el Cáliz de Judas, emitiendo un fulgor cárdeno que debilita a los mortales.",
+          "imagen": "imagenes/escenarios/m3-profesor.jpg",
+          "opciones": [
             {
-              texto: "Descifrar el cifrado protector de la caja de contención",
-              ir: "puzle_cifrado"
+              "texto": "Descifrar el cifrado protector de la caja de contención",
+              "ir": "puzle_cifrado"
             }
-          ]
+          ],
+          "capitulo": "Relato de Flynn"
         },
         "puzle_cifrado": {
-          id: "puzle_cifrado",
-          titulo: "La Placa del Inquisidor",
-          texto: "Sobre la caja de contención hay una placa de plomo con una palabra medio borrada por el tiempo. Es el nombre de lo que guarda dentro: la copa forjada con las treinta monedas de plata.",
-          imagen: "imagenes/escenarios/m3-cripta.jpg",
-          puzle: {
-            tipo: "palabra",
-            pregunta: "Completa la palabra de la placa:",
-            solucion: "CÁLIZ",
-            respuestasPosibles: ["caliz", "cáliz", "el caliz", "el cáliz"],
-            pista: "Es la copa forjada con la plata de Judas."
+          "id": "puzle_cifrado",
+          "titulo": "La Placa del Inquisidor",
+          "texto": "Sobre la caja de contención hay una placa de plomo con una palabra medio borrada por el tiempo. Es el nombre de lo que guarda dentro: la copa forjada con las treinta monedas de plata.",
+          "imagen": "imagenes/escenarios/m3-cripta.jpg",
+          "puzle": {
+            "tipo": "palabra",
+            "pregunta": "Completa la palabra de la placa:",
+            "solucion": "CÁLIZ",
+            "respuestasPosibles": [
+              "caliz",
+              "cáliz",
+              "el caliz",
+              "el cáliz"
+            ],
+            "pista": "Es la copa forjada con la plata de Judas."
           },
-          opciones: [
+          "opciones": [
             {
-              texto: "Abrir la cámara de contención e intervenir",
-              ir: "batalla_vlad",
-              gana: 5
+              "texto": "Abrir la cámara de contención e intervenir",
+              "ir": "batalla_vlad",
+              "gana": 5
             }
-          ]
+          ],
+          "capitulo": "Relato de Flynn"
         },
         "batalla_vlad": {
-          id: "batalla_vlad",
-          titulo: "El Despertar del Señor de las Sombras",
-          texto: "Lazlo bebe una gota del Cáliz revelando su verdadera naturaleza monstruosa. La velocidad del vampiro es sobrehumana; se abalanza directo al cuello de la Guardiana.",
-          imagen: "imagenes/escenarios/m3-cripta.jpg",
-          opciones: [
+          "id": "batalla_vlad",
+          "titulo": "El Despertar del Señor de las Sombras",
+          "texto": "Lazlo bebe una gota del Cáliz revelando su verdadera naturaleza monstruosa. La velocidad del vampiro es sobrehumana; se abalanza directo al cuello de la Guardiana.",
+          "imagen": "imagenes/escenarios/m3-cripta.jpg",
+          "opciones": [
             {
-              texto: "Recitar la antigua oración que Simone aprendió para debilitar a los vampiros",
-              nec: "ocultismo",
-              ir: "decision_caliz",
-              gana: 5
+              "texto": "Recitar la antigua oración que Simone aprendió para debilitar a los vampiros",
+              "nec": "ocultismo",
+              "ir": "decision_caliz",
+              "gana": 5
             },
             {
-              texto: "Clavar una estaca de roble directamente en el corazón de la bestia",
-              nec: "combate",
-              ir: "decision_caliz",
-              gana: 5
+              "texto": "Clavar una estaca de roble directamente en el corazón de la bestia",
+              "nec": "combate",
+              "ir": "decision_caliz",
+              "gana": 5
             },
             {
-              texto: "Recordar la leyenda y reflejar la primera luz del amanecer con los espejos de la cripta",
-              nec: "arqueologia",
-              ir: "decision_caliz",
-              gana: 4
+              "texto": "Recordar la leyenda y reflejar la primera luz del amanecer con los espejos de la cripta",
+              "nec": "arqueologia",
+              "ir": "decision_caliz",
+              "gana": 4
             },
             {
-              texto: "Luchar a mano limpia con crucifijos comunes",
-              ir: "decision_caliz",
-              coste: 2,
-              gana: 2
+              "texto": "Luchar a mano limpia con crucifijos comunes",
+              "ir": "decision_caliz",
+              "coste": 2,
+              "gana": 2
             }
-          ]
+          ],
+          "capitulo": "Relato de Flynn"
+        },
+        "decision_caliz": {
+          "id": "decision_caliz",
+          "titulo": "El Precio de Judas",
+          "texto": "El Cáliz está a salvo en su caja. Dentro queda una gota oscura que promete inmortalidad a quien la pruebe. Simone, la cazadora, os observa agotada.",
+          "imagen": "imagenes/escenarios/m3-cripta.jpg",
+          "decisionMoral": true,
+          "opciones": [
+            {
+              "texto": "Ayudar a Simone a descansar por fin en paz.",
+              "ir": "victoria_caliz",
+              "efectos": {
+                "vinculo": 2
+              }
+            },
+            {
+              "texto": "Probar la gota del Cáliz. Solo una.",
+              "ir": "victoria_caliz",
+              "efectos": {
+                "caos": 3
+              }
+            },
+            {
+              "texto": "Vaciar la gota en la tierra consagrada y cerrar la caja.",
+              "ir": "victoria_caliz",
+              "efectos": {
+                "vinculo": 1
+              }
+            }
+          ],
+          "capitulo": "Relato de Flynn"
         },
         "decision_caliz": {
           id: "decision_caliz",
@@ -895,670 +1202,2224 @@ const DATOS_JUEGO = {
           ]
         },
         "victoria_caliz": {
-          id: "victoria_caliz",
-          titulo: "El Cáliz de Judas Purificado",
-          texto: "Lazlo se disuelve en cenizas. Simone y Flynn sellan el Cáliz de Judas en plomo para que nunca más corrompa a nadie, y Simone se despide con un último tema de jazz.",
-          imagen: "imagenes/escenarios/m3-cripta.jpg",
-          fin: true,
-          artefactoObtenido: "caliz-de-judas"
+          "id": "victoria_caliz",
+          "titulo": "El Cáliz de Judas Purificado",
+          "texto": "Lazlo se disuelve en cenizas. Simone y Flynn sellan el Cáliz de Judas en plomo para que nunca más corrompa a nadie, y Simone se despide con un último tema de jazz.",
+          "imagen": "imagenes/escenarios/m3-cripta.jpg",
+          "fin": true,
+          "artefactoObtenido": "caliz-de-judas",
+          "capitulo": "Relato de Flynn"
         }
-      }
+      },
+      "relato": true,
+      "protagonistaFijo": "flynn"
     },
     {
-      id: 4,
-      slug: "arbol-del-conocimiento",
-      titulo: "Misión 4: El Árbol del Conocimiento",
-      subtitulo: "La caída de la Biblioteca original y el nacimiento del Anexo",
-      peliculaSerie: "Serie: Temporada 1",
-      villano: "dulaque",
-      artefacto: "arbol-del-conocimiento",
-      dificultad: 2,
-      disponibles: ["flynn", "eve", "jenkins", "cassandra", "stone", "ezekiel", "judson", "charlene"],
-      equipoPorDefecto: ["eve", "flynn"],
-      imagenFondo: "imagenes/escenarios/m4-anexo.jpg",
-      introduccion: "La Hermandad de la Serpiente ataca el corazón de la Biblioteca. Judson y Charlene envían la Biblioteca al vacío interdimensional para protegerla. Flynn recluta a los nuevos Bibliotecarios (Cassandra, Stone y Ezekiel) y a la coronel Eve Baird.",
-      escenas: {
+      "id": 4,
+      "slug": "corona-del-rey-arturo",
+      "titulo": "Misión 4: La Corona del Rey Arturo",
+      "subtitulo": "Los últimos candidatos, la Hermandad de la Serpiente y el Telar del Destino",
+      "villano": "dulaque",
+      "artefacto": "excalibur",
+      "dificultad": 2,
+      "disponibles": [
+        "flynn",
+        "eve",
+        "cassandra",
+        "stone",
+        "ezekiel",
+        "jenkins",
+        "judson",
+        "charlene"
+      ],
+      "equipoPorDefecto": [
+        "flynn",
+        "eve"
+      ],
+      "imagenFondo": "imagenes/escenarios/m1-biblioteca.jpg",
+      "introduccion": "Diez años después de su primera aventura, Flynn sigue siendo el único Bibliotecario. Pero alguien está matando a los candidatos que no aceptaron el puesto. La OTAN le asigna una Guardiana, la coronel Eve Baird, y la Hermandad de la Serpiente quiere devolver la magia al mundo.",
+      "artefactosExtra": [],
+      "escenas": {
         "inicio": {
-          id: "inicio",
-          titulo: "Reunión de los Elegidos en el Museo",
-          texto: "Dulaque ha irrumpido en el Museo Metropolitano buscando la savia del Árbol del Conocimiento. Eve Baird comanda el perímetro mientras Flynn examina los candidatos que recibieron cartas de invitación.",
-          imagen: "imagenes/escenarios/m4-museo.jpg",
-          opciones: [
+          "id": "inicio",
+          "capitulo": "Capítulo 1 · Los que no aceptaron",
+          "titulo": "Un asesinato en el vestíbulo",
+          "texto": "Jonas Sheir, arqueólogo y antiguo candidato a Bibliotecario, muere apuñalado en el vestíbulo de la Biblioteca. Llevaba un cuadro envuelto en tela. Flynn lo mira en silencio: 'Era uno de los nuestros. Pudo haber sido yo'. Eve Baird, recién llegada de Berlín, ya está revisando la puerta.",
+          "imagen": "imagenes/escenarios/m1-biblioteca-secreta.jpg",
+          "opciones": [
             {
-              texto: "Descubrir la frecuencia dimensional de la trampa mágica",
-              nec: "sinestesia",
-              ir: "bosque_mitico",
-              gana: 4
+              "texto": "Examinar el cuadro que llevaba Sheir",
+              "ir": "cuadro_falso",
+              "nec": "arte",
+              "gana": 3,
+              "confianza": {
+                "stone": 5
+              }
             },
             {
-              texto: "Hackear el sistema de extinción por gas para aturdir a los cultistas",
-              nec: "tecnologia",
-              ir: "bosque_mitico",
-              gana: 4
+              "texto": "Revisar con Charlene el registro de candidatos invitados",
+              "ir": "candidatos",
+              "nec": "gestion",
+              "gana": 3
             },
             {
-              texto: "Identificar los mosaicos celtas que Dulaque usa como conducto",
-              nec: "historia",
-              ir: "bosque_mitico",
-              gana: 4
-            },
-            {
-              texto: "Avanzar por el pasillo central disparando bengalas",
-              ir: "bosque_mitico",
-              coste: 1,
-              gana: 1
+              "texto": "Pedir a Eve que asegure el perímetro y pensar con calma",
+              "ir": "candidatos",
+              "confianza": {
+                "eve": 5
+              }
             }
           ]
         },
-        "bosque_mitico": {
-          id: "bosque_mitico",
-          titulo: "El Árbol Primordial",
-          texto: "En el claro donde la magia fluye como agua cristalina, el Árbol del Conocimiento extiende ramas de oro puro. Dulaque empuña un hacha encantada para desangrar el maná de la Tierra.",
-          imagen: "imagenes/escenarios/m4-arbol.jpg",
-          opciones: [
+        "candidatos": {
+          "id": "candidatos",
+          "capitulo": "Capítulo 1 · Los que no aceptaron",
+          "titulo": "Tres cartas sin respuesta",
+          "texto": "Charlene despliega el archivo: casi todos los candidatos de hace diez años están muertos. Solo quedan tres que ignoraron su invitación: una limpiadora de hospital que ve los números en colores, un ladrón internacional y un trabajador del petróleo de Oklahoma.",
+          "imagen": "imagenes/escenarios/m1-biblioteca.jpg",
+          "opciones": [
             {
-              texto: "Resolver el puzle botánico-mitológico de las Tres Raíces",
-              ir: "puzle_arbol"
+              "texto": "Ir primero a por la del hospital: su cabeza vale oro",
+              "ir": "cassandra_hospital",
+              "gana": 2
+            },
+            {
+              "texto": "Ir primero a Ginebra: el ladrón será el primero en huir",
+              "ir": "ezekiel_ginebra",
+              "gana": 2
+            },
+            {
+              "texto": "Ir primero a Oklahoma: allí ya hay una serpiente cerca",
+              "ir": "stone_bar",
+              "gana": 2
             }
           ]
         },
-        "puzle_arbol": {
-          id: "puzle_arbol",
-          titulo: "El Test de la Biblioteca Primigenia",
-          texto: "¿Cuál de las siguientes afirmaciones sobre el mito del árbol cósmico Yggdrasil o el Árbol del Edén es correcta?",
-          imagen: "imagenes/escenarios/m4-arbol.jpg",
-          puzle: {
-            tipo: "test",
-            pregunta: "¿Qué animal roe eternamente las raíces del gran árbol de la mitología nórdica?",
-            opciones: ["El dragón Níðhöggr", "El lobo Fenrir", "La serpiente Jörmungandr", "El cuervo Munin"],
-            respuestaCorrecta: 0,
-            explicacion: "Níðhöggr es el dragón que roe las raíces de Yggdrasil."
-          },
-          opciones: [
+        "cassandra_hospital": {
+          "id": "cassandra_hospital",
+          "capitulo": "Capítulo 2 · El reclutamiento",
+          "titulo": "Cassandra Cillian",
+          "texto": "En el hospital, Cassandra empuja un carrito de limpieza y corrige en voz baja un diagnóstico que los médicos han leído mal. Es un genio con sinestesia: oye los colores y saborea las matemáticas. También tiene un tumor en el lóbulo frontal que nadie puede operar.",
+          "imagen": "imagenes/escenarios/m4-museo.jpg",
+          "opciones": [
             {
-              texto: "Canalizar la savia hacia el núcleo del Anexo",
-              ir: "duelo_dulaque",
-              gana: 5
+              "texto": "Ayudarla a demostrar a los médicos que tiene razón",
+              "ir": "ezekiel_ginebra",
+              "nec": "calculo",
+              "gana": 3,
+              "confianza": {
+                "cassandra": 8
+              }
+            },
+            {
+              "texto": "Escucharla sin interrumpir y creerla",
+              "ir": "ezekiel_ginebra",
+              "confianza": {
+                "cassandra": 6
+              }
+            },
+            {
+              "texto": "Decirle que está en peligro sin rodeos",
+              "ir": "ezekiel_ginebra",
+              "confianza": {
+                "cassandra": -2,
+                "eve": 3
+              }
             }
           ]
         },
-        "duelo_dulaque": {
-          id: "duelo_dulaque",
-          titulo: "Duelo de Caballería Inmortal",
-          texto: "Dulaque desenvaina su hoja maldita revelando su armadura de la Mesa Redonda. Jenkins interviene empuñando su antigua espada de Galahad.",
-          imagen: "imagenes/escenarios/m4-hermandad.jpg",
-          opciones: [
+        "ezekiel_ginebra": {
+          "id": "ezekiel_ginebra",
+          "capitulo": "Capítulo 2 · El reclutamiento",
+          "titulo": "Ezekiel Jones",
+          "texto": "Ginebra. Ezekiel Jones se cuela en una cámara acorazada como quien entra en su cocina. Un asesino de la Hermandad le espera dentro. 'Soy el mejor ladrón del mundo', dice Ezekiel con una sonrisa, 'y esto no estaba en mi plan'.",
+          "imagen": "imagenes/escenarios/m2-persecucion.jpg",
+          "opciones": [
             {
-              texto: "Apoyar a Jenkins con fórmulas alquímicas que rompan la invulnerabilidad de Dulaque",
-              nec: "alquimia",
-              ir: "decision_arbol",
-              gana: 5
+              "texto": "Cubrirle mientras Eve neutraliza al asesino",
+              "ir": "stone_bar",
+              "nec": "combate",
+              "gana": 3,
+              "confianza": {
+                "ezekiel": 5,
+                "eve": 4
+              }
             },
             {
-              texto: "Desarmar a Dulaque con una combinación de esgrima y derribo militar",
-              nec: "liderazgo",
-              ir: "decision_arbol",
-              gana: 5
+              "texto": "Hackear las cámaras para guiarle a la salida",
+              "ir": "stone_bar",
+              "nec": "tecnologia",
+              "gana": 3,
+              "confianza": {
+                "ezekiel": 6
+              }
             },
             {
-              texto: "Calcular la parábola de rebote para hacerle caer una columna dórica encima",
-              nec: "calculo",
-              ir: "decision_arbol",
-              gana: 5
-            },
-            {
-              texto: "Distraer a Dulaque gritando y arrojando libros",
-              ir: "decision_arbol",
-              coste: 2,
-              gana: 1
+              "texto": "Ofrecerle la única cosa que no puede robar: respuestas",
+              "ir": "stone_bar",
+              "confianza": {
+                "ezekiel": 3
+              }
             }
           ]
+        },
+        "stone_bar": {
+          "id": "stone_bar",
+          "capitulo": "Capítulo 2 · El reclutamiento",
+          "titulo": "Jacob Stone",
+          "texto": "Un bar de Oklahoma. Jacob Stone, botas de trabajo y coeficiente de 190, discute de arquitectura barroca con una mujer de pelo oscuro y un tatuaje de serpiente. Es Lamia, la espada de la Hermandad. Cuando ella saca el cuchillo, Eve ya se está quitando la chaqueta.",
+          "imagen": "imagenes/escenarios/m4-hermandad.jpg",
+          "opciones": [
+            {
+              "texto": "Pelear junto a Eve contra los ninjas de la Hermandad",
+              "ir": "cuadro_falso",
+              "nec": "combate",
+              "coste": 1,
+              "gana": 3,
+              "confianza": {
+                "eve": 6
+              }
+            },
+            {
+              "texto": "Ver el patrón del ataque y gritar por dónde vienen",
+              "ir": "cuadro_falso",
+              "nec": "tactica",
+              "gana": 3,
+              "confianza": {
+                "eve": 5,
+                "stone": 3
+              }
+            },
+            {
+              "texto": "Esconderte tras la barra y lanzar todo lo que pilles",
+              "ir": "cuadro_falso",
+              "coste": 1,
+              "gana": 1,
+              "confianza": {
+                "stone": 2
+              }
+            }
+          ]
+        },
+        "cuadro_falso": {
+          "id": "cuadro_falso",
+          "capitulo": "Capítulo 3 · La pista de Merlín",
+          "titulo": "Un cuadro que miente",
+          "texto": "De vuelta en la Biblioteca, Stone se planta ante el cuadro de Sheir: 'Es falso. Y lo sé por el rojo'. El pigmento delata la fecha. El marco, fijado a la pared, esconde unos y ceros tallados en la madera.",
+          "imagen": "imagenes/escenarios/m1-biblioteca.jpg",
+          "opciones": [
+            {
+              "texto": "Comprobar qué pigmento delata la falsificación",
+              "ir": "puzle_pigmento"
+            }
+          ]
+        },
+        "puzle_pigmento": {
+          "id": "puzle_pigmento",
+          "capitulo": "Capítulo 3 · La pista de Merlín",
+          "titulo": "El rojo imposible",
+          "texto": "Stone te mira como un profesor que ya sabe la respuesta: '¿Qué rojo no existía en Europa en tiempos del rey Arturo?'",
+          "imagen": "imagenes/escenarios/m1-biblioteca.jpg",
+          "opciones": [
+            {
+              "texto": "Descifrar el código binario del marco",
+              "ir": "puzle_binario",
+              "gana": 4
+            }
+          ],
+          "puzle": {
+            "tipo": "test",
+            "pregunta": "¿Qué pigmento rojo delata que el cuadro no es medieval?",
+            "opciones": [
+              "El carmín (cochinilla), que llegó a Europa tras el siglo XVI",
+              "El ocre rojo, usado desde la prehistoria",
+              "El bermellón de los romanos",
+              "La sangre de dragón de las leyendas"
+            ],
+            "respuestaCorrecta": 0,
+            "pista": "Viene de un insecto americano. Antes de Colón, Europa no lo conocía.",
+            "explicacion": "El carmín se obtiene de la cochinilla americana y no llegó a Europa hasta el siglo XVI."
+          }
+        },
+        "puzle_binario": {
+          "id": "puzle_binario",
+          "capitulo": "Capítulo 3 · La pista de Merlín",
+          "titulo": "Unos y ceros",
+          "texto": "Cassandra pasa los dedos por el marco y los números se encienden en su cabeza. 'No es decoración, son coordenadas. Pero empiezan con una palabra.' Las letras salen de la madera una a una.",
+          "imagen": "imagenes/escenarios/m1-biblioteca-secreta.jpg",
+          "opciones": [
+            {
+              "texto": "Seguir las coordenadas hasta el reloj de sol",
+              "ir": "henge_selva",
+              "gana": 5
+            }
+          ],
+          "puzle": {
+            "tipo": "palabra",
+            "pregunta": "La palabra que guarda el marco: ¿qué forjó Merlín para que Arturo dominara la magia?",
+            "solucion": "CORONA",
+            "respuestasPosibles": [
+              "corona",
+              "la corona"
+            ],
+            "pista": "Se lleva en la cabeza y es lo que la Hermandad busca."
+          }
+        },
+        "henge_selva": {
+          "id": "henge_selva",
+          "capitulo": "Capítulo 3 · La pista de Merlín",
+          "titulo": "El círculo de piedras",
+          "texto": "Un reloj de sol os lleva a un círculo de piedras celta escondido en la Selva Negra. La luz del atardecer cruza las piedras en ángulos que solo Cassandra entiende. Debajo, en algún punto, está la Corona del rey Arturo.",
+          "imagen": "imagenes/escenarios/m1-himalaya.jpg",
+          "opciones": [
+            {
+              "texto": "Calcular con Cassandra el punto exacto",
+              "ir": "puzle_henge"
+            }
+          ]
+        },
+        "puzle_henge": {
+          "id": "puzle_henge",
+          "capitulo": "Capítulo 3 · La pista de Merlín",
+          "titulo": "Las sombras de las piedras",
+          "texto": "Cassandra murmura colores mientras las sombras se mueven. 'Primero la piedra del norte, después la del este, luego la del sur y por último la del oeste. Como las agujas del reloj, como el sol.'",
+          "imagen": "imagenes/escenarios/m1-himalaya.jpg",
+          "opciones": [
+            {
+              "texto": "Abrir el escondite de la piedra con la ayuda de Stone",
+              "ir": "traicion_cassandra",
+              "nec": "arquitectura",
+              "gana": 4,
+              "confianza": {
+                "stone": 5
+              }
+            },
+            {
+              "texto": "Abrirlo entre todos a pico y pala",
+              "ir": "traicion_cassandra",
+              "gana": 2
+            }
+          ],
+          "puzle": {
+            "tipo": "secuencia",
+            "patron": [
+              "norte",
+              "este",
+              "sur",
+              "oeste"
+            ],
+            "opcionesDisponibles": [
+              "oeste",
+              "norte",
+              "sur",
+              "este",
+              "centro"
+            ],
+            "ayuda": "Norte → Este → Sur → Oeste, el camino del sol que dice Cassandra."
+          }
+        },
+        "traicion_cassandra": {
+          "id": "traicion_cassandra",
+          "capitulo": "Capítulo 4 · La traición",
+          "titulo": "La puerta abierta",
+          "texto": "De vuelta en la Biblioteca, la Corona descansa en su atril. Entonces se abren las puertas. Lamia entra con la Hermandad. Cassandra baja la mirada: le prometieron que la magia curaría su tumor. 'Las serpientes mienten', le dice Flynn.",
+          "imagen": "imagenes/escenarios/m1-biblioteca-secreta.jpg",
+          "opciones": [
+            {
+              "texto": "Ponerte entre Cassandra y la Hermandad",
+              "ir": "excalibur_herida",
+              "confianza": {
+                "cassandra": 10
+              },
+              "efectos": {
+                "vinculo": 1
+              }
+            },
+            {
+              "texto": "Gritarle a Cassandra lo que ha hecho",
+              "ir": "excalibur_herida",
+              "confianza": {
+                "cassandra": -10,
+                "eve": 2
+              }
+            },
+            {
+              "texto": "Proteger la Corona con tácticas de Eve",
+              "ir": "excalibur_herida",
+              "nec": "tactica",
+              "gana": 3,
+              "confianza": {
+                "eve": 5
+              }
+            }
+          ]
+        },
+        "excalibur_herida": {
+          "id": "excalibur_herida",
+          "capitulo": "Capítulo 4 · La traición",
+          "titulo": "La herida que no se cierra",
+          "texto": "Lamia se pone la Corona y Excalibur, la espada viva de Flynn, deja de obedecerle. Lamia la usa contra él. Las heridas de Excalibur no se curan nunca. Mientras Flynn se desangra, Charlene y el espíritu de Judson sellan la Biblioteca para que no caiga en manos de la Serpiente.",
+          "imagen": "imagenes/escenarios/m1-final.jpg",
+          "opciones": [
+            {
+              "texto": "Taponar la herida de Flynn mientras Eve os saca de allí",
+              "ir": "torre_londres",
+              "confianza": {
+                "flynn": 10,
+                "eve": 4
+              }
+            },
+            {
+              "texto": "Buscar en los estantes algo que detenga la hemorragia",
+              "ir": "torre_londres",
+              "nec": "alquimia",
+              "gana": 3,
+              "confianza": {
+                "flynn": 6
+              }
+            },
+            {
+              "texto": "Recitar el conjuro de cierre con Judson",
+              "ir": "torre_londres",
+              "nec": "magia",
+              "gana": 3,
+              "confianza": {
+                "flynn": 5
+              }
+            }
+          ]
+        },
+        "torre_londres": {
+          "id": "torre_londres",
+          "capitulo": "Capítulo 5 · La espada en la piedra",
+          "titulo": "La Torre de Londres",
+          "texto": "Flynn sobrevive a duras penas: Excalibur era una llave, y la piedra de la que Arturo la sacó es su cerradura. Si la Hermandad llega antes, la magia volverá al mundo sin control. Para encontrarla necesitáis la Piedra de Marrakech, guardada en la Torre de Londres.",
+          "imagen": "imagenes/escenarios/m2-paquete.jpg",
+          "opciones": [
+            {
+              "texto": "Que Ezekiel haga lo que mejor sabe hacer",
+              "ir": "puzle_magnetita",
+              "nec": "robo",
+              "gana": 4,
+              "confianza": {
+                "ezekiel": 8
+              }
+            },
+            {
+              "texto": "Colarte por los conductos de ventilación",
+              "ir": "puzle_magnetita",
+              "nec": "infiltracion",
+              "gana": 4,
+              "confianza": {
+                "ezekiel": 4
+              }
+            },
+            {
+              "texto": "Distraer a los guardias haciéndote pasar por turista [perdido|perdida]",
+              "ir": "puzle_magnetita",
+              "gana": 2,
+              "confianza": {
+                "ezekiel": 3
+              }
+            }
+          ]
+        },
+        "puzle_magnetita": {
+          "id": "puzle_magnetita",
+          "capitulo": "Capítulo 5 · La espada en la piedra",
+          "titulo": "La esmeralda que señala",
+          "texto": "Cassandra convierte la esmeralda en una piedra imán. La aguja tiembla y apunta bajo el palacio de Buckingham, donde la familia real lleva siglos guardando algo. 'Es una línea ley', dice Flynn. '¿Cómo se llama a una piedra que atrae el hierro?'",
+          "imagen": "imagenes/escenarios/m2-paquete.jpg",
+          "opciones": [
+            {
+              "texto": "Seguir la línea ley bajo Londres",
+              "ir": "bajo_buckingham",
+              "gana": 5
+            }
+          ],
+          "puzle": {
+            "tipo": "palabra",
+            "pregunta": "¿Cómo se llama la piedra natural que atrae el hierro y sirve de brújula?",
+            "solucion": "IMAN",
+            "respuestasPosibles": [
+              "iman",
+              "imán",
+              "magnetita"
+            ],
+            "pista": "Las brújulas la llevan dentro. Tiene cuatro letras."
+          }
+        },
+        "bajo_buckingham": {
+          "id": "bajo_buckingham",
+          "capitulo": "Capítulo 5 · La espada en la piedra",
+          "titulo": "La piedra del rey",
+          "texto": "Bajo el palacio, la Hermandad ha cavado sus propios túneles. La piedra del rey Arturo late sobre la línea ley. Excalibur está muriendo en manos de Flynn. Cassandra se acerca: la última magia de la espada podría curar su tumor… o curar la herida de Flynn.",
+          "imagen": "imagenes/escenarios/m1-amazonas.jpg",
+          "opciones": [
+            {
+              "texto": "Decirle a Cassandra que la decisión es solo suya",
+              "ir": "fin_espada",
+              "confianza": {
+                "cassandra": 10
+              },
+              "efectos": {
+                "vinculo": 1
+              }
+            },
+            {
+              "texto": "Pedirle que salve a Flynn",
+              "ir": "fin_espada",
+              "confianza": {
+                "cassandra": -3,
+                "flynn": 3
+              }
+            },
+            {
+              "texto": "Quedarte en silencio y cogerle la mano",
+              "ir": "fin_espada",
+              "confianza": {
+                "cassandra": 6
+              }
+            }
+          ]
+        },
+        "fin_espada": {
+          "id": "fin_espada",
+          "capitulo": "Capítulo 5 · La espada en la piedra",
+          "titulo": "Adiós, Excalibur",
+          "texto": "Cassandra pone la magia de la espada sobre la herida de Flynn. Él vive. Excalibur, agotada, vuelve a la piedra y desaparece en ella. Pero la Hermandad ha cumplido su objetivo: la magia regresa al mundo, y la Biblioteca se pliega sobre sí misma. Una puerta os escupe en un bosque de Oregón.",
+          "imagen": "imagenes/escenarios/m4-arbol.jpg",
+          "opciones": [
+            {
+              "texto": "Esperar junto a la carretera",
+              "ir": "anexo_jenkins",
+              "gana": 3
+            }
+          ]
+        },
+        "anexo_jenkins": {
+          "id": "anexo_jenkins",
+          "capitulo": "Capítulo 6 · El Anexo",
+          "titulo": "El hombre del té",
+          "texto": "Un coche se detiene. Un caballero de modales impecables os lleva hasta el Anexo, escondido en la base de un puente colgante. Es Jenkins. Tiene acceso a la información de la Biblioteca, no a sus artefactos, y un Libro de los Recortes que señala dónde despierta la magia.",
+          "imagen": "imagenes/escenarios/m4-anexo.jpg",
+          "opciones": [
+            {
+              "texto": "Abrir el Libro de los Recortes",
+              "ir": "laberinto",
+              "gana": 3
+            },
+            {
+              "texto": "Ofrecer ayuda a Jenkins con el té",
+              "ir": "laberinto",
+              "confianza": {
+                "jenkins": 8
+              }
+            },
+            {
+              "texto": "Preguntar a Jenkins quién es en realidad",
+              "ir": "laberinto",
+              "nec": "historia",
+              "gana": 3,
+              "confianza": {
+                "jenkins": 3
+              }
+            }
+          ]
+        },
+        "laberinto": {
+          "id": "laberinto",
+          "capitulo": "Capítulo 7 · El dilema de los cuernos",
+          "titulo": "Un laberinto en un rascacielos",
+          "texto": "El primer caso sin Flynn: los empleados de una corporación desaparecen en su propio rascacielos. Debajo hay un laberinto mágico, y en el centro, un minotauro. Eve se pierde en él. Sin la Guardiana, os toca a vosotros.",
+          "imagen": "imagenes/escenarios/m4-hermandad.jpg",
+          "opciones": [
+            {
+              "texto": "Leer la planta del edificio como un laberinto clásico",
+              "ir": "puzle_laberinto",
+              "nec": "arquitectura",
+              "gana": 4,
+              "confianza": {
+                "stone": 5
+              }
+            },
+            {
+              "texto": "Seguir las paredes con la mano derecha y no soltarte",
+              "ir": "puzle_laberinto",
+              "gana": 2
+            }
+          ]
+        },
+        "puzle_laberinto": {
+          "id": "puzle_laberinto",
+          "capitulo": "Capítulo 7 · El dilema de los cuernos",
+          "titulo": "El hilo de Ariadna",
+          "texto": "En la pared hay un relieve de una princesa con un ovillo. Stone sonríe: 'Teseo no salió solo. Alguien le dio la forma de volver'.",
+          "imagen": "imagenes/escenarios/m4-hermandad.jpg",
+          "opciones": [
+            {
+              "texto": "Llegar hasta Eve siguiendo el hilo",
+              "ir": "casa_encantada",
+              "gana": 5,
+              "confianza": {
+                "eve": 8
+              }
+            }
+          ],
+          "puzle": {
+            "tipo": "palabra",
+            "pregunta": "¿Qué le dio Ariadna a Teseo para salir del laberinto?",
+            "solucion": "HILO",
+            "respuestasPosibles": [
+              "hilo",
+              "un hilo",
+              "ovillo",
+              "el hilo"
+            ],
+            "pista": "Lo desenrollas al entrar y lo sigues al salir."
+          }
+        },
+        "casa_encantada": {
+          "id": "casa_encantada",
+          "capitulo": "Capítulo 8 · El corazón de las tinieblas",
+          "titulo": "La Casa de todas las casas",
+          "texto": "El Libro de los Recortes señala una mansión: la Casa original, la que inspiró todas las leyendas de casas encantadas. Está viva, tiene hambre y separa a los que entran en ella. Una puerta se cierra detrás de ti.",
+          "imagen": "imagenes/escenarios/m3-cripta.jpg",
+          "opciones": [
+            {
+              "texto": "Hablar en voz alta para que el equipo te oiga a través de las paredes",
+              "ir": "telar",
+              "confianza": {
+                "cassandra": 3,
+                "stone": 3,
+                "ezekiel": 3
+              },
+              "efectos": {
+                "vinculo": 1
+              }
+            },
+            {
+              "texto": "Buscar el corazón de la Casa con conocimientos de ocultismo",
+              "ir": "telar",
+              "nec": "magia",
+              "gana": 4
+            },
+            {
+              "texto": "Romper la ventana más cercana y salir corriendo",
+              "ir": "telar",
+              "coste": 1,
+              "gana": 1
+            }
+          ]
+        },
+        "telar": {
+          "id": "telar",
+          "capitulo": "Capítulo 9 · El Telar del Destino",
+          "titulo": "La pirámide",
+          "texto": "En una pirámide buscáis el sarcófago que, según Flynn, puede traer de vuelta la Biblioteca. Dulaque aparece con Lamia… y la apuñala por la espalda para abrir una puerta con su sangre. Cruza al Río del Tiempo. Flynn y Eve le siguen. Vosotros os quedáis guardando la puerta.",
+          "imagen": "imagenes/escenarios/m6-egipto.jpg",
+          "opciones": [
+            {
+              "texto": "Atender a Lamia, aunque sea tu enemiga",
+              "ir": "guardar_puerta",
+              "confianza": {
+                "cassandra": 4,
+                "eve": 3
+              },
+              "efectos": {
+                "vinculo": 1
+              }
+            },
+            {
+              "texto": "Ignorarla y sellar la entrada",
+              "ir": "guardar_puerta",
+              "confianza": {
+                "ezekiel": 2
+              }
+            }
+          ]
+        },
+        "guardar_puerta": {
+          "id": "guardar_puerta",
+          "capitulo": "Capítulo 9 · El Telar del Destino",
+          "titulo": "Guardianes de la puerta",
+          "texto": "Mientras Flynn y Eve se enfrentan a Dulaque en el Río del Tiempo, la realidad tiembla: por momentos el Anexo no existe, Stone nunca os conoció, el cielo se tiñe de rojo. Necesitáis mantener la puerta abierta hasta que vuelvan.",
+          "imagen": "imagenes/escenarios/m6-egipto.jpg",
+          "opciones": [
+            {
+              "texto": "Recordar en voz alta a cada uno quién es",
+              "ir": "puzle_telar",
+              "gana": 2,
+              "efectos": {
+                "vinculo": 1
+              }
+            },
+            {
+              "texto": "Calcular el ritmo de los temblores",
+              "ir": "puzle_telar",
+              "nec": "calculo",
+              "gana": 4
+            }
+          ]
+        },
+        "puzle_telar": {
+          "id": "puzle_telar",
+          "capitulo": "Capítulo 9 · El Telar del Destino",
+          "titulo": "Volver a tejer",
+          "texto": "Flynn grita desde el otro lado: '¡No hay que coser el hilo, hay que trenzarlo como una cuerda!'. Para pasarle el ovillo del laberinto, tenéis que ordenar los hilos como él dice.",
+          "imagen": "imagenes/escenarios/m6-egipto.jpg",
+          "opciones": [
+            {
+              "texto": "Recibir a Flynn y Eve",
+              "ir": "decision_arbol",
+              "gana": 5
+            }
+          ],
+          "puzle": {
+            "tipo": "secuencia",
+            "patron": [
+              "oro",
+              "plata",
+              "bronce"
+            ],
+            "opcionesDisponibles": [
+              "bronce",
+              "oro",
+              "hierro",
+              "plata"
+            ],
+            "ayuda": "Oro → Plata → Bronce, como las edades del mundo que recita Flynn."
+          }
         },
         "decision_arbol": {
-          id: "decision_arbol",
-          titulo: "La Despedida de Excalibur",
-          texto: "El Árbol del Conocimiento vuelve a dormir. Excalibur, herida, se apaga en el suelo y Flynn se arrodilla a su lado. Dulaque huye entre las sombras.",
-          imagen: "imagenes/escenarios/m4-anexo.jpg",
-          decisionMoral: true,
-          opciones: [
-            { texto: "Quedarte junto a Flynn mientras se despide de su espada.", ir: "victoria_arbol", efectos: {"vinculo": 2} },
-            { texto: "Perseguir a Dulaque tú [solo|sola], sin avisar a nadie.", ir: "victoria_arbol", efectos: {"caos": 2} },
-            { texto: "Pedir a Jenkins que cuide de Flynn y asegurar la zona con el equipo.", ir: "victoria_arbol", efectos: {"vinculo": 1} }
-          ]
+          "id": "decision_arbol",
+          "capitulo": "Capítulo 9 · El Telar del Destino",
+          "titulo": "El precio de volver",
+          "texto": "Flynn vuelve con el libro de cuentos que trae de regreso la Biblioteca. Eve ha caído: su corazón se ha parado. Jenkins aparece con una poción y una espada que no ha empuñado en siglos. Dulaque, que fue Lancelot, ha huido.",
+          "imagen": "imagenes/escenarios/m4-anexo.jpg",
+          "opciones": [
+            {
+              "texto": "Quedarte con Flynn mientras Jenkins devuelve a Eve a la vida",
+              "ir": "victoria_arbol",
+              "efectos": {
+                "vinculo": 2
+              },
+              "confianza": {
+                "flynn": 8,
+                "eve": 8
+              }
+            },
+            {
+              "texto": "Perseguir a Dulaque tú [solo|sola], sin avisar a nadie",
+              "ir": "victoria_arbol",
+              "efectos": {
+                "caos": 2
+              },
+              "confianza": {
+                "eve": -8,
+                "jenkins": -5
+              }
+            },
+            {
+              "texto": "Pedir a Jenkins que te cuente la verdad sobre Camelot",
+              "ir": "victoria_arbol",
+              "efectos": {
+                "vinculo": 1
+              },
+              "confianza": {
+                "jenkins": 10
+              }
+            }
+          ],
+          "decisionMoral": true
         },
         "victoria_arbol": {
-          id: "victoria_arbol",
-          titulo: "El Retoño en el Anexo",
-          texto: "Dulaque se retira malherido. Excalibur, la espada viva y gran amiga de Flynn, ha luchado hasta el final a su lado. La Biblioteca original sigue flotando en el limbo, pero un retoño del Árbol del Conocimiento queda plantado en el Anexo de Jenkins, junto al Libro de los Recortes que guiará a los nuevos Bibliotecarios.",
-          imagen: "imagenes/escenarios/m4-anexo.jpg",
-          fin: true,
-          artefactoObtenido: "arbol-del-conocimiento",
-          artefactosExtra: ["excalibur", "libro-de-recortes"]
+          "id": "victoria_arbol",
+          "capitulo": "Final de la temporada",
+          "titulo": "La Biblioteca vuelve",
+          "texto": "Eve abre los ojos. La Biblioteca regresa, y con ella el Árbol del Conocimiento que late en su corazón. Flynn os gradúa con un Libro de los Recortes para cada uno: 'Ya no sois candidatos. Sois Bibliotecarios'. Después, para sorpresa de todos, le pide a Eve una cita.",
+          "imagen": "imagenes/escenarios/m4-anexo.jpg",
+          "opciones": [],
+          "fin": true,
+          "artefactoObtenido": "excalibur",
+          "artefactosExtra": [
+            "libro-de-recortes",
+            "arbol-del-conocimiento"
+          ]
         }
       }
     },
     {
-      id: 5,
-      slug: "tempestad-prospero",
-      titulo: "Misión 5: La Tempestad de Próspero",
-      subtitulo: "Ficción encarnada y la conspiración de Moriarty",
-      peliculaSerie: "Serie: Temporada 2",
-      villano: "prospero",
-      artefacto: "baculo-de-prospero",
-      dificultad: 2,
-      disponibles: ["flynn", "eve", "jenkins", "cassandra", "stone", "ezekiel"],
-      equipoPorDefecto: ["eve", "jenkins"],
-      imagenFondo: "imagenes/escenarios/m5-libros.jpg",
-      introduccion: "Personajes literarios han escapado de sus tomos. Próspero y Moriarty se han aliado para reconstruir el báculo original del mago y sumergir el mundo en una tormenta sin fin.",
-      escenas: {
+      "id": 5,
+      "slug": "tempestad-de-prospero",
+      "titulo": "Misión 5: La Tempestad de Próspero",
+      "subtitulo": "Personajes que escapan de los libros, el Libro Ahogado y el último telón",
+      "villano": "prospero",
+      "artefacto": "baculo-de-prospero",
+      "dificultad": 2,
+      "disponibles": [
+        "flynn",
+        "eve",
+        "jenkins",
+        "cassandra",
+        "stone",
+        "ezekiel"
+      ],
+      "equipoPorDefecto": [
+        "eve",
+        "cassandra"
+      ],
+      "imagenFondo": "imagenes/escenarios/m5-tormenta.jpg",
+      "introduccion": "Con la magia de vuelta en el mundo, la Biblioteca pierde cosas. Algunos personajes de ficción salen de sus libros: Próspero, el mago de La tempestad de Shakespeare, y su ayudante el profesor Moriarty. Próspero quiere recuperar su Libro Ahogado y reescribir el mundo a su gusto.",
+      "escenas": {
         "inicio": {
-          id: "inicio",
-          titulo: "Tinta que Cobra Vida",
-          texto: "Los libros del Anexo tiemblan. Figuras de tinta sólida patrullan la sala de lectura mientras relámpagos literarios caen sobre el tejado. Próspero ha tomado la torre de transmisiones.",
-          imagen: "imagenes/escenarios/m5-libros.jpg",
-          opciones: [
+          "id": "inicio",
+          "capitulo": "Capítulo 1 · El libro ahogado",
+          "titulo": "Estanterías vacías",
+          "texto": "Jenkins revisa el inventario con la nariz arrugada: 'Faltan cosas. Y no las ha robado nadie: se han marchado solas'. En una sala de la Biblioteca, un libro de Shakespeare tiene páginas en blanco donde antes había un mago.",
+          "imagen": "imagenes/escenarios/m5-libros.jpg",
+          "opciones": [
             {
-              texto: "Anticipar la deducción de Moriarty mediante lógica inversa",
-              nec: "tecnologia",
-              ir: "confrontacion_moriarty",
-              gana: 4
+              "texto": "Leer las páginas que quedan con Jenkins",
+              "ir": "pista_moriarty",
+              "nec": "historia",
+              "gana": 3,
+              "confianza": {
+                "jenkins": 5
+              }
             },
             {
-              texto: "Reparar las defensas rúnicas del Anexo con sellos artísticos",
-              nec: "arte",
-              ir: "confrontacion_moriarty",
-              gana: 4
+              "texto": "Rastrear el hueco mágico que han dejado",
+              "ir": "pista_moriarty",
+              "nec": "magia",
+              "gana": 3
             },
             {
-              texto: "Consultar a Jenkins sobre los contrahechizos de Shakespeare",
-              nec: "magia",
-              ir: "confrontacion_moriarty",
-              gana: 4
-            },
-            {
-              texto: "Avanzar a ciegas bajo la lluvia ácida",
-              ir: "confrontacion_moriarty",
-              coste: 1,
-              gana: 1
+              "texto": "Preguntar quién leyó el libro por última vez",
+              "ir": "pista_moriarty",
+              "gana": 2
             }
           ]
         },
-        "confrontacion_moriarty": {
-          id: "confrontacion_moriarty",
-          titulo: "La Partida de Ajedrez con Moriarty",
-          texto: "El Profesor James Moriarty os aguarda con una sonrisa calculadora: 'Próspero es un bruto impulsivo, Bibliotecarios. Pero yo aprecio una mente capaz de rivalizar conmigo. Si resolvéis mi acertijo, os entregaré el mapa del báculo'.",
-          imagen: "imagenes/escenarios/m5-moriarty.jpg",
-          opciones: [
+        "pista_moriarty": {
+          "id": "pista_moriarty",
+          "capitulo": "Capítulo 1 · El libro ahogado",
+          "titulo": "Un caballero victoriano",
+          "texto": "En la puerta del Anexo hay una tarjeta de visita: 'Profesor James Moriarty. Con mis respetos a la coronel Baird'. Eve aprieta la mandíbula. El villano de Sherlock Holmes ha salido de su libro, y no viene solo.",
+          "imagen": "imagenes/escenarios/m5-moriarty.jpg",
+          "opciones": [
             {
-              texto: "Aceptar el reto de ingenio deductivo de Moriarty",
-              ir: "puzle_moriarty"
+              "texto": "Analizar la tarjeta como lo haría Holmes",
+              "ir": "puzle_tempestad",
+              "nec": "arte",
+              "gana": 3
+            },
+            {
+              "texto": "Hackear las cámaras de la calle",
+              "ir": "puzle_tempestad",
+              "nec": "tecnologia",
+              "gana": 3,
+              "confianza": {
+                "ezekiel": 4
+              }
+            },
+            {
+              "texto": "Seguir a Eve, que ya ha salido detrás de él",
+              "ir": "puzle_tempestad",
+              "confianza": {
+                "eve": 5
+              }
             }
           ]
         },
-        "puzle_moriarty": {
-          id: "puzle_moriarty",
-          titulo: "La Paradoja de Moriarty",
-          texto: "'Siempre estoy hambriento, debo ser alimentado constantemente; el dedo que toco pronto se volverá rojo o negro. Si me das agua muero, si me das leña vivo. ¿Qué soy?'",
-          imagen: "imagenes/escenarios/m5-moriarty.jpg",
-          puzle: {
-            tipo: "palabra",
-            pregunta: "¿Qué soy?",
-            solucion: "FUEGO",
-            respuestasPosibles: ["fuego", "el fuego"],
-            pista: "Devora bosques enteros y le teme a la lluvia."
-          },
-          opciones: [
+        "puzle_tempestad": {
+          "id": "puzle_tempestad",
+          "capitulo": "Capítulo 1 · El libro ahogado",
+          "titulo": "La obra del mago",
+          "texto": "Moriarty os deja una adivinanza antes de desaparecer: 'Mi señor es el duque de Milán y vive en una isla. ¿En qué obra?'",
+          "imagen": "imagenes/escenarios/m5-moriarty.jpg",
+          "opciones": [
             {
-              texto: "Obligar a Moriarty a cumplir su palabra",
-              ir: "ojo_tormenta",
-              gana: 5
+              "texto": "Ir tras Próspero",
+              "ir": "piedras",
+              "gana": 5
+            }
+          ],
+          "puzle": {
+            "tipo": "test",
+            "pregunta": "¿En qué obra de Shakespeare aparece Próspero, duque de Milán exiliado en una isla?",
+            "opciones": [
+              "La tempestad",
+              "Macbeth",
+              "El sueño de una noche de verano",
+              "Hamlet"
+            ],
+            "respuestaCorrecta": 0,
+            "pista": "Empieza con un naufragio provocado por magia.",
+            "explicacion": "Próspero es el protagonista de La tempestad, la última obra que Shakespeare escribió en solitario."
+          }
+        },
+        "piedras": {
+          "id": "piedras",
+          "capitulo": "Capítulo 2 · Lo que hay bajo las piedras",
+          "titulo": "Un agujero en el cementerio",
+          "texto": "Mientras tanto, el Libro de los Recortes marca un agujero misterioso en un cementerio nativo americano. Abajo hay una cueva cubierta de marcas y algo que cambia de forma: puede parecerse a cualquiera de vosotros.",
+          "imagen": "imagenes/escenarios/m1-amazonas.jpg",
+          "opciones": [
+            {
+              "texto": "Interpretar las marcas de la cueva",
+              "ir": "cambiaformas",
+              "nec": "historia",
+              "gana": 4,
+              "confianza": {
+                "stone": 5
+              }
+            },
+            {
+              "texto": "Bajar con cuerdas y linternas",
+              "ir": "cambiaformas",
+              "gana": 2
             }
           ]
         },
-        "ojo_tormenta": {
-          id: "ojo_tormenta",
-          titulo: "En el Vórtice del Huracán",
-          texto: "En lo alto de la torre, Próspero alza su báculo de fresno y relámpago. Los cielos se desgarran mientras huracanes de nivel 5 amenazan con borrar las ciudades costeras.",
-          imagen: "imagenes/escenarios/m5-tormenta.jpg",
-          opciones: [
+        "cambiaformas": {
+          "id": "cambiaformas",
+          "capitulo": "Capítulo 2 · Lo que hay bajo las piedras",
+          "titulo": "¿Quién es quién?",
+          "texto": "En la oscuridad aparecen dos Stone. Los dos dicen ser el de verdad. Los dos se enfadan igual. Necesitas una pregunta que solo el auténtico sepa responder.",
+          "imagen": "imagenes/escenarios/m1-amazonas.jpg",
+          "opciones": [
             {
-              texto: "Robar el orbe de cristal del báculo en pleno vuelo",
-              nec: "robo",
-              ir: "decision_prospero",
-              gana: 5
+              "texto": "Preguntar por la cúpula de Brunelleschi",
+              "ir": "puzle_cambiaformas",
+              "nec": "arte",
+              "gana": 3,
+              "confianza": {
+                "stone": 8
+              }
             },
             {
-              texto: "Calcular el vector de disipación de la masa de aire",
-              nec: "geometria",
-              ir: "decision_prospero",
-              gana: 5
-            },
-            {
-              texto: "Neutralizar el báculo con una descarga de artillería dirigida",
-              nec: "tactica",
-              ir: "decision_prospero",
-              gana: 4
-            },
-            {
-              texto: "Intentar sujetar a Próspero por la espalda",
-              ir: "decision_prospero",
-              coste: 2,
-              gana: 1
+              "texto": "Preguntar algo que solo te contó a ti",
+              "ir": "puzle_cambiaformas",
+              "confianza": {
+                "stone": 6
+              }
             }
           ]
+        },
+        "puzle_cambiaformas": {
+          "id": "puzle_cambiaformas",
+          "capitulo": "Capítulo 2 · Lo que hay bajo las piedras",
+          "titulo": "La respuesta del verdadero",
+          "texto": "El Stone de la derecha contesta al instante: 'Florencia, sin cimbra, ladrillo en espiga'. El otro titubea y se le deforma la sonrisa. ¿Qué es lo único que el monstruo no puede copiar?",
+          "imagen": "imagenes/escenarios/m1-amazonas.jpg",
+          "opciones": [
+            {
+              "texto": "Volver al Anexo con el monstruo encerrado",
+              "ir": "infierno",
+              "gana": 5
+            }
+          ],
+          "puzle": {
+            "tipo": "palabra",
+            "pregunta": "El cambiaformas copia la cara y la voz, pero no puede copiar esto:",
+            "solucion": "MEMORIA",
+            "respuestasPosibles": [
+              "memoria",
+              "la memoria",
+              "recuerdos"
+            ],
+            "pista": "Es lo que guardas de lo vivido juntos."
+          }
+        },
+        "infierno": {
+          "id": "infierno",
+          "capitulo": "Capítulo 3 · El contrato infernal",
+          "titulo": "Una firma con fuego",
+          "texto": "Un abogado demasiado sonriente ofrece contratos que cumplen cualquier deseo. La letra pequeña siempre se cobra lo mismo. Uno de esos contratos lleva una firma que conoces.",
+          "imagen": "imagenes/escenarios/m6-agencia.jpg",
+          "opciones": [
+            {
+              "texto": "Buscar el resquicio legal en la letra pequeña",
+              "ir": "puzle_contrato",
+              "nec": "idiomas",
+              "gana": 4
+            },
+            {
+              "texto": "Arrancarle el contrato de las manos",
+              "ir": "puzle_contrato",
+              "coste": 1,
+              "gana": 1,
+              "confianza": {
+                "eve": -2
+              }
+            }
+          ]
+        },
+        "puzle_contrato": {
+          "id": "puzle_contrato",
+          "capitulo": "Capítulo 3 · El contrato infernal",
+          "titulo": "La cláusula",
+          "texto": "Cassandra encuentra la trampa: el contrato solo vale si quien lo firma lo hace por voluntad propia. ¿Cómo se llama esa palabra que lo anula todo?",
+          "imagen": "imagenes/escenarios/m6-agencia.jpg",
+          "opciones": [
+            {
+              "texto": "Romper el contrato",
+              "ir": "salvacion",
+              "gana": 5
+            }
+          ],
+          "puzle": {
+            "tipo": "test",
+            "pregunta": "Un contrato firmado bajo engaño o amenaza es nulo porque le falta…",
+            "opciones": [
+              "El consentimiento libre",
+              "Un notario",
+              "Tinta roja",
+              "Una fecha"
+            ],
+            "respuestaCorrecta": 0,
+            "pista": "Lo que se da por voluntad propia, sin trampas."
+          }
+        },
+        "salvacion": {
+          "id": "salvacion",
+          "capitulo": "Capítulo 4 · El punto de salvación",
+          "titulo": "Atrapados en un juego",
+          "texto": "Ezekiel despierta dentro de una simulación: cada vez que alguien del equipo cae, todo vuelve a empezar. Solo él recuerda las partidas anteriores. Por primera vez, el mejor ladrón del mundo no sabe cómo salir.",
+          "imagen": "imagenes/escenarios/m6-anexo.jpg",
+          "opciones": [
+            {
+              "texto": "Confiar en lo que Ezekiel recuerda y seguir su plan",
+              "ir": "telon",
+              "confianza": {
+                "ezekiel": 10
+              },
+              "efectos": {
+                "vinculo": 1
+              }
+            },
+            {
+              "texto": "Desmontar el código del juego",
+              "ir": "telon",
+              "nec": "tecnologia",
+              "gana": 4,
+              "confianza": {
+                "ezekiel": 5
+              }
+            },
+            {
+              "texto": "Hacerlo a tu manera, aunque falles",
+              "ir": "telon",
+              "coste": 1,
+              "gana": 1,
+              "confianza": {
+                "ezekiel": -4
+              }
+            }
+          ]
+        },
+        "telon": {
+          "id": "telon",
+          "capitulo": "Capítulo 5 · El último telón",
+          "titulo": "Un bosque en mitad de la ciudad",
+          "texto": "Próspero ya tiene su Libro Ahogado y su báculo. Está convirtiendo Portland en la isla de su obra: los árboles rompen el asfalto y la tecnología deja de funcionar. Flynn y Eve se han marchado tras otra pista. El resto del equipo, contigo, tiene que pararle aquí.",
+          "imagen": "imagenes/escenarios/m5-tormenta.jpg",
+          "opciones": [
+            {
+              "texto": "Plantarle cara con un plan de Eve que dejó por escrito",
+              "ir": "moriarty_duda",
+              "nec": "tactica",
+              "gana": 4,
+              "confianza": {
+                "eve": 5
+              }
+            },
+            {
+              "texto": "Avanzar entre las raíces con un mapa de la ciudad",
+              "ir": "moriarty_duda",
+              "nec": "arquitectura",
+              "gana": 4
+            },
+            {
+              "texto": "Cruzar el bosque a ciegas",
+              "ir": "moriarty_duda",
+              "coste": 1,
+              "gana": 1
+            }
+          ]
+        },
+        "moriarty_duda": {
+          "id": "moriarty_duda",
+          "capitulo": "Capítulo 5 · El último telón",
+          "titulo": "El villano que quiere su final",
+          "texto": "Moriarty os intercepta. No ataca. 'Próspero quiere un mundo de personajes sin autor. Yo prefiero tener una historia que termine bien.' Ofrece ayudaros, a su manera.",
+          "imagen": "imagenes/escenarios/m5-moriarty.jpg",
+          "opciones": [
+            {
+              "texto": "Aceptar su ayuda, pero sin quitarle el ojo",
+              "ir": "puzle_epilogo",
+              "confianza": {
+                "eve": -2
+              },
+              "efectos": {
+                "vinculo": 1
+              }
+            },
+            {
+              "texto": "Rechazarle: no se negocia con Moriarty",
+              "ir": "puzle_epilogo",
+              "confianza": {
+                "eve": 3
+              }
+            }
+          ]
+        },
+        "puzle_epilogo": {
+          "id": "puzle_epilogo",
+          "capitulo": "Capítulo 5 · El último telón",
+          "titulo": "El epílogo de Próspero",
+          "texto": "Stone recuerda que la obra termina con Próspero pidiendo al público que le libere con sus aplausos. Si completáis su epílogo, el personaje tendrá que volver al papel. Falta la última palabra.",
+          "imagen": "imagenes/escenarios/m5-final.jpg",
+          "opciones": [
+            {
+              "texto": "Leer el epílogo en voz alta",
+              "ir": "decision_prospero",
+              "gana": 5
+            }
+          ],
+          "puzle": {
+            "tipo": "palabra",
+            "pregunta": "Próspero cierra La tempestad pidiendo al público que le deje…",
+            "solucion": "LIBRE",
+            "respuestasPosibles": [
+              "libre",
+              "en libertad",
+              "libertad"
+            ],
+            "pista": "Lo contrario de preso. Es lo que pide al final del epílogo."
+          }
         },
         "decision_prospero": {
-          id: "decision_prospero",
-          titulo: "El Trato de Moriarty",
-          texto: "Próspero ha vuelto a su libro. Moriarty, libre por fin de su autor, te ofrece un trato: información sobre cualquier enemigo a cambio de 'un favor futuro'.",
-          imagen: "imagenes/escenarios/m5-moriarty.jpg",
-          decisionMoral: true,
-          opciones: [
-            { texto: "Rechazar el trato. Con los villanos de ficción no se firma nada.", ir: "victoria_prospero", efectos: {"vinculo": 1} },
-            { texto: "Aceptarlo. Un favor futuro no puede ser para tanto.", ir: "victoria_prospero", efectos: {"caos": 2} },
-            { texto: "Devolverlo con cortesía a su libro antes de que lo pida otra vez.", ir: "victoria_prospero", efectos: {"vinculo": 2} }
-          ]
+          "id": "decision_prospero",
+          "capitulo": "Capítulo 5 · El último telón",
+          "titulo": "El Trato de Moriarty",
+          "texto": "Próspero se deshace en tinta y vuelve a su libro. El báculo cae al suelo, partido. Moriarty, sin autor que le escriba, os ofrece un trato: información sobre cualquier enemigo a cambio de 'un favor futuro'.",
+          "imagen": "imagenes/escenarios/m5-moriarty.jpg",
+          "opciones": [
+            {
+              "texto": "Rechazar el trato. Con los villanos de ficción no se firma nada",
+              "ir": "victoria_prospero",
+              "efectos": {
+                "vinculo": 1
+              },
+              "confianza": {
+                "eve": 6,
+                "jenkins": 4
+              }
+            },
+            {
+              "texto": "Aceptarlo. Un favor futuro no puede ser para tanto",
+              "ir": "victoria_prospero",
+              "efectos": {
+                "caos": 2
+              },
+              "confianza": {
+                "eve": -8,
+                "jenkins": -6
+              }
+            },
+            {
+              "texto": "Devolverlo con cortesía a su libro",
+              "ir": "victoria_prospero",
+              "efectos": {
+                "vinculo": 2
+              },
+              "confianza": {
+                "jenkins": 8,
+                "stone": 4
+              }
+            }
+          ],
+          "decisionMoral": true
         },
         "victoria_prospero": {
-          id: "victoria_prospero",
-          titulo: "La Tempestad Calma",
-          texto: "El Báculo de Próspero se quiebra en sus puntos focales. Las palabras vuelven a sus páginas encuadernadas y la calma regresa a los mares. El báculo queda bajo llave en el Anexo.",
-          imagen: "imagenes/escenarios/m5-final.jpg",
-          fin: true,
-          artefactoObtenido: "baculo-de-prospero"
+          "id": "victoria_prospero",
+          "capitulo": "Final de la temporada",
+          "titulo": "Fin de la función",
+          "texto": "Portland vuelve a ser una ciudad. Flynn y Eve regresan agotados y os encuentran comiendo pizza entre raíces. Jenkins guarda el báculo partido en la sección de artefactos peligrosos y suspira: 'Shakespeare siempre me dio dolor de cabeza'.",
+          "imagen": "imagenes/escenarios/m5-final.jpg",
+          "opciones": [],
+          "fin": true,
+          "artefactoObtenido": "baculo-de-prospero"
         }
       }
     },
     {
-      id: 6,
-      slug: "dios-del-caos",
-      titulo: "Misión 6: El Dios del Caos",
-      subtitulo: "La plaga de Apep y la prueba de la D.O.S.A.",
-      peliculaSerie: "Serie: Temporada 3",
-      villano: "apep",
-      artefacto: "caja-de-pandora",
-      dificultad: 3,
-      disponibles: ["flynn", "eve", "jenkins", "cassandra", "stone", "ezekiel"],
-      equipoPorDefecto: ["eve", "flynn"],
-      imagenFondo: "imagenes/escenarios/m6-egipto.jpg",
-      introduccion: "Apep, la deidad egipcia del caos primordial, ha despertado propagando un miasma de locura y furia que corrompe a militares y civiles. La organización secreta D.O.S.A. persigue a los Bibliotecarios creyendo que son los causantes.",
-      escenas: {
+      "id": 6,
+      "slug": "dios-del-caos",
+      "titulo": "Misión 6: El Dios del Caos",
+      "subtitulo": "Apep, la D.O.S.A., Charlene en peligro y la Caja de Pandora",
+      "villano": "apep",
+      "artefacto": "caja-de-pandora",
+      "dificultad": 3,
+      "disponibles": [
+        "flynn",
+        "eve",
+        "jenkins",
+        "cassandra",
+        "stone",
+        "ezekiel"
+      ],
+      "equipoPorDefecto": [
+        "flynn",
+        "eve"
+      ],
+      "imagenFondo": "imagenes/escenarios/m6-egipto.jpg",
+      "introduccion": "Apep, el dios egipcio del caos, ha despertado y quiere liberar el Mal Puro. Para obligar a Flynn a buscar lo que necesita, secuestra a Charlene. Mientras tanto, una agencia del gobierno, la D.O.S.A., investiga la magia sin saber que la Biblioteca existe… y culpa a los Bibliotecarios de todo.",
+      "escenas": {
         "inicio": {
-          id: "inicio",
-          titulo: "El Miasma en las Instalaciones de D.O.S.A.",
-          texto: "Los soldados del gobierno están poseídos por los ojos de reptil de Apep. Disparan sin control mientras la energía caótica derrite los generadores principales.",
-          imagen: "imagenes/escenarios/m6-agencia.jpg",
-          opciones: [
+          "id": "inicio",
+          "capitulo": "Capítulo 1 · El ascenso del caos",
+          "titulo": "Un dios en el desierto",
+          "texto": "En una excavación de Egipto, los arqueólogos enloquecen uno tras otro. Algo antiguo se ha despertado bajo la arena. Flynn llega pálido: 'Es Apep. La serpiente que intentaba devorar el sol cada noche'.",
+          "imagen": "imagenes/escenarios/m6-egipto.jpg",
+          "opciones": [
             {
-              texto: "Calmar a los soldados usando protocolo de mando y desescalada",
-              nec: "liderazgo",
-              ir: "camara_apep",
-              gana: 4
+              "texto": "Traducir los jeroglíficos de la tumba",
+              "ir": "dosa",
+              "nec": "idiomas",
+              "gana": 3,
+              "confianza": {
+                "flynn": 5
+              }
             },
             {
-              texto: "Traducir los rezos de Ra en las paredes para repeler la posesión",
-              nec: "idiomas",
-              ir: "camara_apep",
-              gana: 4
+              "texto": "Leer las inscripciones mágicas de protección",
+              "ir": "dosa",
+              "nec": "arqueologia",
+              "gana": 3
             },
             {
-              texto: "Infiltrarse por los ductos de ventilación evitando a los infectados",
-              nec: "infiltracion",
-              ir: "camara_apep",
-              gana: 4
-            },
-            {
-              texto: "Abrirse paso a empujones por el pasillo contaminado",
-              ir: "camara_apep",
-              coste: 1,
-              gana: 1
+              "texto": "Sacar a los arqueólogos de allí antes que nada",
+              "ir": "dosa",
+              "confianza": {
+                "eve": 5
+              },
+              "efectos": {
+                "vinculo": 1
+              }
             }
           ]
         },
-        "camara_apep": {
-          id: "camara_apep",
-          titulo: "El Sello de la Caja de Pandora",
-          texto: "Para contener el miasma de Apep antes de la luna nueva, debéis activar el mecanismo griego de la Caja de Pandora, sellada con una secuencia de cuatro virtudes cardinales.",
-          imagen: "imagenes/escenarios/m6-anexo.jpg",
-          opciones: [
+        "dosa": {
+          "id": "dosa",
+          "capitulo": "Capítulo 1 · El ascenso del caos",
+          "titulo": "La agencia",
+          "texto": "Unos agentes con trajes oscuros os rodean al salir. Son de la D.O.S.A., Departamento de Seguridad Ocultista de los Estados Unidos. Su directora, la general Rockwell, cree que vosotros sois la amenaza.",
+          "imagen": "imagenes/escenarios/m6-agencia.jpg",
+          "opciones": [
             {
-              texto: "Resolver la secuencia de confinamiento de Pandora",
-              ir: "puzle_pandora"
+              "texto": "Negociar con Rockwell de militar a militar",
+              "ir": "charlene",
+              "nec": "liderazgo",
+              "gana": 4,
+              "confianza": {
+                "eve": 6
+              }
+            },
+            {
+              "texto": "Escapar sin que os sigan",
+              "ir": "charlene",
+              "nec": "infiltracion",
+              "gana": 3,
+              "confianza": {
+                "ezekiel": 4
+              }
+            },
+            {
+              "texto": "Contarles parte de la verdad",
+              "ir": "charlene",
+              "efectos": {
+                "vinculo": 1
+              }
             }
           ]
         },
-        "puzle_pandora": {
-          id: "puzle_pandora",
-          titulo: "Secuencia de Contención",
-          texto: "El bajorrelieve muestra las cuatro virtudes de Platón y dos trampas del caos. Jenkins recuerda el orden de 'La República': primero la sabiduría de la Prudencia, después la Justicia, luego la Fortaleza y al final la Templanza.",
-          imagen: "imagenes/escenarios/m6-anexo.jpg",
-          puzle: {
-            tipo: "secuencia",
-            patron: ["prudencia", "justicia", "fortaleza", "templanza"],
-            opcionesDisponibles: ["prudencia", "ira", "justicia", "fortaleza", "templanza", "caos"],
-            ayuda: "Prudencia → Justicia → Fortaleza → Templanza. ¡Cuidado con Ira y Caos!"
-          },
-          opciones: [
+        "charlene": {
+          "id": "charlene",
+          "capitulo": "Capítulo 1 · El ascenso del caos",
+          "titulo": "Charlene desaparece",
+          "texto": "En el Anexo solo queda una taza de café aún caliente y la agenda de Charlene abierta. Apep se la ha llevado. Flynn se queda inmóvil: Charlene lleva con él desde el primer día.",
+          "imagen": "imagenes/escenarios/m6-anexo.jpg",
+          "opciones": [
             {
-              texto: "Abrir la tapa espectral y atrapar a Apep",
-              ir: "batalla_apep",
-              gana: 5
+              "texto": "Poner la mano en el hombro de Flynn",
+              "ir": "puzle_apep",
+              "confianza": {
+                "flynn": 10
+              }
+            },
+            {
+              "texto": "Ponerte a buscar pistas sin perder un segundo",
+              "ir": "puzle_apep",
+              "nec": "arqueologia",
+              "gana": 3
+            },
+            {
+              "texto": "Revisar con Jenkins los archivos sobre Apep",
+              "ir": "puzle_apep",
+              "nec": "historia",
+              "gana": 3,
+              "confianza": {
+                "jenkins": 4
+              }
             }
           ]
         },
-        "batalla_apep": {
-          id: "batalla_apep",
-          titulo: "El Combate en el Obelisco",
-          texto: "Apep adopta su forma de serpiente colosal de sombra pura, proyectando pesadillas de desconfianza sobre el equipo. Flynn y Baird deben mantenerse unidos para evitar que el grupo se desintegre.",
-          imagen: "imagenes/escenarios/m6-final.jpg",
-          opciones: [
+        "puzle_apep": {
+          "id": "puzle_apep",
+          "capitulo": "Capítulo 1 · El ascenso del caos",
+          "titulo": "La serpiente de la noche",
+          "texto": "Jenkins abre un papiro: 'Cada noche, el dios del sol cruzaba el inframundo en su barca y Apep intentaba devorarlo. ¿Qué dios lo derrotaba una y otra vez?'",
+          "imagen": "imagenes/escenarios/m6-egipto.jpg",
+          "opciones": [
             {
-              texto: "Pronunciar el conjuro solar de Ra que disuelve la oscuridad",
-              nec: "magia",
-              ir: "decision_apep",
-              gana: 5
+              "texto": "Seguir el rastro de Apep",
+              "ir": "colmillos",
+              "gana": 5
+            }
+          ],
+          "puzle": {
+            "tipo": "test",
+            "pregunta": "¿Qué dios egipcio del sol se enfrentaba a Apep cada noche?",
+            "opciones": [
+              "Ra",
+              "Anubis",
+              "Osiris",
+              "Thot"
+            ],
+            "respuestaCorrecta": 0,
+            "pista": "Es el dios del sol, y su nombre solo tiene dos letras.",
+            "explicacion": "Ra cruzaba el inframundo cada noche y vencía a Apep para que el sol volviera a salir."
+          }
+        },
+        "colmillos": {
+          "id": "colmillos",
+          "capitulo": "Capítulo 2 · Los colmillos de la muerte",
+          "titulo": "Un viejo conocido",
+          "texto": "Las cenizas de un vampiro que Flynn quemó hace años empiezan a moverse. El caos de Apep despierta lo que debería seguir dormido. Drácula vuelve a buscar a quien le venció.",
+          "imagen": "imagenes/escenarios/m3-cripta.jpg",
+          "opciones": [
+            {
+              "texto": "Preparar con Jenkins un remedio contra vampiros",
+              "ir": "puzle_vampiro",
+              "nec": "alquimia",
+              "gana": 4,
+              "confianza": {
+                "jenkins": 5
+              }
             },
             {
-              texto: "Concentrar la luz del amanecer con el prisma sagrado de Jenkins",
-              nec: "alquimia",
-              ir: "decision_apep",
-              gana: 5
+              "texto": "Cubrir a Flynn, que es su objetivo",
+              "ir": "puzle_vampiro",
+              "nec": "combate",
+              "gana": 3,
+              "confianza": {
+                "flynn": 6
+              }
             },
             {
-              texto: "Ejecutar la maniobra combinada de distracción y captura",
-              nec: "combate",
-              ir: "decision_apep",
-              gana: 5
-            },
-            {
-              texto: "Gritarle a la serpiente para llamar su atención",
-              ir: "decision_apep",
-              coste: 2,
-              gana: 1
+              "texto": "Tapiar las ventanas y esperar al amanecer",
+              "ir": "puzle_vampiro",
+              "gana": 2
             }
           ]
+        },
+        "puzle_vampiro": {
+          "id": "puzle_vampiro",
+          "capitulo": "Capítulo 2 · Los colmillos de la muerte",
+          "titulo": "Lo que temen",
+          "texto": "Drácula se detiene en el umbral de la cripta. No puede pasar. Flynn sonríe con cansancio: '¿Qué necesitan los vampiros para entrar en una casa?'",
+          "imagen": "imagenes/escenarios/m3-nueva-orleans.jpg",
+          "opciones": [
+            {
+              "texto": "Cerrar la cripta para siempre",
+              "ir": "profecia",
+              "gana": 5
+            }
+          ],
+          "puzle": {
+            "tipo": "palabra",
+            "pregunta": "Según las leyendas, un vampiro no puede entrar en una casa sin…",
+            "solucion": "INVITACION",
+            "respuestasPosibles": [
+              "invitacion",
+              "invitación",
+              "una invitacion",
+              "una invitación",
+              "permiso"
+            ],
+            "pista": "Alguien de dentro tiene que decirle 'pasa'."
+          }
+        },
+        "profecia": {
+          "id": "profecia",
+          "capitulo": "Capítulo 3 · La profecía",
+          "titulo": "Lo que dice el oráculo",
+          "texto": "Una profecía circula entre los agentes de la D.O.S.A.: uno de los Bibliotecarios traicionará a los demás. Las miradas se cruzan. Apep se alimenta exactamente de esto.",
+          "imagen": "imagenes/escenarios/m6-agencia.jpg",
+          "opciones": [
+            {
+              "texto": "Decirlo en voz alta: 'No vamos a dejar que nos separe'",
+              "ir": "triangulo",
+              "efectos": {
+                "vinculo": 2
+              },
+              "confianza": {
+                "cassandra": 4,
+                "stone": 4,
+                "ezekiel": 4
+              }
+            },
+            {
+              "texto": "Vigilar en secreto a tus compañeros",
+              "ir": "triangulo",
+              "efectos": {
+                "caos": 1
+              },
+              "confianza": {
+                "cassandra": -5,
+                "stone": -5,
+                "ezekiel": -5
+              }
+            },
+            {
+              "texto": "Buscar el origen de la profecía",
+              "ir": "triangulo",
+              "nec": "intuicion",
+              "gana": 3
+            }
+          ]
+        },
+        "triangulo": {
+          "id": "triangulo",
+          "capitulo": "Capítulo 4 · El juicio del triángulo",
+          "titulo": "Mar adentro",
+          "texto": "Barcos y aviones desaparecen en un triángulo de mar. La D.O.S.A. quiere respuestas y os obliga a ir con ellos. Allí, la brújula gira sin parar y el horizonte se dobla.",
+          "imagen": "imagenes/escenarios/m2-minas.jpg",
+          "opciones": [
+            {
+              "texto": "Medir la distorsión con Cassandra",
+              "ir": "puzle_triangulo",
+              "nec": "geometria",
+              "gana": 4,
+              "confianza": {
+                "cassandra": 5
+              }
+            },
+            {
+              "texto": "Fijar el rumbo por las estrellas",
+              "ir": "puzle_triangulo",
+              "gana": 2
+            }
+          ]
+        },
+        "puzle_triangulo": {
+          "id": "puzle_triangulo",
+          "capitulo": "Capítulo 4 · El juicio del triángulo",
+          "titulo": "Tres vértices",
+          "texto": "Cassandra dibuja en el aire tres puntos de luz. 'Si cerramos el triángulo en el orden correcto, la puerta se cierra. Miami, Bermudas, Puerto Rico. Igual que en los mapas.'",
+          "imagen": "imagenes/escenarios/m2-minas.jpg",
+          "opciones": [
+            {
+              "texto": "Volver a tierra firme con la D.O.S.A.",
+              "ir": "pandora",
+              "gana": 5,
+              "confianza": {
+                "cassandra": 4
+              }
+            }
+          ],
+          "puzle": {
+            "tipo": "secuencia",
+            "patron": [
+              "miami",
+              "bermudas",
+              "puerto rico"
+            ],
+            "opcionesDisponibles": [
+              "puerto rico",
+              "miami",
+              "cuba",
+              "bermudas"
+            ],
+            "ayuda": "Miami → Bermudas → Puerto Rico, los tres vértices que nombra Cassandra."
+          }
+        },
+        "pandora": {
+          "id": "pandora",
+          "capitulo": "Capítulo 5 · La ira del caos",
+          "titulo": "La caja",
+          "texto": "Apep por fin muestra lo que quería: la Caja de Pandora, donde duerme el Mal Puro. Tiene a Charlene a su lado, atada con cadenas de sombra. Rockwell y sus agentes llegan a la vez que vosotros. Por primera vez, la D.O.S.A. ve la magia de verdad.",
+          "imagen": "imagenes/escenarios/m6-final.jpg",
+          "opciones": [
+            {
+              "texto": "Pedir a Rockwell que trabaje con vosotros",
+              "ir": "rescate",
+              "nec": "liderazgo",
+              "gana": 4,
+              "efectos": {
+                "vinculo": 1
+              }
+            },
+            {
+              "texto": "Ir directo a liberar a Charlene",
+              "ir": "rescate",
+              "nec": "robo",
+              "gana": 4,
+              "confianza": {
+                "ezekiel": 5
+              }
+            },
+            {
+              "texto": "Lanzarte contra Apep sin plan",
+              "ir": "rescate",
+              "coste": 2,
+              "gana": 1,
+              "confianza": {
+                "eve": -5
+              }
+            }
+          ]
+        },
+        "rescate": {
+          "id": "rescate",
+          "capitulo": "Capítulo 5 · La ira del caos",
+          "titulo": "Charlene",
+          "texto": "Charlene está libre y furiosa: 'Treinta años en la Biblioteca y es la primera vez que me secuestran. Que conste en acta'. Pero Apep ya tiene las manos sobre la tapa de la caja.",
+          "imagen": "imagenes/escenarios/m6-final.jpg",
+          "opciones": [
+            {
+              "texto": "Encerrarle con el conjuro del papiro",
+              "ir": "puzle_caja",
+              "gana": 3
+            }
+          ]
+        },
+        "puzle_caja": {
+          "id": "puzle_caja",
+          "capitulo": "Capítulo 5 · La ira del caos",
+          "titulo": "Lo que queda en la caja",
+          "texto": "Flynn recuerda el mito: cuando Pandora abrió la caja, todos los males escaparon, pero quedó una cosa dentro. Esa cosa es la que puede encerrar a Apep.",
+          "imagen": "imagenes/escenarios/m6-final.jpg",
+          "opciones": [
+            {
+              "texto": "Cerrar la caja con Apep dentro",
+              "ir": "decision_apep",
+              "gana": 5
+            }
+          ],
+          "puzle": {
+            "tipo": "palabra",
+            "pregunta": "¿Qué quedó dentro de la caja de Pandora cuando escaparon todos los males?",
+            "solucion": "ESPERANZA",
+            "respuestasPosibles": [
+              "esperanza",
+              "la esperanza"
+            ],
+            "pista": "Es lo último que se pierde."
+          }
         },
         "decision_apep": {
-          id: "decision_apep",
-          titulo: "La Voz de la Caja",
-          texto: "La Caja de Pandora está casi cerrada. Desde dentro, Apep susurra tu nombre y promete enseñarte el futuro. Solo tienes que escuchar un segundo.",
-          imagen: "imagenes/escenarios/m6-final.jpg",
-          decisionMoral: true,
-          opciones: [
-            { texto: "Cerrarla de golpe sin escuchar.", ir: "victoria_apep", efectos: {"vinculo": 1} },
-            { texto: "Escuchar un segundo. Solo uno.", ir: "victoria_apep", efectos: {"caos": 3} },
-            { texto: "Contárselo al equipo y cerrarla todos juntos.", ir: "victoria_apep", efectos: {"vinculo": 2} }
-          ]
+          "id": "decision_apep",
+          "capitulo": "Capítulo 5 · La ira del caos",
+          "titulo": "La Voz de la Caja",
+          "texto": "La Caja de Pandora está casi cerrada. Desde dentro, Apep susurra tu nombre y promete enseñarte el futuro. Solo tienes que escuchar un segundo.",
+          "imagen": "imagenes/escenarios/m6-final.jpg",
+          "opciones": [
+            {
+              "texto": "Cerrarla de golpe sin escuchar",
+              "ir": "victoria_apep",
+              "efectos": {
+                "vinculo": 1
+              },
+              "confianza": {
+                "flynn": 5
+              }
+            },
+            {
+              "texto": "Escuchar un segundo. Solo uno",
+              "ir": "victoria_apep",
+              "efectos": {
+                "caos": 3
+              },
+              "confianza": {
+                "flynn": -6,
+                "eve": -6,
+                "jenkins": -6
+              }
+            },
+            {
+              "texto": "Contárselo al equipo y cerrarla todos juntos",
+              "ir": "victoria_apep",
+              "efectos": {
+                "vinculo": 2
+              },
+              "confianza": {
+                "flynn": 6,
+                "eve": 6,
+                "cassandra": 6,
+                "stone": 6,
+                "ezekiel": 6
+              }
+            }
+          ],
+          "decisionMoral": true
         },
         "victoria_apep": {
-          id: "victoria_apep",
-          titulo: "El Caos Encadenado",
-          texto: "Apep es absorbido al interior de la Caja de Pandora, sellada con cera solar inquebrantable. D.O.S.A. reconoce la valía de los Bibliotecarios y la paz se restaura en el Anexo.",
-          imagen: "imagenes/escenarios/m6-final.jpg",
-          fin: true,
-          artefactoObtenido: "caja-de-pandora"
+          "id": "victoria_apep",
+          "capitulo": "Final de la temporada",
+          "titulo": "Una alianza incómoda",
+          "texto": "La caja se cierra con un sonido de mil puertas. Apep ha desaparecido. Rockwell os mira largo rato y luego guarda su pistola: 'Supongo que tendremos que hablar más a menudo'. La D.O.S.A. ya no es vuestra enemiga. Del todo.",
+          "imagen": "imagenes/escenarios/m6-anexo.jpg",
+          "opciones": [],
+          "fin": true,
+          "artefactoObtenido": "caja-de-pandora"
         }
       }
     },
     {
-      id: 7,
-      slug: "el-vinculo",
-      titulo: "Misión 7: El Vínculo",
-      subtitulo: "La ceremonia inmortal, Nicole Noone y el destino del Anexo",
-      peliculaSerie: "Serie: Temporada 4",
-      villano: "nicole-inmortal",
-      artefacto: "vinculo",
-      dificultad: 3,
-      disponibles: ["flynn", "eve", "jenkins", "cassandra", "stone", "ezekiel"],
-      equipoPorDefecto: ["flynn", "eve"],
-      imagenFondo: "imagenes/escenarios/m7-biblioteca.jpg",
-      introduccion: "Solo puede haber un Bibliotecario y una Guardiana para atar la Biblioteca al tejido de la realidad. Nicole Noone, viva tras 500 años de exilio temporal, regresa para destruir el Vínculo y liberar la magia en una era sin reglas.",
-      escenas: {
+      "id": 7,
+      "slug": "el-vinculo",
+      "titulo": "Misión 7: El Vínculo",
+      "subtitulo": "Las piedras de Alejandría, el juicio del uno y Nicole Noone",
+      "villano": "nicole-inmortal",
+      "artefacto": "vinculo",
+      "dificultad": 3,
+      "disponibles": [
+        "flynn",
+        "eve",
+        "jenkins",
+        "cassandra",
+        "stone",
+        "ezekiel"
+      ],
+      "equipoPorDefecto": [
+        "flynn",
+        "eve"
+      ],
+      "imagenFondo": "imagenes/escenarios/m7-biblioteca.jpg",
+      "introduccion": "La Biblioteca necesita atarse para siempre a la realidad: una Guardiana y un Bibliotecario deben unirse a ella y volverse inmortales. Nicole Noone, la primera Guardiana de Flynn, lleva cinco siglos viva y tiene su propio plan.",
+      "escenas": {
         "inicio": {
-          id: "inicio",
-          titulo: "El Telar del Destino",
-          texto: "Hilos luminosos de luz dorada cruzan el salón del Anexo. La piedra angular se desvanece; si el ritual de anclaje no se completa antes del eclipse, la Biblioteca desaparecerá de la memoria de la humanidad.",
-          imagen: "imagenes/escenarios/m7-biblioteca.jpg",
-          opciones: [
+          "id": "inicio",
+          "capitulo": "Capítulo 1 · El oscuro secreto",
+          "titulo": "Las cuatro piedras angulares",
+          "texto": "Aparece un mapa con las cuatro piedras angulares de la Biblioteca de Alejandría. Quien las reúna podrá destruir la Biblioteca. Y alguien más las busca. Jenkins palidece: 'La Biblioteca necesita atarse a la realidad, o un día dejará de existir'.",
+          "imagen": "imagenes/escenarios/m7-biblioteca.jpg",
+          "opciones": [
             {
-              texto: "Armonizar los hilos mágicos con un elixir de Jenkins",
-              nec: "alquimia",
-              ir: "encuentro_nicole",
-              gana: 4
+              "texto": "Descifrar el mapa de Alejandría",
+              "ir": "puzle_alejandria",
+              "nec": "arqueologia",
+              "gana": 3,
+              "confianza": {
+                "flynn": 4
+              }
             },
             {
-              texto: "Reparar la estructura del telar usando leyes de ingeniería sagrada",
-              nec: "arquitectura",
-              ir: "encuentro_nicole",
-              gana: 4
+              "texto": "Leer la geometría de las piedras",
+              "ir": "puzle_alejandria",
+              "nec": "geometria",
+              "gana": 3,
+              "confianza": {
+                "cassandra": 4
+              }
             },
             {
-              texto: "Desentrañar los patrones de deformación espacio-temporal",
-              nec: "sinestesia",
-              ir: "encuentro_nicole",
-              gana: 4
+              "texto": "Pedirle a Jenkins toda la verdad",
+              "ir": "puzle_alejandria",
+              "confianza": {
+                "jenkins": 6
+              }
+            }
+          ]
+        },
+        "puzle_alejandria": {
+          "id": "puzle_alejandria",
+          "capitulo": "Capítulo 1 · El oscuro secreto",
+          "titulo": "El faro",
+          "texto": "Las piedras forman un dibujo que Stone reconoce: 'Es la silueta de una de las siete maravillas, la que guiaba los barcos hasta Alejandría'.",
+          "imagen": "imagenes/escenarios/m7-biblioteca.jpg",
+          "opciones": [
+            {
+              "texto": "Recuperar las piedras antes que nadie",
+              "ir": "fortuna",
+              "gana": 5
+            }
+          ],
+          "puzle": {
+            "tipo": "palabra",
+            "pregunta": "¿Qué maravilla del mundo antiguo guiaba a los barcos hasta Alejandría?",
+            "solucion": "FARO",
+            "respuestasPosibles": [
+              "faro",
+              "el faro",
+              "faro de alejandria"
+            ],
+            "pista": "Una torre con fuego en lo alto."
+          }
+        },
+        "fortuna": {
+          "id": "fortuna",
+          "capitulo": "Capítulo 2 · El robo de la fortuna",
+          "titulo": "La suerte de los demás",
+          "texto": "En un casino, la gente gana sin parar mientras en la calle todo el mundo sufre accidentes absurdos. El dueño tiene un artefacto que roba la suerte. Ezekiel se frota las manos: 'Por fin un caso a mi nivel'.",
+          "imagen": "imagenes/escenarios/m2-paquete.jpg",
+          "opciones": [
+            {
+              "texto": "Que Ezekiel haga trampas a quien hace trampas",
+              "ir": "pantalla",
+              "nec": "robo",
+              "gana": 4,
+              "confianza": {
+                "ezekiel": 8
+              }
             },
             {
-              texto: "Sostener los hilos de luz con las manos desnudas",
-              ir: "encuentro_nicole",
-              coste: 1,
-              gana: 1
+              "texto": "Calcular las probabilidades imposibles",
+              "ir": "pantalla",
+              "nec": "calculo",
+              "gana": 4
+            },
+            {
+              "texto": "Apostar todo a una carta y rezar",
+              "ir": "pantalla",
+              "coste": 1,
+              "gana": 1
+            }
+          ]
+        },
+        "pantalla": {
+          "id": "pantalla",
+          "capitulo": "Capítulo 3 · La pantalla de plata",
+          "titulo": "En blanco y negro",
+          "texto": "Flynn y Eve quedan atrapados dentro de una película de cine negro, la favorita de Eve. Desde fuera, veis la pantalla parpadear y la película cambiar de guion.",
+          "imagen": "imagenes/escenarios/m5-libros.jpg",
+          "opciones": [
+            {
+              "texto": "Reparar el proyector para sacarles",
+              "ir": "puzle_noir",
+              "nec": "tecnologia",
+              "gana": 4
+            },
+            {
+              "texto": "Seguir la trama para ver dónde se ha roto",
+              "ir": "puzle_noir",
+              "gana": 2
+            }
+          ]
+        },
+        "puzle_noir": {
+          "id": "puzle_noir",
+          "capitulo": "Capítulo 3 · La pantalla de plata",
+          "titulo": "El final de la película",
+          "texto": "La película solo terminará si llega a su última palabra. En el cine clásico, siempre aparece en grande al acabar.",
+          "imagen": "imagenes/escenarios/m5-libros.jpg",
+          "opciones": [
+            {
+              "texto": "Recibir a Flynn y Eve de vuelta",
+              "ir": "tumbas",
+              "gana": 5,
+              "confianza": {
+                "eve": 4
+              }
+            }
+          ],
+          "puzle": {
+            "tipo": "palabra",
+            "pregunta": "¿Qué palabra aparece en pantalla al acabar las películas clásicas?",
+            "solucion": "FIN",
+            "respuestasPosibles": [
+              "fin",
+              "the end",
+              "el fin"
+            ],
+            "pista": "Tres letras. Lo contrario de empezar."
+          }
+        },
+        "tumbas": {
+          "id": "tumbas",
+          "capitulo": "Capítulo 4 · Las tumbas del tiempo",
+          "titulo": "Nicole Noone",
+          "texto": "Eve va tras Nicole Noone, la primera Guardiana de Flynn. Nicole lleva cinco siglos viva y odia a la Biblioteca por haberla dejado atrás. Juntas recuperan un artefacto peligroso antes que unos ladrones de tumbas rusos. Eve vuelve preocupada: 'No está loca. Está herida'.",
+          "imagen": "imagenes/escenarios/m7-recuerdos.jpg",
+          "opciones": [
+            {
+              "texto": "Escuchar a Eve sin juzgar a Nicole",
+              "ir": "bosque",
+              "confianza": {
+                "eve": 8
+              },
+              "efectos": {
+                "compasion": true
+              }
+            },
+            {
+              "texto": "Recordarle a Eve que Nicole es peligrosa",
+              "ir": "bosque",
+              "confianza": {
+                "eve": -3
+              },
+              "efectos": {
+                "firmeza": true
+              }
+            }
+          ]
+        },
+        "bosque": {
+          "id": "bosque",
+          "capitulo": "Capítulo 5 · El bosque desencantado",
+          "titulo": "Campamento de equipo",
+          "texto": "El equipo está roto: discusiones, puertas que se cierran, nadie se escucha. Eve os lleva a un campamento de convivencia al borde de un bosque donde la gente desaparece. El bosque se alimenta de las peleas.",
+          "imagen": "imagenes/escenarios/m4-arbol.jpg",
+          "opciones": [
+            {
+              "texto": "Pedir perdón primero, aunque no tengas la culpa",
+              "ir": "puzle_bosque",
+              "efectos": {
+                "vinculo": 2
+              },
+              "confianza": {
+                "cassandra": 5,
+                "stone": 5,
+                "ezekiel": 5
+              }
+            },
+            {
+              "texto": "Organizar a todos con un plan claro",
+              "ir": "puzle_bosque",
+              "nec": "liderazgo",
+              "gana": 3,
+              "confianza": {
+                "eve": 5
+              }
+            },
+            {
+              "texto": "Irte por tu cuenta a explorar",
+              "ir": "puzle_bosque",
+              "coste": 1,
+              "efectos": {
+                "caos": 1
+              }
+            }
+          ]
+        },
+        "puzle_bosque": {
+          "id": "puzle_bosque",
+          "capitulo": "Capítulo 5 · El bosque desencantado",
+          "titulo": "Lo que el bosque no soporta",
+          "texto": "En un claro, un tronco tiene grabada una pregunta: '¿Qué es lo que más pesa y menos ocupa?'",
+          "imagen": "imagenes/escenarios/m4-arbol.jpg",
+          "opciones": [
+            {
+              "texto": "Volver juntos al Anexo",
+              "ir": "campanas",
+              "gana": 5,
+              "efectos": {
+                "vinculo": 1
+              }
+            }
+          ],
+          "puzle": {
+            "tipo": "palabra",
+            "pregunta": "¿Qué es lo que más pesa y menos ocupa?",
+            "solucion": "SECRETO",
+            "respuestasPosibles": [
+              "secreto",
+              "un secreto",
+              "los secretos"
+            ],
+            "pista": "Algo que no le has contado a nadie."
+          }
+        },
+        "campanas": {
+          "id": "campanas",
+          "capitulo": "Capítulo 6 · El juicio del uno",
+          "titulo": "Las campanas de la Biblioteca",
+          "texto": "Las campanas de la Biblioteca suenan sin parar: la ceremonia de anclaje debe hacerse ya, o la Biblioteca se soltará de la realidad. Solo una Guardiana y un Bibliotecario pueden unirse a ella. Para siempre.",
+          "imagen": "imagenes/escenarios/m7-biblioteca.jpg",
+          "opciones": [
+            {
+              "texto": "Leer con Cassandra el Ritual del Uno",
+              "ir": "juicio_uno",
+              "nec": "sinestesia",
+              "gana": 3
+            },
+            {
+              "texto": "Preguntar qué significa 'para siempre'",
+              "ir": "juicio_uno",
+              "confianza": {
+                "jenkins": 5
+              }
+            }
+          ]
+        },
+        "juicio_uno": {
+          "id": "juicio_uno",
+          "capitulo": "Capítulo 6 · El juicio del uno",
+          "titulo": "Uno solo",
+          "texto": "La Biblioteca decreta un combate: solo quedará un Bibliotecario. Tiene a Jenkins prisionero. Cassandra, Stone y Ezekiel olvidan quiénes son y se ven como enemigos. Eve grita sus nombres en vano. Tú les conoces bien.",
+          "imagen": "imagenes/escenarios/m7-recuerdos.jpg",
+          "opciones": [
+            {
+              "texto": "Decirle a cada uno lo que significa para ti",
+              "ir": "eco_memoria",
+              "efectos": {
+                "vinculo": 2
+              },
+              "confianza": {
+                "cassandra": 8,
+                "stone": 8,
+                "ezekiel": 8
+              }
+            },
+            {
+              "texto": "Quitarles las armas antes de que se hagan daño",
+              "ir": "eco_memoria",
+              "nec": "combate",
+              "gana": 3,
+              "confianza": {
+                "eve": 5
+              }
+            },
+            {
+              "texto": "Pulsar tú el botón dorado para acabar con esto",
+              "ir": "eco_memoria",
+              "efectos": {
+                "caos": 2
+              },
+              "confianza": {
+                "cassandra": -6,
+                "stone": -6,
+                "ezekiel": -6
+              }
+            }
+          ]
+        },
+        "eco_memoria": {
+          "id": "eco_memoria",
+          "capitulo": "Capítulo 7 · Los ecos de la memoria",
+          "titulo": "Un mundo sin Biblioteca",
+          "texto": "Los Bibliotecarios dimiten indignados. La Biblioteca se desvanece y el mundo cambia: nadie recuerda la magia, nadie os recuerda. Solo Eve, y tú, sabéis lo que falta. Nicole lo tenía todo planeado.",
+          "imagen": "imagenes/escenarios/m7-anexo.jpg",
+          "opciones": [
+            {
+              "texto": "Buscar a cada Bibliotecario y recordarle quién es",
+              "ir": "encuentro_nicole",
+              "efectos": {
+                "vinculo": 1
+              },
+              "confianza": {
+                "eve": 6
+              }
+            },
+            {
+              "texto": "Ir directamente a por Nicole",
+              "ir": "encuentro_nicole",
+              "confianza": {
+                "eve": 2
+              }
             }
           ]
         },
         "encuentro_nicole": {
-          id: "encuentro_nicole",
-          titulo: "El Juicio de Nicole Noone",
-          texto: "Nicole aparece entre la niebla del tiempo. No es una villana vulgar: está herida por cinco siglos de olvido. 'Yo también protegí al Bibliotecario. Yo también lo di todo. Y la Biblioteca me dejó atrás.' Os mira uno a uno, esperando una respuesta.",
-          imagen: "imagenes/escenarios/m7-recuerdos.jpg",
-          opciones: [
+          "id": "encuentro_nicole",
+          "titulo": "El Juicio de Nicole Noone",
+          "texto": "Nicole aparece entre la niebla del tiempo. No es una villana vulgar: está herida por cinco siglos de olvido. 'Yo también protegí al Bibliotecario. Yo también lo di todo. Y la Biblioteca me dejó atrás.' Os mira uno a uno, esperando una respuesta.",
+          "imagen": "imagenes/escenarios/m7-recuerdos.jpg",
+          "opciones": [
             {
-              texto: "Escuchar su historia y reconocer su dolor: 'Nadie debería quedarse sola tanto tiempo'",
-              ir: "puzle_juicio",
-              efectos: { compasion: true, vinculo: 1 }
+              "texto": "Escuchar su historia y reconocer su dolor: 'Nadie debería quedarse sola tanto tiempo'",
+              "ir": "puzle_juicio",
+              "efectos": {
+                "compasion": true,
+                "vinculo": 1
+              }
             },
             {
-              texto: "Plantarle cara: 'Tu dolor no te da derecho a destruir la Biblioteca'",
-              ir: "puzle_juicio",
-              efectos: { firmeza: true }
+              "texto": "Plantarle cara: 'Tu dolor no te da derecho a destruir la Biblioteca'",
+              "ir": "puzle_juicio",
+              "efectos": {
+                "firmeza": true
+              }
             }
-          ]
+          ],
+          "capitulo": "La última crónica"
         },
         "puzle_juicio": {
-          id: "puzle_juicio",
-          titulo: "El Juramento de la Biblioteca",
-          texto: "Nicole alza la mano y los hilos del Telar se detienen. 'Demostradme que sabéis lo que sois. ¿Para qué existe la Biblioteca?'",
-          imagen: "imagenes/escenarios/m7-recuerdos.jpg",
-          puzle: {
-            tipo: "test",
-            pregunta: "¿Cuál es la misión de los Bibliotecarios?",
-            opciones: [
+          "id": "puzle_juicio",
+          "titulo": "El Juramento de la Biblioteca",
+          "texto": "Nicole alza la mano y los hilos del Telar se detienen. 'Demostradme que sabéis lo que sois. ¿Para qué existe la Biblioteca?'",
+          "imagen": "imagenes/escenarios/m7-recuerdos.jpg",
+          "puzle": {
+            "tipo": "test",
+            "pregunta": "¿Cuál es la misión de los Bibliotecarios?",
+            "opciones": [
               "Proteger al mundo de la magia… y proteger a la magia del mundo.",
               "Acumular todos los tesoros para dominar a las naciones.",
               "Destruir cualquier rastro de misterio para imponer la ciencia.",
               "Vender los artefactos mágicos al mejor postor."
             ],
-            respuestaCorrecta: 0,
-            pista: "Es el lema que Judson le enseñó a Flynn: protege en las dos direcciones.",
-            explicacion: "El lema es: 'Proteger al mundo de la magia y proteger a la magia del mundo'."
+            "respuestaCorrecta": 0,
+            "pista": "Es el lema que Judson le enseñó a Flynn: protege en las dos direcciones.",
+            "explicacion": "El lema es: 'Proteger al mundo de la magia y proteger a la magia del mundo'."
           },
-          opciones: [
+          "opciones": [
             {
-              texto: "Bajar al corazón del Telar",
-              ir: "ceremonia_vinculo",
-              gana: 5
+              "texto": "Bajar al corazón del Telar",
+              "ir": "ceremonia_vinculo",
+              "gana": 5
             }
-          ]
+          ],
+          "capitulo": "La última crónica"
         },
         "ceremonia_vinculo": {
-          id: "ceremonia_vinculo",
-          titulo: "El Último Hilo",
-          texto: "En el corazón del Telar, los hilos de luz se deshacen uno a uno. Flynn y Eve unen sus manos sobre el pedestal, pero el Vínculo no se cierra: la Biblioteca pide algo más. Nicole observa en silencio. Todo lo que habéis hecho hasta aquí pesa ahora en la balanza.",
-          imagen: "imagenes/escenarios/m7-anexo.jpg",
-          cuentaAtras: { segundos: 120, ir: "final_flynn", aviso: "El Telar se deshace. Tienes dos minutos para decidir. Si nadie elige, Flynn lo sostendrá él solo." },
-          caosMaximo: 8,
-          escenaCaos: "final_caos",
-          opciones: [
+          "id": "ceremonia_vinculo",
+          "titulo": "El Último Hilo",
+          "texto": "En el corazón del Telar, los hilos de luz se deshacen uno a uno. Flynn y Eve unen sus manos sobre el pedestal, pero el Vínculo no se cierra: la Biblioteca pide algo más. Nicole observa en silencio. Todo lo que habéis hecho hasta aquí pesa ahora en la balanza.",
+          "imagen": "imagenes/escenarios/m7-anexo.jpg",
+          "cuentaAtras": {
+            "segundos": 120,
+            "ir": "final_flynn",
+            "aviso": "El Telar se deshace. Tienes dos minutos para decidir. Si nadie elige, Flynn lo sostendrá él solo."
+          },
+          "caosMaximo": 8,
+          "escenaCaos": "final_caos",
+          "opciones": [
             {
-              texto: "Unir a todo el equipo en el Vínculo, como la familia que sois",
-              req: { vinculo: 7 },
-              ir: "final_feliz"
+              "texto": "Unir a todo el equipo en el Vínculo, como la familia que sois",
+              "req": {
+                "vinculo": 7
+              },
+              "ir": "final_feliz"
             },
             {
-              texto: "Tender la mano a Nicole y ofrecerle un lugar en la Biblioteca",
-              req: { compasion: true, vinculo: 5 },
-              ir: "final_nicole"
+              "texto": "Tender la mano a Nicole y ofrecerle un lugar en la Biblioteca",
+              "req": {
+                "compasion": true,
+                "vinculo": 5
+              },
+              "ir": "final_nicole"
             },
             {
-              texto: "Dejar que Flynn sostenga el Telar él solo",
-              ir: "final_flynn"
+              "texto": "Dejar que Flynn sostenga el Telar él solo",
+              "ir": "final_flynn"
             },
             {
-              texto: "Ocupar tú el lugar de Flynn en el corazón del Telar",
-              ir: "final_oc"
+              "texto": "Ocupar tú el lugar de Flynn en el corazón del Telar",
+              "ir": "final_oc"
             },
             {
-              texto: "Aceptar el precio de la Biblioteca: alguien debe despedirse",
-              ir: "final_despedida"
+              "texto": "Aceptar el precio de la Biblioteca: alguien debe despedirse",
+              "ir": "final_despedida"
             }
-          ]
+          ],
+          "capitulo": "La última crónica"
         },
-
-        // ---------- FINAL 4: todo acaba bien ----------
         "final_feliz": {
-          id: "final_feliz",
-          titulo: "La Biblioteca Sigue Abierta",
-          texto: "Una mano tras otra se posan sobre el pedestal: Flynn, Eve, Jenkins, Cassandra, Stone, Ezekiel y tú. El Vínculo no pide un sacrificio, pide un equipo, y lo encuentra. Las puertas de la Biblioteca y del Anexo se sincronizan para siempre. A la mañana siguiente, el Libro de los Recortes se abre solo con una nueva noticia imposible. Jenkins suspira, Flynn grita '¡Oh! ¡Oh! ¡Esto es increíble!' y vosotros ya estáis cogiendo las chaquetas. El trabajo nunca termina. Y es perfecto.",
-          imagen: "imagenes/escenarios/m7-final.jpg",
-          fin: true,
-          final: "feliz",
-          artefactoObtenido: "vinculo"
+          "id": "final_feliz",
+          "titulo": "La Biblioteca Sigue Abierta",
+          "texto": "Una mano tras otra se posan sobre el pedestal: Flynn, Eve, Jenkins, Cassandra, Stone, Ezekiel y tú. El Vínculo no pide un sacrificio, pide un equipo, y lo encuentra. Las puertas de la Biblioteca y del Anexo se sincronizan para siempre. A la mañana siguiente, el Libro de los Recortes se abre solo con una nueva noticia imposible. Jenkins suspira, Flynn grita '¡Oh! ¡Oh! ¡Esto es increíble!' y vosotros ya estáis cogiendo las chaquetas. El trabajo nunca termina. Y es perfecto.",
+          "imagen": "imagenes/escenarios/m7-final.jpg",
+          "fin": true,
+          "final": "feliz",
+          "artefactoObtenido": "vinculo",
+          "capitulo": "Final"
         },
-
-        // ---------- FINAL 5: la Guardiana perdida vuelve ----------
         "final_nicole": {
-          id: "final_nicole",
-          titulo: "La Guardiana Perdida",
-          texto: "Le tiendes la mano a Nicole. Durante un segundo eterno no se mueve. Después, con cinco siglos de cansancio, la coge. El Telar brilla como nunca: la Biblioteca no pedía un sacrificio, pedía que nadie más se quedara atrás. Nicole llora por primera vez en quinientos años. Flynn la abraza sin decir nada. Desde ese día, el Anexo tiene dos Guardianas, y Eve finge que le molesta.",
-          imagen: "imagenes/escenarios/m7-final.jpg",
-          fin: true,
-          final: "nicole",
-          artefactoObtenido: "vinculo"
+          "id": "final_nicole",
+          "titulo": "La Guardiana Perdida",
+          "texto": "Le tiendes la mano a Nicole. Durante un segundo eterno no se mueve. Después, con cinco siglos de cansancio, la coge. El Telar brilla como nunca: la Biblioteca no pedía un sacrificio, pedía que nadie más se quedara atrás. Nicole llora por primera vez en quinientos años. Flynn la abraza sin decir nada. Desde ese día, el Anexo tiene dos Guardianas, y Eve finge que le molesta.",
+          "imagen": "imagenes/escenarios/m7-final.jpg",
+          "fin": true,
+          "final": "nicole",
+          "artefactoObtenido": "vinculo",
+          "capitulo": "Final"
         },
-
-        // ---------- FINAL 1: Flynn muere y la Biblioteca elige ----------
         "final_flynn": {
-          id: "final_flynn",
-          titulo: "El Último Bibliotecario",
-          texto: "Flynn te mira, sonríe como el primer día en la Biblioteca y suelta tu mano. 'Te quiero más que al aprendizaje en sí… y eso, para mí, es decirlo todo', le susurra a Eve. Sostiene el Telar él solo hasta que la luz se lo lleva. El Vínculo se cierra. La Biblioteca queda en silencio y, por primera vez en siglos, necesita un nuevo Bibliotecario. Sobre el pedestal aparece una carta en blanco esperando un nombre.",
-          imagen: "imagenes/escenarios/m7-biblioteca.jpg",
-          opciones: [
-            { texto: "La Biblioteca elige a Cassandra", ir: "sucesor_cassandra" },
-            { texto: "La Biblioteca elige a Jacob Stone", ir: "sucesor_stone" },
-            { texto: "La Biblioteca elige a Ezekiel Jones", ir: "sucesor_ezekiel" },
-            { texto: "La Biblioteca te elige a ti, {nombre}", ir: "sucesor_oc" }
-          ]
+          "id": "final_flynn",
+          "titulo": "El Último Bibliotecario",
+          "texto": "Flynn te mira, sonríe como el primer día en la Biblioteca y suelta tu mano. 'Te quiero más que al aprendizaje en sí… y eso, para mí, es decirlo todo', le susurra a Eve. Sostiene el Telar él solo hasta que la luz se lo lleva. El Vínculo se cierra. La Biblioteca queda en silencio y, por primera vez en siglos, necesita un nuevo Bibliotecario. Sobre el pedestal aparece una carta en blanco esperando un nombre.",
+          "imagen": "imagenes/escenarios/m7-biblioteca.jpg",
+          "opciones": [
+            {
+              "texto": "La Biblioteca elige a Cassandra",
+              "ir": "sucesor_cassandra"
+            },
+            {
+              "texto": "La Biblioteca elige a Jacob Stone",
+              "ir": "sucesor_stone"
+            },
+            {
+              "texto": "La Biblioteca elige a Ezekiel Jones",
+              "ir": "sucesor_ezekiel"
+            },
+            {
+              "texto": "La Biblioteca te elige a ti, {nombre}",
+              "ir": "sucesor_oc"
+            }
+          ],
+          "capitulo": "La última crónica"
         },
         "sucesor_cassandra": {
-          id: "sucesor_cassandra",
-          titulo: "La Bibliotecaria de los Números",
-          texto: "La carta se llena de colores que solo Cassandra puede ver. Acepta el puesto con lágrimas y una ecuación en la cabeza: la de cómo seguir sin Flynn. Eve se queda a su lado como Guardiana. Cada noche, Cassandra deja un libro abierto en el escritorio de Flynn, por si acaso.",
-          imagen: "imagenes/escenarios/m7-biblioteca.jpg",
-          fin: true, final: "flynn", artefactoObtenido: "vinculo"
+          "id": "sucesor_cassandra",
+          "titulo": "La Bibliotecaria de los Números",
+          "texto": "La carta se llena de colores que solo Cassandra puede ver. Acepta el puesto con lágrimas y una ecuación en la cabeza: la de cómo seguir sin Flynn. Eve se queda a su lado como Guardiana. Cada noche, Cassandra deja un libro abierto en el escritorio de Flynn, por si acaso.",
+          "imagen": "imagenes/escenarios/m7-biblioteca.jpg",
+          "fin": true,
+          "final": "flynn",
+          "artefactoObtenido": "vinculo",
+          "capitulo": "Final"
         },
         "sucesor_stone": {
-          id: "sucesor_stone",
-          titulo: "El Bibliotecario de Oklahoma",
-          texto: "Jacob Stone mira la carta mucho tiempo antes de firmarla. 'Él lo habría hecho mejor', dice. Eve le contesta que por eso mismo tiene que hacerlo bien. Stone cuelga el sombrero de Flynn en la entrada de la Biblioteca y nunca deja que nadie lo toque.",
-          imagen: "imagenes/escenarios/m7-biblioteca.jpg",
-          fin: true, final: "flynn", artefactoObtenido: "vinculo"
+          "id": "sucesor_stone",
+          "titulo": "El Bibliotecario de Oklahoma",
+          "texto": "Jacob Stone mira la carta mucho tiempo antes de firmarla. 'Él lo habría hecho mejor', dice. Eve le contesta que por eso mismo tiene que hacerlo bien. Stone cuelga el sombrero de Flynn en la entrada de la Biblioteca y nunca deja que nadie lo toque.",
+          "imagen": "imagenes/escenarios/m7-biblioteca.jpg",
+          "fin": true,
+          "final": "flynn",
+          "artefactoObtenido": "vinculo",
+          "capitulo": "Final"
         },
         "sucesor_ezekiel": {
-          id: "sucesor_ezekiel",
-          titulo: "El Bibliotecario Ladrón",
-          texto: "Ezekiel Jones, que juró que nunca le pasaba nada, firma la carta con la mano temblando. Por primera vez no presume. Esa noche roba la única cosa que se permite llevarse de la Biblioteca: las gafas de Flynn. Las lleva siempre en el bolsillo de la chaqueta.",
-          imagen: "imagenes/escenarios/m7-biblioteca.jpg",
-          fin: true, final: "flynn", artefactoObtenido: "vinculo"
+          "id": "sucesor_ezekiel",
+          "titulo": "El Bibliotecario Ladrón",
+          "texto": "Ezekiel Jones, que juró que nunca le pasaba nada, firma la carta con la mano temblando. Por primera vez no presume. Esa noche roba la única cosa que se permite llevarse de la Biblioteca: las gafas de Flynn. Las lleva siempre en el bolsillo de la chaqueta.",
+          "imagen": "imagenes/escenarios/m7-biblioteca.jpg",
+          "fin": true,
+          "final": "flynn",
+          "artefactoObtenido": "vinculo",
+          "capitulo": "Final"
         },
         "sucesor_oc": {
-          id: "sucesor_oc",
-          titulo: "[El Nuevo Bibliotecario|La Nueva Bibliotecaria]",
-          texto: "Tu nombre, {nombre}, aparece escrito en la carta con la letra apresurada de Flynn, como si lo hubiera dejado preparado. Judson te habla desde un espejo: 'Él sabía que estarías aquí'. Aceptas. La Biblioteca se ilumina de nuevo, y tú sigues adelante con su historia, como él habría querido.",
-          imagen: "imagenes/escenarios/m7-biblioteca.jpg",
-          fin: true, final: "flynn", artefactoObtenido: "vinculo"
+          "id": "sucesor_oc",
+          "titulo": "[El Nuevo Bibliotecario|La Nueva Bibliotecaria]",
+          "texto": "Tu nombre, {nombre}, aparece escrito en la carta con la letra apresurada de Flynn, como si lo hubiera dejado preparado. Judson te habla desde un espejo: 'Él sabía que estarías aquí'. Aceptas. La Biblioteca se ilumina de nuevo, y tú sigues adelante con su historia, como él habría querido.",
+          "imagen": "imagenes/escenarios/m7-biblioteca.jpg",
+          "fin": true,
+          "final": "flynn",
+          "artefactoObtenido": "vinculo",
+          "capitulo": "Final"
         },
-
-        // ---------- FINAL 2: tú no lo logras ----------
         "final_oc": {
-          id: "final_oc",
-          titulo: "Una Página que se Cierra",
-          texto: "Te colocas en el corazón del Telar antes de que Flynn pueda impedirlo. La luz te atraviesa y lo sientes todo: cada misión, cada acertijo, cada risa en el Anexo. El Vínculo se cierra y la Biblioteca se salva. Tú no vuelves. Jenkins escribe tu nombre en el registro de los Bibliotecarios con su mejor caligrafía, y Flynn se niega a que nadie más ocupe tu silla.",
-          imagen: "imagenes/escenarios/m7-recuerdos.jpg",
-          fin: true,
-          final: "oc"
+          "id": "final_oc",
+          "titulo": "Una Página que se Cierra",
+          "texto": "Te colocas en el corazón del Telar antes de que Flynn pueda impedirlo. La luz te atraviesa y lo sientes todo: cada misión, cada acertijo, cada risa en el Anexo. El Vínculo se cierra y la Biblioteca se salva. Tú no vuelves. Jenkins escribe tu nombre en el registro de los Bibliotecarios con su mejor caligrafía, y Flynn se niega a que nadie más ocupe tu silla.",
+          "imagen": "imagenes/escenarios/m7-recuerdos.jpg",
+          "fin": true,
+          "final": "oc",
+          "capitulo": "Final"
         },
-
-        // ---------- FINAL 3: la despedida ----------
         "final_despedida": {
-          id: "final_despedida",
-          titulo: "El Precio de la Biblioteca",
-          texto: "La voz de la Biblioteca suena por primera vez, como un eco entre estanterías infinitas: 'Para que la magia permanezca en este mundo, alguien debe dejarlo. No morirá: vivirá en otro mundo, lejos de vosotros, para siempre'. Todos se miran. Nadie quiere elegir.",
-          imagen: "imagenes/escenarios/m7-anexo.jpg",
-          opciones: [
-            { texto: "Ofrecerte tú: te despides de este mundo", ir: "despedida_oc" },
-            { texto: "Cassandra da un paso al frente", ir: "despedida_cassandra" },
-            { texto: "Jacob Stone da un paso al frente", ir: "despedida_stone" },
-            { texto: "Ezekiel Jones da un paso al frente", ir: "despedida_ezekiel" },
-            { texto: "Jenkins da un paso al frente", ir: "despedida_jenkins" }
-          ]
+          "id": "final_despedida",
+          "titulo": "El Precio de la Biblioteca",
+          "texto": "La voz de la Biblioteca suena por primera vez, como un eco entre estanterías infinitas: 'Para que la magia permanezca en este mundo, alguien debe dejarlo. No morirá: vivirá en otro mundo, lejos de vosotros, para siempre'. Todos se miran. Nadie quiere elegir.",
+          "imagen": "imagenes/escenarios/m7-anexo.jpg",
+          "opciones": [
+            {
+              "texto": "Ofrecerte tú: te despides de este mundo",
+              "ir": "despedida_oc"
+            },
+            {
+              "texto": "Cassandra da un paso al frente",
+              "ir": "despedida_cassandra"
+            },
+            {
+              "texto": "Jacob Stone da un paso al frente",
+              "ir": "despedida_stone"
+            },
+            {
+              "texto": "Ezekiel Jones da un paso al frente",
+              "ir": "despedida_ezekiel"
+            },
+            {
+              "texto": "Jenkins da un paso al frente",
+              "ir": "despedida_jenkins"
+            }
+          ],
+          "capitulo": "La última crónica"
         },
         "despedida_oc": {
-          id: "despedida_oc",
-          titulo: "Más Allá de la Última Estantería",
-          texto: "Abrazas a cada uno. Flynn no encuentra palabras, por una vez. Cruzas la última puerta de la Biblioteca hacia un mundo donde la magia es el aire que se respira. A veces, en el Anexo, el Libro de los Recortes muestra una noticia imposible firmada con tu inicial. Es tu forma de decir que sigues ahí.",
-          imagen: "imagenes/escenarios/m7-final.jpg",
-          fin: true, final: "despedida", artefactoObtenido: "vinculo"
+          "id": "despedida_oc",
+          "titulo": "Más Allá de la Última Estantería",
+          "texto": "Abrazas a cada uno. Flynn no encuentra palabras, por una vez. Cruzas la última puerta de la Biblioteca hacia un mundo donde la magia es el aire que se respira. A veces, en el Anexo, el Libro de los Recortes muestra una noticia imposible firmada con tu inicial. Es tu forma de decir que sigues ahí.",
+          "imagen": "imagenes/escenarios/m7-final.jpg",
+          "fin": true,
+          "final": "despedida",
+          "artefactoObtenido": "vinculo",
+          "capitulo": "Final"
         },
         "despedida_cassandra": {
-          id: "despedida_cassandra",
-          titulo: "Más Allá de la Última Estantería",
-          texto: "Cassandra sonríe: 'Siempre quise ver un mundo donde los números cantan de verdad'. Se despide de todos con un abrazo largo y cruza la puerta. Desde entonces, cuando Stone resuelve un problema imposible, jura que oye una risa entre los números.",
-          imagen: "imagenes/escenarios/m7-final.jpg",
-          fin: true, final: "despedida", artefactoObtenido: "vinculo"
+          "id": "despedida_cassandra",
+          "titulo": "Más Allá de la Última Estantería",
+          "texto": "Cassandra sonríe: 'Siempre quise ver un mundo donde los números cantan de verdad'. Se despide de todos con un abrazo largo y cruza la puerta. Desde entonces, cuando Stone resuelve un problema imposible, jura que oye una risa entre los números.",
+          "imagen": "imagenes/escenarios/m7-final.jpg",
+          "fin": true,
+          "final": "despedida",
+          "artefactoObtenido": "vinculo",
+          "capitulo": "Final"
         },
         "despedida_stone": {
-          id: "despedida_stone",
-          titulo: "Más Allá de la Última Estantería",
-          texto: "Jacob Stone se ajusta la chaqueta: 'Siempre quise ver arquitectura que nadie ha dibujado'. Da la mano a Flynn, abraza a Eve y cruza. El Anexo se queda más callado sin sus discusiones sobre el gótico, y nadie se atreve a sentarse en su sillón.",
-          imagen: "imagenes/escenarios/m7-final.jpg",
-          fin: true, final: "despedida", artefactoObtenido: "vinculo"
+          "id": "despedida_stone",
+          "titulo": "Más Allá de la Última Estantería",
+          "texto": "Jacob Stone se ajusta la chaqueta: 'Siempre quise ver arquitectura que nadie ha dibujado'. Da la mano a Flynn, abraza a Eve y cruza. El Anexo se queda más callado sin sus discusiones sobre el gótico, y nadie se atreve a sentarse en su sillón.",
+          "imagen": "imagenes/escenarios/m7-final.jpg",
+          "fin": true,
+          "final": "despedida",
+          "artefactoObtenido": "vinculo",
+          "capitulo": "Final"
         },
         "despedida_ezekiel": {
-          id: "despedida_ezekiel",
-          titulo: "Más Allá de la Última Estantería",
-          texto: "Ezekiel Jones guiña un ojo: 'Un mundo entero sin cerraduras que no pueda abrir. Me ofende, pero acepto'. Se va como hace las cosas: sin despedirse del todo. A la mañana siguiente, cada uno encuentra en su bolsillo algo que creía perdido.",
-          imagen: "imagenes/escenarios/m7-final.jpg",
-          fin: true, final: "despedida", artefactoObtenido: "vinculo"
+          "id": "despedida_ezekiel",
+          "titulo": "Más Allá de la Última Estantería",
+          "texto": "Ezekiel Jones guiña un ojo: 'Un mundo entero sin cerraduras que no pueda abrir. Me ofende, pero acepto'. Se va como hace las cosas: sin despedirse del todo. A la mañana siguiente, cada uno encuentra en su bolsillo algo que creía perdido.",
+          "imagen": "imagenes/escenarios/m7-final.jpg",
+          "fin": true,
+          "final": "despedida",
+          "artefactoObtenido": "vinculo",
+          "capitulo": "Final"
         },
         "despedida_jenkins": {
-          id: "despedida_jenkins",
-          titulo: "Más Allá de la Última Estantería",
-          texto: "Jenkins deja la tetera sobre la mesa por última vez. 'Llevo mil quinientos años cuidando de otros. Creo que me he ganado un mundo nuevo'. Sir Galahad cruza la puerta con la espalda recta. El té del Anexo nunca vuelve a saber igual.",
-          imagen: "imagenes/escenarios/m7-final.jpg",
-          fin: true, final: "despedida", artefactoObtenido: "vinculo"
+          "id": "despedida_jenkins",
+          "titulo": "Más Allá de la Última Estantería",
+          "texto": "Jenkins deja la tetera sobre la mesa por última vez. 'Llevo mil quinientos años cuidando de otros. Creo que me he ganado un mundo nuevo'. Sir Galahad cruza la puerta con la espalda recta. El té del Anexo nunca vuelve a saber igual.",
+          "imagen": "imagenes/escenarios/m7-final.jpg",
+          "fin": true,
+          "final": "despedida",
+          "artefactoObtenido": "vinculo",
+          "capitulo": "Final"
         },
-
-        // ---------- FINAL 6: el Caos desatado (forzado si el Caos es demasiado alto) ----------
         "final_caos": {
-          id: "final_caos",
-          titulo: "El Caos Desatado",
-          texto: "Cada atajo, cada golpe a ciegas y cada trampa activada dejaron una grieta en el Telar. Ahora todas se abren a la vez. Los hilos se rompen antes de que nadie pueda elegir. La Biblioteca se desvanece entre las estrellas y la magia salvaje inunda el mundo. Flynn, Eve y el equipo despiertan en un Anexo vacío y silencioso. 'La recuperaremos', dice Flynn. 'Como siempre.' Pero esta vez nadie sabe cómo.",
-          imagen: "imagenes/escenarios/m6-final.jpg",
-          fin: true,
-          final: "caos"
+          "id": "final_caos",
+          "titulo": "El Caos Desatado",
+          "texto": "Cada atajo, cada golpe a ciegas y cada trampa activada dejaron una grieta en el Telar. Ahora todas se abren a la vez. Los hilos se rompen antes de que nadie pueda elegir. La Biblioteca se desvanece entre las estrellas y la magia salvaje inunda el mundo. Flynn, Eve y el equipo despiertan en un Anexo vacío y silencioso. 'La recuperaremos', dice Flynn. 'Como siempre.' Pero esta vez nadie sabe cómo.",
+          "imagen": "imagenes/escenarios/m6-final.jpg",
+          "fin": true,
+          "final": "caos",
+          "capitulo": "Final"
         }
       }
     }
+  ],
+  "protagonistas": [
+    "flynn",
+    "eve",
+    "jenkins",
+    "cassandra",
+    "stone",
+    "ezekiel"
   ]
 };
 

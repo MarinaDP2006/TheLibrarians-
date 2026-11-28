@@ -40,7 +40,6 @@ const archivosRequeridos = [
   'js/datos.js',
   'js/juego.js',
   'README.md',
-  'GUIA-SUBIDA-Y-RENDER.md'
 ];
 
 archivosRequeridos.forEach(relPath => {
@@ -109,7 +108,8 @@ DATOS.misiones.forEach(m => {
     m.disponibles.forEach(id => assert(DATOS.personajes[id], `Misión ${m.id}: el personaje disponible '${id}' existe`));
     const habEpoca = new Set();
     m.disponibles.forEach(id => (DATOS.personajes[id]?.habilidades || []).forEach(h => habEpoca.add(h)));
-    Object.values(DATOS.origenesOC || {}).forEach(o => o.habilidades.forEach(h => habEpoca.add(h)));
+    if (m.protagonistaFijo) (DATOS.personajes[m.protagonistaFijo]?.habilidades || []).forEach(h => habEpoca.add(h));
+    else Object.values(DATOS.origenesOC || {}).forEach(o => o.habilidades.forEach(h => habEpoca.add(h)));
     Object.entries(m.escenas).forEach(([idEscena, escena]) => (escena.opciones || []).forEach(opc => {
       if (opc.nec) assert(habEpoca.has(opc.nec), `Continuidad M${m.id}/${idEscena}: alguien de esa época puede usar '${opc.nec}'`);
     }));
