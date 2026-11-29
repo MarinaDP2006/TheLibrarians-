@@ -62,11 +62,8 @@
       <span class="intro-regla intro-regla-bottom"></span>
     </div>
     <div class="intro-texto">
-      <p class="intro-kicker"><span></span> BIBLIOTECA METROPOLITANA <span></span></p>
       <h1 class="intro-titulo"><span class="intro-titulo-the">THE</span><span class="intro-titulo-main">LIBRARIANS</span></h1>
-      <div class="intro-insignia" aria-hidden="true"><span>✦</span></div>
       <p class="intro-sub">CRÓNICAS DEL ANEXO</p>
-      <p class="intro-lema">Proteger al mundo de la magia… y a la magia del mundo.</p>
       <div class="intro-menu" id="intro-menu">
         <button id="btn-intro-entrar" class="intro-entrar"><span>ENTRAR EN LA BIBLIOTECA</span><i aria-hidden="true">↗</i></button>
       </div>
@@ -74,7 +71,6 @@
         <button id="btn-intro-nueva" class="intro-entrar"><span>NUEVA PARTIDA</span><i aria-hidden="true">↗</i></button>
         <label class="intro-cargar" for="input-intro-cargar">CARGAR PARTIDA <span>· ARCHIVO JSON</span></label>
         <input type="file" id="input-intro-cargar" accept=".json,application/json" class="oculto-visual">
-        <p class="intro-nota">Tus aventuras permanecen bajo tu custodia. Exporta tu partida cuando quieras.</p>
       </div>
     </div>
     <div class="intro-controles">
@@ -88,7 +84,6 @@
     <div class="hud-contenedor">
       <div class="hud-marca">
         <h1 class="logo-titulo">THE LIBRARIANS</h1>
-        <span class="logo-subtitulo">Crónicas del Anexo</span>
       </div>
       <div class="hud-stats" role="region" aria-label="Estadísticas de la Jugadora">
         <div class="stat-item perfil-item">
@@ -117,10 +112,6 @@
     <section id="pantalla-anexo" class="pantalla activa" aria-labelledby="titulo-anexo">
       <div class="anexo-portada">
         <h2 id="titulo-anexo" class="anexo-titulo">Sala Principal del Anexo de Portland</h2>
-        <p class="anexo-bajada">
-          Te damos la bienvenida al santuario de lo arcano. Desde aquí coordinas las expediciones, organizas el equipo,
-          custodias las reliquias en la vitrina e investigas a los adversarios que amenazan el tejido de la realidad.
-        </p>
         <div id="banner-certificado" class="banner-certificado-secreto" style="display: none;" role="region" aria-live="polite"></div>
         <nav class="anexo-tabs" role="tablist" aria-label="Secciones del Anexo">
           <button class="tab-btn activa" data-tab="tab-misiones" role="tab" aria-selected="true" aria-controls="tab-misiones">
@@ -145,46 +136,28 @@
       </div>
       <div id="tab-misiones" class="seccion-anexo activa" role="tabpanel" aria-labelledby="tab-misiones">
         <h3 class="seccion-titulo">Tomos de las 7 Crónicas Sagradas</h3>
-        <p class="seccion-intro">
-          Los tres primeros tomos son los Relatos de Flynn: te los cuenta él y los juegas como él. Después empiezan las cuatro temporadas, y ahí juegas tú.
-        </p>
         <div id="estanteria-misiones" class="cuadricula-tomos"></div>
       </div>
       <div id="tab-equipo" class="seccion-anexo" role="tabpanel" aria-labelledby="tab-equipo">
         <h3 class="seccion-titulo">Personal de la Biblioteca y el Anexo</h3>
-        <p class="seccion-intro">
-          Tu personaje y el elenco de la Biblioteca. Antes de cada misión eliges hasta 3 compañeros entre los que existen en esa época;
-          sus talentos (Combate, Cálculo, Alquimia…) desbloquean resoluciones únicas en cada escenario.
-        </p>
         <div id="selector-equipo" class="cuadricula-personajes"></div>
       </div>
       <div id="tab-artefactos" class="seccion-anexo" role="tabpanel" aria-labelledby="tab-artefactos">
         <h3 class="seccion-titulo">Cámara Acorazada de Reliquias Míticas</h3>
-        <p class="seccion-intro">
-          Artefactos recuperados y neutralizados por los Bibliotecarios para evitar el colapso del mundo.
-        </p>
         <div id="vitrina-artefactos" class="cuadricula-artefactos"></div>
       </div>
       <div id="tab-villanos" class="seccion-anexo" role="tabpanel" aria-labelledby="tab-villanos">
         <h3 class="seccion-titulo">Expedientes de la Hermandad y Entidades Oscuras</h3>
-        <p class="seccion-intro">
-          Investigaciones clasificadas de Jenkins sobre los conspiradores que codician la magia pura.
-        </p>
         <div id="archivo-villanos" class="cuadricula-villanos"></div>
       </div>
       <div id="tab-bitacora" class="seccion-anexo" role="tabpanel" aria-labelledby="tab-bitacora">
         <h3 class="seccion-titulo">Registro Histórico del Telar</h3>
-        <p class="seccion-intro">Lo que has hecho deja huella. El Vínculo crece cuando el equipo trabaja unido; el Caos, cuando vas a lo bruto o fallas trampas. Los dos deciden qué finales se abren en la última crónica.</p>
         <div id="panel-destino" class="panel-destino"></div>
         <h4 class="subtitulo-bitacora">Últimas decisiones</h4>
         <ul id="lista-bitacora" class="bitacora-lista"></ul>
       </div>
       <div id="tab-guardado" class="seccion-anexo" role="tabpanel" aria-labelledby="tab-guardado">
         <h3 class="seccion-titulo">Custodia de Partida (.json)</h3>
-        <p class="seccion-intro">
-          Nada se guarda solo: ni en este navegador ni en ningún dispositivo. Cuando quieras conservar tu progreso, exporta la partida a un archivo .json.
-          Para seguir otro día, aquí o en otro móvil u ordenador, cárgala con «Cargar partida».
-        </p>
         <div class="panel-guardado">
           <div class="guardado-card">
             <h4>Exportar Partida</h4>
