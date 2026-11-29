@@ -561,6 +561,23 @@ const EstadoJuego = {
     intro.classList.remove("abierta", "cerrando");
     document.getElementById("intro-menu").hidden = Boolean(directo);
     document.getElementById("intro-menu-final").hidden = !directo;
+    const video = document.getElementById("intro-video");
+    if (video) {
+      if (directo) {
+        video.pause();
+      } else {
+        video.muted = true;
+        video.currentTime = 0;
+        const reproduccion = video.play();
+        if (reproduccion && typeof reproduccion.catch === "function") reproduccion.catch(() => {});
+      }
+    }
+    const botonSonido = document.getElementById("btn-intro-sonido");
+    if (botonSonido) {
+      botonSonido.hidden = Boolean(directo);
+      botonSonido.textContent = video && !video.muted ? "SILENCIAR VÍDEO" : "ACTIVAR SONIDO";
+      botonSonido.setAttribute("aria-pressed", String(Boolean(video && !video.muted)));
+    }
     if (directo) intro.classList.add("abierta");
   },
 
@@ -569,6 +586,10 @@ const EstadoJuego = {
     if (!intro || intro.classList.contains("abierta")) return;
     this.aplicarSonido();
     this.musica("intro");
+    const video = document.getElementById("intro-video");
+    if (video) video.pause();
+    const botonSonido = document.getElementById("btn-intro-sonido");
+    if (botonSonido) botonSonido.hidden = true;
     this.sonido("puerta");
     intro.classList.add("abierta");
     document.getElementById("intro-menu").hidden = true;
@@ -579,6 +600,8 @@ const EstadoJuego = {
     const intro = document.getElementById("pantalla-intro");
     if (!intro || intro.hidden) return;
     intro.classList.add("cerrando");
+    const video = document.getElementById("intro-video");
+    if (video) video.pause();
     document.body.classList.remove("en-intro");
     setTimeout(() => { intro.hidden = true; intro.classList.remove("cerrando"); }, 700);
   },
@@ -2010,6 +2033,26 @@ const EstadoJuego = {
     const on = (id, ev, fn) => { const el = document.getElementById(id); if (el) el.addEventListener(ev, fn); };
     on("btn-intro-entrar", "click", () => this.abrirPuertasIntro());
     on("btn-intro-saltar", "click", () => { this.aplicarSonido(); this.musica("intro"); this.mostrarIntro(true); });
+    on("btn-intro-sonido", "click", () => {
+      const video = document.getElementById("intro-video");
+      const boton = document.getElementById("btn-intro-sonido");
+      if (!video || !boton) return;
+      video.muted = !video.muted;
+      if (!video.muted) {
+        video.volume = 0.85;
+        const reproduccion = video.play();
+        if (reproduccion && typeof reproduccion.catch === "function") reproduccion.catch(() => {
+          video.muted = true;
+          boton.textContent = "ACTIVAR SONIDO";
+          boton.setAttribute("aria-pressed", "false");
+        });
+      }
+      boton.textContent = video.muted ? "ACTIVAR SONIDO" : "SILENCIAR VÍDEO";
+      boton.setAttribute("aria-pressed", String(!video.muted));
+    });
+    on("intro-video", "ended", () => {
+      if (!document.getElementById("pantalla-intro")?.classList.contains("abierta")) this.abrirPuertasIntro();
+    });
     on("btn-intro-nueva", "click", () => { this.sonido("pagina"); this.mostrarCreadorOC(true); });
     on("input-intro-cargar", "change", (e) => { if (e.target.files.length) this.importarPartidaJSON(e.target.files[0]); e.target.value = ""; });
     on("btn-exportar-hud", "click", () => this.exportarPartidaJSON());

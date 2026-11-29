@@ -47,32 +47,41 @@
     </defs>
   </svg>
   <section id="pantalla-intro" class="intro" aria-label="Bienvenida a la Biblioteca">
-    <div class="intro-polvo" aria-hidden="true"></div>
-    <div class="intro-escena" aria-hidden="true">
-      <div class="intro-estanteria intro-izq"></div>
-      <div class="intro-estanteria intro-der"></div>
-      <div class="intro-puertas">
-        <div class="intro-hoja intro-hoja-izq"><span class="intro-aldaba"></span></div>
-        <div class="intro-hoja intro-hoja-der"><span class="intro-aldaba"></span></div>
-        <div class="intro-luz"></div>
-      </div>
-      <div class="intro-libros"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <video id="intro-video" class="intro-video" autoplay muted playsinline preload="auto" aria-label="Introducción audiovisual de The Librarians">
+      <source src="intro.mp4" type="video/mp4">
+    </video>
+    <div class="intro-video-fallback" aria-hidden="true"></div>
+    <div class="intro-velo" aria-hidden="true"></div>
+    <div class="intro-grano" aria-hidden="true"></div>
+    <div class="intro-marco" aria-hidden="true">
+      <span class="intro-esquina intro-esquina-tl"></span>
+      <span class="intro-esquina intro-esquina-tr"></span>
+      <span class="intro-esquina intro-esquina-bl"></span>
+      <span class="intro-esquina intro-esquina-br"></span>
+      <span class="intro-regla intro-regla-top"></span>
+      <span class="intro-regla intro-regla-bottom"></span>
     </div>
     <div class="intro-texto">
+      <p class="intro-kicker"><span></span> BIBLIOTECA METROPOLITANA <span></span></p>
+      <h1 class="intro-titulo"><span class="intro-titulo-the">THE</span><span class="intro-titulo-main">LIBRARIANS</span></h1>
+      <div class="intro-insignia" aria-hidden="true"><span>✦</span></div>
+      <p class="intro-sub">CRÓNICAS DEL ANEXO</p>
       <p class="intro-lema">Proteger al mundo de la magia… y a la magia del mundo.</p>
-      <h1 class="intro-titulo">The Librarians</h1>
-      <p class="intro-sub">Crónicas del Anexo</p>
       <div class="intro-menu" id="intro-menu">
-        <button id="btn-intro-entrar" class="boton-dorado intro-entrar">Abrir las puertas</button>
+        <button id="btn-intro-entrar" class="intro-entrar"><span>ENTRAR EN LA BIBLIOTECA</span><i aria-hidden="true">↗</i></button>
       </div>
       <div class="intro-menu intro-menu-final" id="intro-menu-final" hidden>
-        <button id="btn-intro-nueva" class="boton-dorado">Nueva partida</button>
-        <label class="boton-secundario intro-cargar" for="input-intro-cargar"><svg class="ico" aria-hidden="true"><use href="#i-subida"/></svg> Cargar partida (.json)</label>
+        <button id="btn-intro-nueva" class="intro-entrar"><span>NUEVA PARTIDA</span><i aria-hidden="true">↗</i></button>
+        <label class="intro-cargar" for="input-intro-cargar">CARGAR PARTIDA <span>· ARCHIVO JSON</span></label>
         <input type="file" id="input-intro-cargar" accept=".json,application/json" class="oculto-visual">
-        <p class="intro-nota">Tu partida no se guarda sola en ningún dispositivo: expórtala a un archivo .json cuando quieras y cárgala para seguir.</p>
+        <p class="intro-nota">Tus aventuras permanecen bajo tu custodia. Exporta tu partida cuando quieras.</p>
       </div>
     </div>
-    <button id="btn-intro-saltar" class="intro-saltar">Saltar intro</button>
+    <div class="intro-controles">
+      <button id="btn-intro-sonido" class="intro-sonido" type="button" aria-pressed="false">ACTIVAR SONIDO</button>
+      <button id="btn-intro-saltar" class="intro-saltar" type="button">SALTAR INTRO <span>↗</span></button>
+    </div>
+    <p class="intro-pie">ARCHIVO DE ACCESO · PORTLAND, OREGON</p>
   </section>
   <div id="transicion-puerta" class="transicion-puerta" aria-hidden="true"></div>
   <header class="hud-superior" role="banner">

@@ -40,6 +40,7 @@ const archivosRequeridos = [
   'js/datos.js',
   'js/juego.js',
   'README.md',
+  'intro.mp4',
 ];
 
 archivosRequeridos.forEach(relPath => {
@@ -168,6 +169,13 @@ idsRequeridos.forEach(id => {
   const regex = new RegExp(`id=["']${id}["']`);
   assert(regex.test(html), `index.html contiene el elemento con id='${id}'`);
 });
+
+assert(/<video[^>]+id=["']intro-video["'][^>]*autoplay[^>]*muted/i.test(html),
+  "La introducción incluye vídeo local con reproducción automática silenciada");
+assert(/src=["']intro\.mp4["']/i.test(html),
+  "La introducción carga el archivo intro.mp4");
+assert(/id=["']btn-intro-sonido["']/.test(html),
+  "La introducción ofrece un control accesible para activar el sonido");
 
 // -----------------------------------------------------------------
 // 4. VALIDACIÓN DEL MOTOR (juego.js) Y SISTEMA DE GUARDADO

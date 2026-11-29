@@ -5,7 +5,7 @@ Fan game web inmersivo inspirado en *The Librarians*
 
 
 ## Cómo es el juego
-- **Intro cinemática:** las puertas de la Biblioteca se abren entre estanterías en 3D y libros que vuelan, con música.
+- **Intro cinematográfica:** el vídeo local `intro.mp4` ocupa toda la pantalla, con tratamiento de imagen, marco dorado, identidad tipográfica propia y controles para activar el sonido o saltar la introducción.
 - **Crea tu personaje** con foto, nombre, edad, chico o chica, y uno de estos orígenes:
   - chica o chico normal,
   - hija o hijo adoptivo de Flynn y Eve (Flynn te crió entre libros; pelo moreno, ojos grises, miedosa y sin saber luchar),
@@ -25,7 +25,7 @@ Fan game web inmersivo inspirado en *The Librarians*
 - **Consecuencias y 6 finales.** El Vínculo y el Caos acumulan tus decisiones. En uno de los finales muere Flynn y eliges sucesor; en otro eres tú quien no lo logra; en otro la Biblioteca pide una despedida; en otro todo acaba bien. Además están el de Nicole y el del Caos.
 - **Radio del Anexo:** pide ayuda a cualquier Bibliotecario cuando quieras. Si pasas 2 minutos en la misma escena, alguien de tu equipo te llama y te va guiando hasta que salgas. No hay límite de tiempo, salvo una única cuenta atrás que el juego te avisa en pantalla.
 - **Botón Atrás** en cada misión: vuelves a la escena anterior y se deshace lo que pasó después.
-- **Música y sonidos** compuestos en tiempo real (WebAudio, sin archivos): uno para la intro, otro para el Anexo, para las misiones, para los relatos y para los finales.
+- **Música y sonidos:** ambientes y efectos generados mediante WebAudio; la introducción audiovisual utiliza además el archivo local `intro.mp4` (reproducción automática silenciada por las restricciones habituales del navegador, con activación manual del sonido).
 - **Animaciones 2D y 3D:** libros 3D en la estantería, artefactos girando, paso de página, transición de la Puerta Trasera y fondos desenfocados para que las imágenes se vean enteras.
 
 ## Guardar y cargar partida (.json)
@@ -52,6 +52,8 @@ El juego **no guarda nada solo**, ni en el navegador ni en ningún dispositivo.
 ```text
 TheLibrarians/
 ├── index.html
+├── intro.mp4
+├── Intro-web.mp3
 ├── css/
 │   ├── tokens.css
 │   ├── base.css
