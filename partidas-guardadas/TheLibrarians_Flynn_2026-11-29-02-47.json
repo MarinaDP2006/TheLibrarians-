@@ -1,0 +1,280 @@
+{
+  "_juego": "TheLibrarians-CronicasDelAnexo",
+  "_version": "2.0.0-preliminar",
+  "_exportada": "2026-11-29T02:47:42.696Z",
+  "perfil": {
+    "nombre": "Flynn",
+    "rango": "El Bibliotecario Titular",
+    "fechaCreacion": "2026-11-29T01:48:50.854Z",
+    "oc": {
+      "tipo": "canon",
+      "canonId": "flynn",
+      "nombre": "Flynn",
+      "genero": "chico"
+    }
+  },
+  "misionesCompletadas": [
+    4
+  ],
+  "artefactosObtenidos": [
+    "excalibur",
+    "libro-de-recortes",
+    "arbol-del-conocimiento"
+  ],
+  "conocimiento": 114,
+  "corazones": 5,
+  "corazonesMax": 5,
+  "misionActual": 5,
+  "escenaActual": "puzle_cambiaformas",
+  "equipoSeleccionado": [
+    "eve",
+    "cassandra",
+    "stone"
+  ],
+  "personajeActivo": "flynn",
+  "historial": [
+    {
+      "fecha": "02:49",
+      "evento": "Nina entra en la Biblioteca: Hija adoptiva de Flynn y Eve."
+    },
+    {
+      "fecha": "02:50",
+      "evento": "Iniciada misión: Misión 4: La Corona del Rey Arturo"
+    },
+    {
+      "fecha": "02:50",
+      "evento": "Decisión en Un asesinato en el vestíbulo: \"Pedir a Eve que asegure el perímetro y pensar con calma\""
+    },
+    {
+      "fecha": "02:50",
+      "evento": "Decisión en Tres cartas sin respuesta: \"Ir primero a por la del hospital: su cabeza vale oro\""
+    },
+    {
+      "fecha": "02:50",
+      "evento": "Decisión en Cassandra Cillian: \"Escucharla sin interrumpir y creerla\""
+    },
+    {
+      "fecha": "02:51",
+      "evento": "Decisión en Ezekiel Jones: \"Ofrecerle la única cosa que no puede robar: respuestas\""
+    },
+    {
+      "fecha": "02:51",
+      "evento": "Decisión en Jacob Stone: \"Ver el patrón del ataque y gritar por dónde vienen\""
+    },
+    {
+      "fecha": "02:51",
+      "evento": "Decisión en Un cuadro que miente: \"Comprobar qué pigmento delata la falsificación\""
+    },
+    {
+      "fecha": "02:51",
+      "evento": "Decisión en El rojo imposible: \"Descifrar el código binario del marco\""
+    },
+    {
+      "fecha": "02:51",
+      "evento": "Decisión en Unos y ceros: \"Seguir las coordenadas hasta el reloj de sol\""
+    },
+    {
+      "fecha": "02:51",
+      "evento": "Decisión en El círculo de piedras: \"Calcular con Cassandra el punto exacto\""
+    },
+    {
+      "fecha": "02:51",
+      "evento": "Decisión en Las sombras de las piedras: \"Abrirlo entre todos a pico y pala\""
+    },
+    {
+      "fecha": "02:51",
+      "evento": "Decisión en La puerta abierta: \"Gritarle a Cassandra lo que ha hecho\""
+    },
+    {
+      "fecha": "02:52",
+      "evento": "Decisión en La herida que no se cierra: \"Taponar la herida de Flynn mientras Eve os saca de allí\""
+    },
+    {
+      "fecha": "02:52",
+      "evento": "Decisión en La Torre de Londres: \"Distraer a los guardias haciéndote pasar por turista [perdido|perdida]\""
+    },
+    {
+      "fecha": "02:52",
+      "evento": "Decisión en La esmeralda que señala: \"Seguir la línea ley bajo Londres\""
+    },
+    {
+      "fecha": "02:53",
+      "evento": "Decisión en La piedra del rey: \"Pedirle que salve a Flynn\""
+    },
+    {
+      "fecha": "02:53",
+      "evento": "Decisión en Adiós, Excalibur: \"Esperar junto a la carretera\""
+    },
+    {
+      "fecha": "02:53",
+      "evento": "Decisión en El hombre del té: \"Ofrecer ayuda a Jenkins con el té\""
+    },
+    {
+      "fecha": "02:53",
+      "evento": "Decisión en Un laberinto en un rascacielos: \"Seguir las paredes con la mano derecha y no soltarte\""
+    },
+    {
+      "fecha": "02:53",
+      "evento": "Decisión en El hilo de Ariadna: \"Llegar hasta Eve siguiendo el hilo\""
+    },
+    {
+      "fecha": "02:53",
+      "evento": "Decisión en La Casa de todas las casas: \"Buscar el corazón de la Casa con conocimientos de ocultismo\""
+    },
+    {
+      "fecha": "02:53",
+      "evento": "Decisión en La pirámide: \"Ignorarla y sellar la entrada\""
+    },
+    {
+      "fecha": "02:53",
+      "evento": "Decisión en Guardianes de la puerta: \"Recordar en voz alta a cada uno quién es\""
+    },
+    {
+      "fecha": "02:54",
+      "evento": "Decisión en Volver a tejer: \"Recibir a Flynn y Eve\""
+    },
+    {
+      "fecha": "02:54",
+      "evento": "Decisión en El precio de volver: \"Perseguir a Dulaque tú [solo|sola], sin avisar a nadie\""
+    },
+    {
+      "fecha": "02:54",
+      "evento": "¡Misión completada con éxito! Misión 4: La Corona del Rey Arturo. Artefacto rescatado."
+    },
+    {
+      "fecha": "03:47",
+      "evento": "Flynn entra en la Biblioteca: El Bibliotecario Titular."
+    },
+    {
+      "fecha": "03:47",
+      "evento": "Iniciada misión: Misión 5: La Tempestad de Próspero"
+    },
+    {
+      "fecha": "03:47",
+      "evento": "Decisión en Estanterías vacías: \"Rastrear el hueco mágico que han dejado\""
+    },
+    {
+      "fecha": "03:47",
+      "evento": "Decisión en Un caballero victoriano: \"Seguir a Eve, que ya ha salido detrás de él\""
+    },
+    {
+      "fecha": "03:47",
+      "evento": "Decisión en La obra del mago: \"Ir tras Próspero\""
+    },
+    {
+      "fecha": "03:47",
+      "evento": "Decisión en Un agujero en el cementerio: \"Interpretar las marcas de la cueva\""
+    },
+    {
+      "fecha": "03:47",
+      "evento": "Decisión en ¿Quién es quién?: \"Preguntar por la cúpula de Brunelleschi\""
+    }
+  ],
+  "puzlesResueltos": [
+    "recompensa_m4_candidatos_cassandra_hospital",
+    "recompensa_m4_stone_bar_cuadro_falso",
+    "puzle_m4_puzle_pigmento",
+    "recompensa_m4_puzle_pigmento_puzle_binario",
+    "puzle_m4_puzle_binario",
+    "recompensa_m4_puzle_binario_henge_selva",
+    "puzle_m4_puzle_henge",
+    "recompensa_m4_puzle_henge_traicion_cassandra",
+    "recompensa_m4_torre_londres_puzle_magnetita",
+    "puzle_m4_puzle_magnetita",
+    "recompensa_m4_puzle_magnetita_bajo_buckingham",
+    "recompensa_m4_fin_espada_anexo_jenkins",
+    "recompensa_m4_laberinto_puzle_laberinto",
+    "puzle_m4_puzle_laberinto",
+    "recompensa_m4_puzle_laberinto_casa_encantada",
+    "recompensa_m4_casa_encantada_telar",
+    "recompensa_m4_guardar_puerta_puzle_telar",
+    "puzle_m4_puzle_telar",
+    "recompensa_m4_puzle_telar_decision_arbol",
+    "recompensa_m5_inicio_pista_moriarty",
+    "puzle_m5_puzle_tempestad",
+    "recompensa_m5_puzle_tempestad_piedras",
+    "recompensa_m5_piedras_cambiaformas",
+    "recompensa_m5_cambiaformas_puzle_cambiaformas"
+  ],
+  "escenasVisitadas": [
+    "m4_inicio",
+    "m4_candidatos",
+    "m4_cassandra_hospital",
+    "m4_ezekiel_ginebra",
+    "m4_stone_bar",
+    "m4_cuadro_falso",
+    "m4_puzle_pigmento",
+    "m4_puzle_binario",
+    "m4_henge_selva",
+    "m4_puzle_henge",
+    "m4_traicion_cassandra",
+    "m4_excalibur_herida",
+    "m4_torre_londres",
+    "m4_puzle_magnetita",
+    "m4_bajo_buckingham",
+    "m4_fin_espada",
+    "m4_anexo_jenkins",
+    "m4_laberinto",
+    "m4_puzle_laberinto",
+    "m4_casa_encantada",
+    "m4_telar",
+    "m4_guardar_puerta",
+    "m4_puzle_telar",
+    "m4_decision_arbol",
+    "m4_victoria_arbol",
+    "m5_inicio",
+    "m5_pista_moriarty",
+    "m5_puzle_tempestad",
+    "m5_piedras",
+    "m5_cambiaformas",
+    "m5_puzle_cambiaformas"
+  ],
+  "recordConocimiento": 114,
+  "confianza": {
+    "eve": 75,
+    "jenkins": 70,
+    "cassandra": 70,
+    "stone": 91,
+    "ezekiel": 70,
+    "nicole": 70,
+    "judson": 70,
+    "charlene": 70,
+    "emily": 70,
+    "simone": 70
+  },
+  "confianzaMision": {
+    "4": {
+      "eve": 20,
+      "cassandra": -7,
+      "ezekiel": 8,
+      "stone": 3,
+      "flynn": 17,
+      "jenkins": 3
+    },
+    "5": {
+      "eve": 5,
+      "stone": 21
+    }
+  },
+  "decisiones": {
+    "decision_arbol": {
+      "texto": "Perseguir a Dulaque tú sola, sin avisar a nadie",
+      "efectos": {
+        "caos": 2
+      },
+      "confianza": {
+        "eve": -8,
+        "jenkins": -5
+      },
+      "mision": 4
+    }
+  },
+  "finalesVistos": [],
+  "sonido": true,
+  "destino": {
+    "vinculo": 6,
+    "caos": 2,
+    "compasion": false,
+    "firmeza": false
+  }
+}
