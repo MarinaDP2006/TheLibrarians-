@@ -305,7 +305,19 @@ const DATOS_JUEGO = {
       "conocen": [
         "flynn",
         "eve"
-      ]
+      ],
+      "cercanos": [],
+      "pensamiento": "No tienes poderes ni títulos. Solo te preguntas lo de siempre: ¿qué haría una persona decente?",
+      "opcionDecision": {
+        "texto": "Hacer lo que haría cualquier persona decente, aunque nadie te esté mirando",
+        "efectos": {
+          "vinculo": 1
+        },
+        "confianza": {
+          "eve": 5,
+          "flynn": 3
+        }
+      }
     },
     "hija-flynn-eve": {
       "id": "hija-flynn-eve",
@@ -324,7 +336,22 @@ const DATOS_JUEGO = {
         "jenkins",
         "judson",
         "charlene"
-      ]
+      ],
+      "cercanos": [
+        "flynn",
+        "eve"
+      ],
+      "pensamiento": "Te tiemblan las manos. Papá siempre dice que el conocimiento protege más que una espada; Eve, que a nadie se le deja atrás. Ellos están aquí, a tu lado.",
+      "opcionDecision": {
+        "texto": "Mirar a Flynn y a Eve y decidirlo los tres juntos",
+        "efectos": {
+          "vinculo": 2
+        },
+        "confianza": {
+          "flynn": 6,
+          "eve": 6
+        }
+      }
     },
     "hermana-cassandra": {
       "id": "hermana-cassandra",
@@ -338,7 +365,20 @@ const DATOS_JUEGO = {
       "icono": "sigma",
       "conocen": [
         "cassandra"
-      ]
+      ],
+      "cercanos": [
+        "cassandra"
+      ],
+      "pensamiento": "Cassandra calcula probabilidades. Tú calculas a quién le dolerá cada opción. [Juntos|Juntas] siempre dais con la respuesta.",
+      "opcionDecision": {
+        "texto": "Pedirle a Cassandra que calculéis [juntos|juntas] la opción que menos daño haga",
+        "efectos": {
+          "vinculo": 2
+        },
+        "confianza": {
+          "cassandra": 8
+        }
+      }
     },
     "novia-ezekiel": {
       "id": "novia-ezekiel",
@@ -352,7 +392,20 @@ const DATOS_JUEGO = {
       "icono": "llave",
       "conocen": [
         "ezekiel"
-      ]
+      ],
+      "cercanos": [
+        "ezekiel"
+      ],
+      "pensamiento": "Ezekiel siempre tiene un plan de huida. Tú le enseñaste a tener también un plan para quedarse.",
+      "opcionDecision": {
+        "texto": "Convencer a Ezekiel de hacer lo correcto, aunque no sea lo más rentable",
+        "efectos": {
+          "vinculo": 2
+        },
+        "confianza": {
+          "ezekiel": 8
+        }
+      }
     },
     "amiga-jacob": {
       "id": "amiga-jacob",
@@ -366,7 +419,20 @@ const DATOS_JUEGO = {
       "icono": "columna",
       "conocen": [
         "stone"
-      ]
+      ],
+      "cercanos": [
+        "stone"
+      ],
+      "pensamiento": "Jacob dice que todo edificio se sostiene sobre algo honesto. Le conoces desde Oklahoma y sabes que lo dice en serio.",
+      "opcionDecision": {
+        "texto": "Hacer lo que Jacob y tú os prometisteis en Oklahoma: no salir corriendo",
+        "efectos": {
+          "vinculo": 2
+        },
+        "confianza": {
+          "stone": 8
+        }
+      }
     },
     "aspirante": {
       "id": "aspirante",
@@ -378,7 +444,18 @@ const DATOS_JUEGO = {
         "historia"
       ],
       "icono": "pergamino",
-      "conocen": []
+      "conocen": [],
+      "cercanos": [],
+      "pensamiento": "Nadie te conoce todavía. Cada decisión es tu carta de presentación ante la Biblioteca.",
+      "opcionDecision": {
+        "texto": "Pedir consejo a Jenkins y aprender de lo que te diga",
+        "efectos": {
+          "vinculo": 1
+        },
+        "confianza": {
+          "jenkins": 8
+        }
+      }
     }
   },
   "historiasOC": {
@@ -581,7 +658,7 @@ const DATOS_JUEGO = {
       "subtitulo": "El despertar de la Biblioteca Metropolitana",
       "villano": "edward-wilde",
       "artefacto": "lanza-del-destino",
-      "dificultad": 4,
+      "dificultad": 1,
       "disponibles": [
         "nicole",
         "judson",
@@ -714,15 +791,15 @@ const DATOS_JUEGO = {
           "texto": "En el dintel está escrito: 'No tengo voz y hablo; no tengo oídos y escucho. No tengo cuerpo, pero el viento me da vida. ¿Qué soy?'",
           "imagen": "imagenes/escenarios/m1-amazonas.jpg",
           "puzle": {
-            "dificultad": 1,
-            "tipo": "acertijo",
+            "tipo": "palabra",
             "pregunta": "La puerta no pregunta por un objeto, sino por un fenómeno. En el corredor hay tres señales: una pared lisa, una campana apagada y un pozo profundo. La inscripción añade: «Nace cuando el sonido encuentra un límite y muere cuando el espacio lo absorbe». ¿Qué fenómeno activa la cerradura?",
             "solucion": "ECO",
             "respuestasPosibles": [
               "eco",
               "el eco"
             ],
-            "pista": "No es el sonido original: es su repetición causada por una superficie que lo refleja."
+            "pista": "No es el sonido original: es su repetición causada por una superficie que lo refleja.",
+            "dificultad": 1
           },
           "opciones": [
             {
@@ -814,7 +891,7 @@ const DATOS_JUEGO = {
           "imagen": "imagenes/escenarios/m1-amazonas.jpg",
           "capitulo": "Relato de Flynn",
           "puzle": {
-            "dificultad": 2,
+            "dificultad": 1,
             "tipo": "secuencia",
             "opcionesDisponibles": [
               "luna llena",
@@ -847,12 +924,14 @@ const DATOS_JUEGO = {
           "imagen": "imagenes/escenarios/m1-amazonas.jpg",
           "capitulo": "Relato de Flynn",
           "puzle": {
-            "dificultad": 4,
-            "tipo": "cifrado",
-            "cifrado": "KRQRU",
-            "desplazamiento": 3,
+            "tipo": "palabra",
+            "pregunta": "El juramento de la Lanza se resume en una palabra: lo que un Bibliotecario nunca vende ni pierde.",
             "solucion": "HONOR",
-            "pista": "El alfabeto se ha desplazado hacia delante tres posiciones para ocultar el concepto. Para leerlo, retrocede tres letras."
+            "respuestasPosibles": [
+              "honor"
+            ],
+            "pista": "Piensa en la última frase de la escena: la respuesta aparece en ella con otras palabras.",
+            "dificultad": 1
           },
           "opciones": [
             {
@@ -873,7 +952,7 @@ const DATOS_JUEGO = {
       "subtitulo": "El secreto del Libro de la Ley y el Valle de las Sombras",
       "villano": "general-samir",
       "artefacto": "mapa-minas-salomon",
-      "dificultad": 4,
+      "dificultad": 1,
       "disponibles": [
         "emily",
         "judson",
@@ -1065,7 +1144,7 @@ const DATOS_JUEGO = {
           "imagen": "imagenes/escenarios/m2-puerta.jpg",
           "capitulo": "Relato de Flynn",
           "puzle": {
-            "dificultad": 3,
+            "dificultad": 1,
             "tipo": "secuencia",
             "opcionesDisponibles": [
               "cuarzo",
@@ -1098,7 +1177,7 @@ const DATOS_JUEGO = {
           "imagen": "imagenes/escenarios/m2-puerta.jpg",
           "capitulo": "Relato de Flynn",
           "puzle": {
-            "dificultad": 4,
+            "dificultad": 1,
             "tipo": "test",
             "pregunta": "El mecanismo ofrece cuatro traducciones del juramento real. Solo una coincide con las pistas del diario: no se hereda, no se compra, se demuestra cuando nadie observa y obliga a renunciar a una ventaja injusta. ¿Qué virtud exige?",
             "opciones": [
@@ -1130,7 +1209,7 @@ const DATOS_JUEGO = {
       "subtitulo": "Sombras en el Barrio Francés y el Cáliz de las Treinta Monedas",
       "villano": "profesor-lazlo",
       "artefacto": "caliz-de-judas",
-      "dificultad": 4,
+      "dificultad": 1,
       "disponibles": [
         "simone",
         "judson",
@@ -1194,12 +1273,14 @@ const DATOS_JUEGO = {
           "texto": "Sobre la caja de contención hay una placa de plomo con una palabra medio borrada por el tiempo. Es el nombre de lo que guarda dentro: la copa forjada con las treinta monedas de plata.",
           "imagen": "imagenes/escenarios/m3-cripta.jpg",
           "puzle": {
-            "dificultad": 2,
-            "tipo": "cifrado",
-            "cifrado": "FDOLC",
-            "desplazamiento": 3,
+            "tipo": "palabra",
+            "pregunta": "Completa la palabra escondida.",
             "solucion": "CALIZ",
-            "pista": "La placa usa un César de +3. Para recuperar el texto original, retrocede tres letras en cada posición."
+            "respuestasPosibles": [
+              "caliz"
+            ],
+            "pista": "Piensa en la última frase de la escena: la respuesta aparece en ella con otras palabras.",
+            "dificultad": 1
           },
           "opciones": [
             {
@@ -1290,7 +1371,7 @@ const DATOS_JUEGO = {
           "imagen": "imagenes/escenarios/m3-cripta.jpg",
           "capitulo": "Relato de Flynn",
           "puzle": {
-            "dificultad": 3,
+            "dificultad": 1,
             "tipo": "secuencia",
             "opcionesDisponibles": [
               "invierno",
@@ -1323,15 +1404,15 @@ const DATOS_JUEGO = {
           "imagen": "imagenes/escenarios/m3-cripta.jpg",
           "capitulo": "Relato de Flynn",
           "puzle": {
-            "dificultad": 4,
-            "tipo": "acertijo",
+            "tipo": "palabra",
             "pregunta": "La lámpara está fija y la copa no se mueve. Al girar el disco de la pared, la silueta cambia de tamaño, pero permanece unida al objeto que bloquea la luz. La inscripción dice: «No soy el objeto ni la luz; soy la ausencia que adopta su contorno». ¿Qué debes nombrar?",
             "solucion": "SOMBRA",
             "respuestasPosibles": [
               "sombra",
               "la sombra"
             ],
-            "pista": "Piensa en lo que aparece en una pared cuando un cuerpo interrumpe un haz de luz."
+            "pista": "Piensa en lo que aparece en una pared cuando un cuerpo interrumpe un haz de luz.",
+            "dificultad": 1
           },
           "opciones": [
             {
@@ -1352,7 +1433,7 @@ const DATOS_JUEGO = {
       "subtitulo": "Los últimos candidatos, la Hermandad de la Serpiente y el Telar del Destino",
       "villano": "dulaque",
       "artefacto": "excalibur",
-      "dificultad": 4,
+      "dificultad": 2,
       "disponibles": [
         "flynn",
         "eve",
@@ -1587,12 +1668,14 @@ const DATOS_JUEGO = {
             }
           ],
           "puzle": {
-            "dificultad": 2,
-            "tipo": "cifrado",
-            "cifrado": "01000011 01001111 01010010 01001111 01001110 01000001",
-            "desplazamiento": 0,
+            "tipo": "palabra",
+            "pregunta": "Completa la palabra escondida.",
             "solucion": "CORONA",
-            "pista": "No es un código de sustitución: cada grupo tiene ocho bits. Léelos como caracteres ASCII."
+            "respuestasPosibles": [
+              "corona"
+            ],
+            "pista": "Piensa en la última frase de la escena: la respuesta aparece en ella con otras palabras.",
+            "dificultad": 1
           }
         },
         "henge_selva": {
@@ -1631,7 +1714,7 @@ const DATOS_JUEGO = {
             }
           ],
           "puzle": {
-            "dificultad": 3,
+            "dificultad": 2,
             "tipo": "secuencia",
             "opcionesDisponibles": [
               "oeste",
@@ -1769,14 +1852,14 @@ const DATOS_JUEGO = {
             }
           ],
           "puzle": {
-            "dificultad": 3,
-            "tipo": "acertijo",
+            "tipo": "palabra",
             "pregunta": "La aguja no apunta al palacio: apunta a una veta bajo sus cimientos. El registro geológico dice que la piedra contiene hierro en estado naturalmente magnetizado y puede orientar una brújula. No es cualquier mineral de hierro. ¿Qué mineral es?",
             "solucion": "MAGNETITA",
             "respuestasPosibles": [
               "magnetita"
             ],
-            "pista": "Su nombre está emparentado con el fenómeno que hace que dos polos se atraigan o se repelan."
+            "pista": "Su nombre está emparentado con el fenómeno que hace que dos polos se atraigan o se repelan.",
+            "dificultad": 1
           }
         },
         "bajo_buckingham": {
@@ -1897,8 +1980,7 @@ const DATOS_JUEGO = {
             }
           ],
           "puzle": {
-            "dificultad": 4,
-            "tipo": "acertijo",
+            "tipo": "palabra",
             "pregunta": "En el mosaico, Teseo aparece en el centro y la entrada está marcada con una nave. Tres rutas salen del centro: una termina en un muro, otra vuelve al centro y la tercera llega a la nave. La nota de Ariadna dice: «No te doy el camino; te doy aquello que te permite desandar cada giro». ¿Qué objeto mítico representa?",
             "solucion": "HILO",
             "respuestasPosibles": [
@@ -1907,7 +1989,8 @@ const DATOS_JUEGO = {
               "ovillo",
               "hilo de ariadna"
             ],
-            "pista": "No es un mapa ni una llave. Se desenrolla al avanzar y permite seguir el trayecto de vuelta."
+            "pista": "No es un mapa ni una llave. Se desenrolla al avanzar y permite seguir el trayecto de vuelta.",
+            "dificultad": 1
           }
         },
         "casa_encantada": {
@@ -2007,7 +2090,7 @@ const DATOS_JUEGO = {
             }
           ],
           "puzle": {
-            "dificultad": 4,
+            "dificultad": 2,
             "tipo": "secuencia",
             "opcionesDisponibles": [
               "hebra A",
@@ -2088,7 +2171,7 @@ const DATOS_JUEGO = {
           "imagen": "imagenes/escenarios/m6-egipto.jpg",
           "capitulo": "Capítulo 9 · El Telar del Destino",
           "puzle": {
-            "dificultad": 4,
+            "dificultad": 2,
             "tipo": "secuencia",
             "opcionesDisponibles": [
               "valor",
@@ -2121,8 +2204,7 @@ const DATOS_JUEGO = {
           "imagen": "imagenes/escenarios/m6-egipto.jpg",
           "capitulo": "Capítulo 9 · El Telar del Destino",
           "puzle": {
-            "dificultad": 4,
-            "tipo": "acertijo",
+            "tipo": "palabra",
             "pregunta": "La piedra tiene cuatro caras: una conserva el nombre del rey, otra el de quienes lo desafiaron, otra el de quienes lo sucedieron y la última está vacía. La inscripción dice: «No soy corona ni trono. Sobrevivo al gobernante y doy refugio a quienes vendrán. Si me divides, el reino deja de ser reino». ¿Qué institución simboliza?",
             "solucion": "REINO",
             "respuestasPosibles": [
@@ -2131,7 +2213,8 @@ const DATOS_JUEGO = {
               "comunidad",
               "el reino unido"
             ],
-            "pista": "No es una persona ni un edificio. Es la comunidad política que permanece aunque cambien sus gobernantes."
+            "pista": "No es una persona ni un edificio. Es la comunidad política que permanece aunque cambien sus gobernantes.",
+            "dificultad": 1
           },
           "opciones": [
             {
@@ -2150,7 +2233,7 @@ const DATOS_JUEGO = {
       "subtitulo": "Personajes que escapan de los libros, el Libro Ahogado y el último telón",
       "villano": "prospero",
       "artefacto": "baculo-de-prospero",
-      "dificultad": 4,
+      "dificultad": 2,
       "disponibles": [
         "flynn",
         "eve",
@@ -2316,8 +2399,7 @@ const DATOS_JUEGO = {
             }
           ],
           "puzle": {
-            "dificultad": 2,
-            "tipo": "acertijo",
+            "tipo": "palabra",
             "pregunta": "El impostor reproduce el rostro, la voz, los gestos y hasta el recuerdo de una conversación. Pero el equipo detecta una contradicción: ante la misma elección, siempre repite la respuesta que oyó, aunque las circunstancias hayan cambiado. ¿Qué rasgo humano no ha conseguido reproducir?",
             "solucion": "CRITERIO",
             "respuestasPosibles": [
@@ -2326,7 +2408,8 @@ const DATOS_JUEGO = {
               "juicio",
               "juicio propio"
             ],
-            "pista": "No es un recuerdo ni una emoción concreta. Es la capacidad de valorar una situación nueva y decidir por cuenta propia."
+            "pista": "No es un recuerdo ni una emoción concreta. Es la capacidad de valorar una situación nueva y decidir por cuenta propia.",
+            "dificultad": 1
           }
         },
         "infierno": {
@@ -2367,7 +2450,7 @@ const DATOS_JUEGO = {
             }
           ],
           "puzle": {
-            "dificultad": 3,
+            "dificultad": 2,
             "tipo": "test",
             "pregunta": "El contrato de Próspero contiene una firma auténtica, pero el testigo declara que la persona firmó bajo amenaza de muerte. ¿Qué elemento jurídico esencial está viciado?",
             "opciones": [
@@ -2488,8 +2571,7 @@ const DATOS_JUEGO = {
             }
           ],
           "puzle": {
-            "dificultad": 3,
-            "tipo": "acertijo",
+            "tipo": "palabra",
             "pregunta": "En el epílogo, Próspero no pide que el público lo admire ni que tema su magia. Pide una acción que permita al actor abandonar el escenario y al personaje dejar de controlar la historia. ¿Qué solicita?",
             "solucion": "APLAUSO",
             "respuestasPosibles": [
@@ -2497,7 +2579,8 @@ const DATOS_JUEGO = {
               "los aplausos",
               "aplausos"
             ],
-            "pista": "Es la respuesta del público al terminar una representación."
+            "pista": "Es la respuesta del público al terminar una representación.",
+            "dificultad": 1
           }
         },
         "decision_prospero": {
@@ -2560,7 +2643,7 @@ const DATOS_JUEGO = {
           "imagen": "imagenes/escenarios/m5-final.jpg",
           "capitulo": "Capítulo 5 · El último telón",
           "puzle": {
-            "dificultad": 4,
+            "dificultad": 2,
             "tipo": "secuencia",
             "opcionesDisponibles": [
               "isla",
@@ -2593,8 +2676,7 @@ const DATOS_JUEGO = {
           "imagen": "imagenes/escenarios/m5-final.jpg",
           "capitulo": "Capítulo 5 · El último telón",
           "puzle": {
-            "dificultad": 4,
-            "tipo": "acertijo",
+            "tipo": "palabra",
             "pregunta": "Próspero puede conservar el báculo y seguir imponiendo su voluntad, o romper el ciclo que lo mantiene como dueño de todos. La última acotación dice: «El poder solo deja de ser una prisión cuando su dueño acepta no volver a usarlo para gobernar». ¿Qué acción resume el acto que libera a los demás?",
             "solucion": "RENUNCIAR",
             "respuestasPosibles": [
@@ -2602,7 +2684,8 @@ const DATOS_JUEGO = {
               "abandonarlo",
               "renunciar al poder"
             ],
-            "pista": "No consiste en esconder el báculo ni delegar su uso. Consiste en dejar de reclamar ese poder."
+            "pista": "No consiste en esconder el báculo ni delegar su uso. Consiste en dejar de reclamar ese poder.",
+            "dificultad": 1
           },
           "opciones": [
             {
@@ -2621,7 +2704,7 @@ const DATOS_JUEGO = {
       "subtitulo": "Apep, la D.O.S.A., Charlene en peligro y la Caja de Pandora",
       "villano": "apep",
       "artefacto": "caja-de-pandora",
-      "dificultad": 4,
+      "dificultad": 2,
       "disponibles": [
         "flynn",
         "eve",
@@ -2810,8 +2893,7 @@ const DATOS_JUEGO = {
             }
           ],
           "puzle": {
-            "dificultad": 2,
-            "tipo": "acertijo",
+            "tipo": "palabra",
             "pregunta": "El registro de la casa tiene tres entradas: una puerta abierta por su dueño, una ventana rota desde fuera y un umbral cruzado después de que la habitante pronunciara una invitación. Según la regla folclórica que protege el hogar, ¿qué condición permite al vampiro entrar sin romper el umbral?",
             "solucion": "INVITACION",
             "respuestasPosibles": [
@@ -2821,7 +2903,8 @@ const DATOS_JUEGO = {
               "una invitación",
               "permiso"
             ],
-            "pista": "No es una llave física: debe concederla voluntariamente alguien que tenga derecho a recibirlo en la casa."
+            "pista": "No es una llave física: debe concederla voluntariamente alguien que tenga derecho a recibirlo en la casa.",
+            "dificultad": 1
           }
         },
         "profecia": {
@@ -2903,7 +2986,7 @@ const DATOS_JUEGO = {
             }
           ],
           "puzle": {
-            "dificultad": 3,
+            "dificultad": 2,
             "tipo": "secuencia",
             "opcionesDisponibles": [
               "Cuba",
@@ -2984,15 +3067,15 @@ const DATOS_JUEGO = {
             }
           ],
           "puzle": {
-            "dificultad": 3,
-            "tipo": "acertijo",
+            "tipo": "palabra",
             "pregunta": "El mecanismo representa el relato de Pandora, pero pregunta por una distinción: los males abandonan el recipiente; una fuerza permanece dentro para impedir que el mundo quede condenado únicamente a ellos. ¿Qué fuerza es?",
             "solucion": "ESPERANZA",
             "respuestasPosibles": [
               "esperanza",
               "la esperanza"
             ],
-            "pista": "No es un mal ni un objeto: es la expectativa de que todavía puede ocurrir algo mejor."
+            "pista": "No es un mal ni un objeto: es la expectativa de que todavía puede ocurrir algo mejor.",
+            "dificultad": 1
           }
         },
         "decision_apep": {
@@ -3058,7 +3141,7 @@ const DATOS_JUEGO = {
           "imagen": "imagenes/escenarios/m6-final.jpg",
           "capitulo": "Capítulo 5 · La ira del caos",
           "puzle": {
-            "dificultad": 4,
+            "dificultad": 2,
             "tipo": "secuencia",
             "opcionesDisponibles": [
               "amanecer",
@@ -3091,12 +3174,14 @@ const DATOS_JUEGO = {
           "imagen": "imagenes/escenarios/m6-final.jpg",
           "capitulo": "Capítulo 5 · La ira del caos",
           "puzle": {
-            "dificultad": 4,
-            "tipo": "cifrado",
-            "cifrado": "DPDQHFHU",
-            "desplazamiento": 3,
+            "tipo": "palabra",
+            "pregunta": "¿Qué llega cada mañana cuando Ra vence a Apep y la barca del sol sale del inframundo?",
             "solucion": "AMANECER",
-            "pista": "El disco solar indica que el texto fue desplazado tres letras hacia delante. Retrocede tres posiciones en cada letra."
+            "respuestasPosibles": [
+              "amanecer"
+            ],
+            "pista": "Piensa en la última frase de la escena: la respuesta aparece en ella con otras palabras.",
+            "dificultad": 1
           },
           "opciones": [
             {
@@ -3115,7 +3200,7 @@ const DATOS_JUEGO = {
       "subtitulo": "Las piedras de Alejandría, el juicio del uno y Nicole Noone",
       "villano": "nicole-inmortal",
       "artefacto": "vinculo",
-      "dificultad": 4,
+      "dificultad": 2,
       "disponibles": [
         "flynn",
         "eve",
@@ -3179,8 +3264,7 @@ const DATOS_JUEGO = {
             }
           ],
           "puzle": {
-            "dificultad": 2,
-            "tipo": "acertijo",
+            "tipo": "palabra",
             "pregunta": "La silueta tiene una torre cuadrada, una torre octogonal y una linterna circular. Su fuego no guiaba a los viajeros por tierra, sino a los barcos que buscaban el puerto de la ciudad fundada por Alejandro. ¿Qué monumento es?",
             "solucion": "FARO",
             "respuestasPosibles": [
@@ -3188,7 +3272,8 @@ const DATOS_JUEGO = {
               "faro de alejandria",
               "el faro de alejandria"
             ],
-            "pista": "Es la gran estructura luminosa levantada en la isla de Faros."
+            "pista": "Es la gran estructura luminosa levantada en la isla de Faros.",
+            "dificultad": 1
           }
         },
         "fortuna": {
@@ -3258,12 +3343,14 @@ const DATOS_JUEGO = {
             }
           ],
           "puzle": {
-            "dificultad": 2,
-            "tipo": "cifrado",
-            "cifrado": "HQG",
-            "desplazamiento": 3,
+            "tipo": "palabra",
+            "pregunta": "Completa la palabra escondida.",
             "solucion": "END",
-            "pista": "La claqueta indica César +3. Retrocede tres letras para leer la palabra inglesa que cierra la película."
+            "respuestasPosibles": [
+              "end"
+            ],
+            "pista": "Piensa en la última frase de la escena: la respuesta aparece en ella con otras palabras.",
+            "dificultad": 1
           }
         },
         "tumbas": {
@@ -3350,8 +3437,7 @@ const DATOS_JUEGO = {
             }
           ],
           "puzle": {
-            "dificultad": 3,
-            "tipo": "acertijo",
+            "tipo": "palabra",
             "pregunta": "El tronco tiene cuatro marcas: una boca cerrada, un oído, una llave y una balanza. El texto dice: «Puedo destruir una alianza si me revelas, pero mientras me guardas no peso nada en tus manos. Cuanto más me compartes, menos soy». ¿Qué concepto representa?",
             "solucion": "SECRETO",
             "respuestasPosibles": [
@@ -3359,7 +3445,8 @@ const DATOS_JUEGO = {
               "un secreto",
               "los secretos"
             ],
-            "pista": "Es una información que se mantiene fuera del conocimiento de los demás."
+            "pista": "Es una información que se mantiene fuera del conocimiento de los demás.",
+            "dificultad": 1
           }
         },
         "campanas": {
@@ -3482,7 +3569,7 @@ const DATOS_JUEGO = {
           "texto": "Nicole alza la mano y los hilos del Telar se detienen. 'Demostradme que sabéis lo que sois. ¿Para qué existe la Biblioteca?'",
           "imagen": "imagenes/escenarios/m7-recuerdos.jpg",
           "puzle": {
-            "dificultad": 4,
+            "dificultad": 2,
             "tipo": "test",
             "pregunta": "El Telar proyecta cuatro posibles juramentos. El correcto debe proteger a las personas del daño de la magia, pero también impedir que el miedo humano destruya todo lo mágico. ¿Cuál expresa el equilibrio de la Biblioteca?",
             "opciones": [
@@ -3736,7 +3823,7 @@ const DATOS_JUEGO = {
           "imagen": "imagenes/escenarios/m7-recuerdos.jpg",
           "capitulo": "La última crónica",
           "puzle": {
-            "dificultad": 4,
+            "dificultad": 2,
             "tipo": "secuencia",
             "opcionesDisponibles": [
               "memoria",
@@ -3769,15 +3856,15 @@ const DATOS_JUEGO = {
           "imagen": "imagenes/escenarios/m7-recuerdos.jpg",
           "capitulo": "La última crónica",
           "puzle": {
-            "dificultad": 4,
-            "tipo": "acertijo",
+            "tipo": "palabra",
             "pregunta": "El Telar ofrece tres futuros idénticos salvo por una variable: en uno, la decisión está impuesta; en otro, se elige sin conocer sus consecuencias; en el tercero, la persona puede aceptar o rechazar el camino incluso después de conocer el precio. La inscripción pregunta qué hace posible que el futuro no sea una repetición escrita por otro. ¿Qué principio es?",
             "solucion": "LIBERTAD",
             "respuestasPosibles": [
               "libertad",
               "la libertad"
             ],
-            "pista": "No es ausencia de consecuencias. Es poder elegir de forma consciente, incluso cuando la elección cuesta algo."
+            "pista": "No es ausencia de consecuencias. Es poder elegir de forma consciente, incluso cuando la elección cuesta algo.",
+            "dificultad": 1
           },
           "opciones": [
             {
