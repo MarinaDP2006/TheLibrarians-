@@ -2,10 +2,11 @@
 Fan game web inmersivo inspirado en *The Librarians*
 
 > **Versión preliminar 2.0.** Seguirá cambiando hasta que la versión final esté pulida.
-
+> Render: https://dashboard.render.com/static/srv-dc4v1eei0phs73bon7jg
+> Juego: https://the-librarians.onrender.com/
 
 ## Cómo es el juego
-- **Intro cinematográfica:** el vídeo local `intro.mp4` ocupa toda la pantalla, con tratamiento de imagen, marco dorado, identidad tipográfica propia y controles para activar el sonido o saltar la introducción.
+- **Intro cinematográfica:** el vídeo ocupa toda la pantalla, con tratamiento de imagen, marco dorado, identidad tipográfica propia y controles para activar el sonido o saltar la introducción.
 - **Crea tu personaje** con foto, nombre, edad, chico o chica, y uno de estos orígenes:
   - chica o chico normal,
   - hija o hijo adoptivo de Flynn y Eve (Flynn te crió entre libros; pelo moreno, ojos grises, miedosa y sin saber luchar),
@@ -13,7 +14,9 @@ Fan game web inmersivo inspirado en *The Librarians*
   - novia o novio de Ezekiel,
   - amiga o amigo de Jacob Stone,
   - aspirante a Bibliotecaria o Bibliotecario.
+  - 
   O **juega como alguien del equipo**: Flynn, Eve, Jenkins, Cassandra, Stone o Ezekiel.
+
 - **Cada personaje te conoce según tu historia.** Los tuyos te tratan como familia desde el principio; si eres aspirante, nadie te conoce y tendrás que ganarte su confianza.
 - **Fiel al canon, sin viajes en el tiempo.** Las tres películas son *Los Relatos de Flynn*: él te los cuenta en el Anexo y los juegas como él. Desde la serie juegas tú.
 - **Misiones largas** basadas en los casos de cada temporada:
@@ -21,6 +24,7 @@ Fan game web inmersivo inspirado en *The Librarians*
   - T2: Próspero y Moriarty.
   - T3: Apep, la D.O.S.A. y la Caja de Pandora.
   - T4: las piedras de Alejandría, el juicio del uno y Nicole Noone.
+  - 
 - **Confianza:** cada personaje tiene un medidor de confianza en ti que sube o baja según lo que hagas en cada misión. Al terminar ves cuánto ha cambiado.
 - **Consecuencias y 6 finales.** El Vínculo y el Caos acumulan tus decisiones. En uno de los finales muere Flynn y eliges sucesor; en otro eres tú quien no lo logra; en otro la Biblioteca pide una despedida; en otro todo acaba bien. Además están el de Nicole y el del Caos.
 - **Radio del Anexo:** pide ayuda a cualquier Bibliotecario cuando quieras. Si pasas 2 minutos en la misma escena, alguien de tu equipo te llama y te va guiando hasta que salgas. No hay límite de tiempo, salvo una única cuenta atrás que el juego te avisa en pantalla.
@@ -40,13 +44,6 @@ El juego **no guarda nada solo**, ni en el navegador ni en ningún dispositivo.
 2. Abre `index.html` con Chrome, Edge, Firefox o Safari.
    - Si las imágenes no cargan al abrirlo directamente, abre una terminal en la carpeta y ejecuta `python3 -m http.server 8000`.
    - Después entra en `http://localhost:8000`.
-
-**En Render (gratis):**
-1. En Render, crea un *New → Static Site* y conecta el repositorio `TheLibrarians-`.
-2. Rellena:
-   - Build Command: vacío.
-   - Publish Directory: `.`
-3. Cada vez que hagas merge en `main`, Render vuelve a publicar solo.
 
 ## Estructura
 ```text
@@ -75,9 +72,4 @@ TheLibrarians/
 ```bash
 node tests/validate-project.mjs
 ```
-
 Comprueba que todas las escenas enlazan bien, que cada habilidad la tiene alguien de esa parte de la historia, la estructura del guardado y los elementos de la página. Las 7 misiones y los 6 finales se han jugado de principio a fin con un bot, también jugando como Eve.
-
-## Créditos
-
-The Librarians pertenece a Electric Entertainment y TNT. Esto es un fan game sin ánimo de lucro. Las imágenes son de uso de fan y no se usan con fines comerciales.
