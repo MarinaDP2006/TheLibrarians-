@@ -419,7 +419,7 @@ const EstadoJuego = {
           <p class="modal-kicker">${mision.relato ? "Relato de Flynn" : "Crónica de la Biblioteca"}</p>
           <h2>${escHTML(mision.titulo)}</h2>
           <p class="prep-intro">${escHTML(mision.introduccion)}</p>
-          <p class="prep-dificultad">Dificultad de los enigmas: ${"★".repeat(mision.dificultad || 1)}${"☆".repeat(3 - (mision.dificultad || 1))} · ${Object.keys(mision.escenas).length} escenas</p>
+          <p class="prep-dificultad">Dificultad de los enigmas: ${"★".repeat(Math.min(4, mision.dificultad || 1))}${"☆".repeat(Math.max(0, 4 - (mision.dificultad || 1)))} · ${Object.keys(mision.escenas).length} escenas</p>
           <h3 class="prep-sub">Elige hasta 3 compañeros <span>(${sel.length}/3)</span></h3>
           <div class="prep-equipo">
             <div class="prep-pj fijo">${this.retratoHTML(prota)}<b>${escHTML(prota.nombre)}</b><small>${mision.protagonistaFijo ? "Juegas como Flynn" : "Tú"} · ${prota.habilidades.join(", ")}</small></div>

@@ -1431,7 +1431,7 @@ const DATOS_JUEGO = {
           "capitulo": "Capítulo 2 · El reclutamiento",
           "titulo": "Cassandra Cillian",
           "texto": "En el hospital, Cassandra empuja un carrito de limpieza y corrige en voz baja un diagnóstico que los médicos han leído mal. Es un genio con sinestesia: oye los colores y saborea las matemáticas. También tiene un tumor en el lóbulo frontal que nadie puede operar.",
-          "imagen": "imagenes/escenarios/m4-museo.jpg",
+          "imagen": "imagenes/escenarios/m4-hospital.jpg",
           "opciones": [
             {
               "texto": "Ayudarla a demostrar a los médicos que tiene razón",
@@ -1464,7 +1464,7 @@ const DATOS_JUEGO = {
           "capitulo": "Capítulo 2 · El reclutamiento",
           "titulo": "Ezekiel Jones",
           "texto": "Ginebra. Ezekiel Jones se cuela en una cámara acorazada como quien entra en su cocina. Un asesino de la Hermandad le espera dentro. 'Soy el mejor ladrón del mundo', dice Ezekiel con una sonrisa, 'y esto no estaba en mi plan'.",
-          "imagen": "imagenes/escenarios/m2-persecucion.jpg",
+          "imagen": "imagenes/escenarios/m4-camara.jpg",
           "opciones": [
             {
               "texto": "Cubrirle mientras Eve neutraliza al asesino",
@@ -1499,7 +1499,7 @@ const DATOS_JUEGO = {
           "capitulo": "Capítulo 2 · El reclutamiento",
           "titulo": "Jacob Stone",
           "texto": "Un bar de Oklahoma. Jacob Stone, botas de trabajo y coeficiente de 190, discute de arquitectura barroca con una mujer de pelo oscuro y un tatuaje de serpiente. Es Lamia, la espada de la Hermandad. Cuando ella saca el cuchillo, Eve ya se está quitando la chaqueta.",
-          "imagen": "imagenes/escenarios/m4-hermandad.jpg",
+          "imagen": "imagenes/escenarios/m4-bar.jpg",
           "opciones": [
             {
               "texto": "Pelear junto a Eve contra los ninjas de la Hermandad",
@@ -1600,7 +1600,7 @@ const DATOS_JUEGO = {
           "capitulo": "Capítulo 3 · La pista de Merlín",
           "titulo": "El círculo de piedras",
           "texto": "Un reloj de sol os lleva a un círculo de piedras celta escondido en la Selva Negra. La luz del atardecer cruza las piedras en ángulos que solo Cassandra entiende. Debajo, en algún punto, está la Corona del rey Arturo.",
-          "imagen": "imagenes/escenarios/m1-himalaya.jpg",
+          "imagen": "imagenes/escenarios/m4-circulo-piedras.jpg",
           "opciones": [
             {
               "texto": "Calcular con Cassandra el punto exacto",
@@ -1613,7 +1613,7 @@ const DATOS_JUEGO = {
           "capitulo": "Capítulo 3 · La pista de Merlín",
           "titulo": "Las sombras de las piedras",
           "texto": "Cassandra murmura colores mientras las sombras se mueven. 'Primero la piedra del norte, después la del este, luego la del sur y por último la del oeste. Como las agujas del reloj, como el sol.'",
-          "imagen": "imagenes/escenarios/m1-himalaya.jpg",
+          "imagen": "imagenes/escenarios/m4-circulo-piedras.jpg",
           "opciones": [
             {
               "texto": "Abrir el escondite de la piedra con la ayuda de Stone",
@@ -1725,7 +1725,7 @@ const DATOS_JUEGO = {
           "capitulo": "Capítulo 5 · La espada en la piedra",
           "titulo": "La Torre de Londres",
           "texto": "Flynn sobrevive a duras penas: Excalibur era una llave, y la piedra de la que Arturo la sacó es su cerradura. Si la Hermandad llega antes, la magia volverá al mundo sin control. Para encontrarla necesitáis la Piedra de Marrakech, guardada en la Torre de Londres.",
-          "imagen": "imagenes/escenarios/m2-paquete.jpg",
+          "imagen": "imagenes/escenarios/m4-torre-londres.jpg",
           "opciones": [
             {
               "texto": "Que Ezekiel haga lo que mejor sabe hacer",
@@ -1760,7 +1760,7 @@ const DATOS_JUEGO = {
           "capitulo": "Capítulo 5 · La espada en la piedra",
           "titulo": "La esmeralda que señala",
           "texto": "Cassandra convierte la esmeralda en una piedra imán. La aguja tiembla y apunta bajo el palacio de Buckingham, donde la familia real lleva siglos guardando algo. 'Es una línea ley', dice Flynn. '¿Cómo se llama a una piedra que atrae el hierro?'",
-          "imagen": "imagenes/escenarios/m2-paquete.jpg",
+          "imagen": "imagenes/escenarios/m4-torre-londres.jpg",
           "opciones": [
             {
               "texto": "Seguir la línea ley bajo Londres",
@@ -1784,7 +1784,7 @@ const DATOS_JUEGO = {
           "capitulo": "Capítulo 5 · La espada en la piedra",
           "titulo": "La piedra del rey",
           "texto": "Bajo el palacio, la Hermandad ha cavado sus propios túneles. La piedra del rey Arturo late sobre la línea ley. Excalibur está muriendo en manos de Flynn. Cassandra se acerca: la última magia de la espada podría curar su tumor… o curar la herida de Flynn.",
-          "imagen": "imagenes/escenarios/m1-amazonas.jpg",
+          "imagen": "imagenes/escenarios/m4-tunel.jpg",
           "opciones": [
             {
               "texto": "Decirle a Cassandra que la decisión es solo suya",
@@ -1862,7 +1862,7 @@ const DATOS_JUEGO = {
           "capitulo": "Capítulo 7 · El dilema de los cuernos",
           "titulo": "Un laberinto en un rascacielos",
           "texto": "El primer caso sin Flynn: los empleados de una corporación desaparecen en su propio rascacielos. Debajo hay un laberinto mágico, y en el centro, un minotauro. Eve se pierde en él. Sin la Guardiana, os toca a vosotros.",
-          "imagen": "imagenes/escenarios/m4-hermandad.jpg",
+          "imagen": "imagenes/escenarios/m4-laberinto.jpg",
           "opciones": [
             {
               "texto": "Leer la planta del edificio como un laberinto clásico",
@@ -1885,7 +1885,7 @@ const DATOS_JUEGO = {
           "capitulo": "Capítulo 7 · El dilema de los cuernos",
           "titulo": "El hilo de Ariadna",
           "texto": "En la pared hay un relieve de una princesa con un ovillo. Stone sonríe: 'Teseo no salió solo. Alguien le dio la forma de volver'.",
-          "imagen": "imagenes/escenarios/m4-hermandad.jpg",
+          "imagen": "imagenes/escenarios/m4-laberinto.jpg",
           "opciones": [
             {
               "texto": "Llegar hasta Eve siguiendo el hilo",
@@ -1915,7 +1915,7 @@ const DATOS_JUEGO = {
           "capitulo": "Capítulo 8 · El corazón de las tinieblas",
           "titulo": "La Casa de todas las casas",
           "texto": "El Libro de los Recortes señala una mansión: la Casa original, la que inspiró todas las leyendas de casas encantadas. Está viva, tiene hambre y separa a los que entran en ella. Una puerta se cierra detrás de ti.",
-          "imagen": "imagenes/escenarios/m3-cripta.jpg",
+          "imagen": "imagenes/escenarios/m4-casa.jpg",
           "opciones": [
             {
               "texto": "Hablar en voz alta para que el equipo te oiga a través de las paredes",
@@ -2259,7 +2259,7 @@ const DATOS_JUEGO = {
           "capitulo": "Capítulo 2 · Lo que hay bajo las piedras",
           "titulo": "Un agujero en el cementerio",
           "texto": "Mientras tanto, el Libro de los Recortes marca un agujero misterioso en un cementerio nativo americano. Abajo hay una cueva cubierta de marcas y algo que cambia de forma: puede parecerse a cualquiera de vosotros.",
-          "imagen": "imagenes/escenarios/m1-amazonas.jpg",
+          "imagen": "imagenes/escenarios/m5-cueva.jpg",
           "opciones": [
             {
               "texto": "Interpretar las marcas de la cueva",
@@ -2282,7 +2282,7 @@ const DATOS_JUEGO = {
           "capitulo": "Capítulo 2 · Lo que hay bajo las piedras",
           "titulo": "¿Quién es quién?",
           "texto": "En la oscuridad aparecen dos Stone. Los dos dicen ser el de verdad. Los dos se enfadan igual. Necesitas una pregunta que solo el auténtico sepa responder.",
-          "imagen": "imagenes/escenarios/m1-amazonas.jpg",
+          "imagen": "imagenes/escenarios/m5-cueva.jpg",
           "opciones": [
             {
               "texto": "Preguntar por la cúpula de Brunelleschi",
@@ -2307,7 +2307,7 @@ const DATOS_JUEGO = {
           "capitulo": "Capítulo 2 · Lo que hay bajo las piedras",
           "titulo": "La respuesta del verdadero",
           "texto": "El Stone de la derecha contesta al instante: 'Florencia, sin cimbra, ladrillo en espiga'. El otro titubea y se le deforma la sonrisa. ¿Qué es lo único que el monstruo no puede copiar?",
-          "imagen": "imagenes/escenarios/m1-amazonas.jpg",
+          "imagen": "imagenes/escenarios/m5-cueva.jpg",
           "opciones": [
             {
               "texto": "Volver al Anexo con el monstruo encerrado",
@@ -2334,7 +2334,7 @@ const DATOS_JUEGO = {
           "capitulo": "Capítulo 3 · El contrato infernal",
           "titulo": "Una firma con fuego",
           "texto": "Un abogado demasiado sonriente ofrece contratos que cumplen cualquier deseo. La letra pequeña siempre se cobra lo mismo. Uno de esos contratos lleva una firma que conoces.",
-          "imagen": "imagenes/escenarios/m6-agencia.jpg",
+          "imagen": "imagenes/escenarios/m5-contrato.jpg",
           "opciones": [
             {
               "texto": "Buscar el resquicio legal en la letra pequeña",
@@ -2358,7 +2358,7 @@ const DATOS_JUEGO = {
           "capitulo": "Capítulo 3 · El contrato infernal",
           "titulo": "La cláusula",
           "texto": "Cassandra encuentra la trampa: el contrato solo vale si quien lo firma lo hace por voluntad propia. ¿Cómo se llama esa palabra que lo anula todo?",
-          "imagen": "imagenes/escenarios/m6-agencia.jpg",
+          "imagen": "imagenes/escenarios/m5-contrato.jpg",
           "opciones": [
             {
               "texto": "Romper el contrato",
@@ -2386,7 +2386,7 @@ const DATOS_JUEGO = {
           "capitulo": "Capítulo 4 · El punto de salvación",
           "titulo": "Atrapados en un juego",
           "texto": "Ezekiel despierta dentro de una simulación: cada vez que alguien del equipo cae, todo vuelve a empezar. Solo él recuerda las partidas anteriores. Por primera vez, el mejor ladrón del mundo no sabe cómo salir.",
-          "imagen": "imagenes/escenarios/m6-anexo.jpg",
+          "imagen": "imagenes/escenarios/m5-videojuego.jpg",
           "opciones": [
             {
               "texto": "Confiar en lo que Ezekiel recuerda y seguir su plan",
@@ -2868,7 +2868,7 @@ const DATOS_JUEGO = {
           "capitulo": "Capítulo 4 · El juicio del triángulo",
           "titulo": "Mar adentro",
           "texto": "Barcos y aviones desaparecen en un triángulo de mar. La D.O.S.A. quiere respuestas y os obliga a ir con ellos. Allí, la brújula gira sin parar y el horizonte se dobla.",
-          "imagen": "imagenes/escenarios/m2-minas.jpg",
+          "imagen": "imagenes/escenarios/m6-mar.jpg",
           "opciones": [
             {
               "texto": "Medir la distorsión con Cassandra",
@@ -2891,7 +2891,7 @@ const DATOS_JUEGO = {
           "capitulo": "Capítulo 4 · El juicio del triángulo",
           "titulo": "Tres vértices",
           "texto": "Cassandra dibuja en el aire tres puntos de luz. 'Si cerramos el triángulo en el orden correcto, la puerta se cierra. Miami, Bermudas, Puerto Rico. Igual que en los mapas.'",
-          "imagen": "imagenes/escenarios/m2-minas.jpg",
+          "imagen": "imagenes/escenarios/m6-mar.jpg",
           "opciones": [
             {
               "texto": "Volver a tierra firme con la D.O.S.A.",
@@ -3196,7 +3196,7 @@ const DATOS_JUEGO = {
           "capitulo": "Capítulo 2 · El robo de la fortuna",
           "titulo": "La suerte de los demás",
           "texto": "En un casino, la gente gana sin parar mientras en la calle todo el mundo sufre accidentes absurdos. El dueño tiene un artefacto que roba la suerte. Ezekiel se frota las manos: 'Por fin un caso a mi nivel'.",
-          "imagen": "imagenes/escenarios/m2-paquete.jpg",
+          "imagen": "imagenes/escenarios/m7-casino.jpg",
           "opciones": [
             {
               "texto": "Que Ezekiel haga trampas a quien hace trampas",
@@ -3226,7 +3226,7 @@ const DATOS_JUEGO = {
           "capitulo": "Capítulo 3 · La pantalla de plata",
           "titulo": "En blanco y negro",
           "texto": "Flynn y Eve quedan atrapados dentro de una película de cine negro, la favorita de Eve. Desde fuera, veis la pantalla parpadear y la película cambiar de guion.",
-          "imagen": "imagenes/escenarios/m5-libros.jpg",
+          "imagen": "imagenes/escenarios/m7-cine.jpg",
           "opciones": [
             {
               "texto": "Reparar el proyector para sacarles",
@@ -3246,7 +3246,7 @@ const DATOS_JUEGO = {
           "capitulo": "Capítulo 3 · La pantalla de plata",
           "titulo": "El final de la película",
           "texto": "La película solo terminará si llega a su última palabra. En el cine clásico, siempre aparece en grande al acabar.",
-          "imagen": "imagenes/escenarios/m5-libros.jpg",
+          "imagen": "imagenes/escenarios/m7-cine.jpg",
           "opciones": [
             {
               "texto": "Recibir a Flynn y Eve de vuelta",
