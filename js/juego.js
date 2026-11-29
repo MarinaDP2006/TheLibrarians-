@@ -213,8 +213,32 @@ const EstadoJuego = {
     this.estado.confianza = conf;
   },
 
+  // Los tuyos (padres, hermana, pareja, amigo) según tu historia
+  cercanos() {
+    const oc = this.oc();
+    if (!oc || oc.tipo === "canon") return [];
+    const o = DATOS_JUEGO.origenesOC[oc.origen];
+    return (o && o.cercanos) || [];
+  },
+
+  // En las decisiones importantes, tu historia te da una forma propia de pensar y de elegir
+  opcionesDeEscena(escena) {
+    const base = (escena && escena.opciones) || [];
+    const m = this.misionEnCurso();
+    const oc = this.oc();
+    if (!escena || !escena.decisionMoral || !oc || oc.tipo === "canon" || (m && m.protagonistaFijo) || !base.length) return base;
+    const o = DATOS_JUEGO.origenesOC[oc.origen];
+    if (!o || !o.opcionDecision) return base;
+    const cerc = (o.cercanos || []).filter(id => !m || (m.disponibles || []).includes(id));
+    if (o.cercanos && o.cercanos.length && !cerc.length) return base;
+    return base.concat([Object.assign({ ir: base[0].ir, deOrigen: true }, o.opcionDecision)]);
+  },
+
   cambiarConfianza(id, delta) {
     if (!id || id === "oc" || !delta) return;
+    // Quien te conoce de verdad confía más rápido y perdona antes
+    if (this.cercanos().includes(id)) delta = delta > 0 ? Math.ceil(delta * 1.5) : Math.trunc(delta / 2) || 0;
+    if (!delta) return;
     const c = this.estado.confianza;
     if (c[id] === undefined) return;
     const m = this.misionEnCurso();
@@ -410,7 +434,8 @@ const EstadoJuego = {
     const prota = mision.protagonistaFijo ? DATOS_JUEGO.personajes[mision.protagonistaFijo] : this.personajeOC();
     const excluir = mision.protagonistaFijo || (this.oc() && this.oc().canonId);
     const disponibles = (mision.disponibles || Object.keys(DATOS_JUEGO.personajes)).filter(id => id !== excluir);
-    let sel = (mision.equipoPorDefecto || []).filter(id => disponibles.includes(id)).slice(0, 3);
+    const fijos = mision.protagonistaFijo ? [] : this.cercanos().filter(id => disponibles.includes(id));
+    let sel = (mision.equipoPorDefecto || []).filter(id => disponibles.includes(id) && !fijos.includes(id)).slice(0, 3);
     const capa = document.createElement("div");
     capa.className = "capa-modal";
     const dibujar = () => {
@@ -423,7 +448,8 @@ const EstadoJuego = {
           <h3 class="prep-sub">Elige hasta 3 compañeros <span>(${sel.length}/3)</span></h3>
           <div class="prep-equipo">
             <div class="prep-pj fijo">${this.retratoHTML(prota)}<b>${escHTML(prota.nombre)}</b><small>${mision.protagonistaFijo ? "Juegas como Flynn" : "Tú"} · ${prota.habilidades.join(", ")}</small></div>
-            ${disponibles.map(id => {
+            ${fijos.map(id => { const p = DATOS_JUEGO.personajes[id]; return `<div class="prep-pj fijo activo">${this.retratoHTML(p)}<b>${escHTML(p.nombre)}</b><small>Siempre a tu lado · no cuenta en los 3</small></div>`; }).join("")}
+            ${disponibles.filter(id => !fijos.includes(id)).map(id => {
               const p = DATOS_JUEGO.personajes[id];
               const on = sel.includes(id);
               const c = this.estado.confianza[id];
@@ -433,7 +459,7 @@ const EstadoJuego = {
             }).join("")}
           </div>
           <p class="prep-nota">Solo aparecen los personajes que están en esta parte de la historia.</p>
-          <button id="prep-ir" class="boton-dorado oc-confirmar" ${sel.length ? "" : "disabled"}>Cruzar la Puerta Trasera</button>
+          <button id="prep-ir" class="boton-dorado oc-confirmar" ${sel.length || fijos.length ? "" : "disabled"}>Cruzar la Puerta Trasera</button>
           <button id="prep-cancelar" class="boton-secundario oc-confirmar">Volver al Anexo</button>
         </div>`;
       capa.querySelectorAll("[data-id]").forEach(b => b.addEventListener("click", () => {
@@ -445,8 +471,8 @@ const EstadoJuego = {
         dibujar();
       }));
       capa.querySelector("#prep-ir").addEventListener("click", () => {
-        if (!sel.length) return;
-        this.estado.equipoSeleccionado = sel.slice();
+        if (!sel.length && !fijos.length) return;
+        this.estado.equipoSeleccionado = fijos.concat(sel);
         capa.remove();
         this.transicionPuerta(() => this.iniciarMision(mision.id));
       });
@@ -622,7 +648,9 @@ const EstadoJuego = {
     if (!document.getElementById("pantalla-mision").classList.contains("activa") || document.hidden) return;
     if (Date.now() - this.inicioEscena < 120000) return;
     this.inicioEscena = Date.now();
-    const voces = this.miembrosActivos().filter(id => id !== "oc" && DATOS_JUEGO.radio[id]);
+    const todas = this.miembrosActivos().filter(id => id !== "oc" && DATOS_JUEGO.radio[id]);
+    const suyos = todas.filter(id => this.cercanos().includes(id));
+    const voces = suyos.length ? suyos : todas;
     const id = voces.length ? voces[Math.floor(Math.random() * voces.length)] : (DATOS_JUEGO.radio.jenkins ? "jenkins" : null);
     if (!id) return;
     this.abrirRadio(true);
@@ -896,7 +924,7 @@ const EstadoJuego = {
     } else {
       elContenedorPuzle.style.display = "none";
       elContenedorOpciones.style.display = "flex";
-      this.renderizarOpciones(escena.opciones || [], mision, escena);
+      this.renderizarOpciones(this.opcionesDeEscena(escena), mision, escena);
     }
 
     if (escena.decisionMoral) {
@@ -904,6 +932,14 @@ const EstadoJuego = {
       aviso.className = "historia-oc eco-destino";
       aviso.innerHTML = `<span class="historia-oc-titulo">${icono("pergamino")} Decisión con consecuencias</span><p>Lo que elijas aquí cambia el Vínculo o el Caos, y la última crónica lo recordará. No hay prisa.</p>`;
       elContenedorOpciones.parentNode.insertBefore(aviso, elContenedorOpciones);
+      const oc = this.oc();
+      const orig = oc && oc.tipo !== "canon" && !mision.protagonistaFijo ? DATOS_JUEGO.origenesOC[oc.origen] : null;
+      if (orig && orig.pensamiento) {
+        const piensa = document.createElement("aside");
+        piensa.className = "historia-oc";
+        piensa.innerHTML = `<span class="historia-oc-titulo">${icono(orig.icono || "persona")} Lo que piensas tú</span><p>${escHTML(this.texto(orig.pensamiento))}</p>`;
+        elContenedorOpciones.parentNode.insertBefore(piensa, elContenedorOpciones);
+      }
     }
 
     if (escena.cuentaAtras) this.iniciarCuentaAtras(escena.cuentaAtras, mision, elContenedorOpciones);
@@ -1295,7 +1331,7 @@ const EstadoJuego = {
       fb.className = "puzle-feedback error";
       fb.textContent = "Alguna letra no encaja. ¡Sin perder corazones, prueba otra vez!";
       this.fallosPuzle = (this.fallosPuzle || 0) + 1;
-      if (this.fallosPuzle >= 2) { const p = document.getElementById("pista-palabra"); if (p) p.classList.remove("oculta"); }
+      if (this.fallosPuzle >= 1) { const p = document.getElementById("pista-palabra"); if (p) p.classList.remove("oculta"); }
       this.programarTemporizadorEscena(() => { mal.forEach(h => { P.letras[h.de].usada = false; h.v = ""; h.mal = false; }); refrescar(); }, 900);
     };
     const enlazar = () => {
@@ -1322,7 +1358,7 @@ const EstadoJuego = {
   mostrarOpcionesTrasPuzle(mision, escena) {
     const elContenedorOpciones = document.getElementById("escena-opciones");
     elContenedorOpciones.style.display = "flex";
-    this.renderizarOpciones(escena.opciones || [], mision, escena);
+    this.renderizarOpciones(this.opcionesDeEscena(escena), mision, escena);
   },
 
   // La única prisa del juego: siempre avisada en pantalla
@@ -1570,7 +1606,7 @@ const EstadoJuego = {
     const botones = [...document.querySelectorAll("#escena-opciones .boton-opcion")];
     const mision = DATOS_JUEGO.misiones.find(m => m.id === this.estado.misionActual);
     const escena = mision && mision.escenas[this.estado.escenaActual];
-    const opciones = (escena && escena.opciones) || [];
+    const opciones = this.opcionesDeEscena(escena);
     if (!botones.length || !opciones.length) {
       this.mensajeRadio(id, `${v.saludo} Aquí ya está todo hecho. Vuelve al Anexo cuando quieras.`);
       return;
