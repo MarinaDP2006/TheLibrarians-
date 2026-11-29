@@ -75,3 +75,6 @@ TheLibrarians/
 node tests/validate-project.mjs
 ```
 Comprueba que todas las escenas enlazan bien, que cada habilidad la tiene alguien de esa parte de la historia, la estructura del guardado y los elementos de la página. Las 7 misiones y los 6 finales se han jugado de principio a fin con un bot, también jugando como Eve.
+
+## Créditos de imágenes libres
+Algunos escenarios y el artefacto del Vínculo usan fotos de [Unsplash](https://unsplash.com) (licencia Unsplash, uso libre): hospital, cámara, bar, círculo de piedras, Torre de Londres, túnel, laberinto, casa, cueva, contrato, recreativos, agencia, mar, casino, cine y el Vínculo. Los sonidos de `audio/` están generados por código para este juego.
