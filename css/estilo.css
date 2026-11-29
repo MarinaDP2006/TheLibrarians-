@@ -882,3 +882,9 @@ body {
   letter-spacing: .045em;
   text-transform: uppercase;
 }
+/* Radio sobre fondo oscuro: texto claro y legible */
+.panel-radio, .panel-radio .radio-cabecera h2, .panel-radio .radio-cabecera .btn-micro, .panel-radio .voz-radio { color: var(--color-ink); }
+.panel-radio .radio-cabecera h2 { color: var(--color-accent); }
+.panel-radio .radio-intro { color: var(--color-ink-2); }
+.panel-radio .voz-radio:hover, .panel-radio .voz-radio:active { background: color-mix(in oklab, var(--color-accent) 16%, transparent); color: var(--color-ink); }
+.panel-radio .radio-linea { color: var(--color-parchment-ink); }
