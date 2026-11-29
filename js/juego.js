@@ -623,7 +623,8 @@ const EstadoJuego = {
     if (Date.now() - this.inicioEscena < 120000) return;
     this.inicioEscena = Date.now();
     const voces = this.miembrosActivos().filter(id => id !== "oc" && DATOS_JUEGO.radio[id]);
-    const id = voces.length ? voces[Math.floor(Math.random() * voces.length)] : "jenkins";
+    const id = voces.length ? voces[Math.floor(Math.random() * voces.length)] : (DATOS_JUEGO.radio.jenkins ? "jenkins" : null);
+    if (!id) return;
     this.abrirRadio(true);
     this.sonido("radio");
     this.pedirAyuda(id, true);
@@ -677,7 +678,7 @@ const EstadoJuego = {
     if (this.estado.misionActual !== null) {
       const mision = DATOS_JUEGO.misiones.find(m => m.id === this.estado.misionActual);
       if (mision && mision.escenas[this.estado.escenaActual]) {
-        this.musica(mision.relato ? "relato" : "mision");
+        this.musica(mision.relato ? "relato" : "mision", mision.id);
         this.mostrarMision(mision, this.estado.escenaActual);
         return;
       }
@@ -691,6 +692,9 @@ const EstadoJuego = {
     this.inicioEscena = null;
     this.abrirRadio(false);
     this.musica("anexo");
+    this.detenerAmbienteMision();
+    this.reproducirFxArchivo("libro");
+    this.cambiarAmbienteMision("annex");
     this.estado.misionActual = null;
     this.estado.escenaActual = "inicio";
     this.guardarPartida();
@@ -743,10 +747,35 @@ const EstadoJuego = {
   },
 
   seleccionarPersonajeActivo(idPersonaje) {
-    if (this.estado.equipoSeleccionado.includes(idPersonaje)) {
-      this.estado.personajeActivo = idPersonaje;
-      this.guardarPartida();
-      this.actualizarBarraSuperior();
+    const jugables = ["flynn", "eve", "jenkins", "cassandra", "stone", "ezekiel"];
+    if (!jugables.includes(idPersonaje)) return;
+    const base = DATOS_JUEGO.personajes[idPersonaje];
+    if (!base) return;
+
+    const identidadAnterior = this.oc();
+    this.estado.perfil.oc = {
+      tipo: "canon",
+      canonId: idPersonaje,
+      nombre: base.nombre.split(" ")[0],
+      genero: ["eve", "cassandra"].includes(idPersonaje) ? "chica" : "chico"
+    };
+    this.estado.perfil.nombre = this.estado.perfil.oc.nombre;
+    this.estado.perfil.rango = base.rol;
+    this.estado.personajeActivo = idPersonaje;
+    if (!identidadAnterior || identidadAnterior.canonId !== idPersonaje || identidadAnterior.tipo !== "canon") this.iniciarConfianza();
+    this.registrarHistorial(`${base.nombre} toma el protagonismo de la crónica.`);
+    this.guardarPartida();
+    this.actualizarBarraSuperior();
+
+    // Los tres relatos iniciales pertenecen a Flynn. El resto del equipo
+    // comienza en la primera crónica de la Biblioteca que admite a este protagonista.
+    const rango = idPersonaje === "flynn" ? [1, 2, 3, 4, 5, 6, 7] : [4, 5, 6, 7];
+    const siguiente = rango.map(id => DATOS_JUEGO.misiones.find(m => m.id === id)).find(m => m && !this.estado.misionesCompletadas.includes(m.id))
+      || DATOS_JUEGO.misiones.find(m => m.id === rango[0]);
+    this.renderizarEstanteriaMisiones();
+    if (siguiente) {
+      this.sonido("pagina");
+      this.mostrarPreparacion(siguiente);
     }
   },
 
@@ -756,6 +785,16 @@ const EstadoJuego = {
   iniciarMision(idMision) {
     const mision = DATOS_JUEGO.misiones.find(m => m.id === idMision);
     if (!mision) return;
+    const canonSeleccionado = this.oc() && this.oc().tipo === "canon" ? this.oc().canonId : null;
+    if (canonSeleccionado && canonSeleccionado !== "flynn" && idMision < 4) {
+      this.mostrarNotificacionGuardado("Los tres Relatos de Flynn solo pueden jugarse como Flynn.", 3500);
+      return;
+    }
+    const primeraRuta = canonSeleccionado && canonSeleccionado !== "flynn" ? 4 : 1;
+    if (idMision > primeraRuta && !this.estado.misionesCompletadas.includes(idMision - 1)) {
+      this.mostrarNotificacionGuardado("Este tomo sigue sellado. Completa primero el anterior.", 3000);
+      return;
+    }
 
     this.detenerTemporizadores();
     this.estaProcesandoPuzle = false;
@@ -764,7 +803,7 @@ const EstadoJuego = {
     this.estado.corazones = this.estado.corazonesMax; // Restablecer corazones al iniciar
     this.estado.confianzaMision[idMision] = {};
     this.pilaAtras = [];
-    this.musica(mision.relato ? "relato" : "mision");
+    this.musica(mision.relato ? "relato" : "mision", mision.id);
     this.registrarHistorial(`Iniciada misión: ${mision.titulo}`);
     this.guardarPartida();
     this.mostrarMision(mision, "inicio");
@@ -786,6 +825,8 @@ const EstadoJuego = {
     this.detenerTemporizadores();
     this.estaProcesandoPuzle = false;
     this.estado.escenaActual = idEscena;
+    if (escena.puzle) this.fallosPuzle = 0;
+    this.cambiarAmbienteMision(this.ambienteParaEscena(mision, escena));
     const claveEscena = `m${mision.id}_${idEscena}`;
     if (!this.estado.escenasVisitadas.includes(claveEscena)) {
       this.estado.escenasVisitadas.push(claveEscena);
@@ -811,7 +852,13 @@ const EstadoJuego = {
     this.renderizarConfianza();
     const perg = document.querySelector(".pergamino-escena");
     if (perg) { perg.classList.remove("pasar-pagina"); void perg.offsetWidth; perg.classList.add("pasar-pagina"); }
-    this.sonido("pagina");
+    const contextoSonoro = `${escena.titulo || ""} ${escena.texto || ""}`.toLowerCase();
+    const efectoEscena = /persecuci[oó]n|correr|corres|huida|a toda velocidad/.test(contextoSonoro)
+      ? "correr"
+      : escena.puzle ? "mecanismo"
+      : /templo|piedra|puerta monol[ií]tica|cripta/.test(contextoSonoro) ? "puerta"
+      : idEscena === "inicio" ? "libro" : "pagina";
+    this.sonido(efectoEscena);
     elTituloEscena.textContent = this.texto(escena.titulo);
     elTextoEscena.textContent = this.texto(escena.texto);
     document.querySelectorAll(".historia-oc, .aviso-tiempo").forEach(n => n.remove());
@@ -902,7 +949,7 @@ const EstadoJuego = {
           ? `<span class="badge-habilidad no-disponible">${icono("candado")} ${escHTML(motivo)}</span>`
           : `<span class="badge-habilidad disponible">${icono("estrella")} Tus decisiones lo han abierto</span>`;
       }
-      if (opc.coste) badgeHabilidad += `<span class="badge-habilidad riesgo">${icono("corazon")} A lo bruto: −${opc.coste} y más Caos</span>`;
+      if (opc.coste) badgeHabilidad += `<span class="badge-habilidad riesgo">${icono("serpiente")} Riesgo narrativo: +${opc.coste} Caos</span>`;
 
       boton.innerHTML = `
         <span class="opcion-texto">${escHTML(this.texto(opc.texto))}</span>
@@ -969,14 +1016,8 @@ const EstadoJuego = {
 
     
 
-    // Coste de corazones
-    if (opc.coste) {
-      this.modificarCorazones(-opc.coste);
-      if (this.estado.corazones <= 0) {
-        this.procesarDerrota(mision);
-        return;
-      }
-    }
+    // Las decisiones arriesgadas nunca quitan vida: solo alteran confianza y Caos.
+    // Los corazones se reservan exclusivamente para fallos reales de puzles.
 
     // Ganancia de conocimiento (evitando duplicaciones mediante registro de escenas)
     const claveRecompensa = `recompensa_m${mision.id}_${escena.id}_${opc.ir}`;
@@ -1005,13 +1046,13 @@ const EstadoJuego = {
     tarjeta.className = "tarjeta-puzle";
     this.puzleActual = yaResuelto ? null : { puzle, mision, escena, pistas: 0 };
 
-    const dif = mision.dificultad || 1;
-    const nombresTipo = { acertijo: "Acertijo", cifrado: "Cifrado", secuencia: "Secuencia", test: "Pregunta", palabra: "Completa la palabra" };
+    const dif = Math.min(4, Math.max(1, puzle.dificultad || mision.dificultad || 1));
+    const nombresTipo = { acertijo: "Acertijo", cifrado: "Cifrado", secuencia: "Secuencia", test: "Deducción", palabra: "Completa la palabra" };
     this.fallosPuzle = 0;
     let contenidoHTML = `
       <div class="puzle-cabecera">
         <span class="puzle-tipo-badge">${icono("pieza")} ${nombresTipo[puzle.tipo] || puzle.tipo}</span>
-        <span class="puzle-dificultad" title="Dificultad">${"★".repeat(dif)}${"☆".repeat(3 - dif)}</span>
+        <span class="puzle-dificultad" title="Dificultad ${["", "Fácil", "Media", "Difícil", "Experta"][dif]}">${"★".repeat(dif)}${"☆".repeat(4 - dif)} <small>${["", "Fácil", "Media", "Difícil", "Experta"][dif]}</small></span>
       </div>
     `;
 
@@ -1029,7 +1070,7 @@ const EstadoJuego = {
           <input type="text" id="input-puzle-acertijo" class="input-pergamino" placeholder="Escribe tu respuesta..." ${yaResuelto ? 'disabled value="' + puzle.solucion + '"' : ''}>
           <button id="btn-resolver-acertijo" class="boton-dorado" ${yaResuelto ? 'disabled' : ''}>Comprobar</button>
         </div>
-        ${puzle.pista ? `<p class="puzle-pista">${icono("vela")} Pista del Libro: <em>${puzle.pista}</em></p>` : ''}
+        ${puzle.pista ? `<button type="button" class="boton-secundario-sm btn-mostrar-pista" data-pista="pista-acertijo">Consultar pista</button><p class="puzle-pista oculta" id="pista-acertijo">${icono("vela")} Pista del Libro: <em>${puzle.pista}</em></p>` : ''}
       `;
     } else if (puzle.tipo === "cifrado") {
       contenidoHTML += `
@@ -1038,7 +1079,7 @@ const EstadoJuego = {
           <input type="text" id="input-puzle-cifrado" class="input-pergamino" placeholder="Palabra descifrada..." ${yaResuelto ? 'disabled value="' + puzle.solucion + '"' : ''}>
           <button id="btn-resolver-cifrado" class="boton-dorado" ${yaResuelto ? 'disabled' : ''}>Descifrar</button>
         </div>
-        ${puzle.pista ? `<p class="puzle-pista">${icono("vela")} Pista de Jenkins: <em>${puzle.pista}</em></p>` : ''}
+        ${puzle.pista ? `<button type="button" class="boton-secundario-sm btn-mostrar-pista" data-pista="pista-cifrado">Consultar pista de Jenkins</button><p class="puzle-pista oculta" id="pista-cifrado">${icono("vela")} Pista de Jenkins: <em>${puzle.pista}</em></p>` : ''}
       `;
     } else if (puzle.tipo === "secuencia") {
       contenidoHTML += `
@@ -1069,6 +1110,10 @@ const EstadoJuego = {
     contenidoHTML += `<div id="puzle-feedback" class="puzle-feedback"></div>`;
     tarjeta.innerHTML = contenidoHTML;
     contenedor.appendChild(tarjeta);
+    tarjeta.querySelectorAll(".btn-mostrar-pista").forEach(btn => btn.addEventListener("click", () => {
+      const pista = document.getElementById(btn.dataset.pista);
+      if (pista) { pista.classList.remove("oculta"); btn.disabled = true; btn.textContent = "Pista consultada"; }
+    }));
 
     if (yaResuelto) {
       const fb = document.getElementById("puzle-feedback");
@@ -1167,16 +1212,7 @@ const EstadoJuego = {
       const ayuda = document.getElementById("ayuda-secuencia");
       if (ayuda) ayuda.classList.remove("oculta");
       fb.className = "puzle-feedback error";
-      if (this.fallosPuzle === 1) {
-        fb.textContent = "¡Casi! Este primer fallo no cuenta. Inténtalo otra vez.";
-        this.programarTemporizadorEscena(() => {
-          this.estaProcesandoPuzle = false;
-          document.querySelectorAll(".tarjeta-puzle button, .tarjeta-puzle input").forEach(el => el.disabled = false);
-          if (puzle.tipo === "secuencia") { this.secuenciaJugador = []; const d = document.getElementById("secuencia-display"); if (d) d.textContent = "Secuencia ingresada: [ ]"; }
-        }, 900);
-        return;
-      }
-      fb.textContent = "Mecanismo fallido: la trampa arcana se activa y pierdes un corazón. Usa la radio si necesitas ayuda.";
+      fb.textContent = "Respuesta incorrecta: el mecanismo reacciona y pierdes un corazón. La prueba sigue abierta; puedes estudiar las pistas y volver a intentarlo.";
       this.sonido("fallo");
       this.estado.equipoSeleccionado.forEach(id => this.cambiarConfianza(id, -1));
       this.cambiarDestino("caos", 1);
@@ -1582,12 +1618,13 @@ const EstadoJuego = {
       if (buena) buena.classList.add("radio-marca");
       return puzle.pista ? `${puzle.pista} Es la que te he marcado.` : "Es la que te he marcado.";
     }
-    // Acertijo o cifrado: se revela la solución letra a letra
+    // Acertijo o cifrado: primero se ofrece una pista conceptual; solo después se revela la solución gradualmente.
+    if (P.pistas === 1 && puzle.pista) return puzle.pista;
     const sol = String(puzle.solucion);
-    const n = Math.min(sol.length, P.pistas);
+    const n = Math.min(sol.length, P.pistas - 1);
     const input = document.getElementById(puzle.tipo === "cifrado" ? "input-puzle-cifrado" : "input-puzle-acertijo");
-    if (input) input.value = sol.slice(0, n);
-    return n >= sol.length ? `la respuesta es ${sol.toUpperCase()}. Pulsa comprobar.` : `empieza por "${sol.slice(0, n).toUpperCase()}". Te lo he escrito.`;
+    if (input && n > 0) input.value = sol.slice(0, n);
+    return n >= sol.length ? `la respuesta es ${sol.toUpperCase()}. Pulsa comprobar.` : n > 0 ? `la respuesta empieza por "${sol.slice(0, n).toUpperCase()}".` : "Revisa la inscripción y relaciona las pistas antes de responder.";
   },
 
   // ==========================================
@@ -1633,10 +1670,10 @@ const EstadoJuego = {
     }
     if (!el) return null;
     el.loop = true;
-    el.volume = 0.42;
+    el.volume = this.volumenMusicaActual();
     el.addEventListener("error", () => {
       this.musicaWebFallida = true;
-      if (this.estado && this.estado.sonido && this.audio) this.arrancarSecuenciador();
+
     });
     if (!this.vigilanteVisibilidadAudio) {
       this.vigilanteVisibilidadAudio = () => {
@@ -1667,76 +1704,37 @@ const EstadoJuego = {
       }
       if (M && !this.musicaWebFallida) {
         M.play().catch(() => {});
-      } else if (A) {
-        this.arrancarSecuenciador();
       }
+      if (this.estado.misionActual !== null) {
+        const m = this.misionEnCurso();
+        const e = m && m.escenas[this.estado.escenaActual];
+        this.cambiarAmbienteMision(m && e ? this.ambienteParaEscena(m, e) : this.estado.misionActual);
+      } else this.cambiarAmbienteMision("annex");
     } else {
       if (M) M.pause();
+      this.detenerAmbienteMision();
       if (A) A.maestro.gain.setTargetAtTime(0, A.ctx.currentTime, 0.2);
     }
   },
 
-  // Cada ambiente tiene su progresión: frecuencias de la raíz de cada acorde y su tipo
-  AMBIENTES: {
-    intro:  { bpm: 72, acordes: [[146.83, "m"], [116.54, "M"], [174.61, "M"], [130.81, "M"]], arpegio: 0.8, bajo: 0.5, campanas: true },
-    anexo:  { bpm: 66, acordes: [[174.61, "M"], [220.00, "m"], [116.54, "M"], [130.81, "M"]], arpegio: 0.35, bajo: 0.3, campanas: true },
-    mision: { bpm: 96, acordes: [[146.83, "m"], [130.81, "M"], [116.54, "M"], [110.00, "M"]], arpegio: 0.9, bajo: 1, campanas: false },
-    relato: { bpm: 80, acordes: [[196.00, "M"], [164.81, "m"], [130.81, "M"], [146.83, "M"]], arpegio: 0.7, bajo: 0.4, campanas: true, cajita: true },
-    final:  { bpm: 70, acordes: [[146.83, "M"], [110.00, "M"], [123.47, "m"], [98.00, "M"]], arpegio: 0.6, bajo: 0.6, campanas: true }
+  volumenMusicaActual() {
+    const ambiente = this.ambiente || "anexo";
+    const idMision = this.misionAudio;
+    if (ambiente === "anexo") return 0.42;
+    if (ambiente === "intro") return 0.32;
+    if (ambiente === "relato") return 0.24;
+    if (ambiente === "final") return 0.2;
+    return ({ 4: 0.22, 5: 0.17, 6: 0.16, 7: 0.2 }[idMision] || 0.18);
   },
 
-  musica(ambiente) {
-    if (!this.AMBIENTES[ambiente]) return;
+  musica(ambiente, idMision) {
+    const ambientesValidos = ["intro", "anexo", "mision", "relato", "final"];
+    if (!ambientesValidos.includes(ambiente)) return;
     this.ambiente = ambiente;
-    this.pasoMusica = 0;
-  },
-
-  arrancarSecuenciador() {
-    if (this.secuenciador) return;
-    let siguiente = 0;
-    this.pasoMusica = this.pasoMusica || 0;
-    this.secuenciador = setInterval(() => {
-      const A = this.audio;
-      if (!A || !this.estado || !this.estado.sonido || document.hidden) return;
-      const amb = this.AMBIENTES[this.ambiente || "anexo"];
-      const corchea = 60 / amb.bpm / 2;
-      const ahora = A.ctx.currentTime;
-      if (siguiente < ahora) siguiente = ahora + 0.05;
-      while (siguiente < ahora + 0.25) {
-        this.tocarPaso(amb, this.pasoMusica, siguiente, corchea);
-        this.pasoMusica++;
-        siguiente += corchea;
-      }
-    }, 90);
-  },
-
-  tocarPaso(amb, paso, t, corchea) {
-    const compas = Math.floor(paso / 8) % amb.acordes.length;
-    const [raiz, tipo] = amb.acordes[compas];
-    const tercera = tipo === "m" ? 1.1892 : 1.2599;
-    const notas = [1, tercera, 1.4983, 2];
-    const enCompas = paso % 8;
-    if (enCompas === 0) notas.slice(0, 3).forEach(f => this.voz(raiz * f, t, corchea * 8, "sawtooth", 0.018, 900, this.audio.bus));
-    if (amb.bajo && (enCompas === 0 || (amb.bajo > 0.8 && enCompas % 2 === 0))) this.voz(raiz / 2, t, corchea * (amb.bajo > 0.8 ? 1.6 : 4), "triangle", 0.09 * amb.bajo + 0.03, 500, this.audio.bus);
-    if (Math.random() < amb.arpegio) {
-      const f = raiz * 2 * notas[(enCompas + Math.floor(paso / 16)) % notas.length];
-      this.voz(f, t, corchea * 1.8, amb.cajita ? "sine" : "triangle", amb.cajita ? 0.05 : 0.035, 3000, this.audio.bus);
-    }
-    if (amb.campanas && enCompas === 4 && Math.random() < 0.35) this.voz(raiz * 4 * notas[Math.floor(Math.random() * 3)], t, 3, "sine", 0.025, 6000, this.audio.bus);
-  },
-
-  voz(freq, t, dur, forma, vol, corte, destino) {
-    const A = this.audio;
-    if (!A) return;
-    const o = A.ctx.createOscillator(), g = A.ctx.createGain(), f = A.ctx.createBiquadFilter();
-    o.type = forma; o.frequency.value = freq;
-    f.type = "lowpass"; f.frequency.value = corte;
-    const ataque = Math.min(0.08 + dur * 0.1, 0.6);
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(vol, t + ataque);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    o.connect(f); f.connect(g); g.connect(destino || A.fx);
-    o.start(t); o.stop(t + dur + 0.05);
+    this.misionAudio = idMision || null;
+    // Solo hay una pista musical en el repositorio. Se usa como tema del
+    // Anexo y se atenúa en las misiones, sin inventar bandas sonoras.
+    if (this.musicaWeb) this.musicaWeb.volume = this.volumenMusicaActual();
   },
 
   ruidoFx(t, dur, tipoFiltro, desde, hasta, vol) {
@@ -1750,24 +1748,71 @@ const EstadoJuego = {
     src.start(t, Math.random()); src.stop(t + dur + 0.05);
   },
 
-  sonido(tipo) {
-    const A = this.audio;
-    if (!A || !this.estado || !this.estado.sonido || A.ctx.state !== "running") return;
-    const t = A.ctx.currentTime + 0.01;
-    const v = (f, dt, dur, forma, vol) => this.voz(f, t + dt, dur, forma || "triangle", vol || 0.08, 5000, A.fx);
-    switch (tipo) {
-      case "clic": v(1046.5, 0, 0.09, "sine", 0.05); break;
-      case "pagina": this.ruidoFx(t, 0.35, "bandpass", 2500, 600, 0.12); break;
-      case "puerta": this.ruidoFx(t, 1.2, "lowpass", 200, 1400, 0.18); v(73.4, 0, 1.4, "sawtooth", 0.05); v(110, 0.3, 1.2, "sine", 0.06); break;
-      case "exito": [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => v(f, i * 0.08, 0.6, "triangle", 0.07)); break;
-      case "fallo": v(196, 0, 0.35, "sawtooth", 0.06); v(146.8, 0.18, 0.5, "sawtooth", 0.06); break;
-      case "radio": this.ruidoFx(t, 0.45, "bandpass", 1800, 1200, 0.09); v(1318.5, 0.42, 0.12, "square", 0.025); v(1760, 0.56, 0.12, "square", 0.025); break;
-      case "victoria": [392, 523.25, 659.25, 783.99, 1046.5].forEach((f, i) => v(f, i * 0.12, 1.2, "triangle", 0.07)); v(130.8, 0, 2, "sawtooth", 0.04); break;
-      case "chispa": v(880, 0, 0.8, "sine", 0.05); v(1318.5, 0.12, 1, "sine", 0.04); break;
-    }
+  reproducirFxArchivo(tipo) {
+    if (!this.estado || !this.estado.sonido || typeof Audio === "undefined") return;
+    const archivos = {
+      clic: "audio/efectos/pagina-pasar.wav",
+      pagina: "audio/efectos/pagina-pasar.wav",
+      libro: "audio/efectos/libro-abrir.wav",
+      correr: "audio/efectos/pasos-correr.wav",
+      puerta: "audio/efectos/templo-piedra.wav",
+      mecanismo: "audio/efectos/mecanismo-antiguo.wav",
+      exito: "audio/efectos/mecanismo-antiguo.wav",
+      victoria: "audio/efectos/libro-abrir.wav",
+      fallo: "audio/efectos/templo-piedra.wav",
+      radio: "audio/efectos/radio-estatica.wav",
+      chispa: "audio/efectos/mecanismo-antiguo.wav"
+    };
+    const ruta = archivos[tipo];
+    if (!ruta) return;
+    const audio = new Audio(ruta);
+    audio.volume = tipo === "clic" ? 0.22 : 0.52;
+    audio.play().catch(() => {});
   },
 
-  tocarNota(freq, vol, dur) { if (this.audio) this.voz(freq, this.audio.ctx.currentTime, dur, "triangle", vol, 5000, this.audio.fx); },
+  sonido(tipo) {
+    // Efectos grabados/generados como recursos WAV independientes; nada de pitidos sintéticos.
+    this.reproducirFxArchivo(tipo);
+  },
+
+  ambienteParaMision(id) {
+    if (typeof id === "string") return id;
+    return ({ 1: "jungle", 2: "mine", 3: "crypt", 4: "castle", 5: "storm", 6: "egypt", 7: "loom" })[id] || "annex";
+  },
+
+  ambienteParaEscena(mision, escena) {
+    const texto = `${escena?.titulo || ""} ${escena?.texto || ""}`.toLowerCase();
+    const imagen = String(escena?.imagen || mision?.imagenFondo || "").toLowerCase();
+    if (mision.id === 1) {
+      if (/templo|puerta sagrada|cripta/.test(texto)) return "temple";
+      if (/himalaya|tibet|tíbet|hielo/.test(texto) || imagen.includes("himalaya")) return "storm";
+      if (/amazonas|jungla|selva/.test(texto) || imagen.includes("amazonas")) return "jungle";
+      return "annex";
+    }
+    return this.ambienteParaMision(mision.id);
+  },
+
+  cambiarAmbienteMision(id) {
+    if (!this.estado || !this.estado.sonido || typeof Audio === "undefined") return;
+    const nombre = this.ambienteParaMision(id);
+    if (this.ambienteMisionNombre === nombre && this.audioAmbienteMision && !this.audioAmbienteMision.paused) return;
+    this.detenerAmbienteMision();
+    const audio = new Audio(`audio/ambientes/${nombre}.wav`);
+    audio.loop = true;
+    audio.volume = 0.2;
+    this.audioAmbienteMision = audio;
+    this.ambienteMisionNombre = nombre;
+    audio.play().catch(() => {});
+  },
+
+  detenerAmbienteMision() {
+    if (this.audioAmbienteMision) {
+      this.audioAmbienteMision.pause();
+      this.audioAmbienteMision.currentTime = 0;
+      this.audioAmbienteMision = null;
+    }
+    this.ambienteMisionNombre = null;
+  },
 
   sonarChispa() { this.sonido("chispa"); },
 
@@ -1804,8 +1849,14 @@ const EstadoJuego = {
 
     DATOS_JUEGO.misiones.forEach((mision, index) => {
       const estaCompletada = this.estado.misionesCompletadas.includes(mision.id);
-      // Misiones disponibles: la 1 siempre; las siguientes si la anterior está completada
-      const estaDesbloqueada = index === 0 || this.estado.misionesCompletadas.includes(DATOS_JUEGO.misiones[index - 1].id);
+      const canonSeleccionado = this.oc() && this.oc().tipo === "canon" ? this.oc().canonId : null;
+      const rutaSoloTemporadas = Boolean(canonSeleccionado && canonSeleccionado !== "flynn");
+      // Los relatos 1-3 son exclusivos de Flynn. Los demás protagonistas entran
+      // en la historia de la Biblioteca desde la misión 4; después se respeta el orden.
+      const perteneceRuta = !rutaSoloTemporadas || mision.id >= 4;
+      const anteriorCompletada = mision.id === (rutaSoloTemporadas ? 4 : 1)
+        || this.estado.misionesCompletadas.includes(mision.id - 1);
+      const estaDesbloqueada = perteneceRuta && (anteriorCompletada || estaCompletada);
 
       const libro = document.createElement("div");
       libro.className = `tomo-mision ${estaCompletada ? 'completada' : ''} ${!estaDesbloqueada ? 'bloqueada' : ''}`;
@@ -1817,7 +1868,7 @@ const EstadoJuego = {
         </div>
         <div class="detalle-libro">
           <p class="subtitulo-libro">${mision.subtitulo}</p>
-          <p class="origen-libro">${mision.relato ? "Relato de Flynn · juegas como él" : "Juegas tú"} · ${Object.keys(mision.escenas).length} escenas</p>
+          <p class="origen-libro">${mision.relato ? "Relato de Flynn · juegas como él" : (this.oc() && this.oc().tipo === "canon" ? `Protagonista: ${escHTML(this.personajeOC().nombre)}` : "Tu crónica")} · ${Object.keys(mision.escenas).length} escenas</p>
           <button class="boton-abrir-mision boton-dorado" ${!estaDesbloqueada ? 'disabled' : ''}>
             ${estaCompletada ? 'Rejugar Misión' : 'Emprender Misión'}
           </button>
@@ -1827,7 +1878,7 @@ const EstadoJuego = {
       if (estaDesbloqueada) {
         libro.querySelector(".boton-abrir-mision").addEventListener("click", () => {
           if (!this.oc()) { this.mostrarCreadorOC(true); return; }
-          this.sonido("pagina");
+          this.sonido("libro");
           this.mostrarPreparacion(mision);
         });
       }
@@ -1900,12 +1951,25 @@ const EstadoJuego = {
     Object.values(DATOS_JUEGO.personajes).filter(pj => !(this.oc() && this.oc().canonId === pj.id)).forEach(pj => {
       const enEquipo = this.estado.equipoSeleccionado.includes(pj.id);
       const card = document.createElement("div");
-      card.className = `tarjeta-personaje ${enEquipo ? 'seleccionado' : ''}`;
+      const jugable = ["flynn", "eve", "jenkins", "cassandra", "stone", "ezekiel"].includes(pj.id);
+      const activo = this.oc() && this.oc().tipo === "canon" && this.oc().canonId === pj.id;
+      card.className = `tarjeta-personaje ${enEquipo ? 'seleccionado' : ''} ${activo ? "protagonista-activo" : ""}`;
+      if (jugable) {
+        card.setAttribute("role", "button");
+        card.setAttribute("tabindex", "0");
+        card.setAttribute("aria-current", activo ? "true" : "false");
+        card.setAttribute("aria-label", `Jugar como ${pj.nombre}`);
+        card.title = `Jugar como ${pj.nombre}`;
+      } else {
+        card.classList.add("personaje-archivo");
+        card.setAttribute("aria-label", `${pj.nombre}, personaje del archivo`);
+      }
       card.innerHTML = `
         <div class="marco-pj">
           <img src="${pj.imagen}" alt="${pj.nombre}" onerror="this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%22150%22%20height%3D%22200%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%232c1d11%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23d4af37%22%20font-size%3D%2212%22%20text-anchor%3D%22middle%22%3E${encodeURIComponent(pj.nombre)}%3C%2Ftext%3E%3C%2Fsvg%3E'">
         </div>
         <h4>${pj.nombre}</h4>
+        ${jugable ? `<span class="tag-protagonista">${activo ? "Protagonista activo" : "Jugar como protagonista"}</span>` : ""}
         <span class="rol-pj">${pj.rol}</span>
         <div class="habilidades-pj">
           ${pj.habilidades.map(h => `<span class="tag-hab">${h}</span>`).join(" ")}
@@ -1914,6 +1978,12 @@ const EstadoJuego = {
         ${this.estado.confianza[pj.id] !== undefined ? `<div class="confianza-tarjeta"><span>${icono("corazon")} ${escHTML(this.nivelConfianza(this.estado.confianza[pj.id]))}</span><span class="medidor-barra" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${this.estado.confianza[pj.id]}" aria-label="Confianza de ${escHTML(pj.nombre)} en ti"><span style="width:${this.estado.confianza[pj.id]}%"></span></span></div>` : ""}
       `;
 
+      if (jugable) {
+        card.addEventListener("click", () => this.seleccionarPersonajeActivo(pj.id));
+        card.addEventListener("keydown", e => {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); this.seleccionarPersonajeActivo(pj.id); }
+        });
+      }
       contenedor.appendChild(card);
     });
   },
@@ -1994,6 +2064,7 @@ const EstadoJuego = {
         e.currentTarget.classList.add("activa");
         const seccion = document.getElementById(objetivo);
         if (seccion) seccion.classList.add("activa");
+        this.sonido("libro");
       });
     });
 
