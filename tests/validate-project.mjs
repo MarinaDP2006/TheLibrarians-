@@ -13,7 +13,7 @@ const baseDir = path.resolve(__dirname, '..');
 
 console.log("=================================================");
 console.log("INICIANDO PRUEBAS DE VALIDACIÓN: THE LIBRARIANS");
-console.log("=================================================\\n");
+console.log("=================================================\n");
 
 let totalPruebas = 0;
 let pruebasExitosas = 0;
@@ -58,6 +58,18 @@ const datosMod = await import(`file://${rutaDatos}`);
 const DATOS = datosMod.default || datosMod;
 
 assert(DATOS.misiones && DATOS.misiones.length === 7, `Existen exactamente 7 misiones (Encontradas: ${DATOS.misiones?.length})`);
+const totalEscenasAmpliadas = DATOS.misiones.reduce((n, m) => n + Object.keys(m.escenas).length, 0);
+const totalPuzlesAmpliados = DATOS.misiones.reduce((n, m) => n + Object.values(m.escenas).filter(e => e.puzle).length, 0);
+assert(totalEscenasAmpliadas === 119, `Las siete campañas suman 119 escenas (Encontradas: ${totalEscenasAmpliadas})`);
+assert(totalPuzlesAmpliados === 35, `Las siete campañas contienen 35 acertijos y pruebas (Encontrados: ${totalPuzlesAmpliados})`);
+assert(DATOS.misiones.every(m => m.dificultad === 4), "Las siete campañas admiten el nivel experto de dificultad");
+const todosLosPuzles = DATOS.misiones.flatMap(m => Object.values(m.escenas).filter(e => e.puzle).map(e => e.puzle));
+assert(todosLosPuzles.every(p => [1, 2, 3, 4].includes(p.dificultad)), "Cada acertijo tiene una dificultad individual entre fácil, media, difícil y experta");
+assert([1, 2, 3, 4].every(n => todosLosPuzles.some(p => p.dificultad === n)), "La biblioteca contiene pruebas de los cuatro niveles de dificultad");
+assert(todosLosPuzles.every(p => p.tipo !== "secuencia" || (p.patron?.length >= 3 && p.opcionesDisponibles?.length > p.patron.length)), "Las secuencias tienen al menos tres pasos y señuelos");
+assert(todosLosPuzles.every(p => p.tipo !== "test" || (p.opciones?.length >= 4 && Number.isInteger(p.respuestaCorrecta) && p.opciones[p.respuestaCorrecta])), "Las pruebas de deducción tienen cuatro opciones plausibles y solución definida");
+assert(todosLosPuzles.every(p => p.tipo !== "cifrado" || (p.cifrado && p.solucion && Number.isInteger(p.desplazamiento))), "Los cifrados tienen texto, solución y desplazamiento definidos");
+assert(DATOS.misiones.every(m => Object.values(m.escenas).filter(e => e.puzle).length >= 3), "Cada campaña incluye al menos tres pruebas encadenadas");
 assert(Object.keys(DATOS.personajes).length === 11, `Existen exactamente 11 personajes (Encontrados: ${Object.keys(DATOS.personajes).length})`);
 assert(Object.keys(DATOS.villanos).length === 9, `Existen exactamente 9 villanos (Encontrados: ${Object.keys(DATOS.villanos).length})`);
 assert(Object.keys(DATOS.artefactos).length === 9, `Existen exactamente 9 artefactos (Encontrados: ${Object.keys(DATOS.artefactos).length})`);
@@ -177,12 +189,22 @@ assert(/src=["']intro\.mp4["']/i.test(html),
 assert(/id=["']btn-intro-sonido["']/.test(html),
   "La introducción ofrece un control accesible para activar el sonido");
 
+assert(!html.includes('class="intro-insignia"'),
+  "La intro no muestra el símbolo encima de Crónicas del Anexo");
+assert(!html.includes('class="intro-lema"') && !html.includes('class="intro-kicker"'),
+  "La intro elimina el lema y el encabezado redundantes");
+assert(!html.includes('class="anexo-bajada"') && !html.includes('class="seccion-intro"'),
+  "El Anexo no muestra párrafos de instrucciones redundantes");
+
 // -----------------------------------------------------------------
 // 4. VALIDACIÓN DEL MOTOR (juego.js) Y SISTEMA DE GUARDADO
 // -----------------------------------------------------------------
 console.log("\n4. Validación de lógica del motor y seguridad de guardado:");
 const rutaJuego = path.join(baseDir, 'js/juego.js');
 const contenidoJuego = fs.readFileSync(rutaJuego, 'utf-8');
+assert(/Math\.min\(4, Math\.max\(1, puzle\.dificultad/.test(contenidoJuego), "La interfaz muestra cuatro niveles de dificultad por acertijo");
+assert(/btn-mostrar-pista/.test(contenidoJuego), "Las pistas de acertijos y cifrados permanecen ocultas hasta solicitarlas");
+
 const juegoMod = await import(`file://${rutaJuego}`);
 const EstadoJuego = juegoMod.default || juegoMod;
 
@@ -201,6 +223,43 @@ assert(contenidoJuego.includes("this.temporizadoresPendientes.forEach(id => clea
   "Los callbacks pendientes se cancelan al abandonar una escena");
 assert(contenidoJuego.includes("if (token !== this.tokenEscena) return;"),
   "Los callbacks antiguos quedan invalidados aunque ya estén encolados");
+
+const inicioSeleccion = contenidoJuego.indexOf("  seleccionarPersonajeActivo(idPersonaje) {");
+const finSeleccion = contenidoJuego.indexOf("  // ==========================================\n  // FLUJO DE MISIONES", inicioSeleccion);
+const bloqueSeleccion = contenidoJuego.slice(inicioSeleccion, finSeleccion);
+assert(["flynn", "eve", "jenkins", "cassandra", "stone", "ezekiel"].every(id => bloqueSeleccion.includes(`"${id}"`)),
+  "El selector permite jugar como los seis protagonistas establecidos");
+assert(bloqueSeleccion.includes("this.mostrarPreparacion(siguiente)"),
+  "Elegir un protagonista abre la preparación de su primera misión disponible");
+assert(contenidoJuego.includes('const rutaSoloTemporadas = Boolean(canonSeleccionado && canonSeleccionado !== "flynn")'),
+  "Los protagonistas distintos de Flynn no pueden acceder a sus tres relatos");
+assert(contenidoJuego.includes("idMision < 4"),
+  "El motor bloquea por código las tres misiones exclusivas de Flynn");
+assert(contenidoJuego.includes("Date.now() - this.inicioEscena < 120000"),
+  "La radio automática espera dos minutos en la misma escena");
+assert(contenidoJuego.includes("this.pedirAyuda(id, true)"),
+  "La radio automática envía una intervención contextual del equipo");
+assert(contenidoJuego.includes('this.musicaWeb.volume = this.volumenMusicaActual()'),
+  "El nivel musical se adapta al Anexo, relatos y misiones");
+const inicioSonido = contenidoJuego.indexOf("  sonido(tipo) {");
+const finSonido = contenidoJuego.indexOf("\n  sonarChispa()", inicioSonido);
+const bloqueSonido = contenidoJuego.slice(inicioSonido, finSonido);
+assert(!bloqueSonido.includes("this.voz(") && !bloqueSonido.includes('"square"') && !bloqueSonido.includes('"sawtooth"'),
+  "Los efectos dejan de usar pitidos y tonos electrónicos sintéticos");
+assert(contenidoJuego.includes('this.modificarCorazones(-1)') && !contenidoJuego.includes('this.modificarCorazones(-opc.coste)'),
+  "Los corazones solo se descuentan por fallar un puzle, nunca por elegir una ruta arriesgada");
+assert(!contenidoJuego.includes("Este primer fallo no cuenta"),
+  "Cada respuesta incorrecta tiene una consecuencia real de vida, sin fallo gratuito");
+assert(contenidoJuego.includes('audio/efectos/libro-abrir.wav') && contenidoJuego.includes('audio/efectos/pasos-correr.wav'),
+  "El motor reproduce efectos propios de apertura de libros y carrera");
+assert(contenidoJuego.includes('audio/ambientes/${nombre}.wav') && contenidoJuego.includes('4: "castle"'),
+  "Cada misión cambia a su propio ambiente sonoro contextual");
+for (const archivo of [
+  'audio/efectos/libro-abrir.wav','audio/efectos/pagina-pasar.wav','audio/efectos/pasos-correr.wav',
+  'audio/efectos/templo-piedra.wav','audio/efectos/mecanismo-antiguo.wav','audio/efectos/radio-estatica.wav',
+  'audio/ambientes/annex.wav','audio/ambientes/jungle.wav','audio/ambientes/mine.wav','audio/ambientes/crypt.wav',
+  'audio/ambientes/castle.wav','audio/ambientes/storm.wav','audio/ambientes/egypt.wav','audio/ambientes/loom.wav'
+]) assert(fs.existsSync(path.join(baseDir, archivo)), `Existe el recurso sonoro ${archivo}`);
 
 // Probar validador con objeto correcto
 const partidaValida = {
@@ -226,6 +285,41 @@ assert(EstadoJuego.tieneHabilidad('flynn', 'magia') === true, "Flynn posee la ha
 assert(EstadoJuego.tieneHabilidad('flynn', 'robo') === false, "Flynn NO posee la habilidad 'robo'");
 assert(EstadoJuego.tieneHabilidad('ezekiel', 'robo') === true, "Ezekiel posee la habilidad 'robo'");
 
+assert(Object.keys(DATOS.finales || {}).length === 6, "La narrativa mantiene exactamente seis finales principales");
+const misionSiete = DATOS.misiones.find(m => m.id === 7);
+assert(Object.keys(misionSiete.escenas).length >= 20, "La misión 7 conserva una estructura extensa y ramificada");
+assert(Object.values(misionSiete.escenas).some(e => e.cuentaAtras && e.cuentaAtras.segundos === 120 && e.cuentaAtras.aviso),
+  "El clímax del Telar conserva su cuenta atrás de 120 segundos con aviso");
+assert(!contenidoJuego.includes("localStorage") && !contenidoJuego.includes("sessionStorage"),
+  "El motor no guarda automáticamente ni sincroniza mediante almacenamiento del navegador");
+
+// Prueba funcional aislada de la selección de protagonista: Eve debe abrir la misión 4.
+const estadoOriginal = EstadoJuego.estado;
+const metodosOriginales = {};
+["iniciarConfianza", "registrarHistorial", "guardarPartida", "actualizarBarraSuperior",
+ "renderizarEstanteriaMisiones", "sonido", "mostrarPreparacion"].forEach(k => {
+  metodosOriginales[k] = EstadoJuego[k];
+});
+let misionPreparada = null;
+EstadoJuego.estado = {
+  perfil: { nombre: "Prueba", oc: null },
+  equipoSeleccionado: [],
+  misionesCompletadas: [],
+  personajeActivo: "flynn"
+};
+EstadoJuego.iniciarConfianza = () => {};
+EstadoJuego.registrarHistorial = () => {};
+EstadoJuego.guardarPartida = () => {};
+EstadoJuego.actualizarBarraSuperior = () => {};
+EstadoJuego.renderizarEstanteriaMisiones = () => {};
+EstadoJuego.sonido = () => {};
+EstadoJuego.mostrarPreparacion = m => { misionPreparada = m.id; };
+EstadoJuego.seleccionarPersonajeActivo("eve");
+assert(EstadoJuego.estado.perfil.oc.canonId === "eve", "La selección de Eve fija su identidad canónica");
+assert(misionPreparada === 4, "Eve entra por la misión 4 y no por los relatos de Flynn");
+EstadoJuego.estado = estadoOriginal;
+Object.entries(metodosOriginales).forEach(([k, v]) => { EstadoJuego[k] = v; });
+
 // -----------------------------------------------------------------
 // 5. VALIDACIÓN DE ESTILOS CSS
 // -----------------------------------------------------------------
@@ -243,11 +337,11 @@ console.log("\n=================================================");
 console.log(`RESUMEN: ${pruebasExitosas} de ${totalPruebas} pruebas superadas.`);
 if (errores.length === 0) {
   console.log("¡TODAS LAS PRUEBAS AUTOMATIZADAS HAN PASADO CON ÉXITO! (100% OK)");
-  console.log("=================================================\\n");
+  console.log("=================================================\n");
   process.exit(0);
 } else {
   console.error(`SE ENCONTRARON ${errores.length} ERRORES:`);
   errores.forEach(e => console.error(` - ${e}`));
-  console.log("=================================================\\n");
+  console.log("=================================================\n");
   process.exit(1);
 }
