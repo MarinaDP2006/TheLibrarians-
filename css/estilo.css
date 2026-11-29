@@ -703,3 +703,182 @@ body.en-intro .hud-superior, body.en-intro .btn-radio, body.en-intro .pie-pagina
   .intro.abierta .intro-puertas { animation: none; }
 }
 .area-juego { padding-bottom: 96px; }
+
+
+/* ---------- Biblioteca: encuadernación, tinta y papel ---------- */
+:root {
+  --color-paper: #101f2a;
+  --color-paper-2: #172d39;
+  --color-paper-3: #203d49;
+  --color-rule: rgba(190, 158, 103, .42);
+  --color-accent: #c5a66c;
+  --color-accent-ink: #17232a;
+  --color-ink: #eee5d2;
+  --color-ink-2: #d4c8b0;
+  --color-muted: #a99b83;
+  --book-ink: #182b35;
+  --book-petrol: #183c42;
+  --book-leather: #38291f;
+  --book-gold: #b99a61;
+  --book-paper: #e7dcc2;
+}
+body {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(52, 91, 98, .36), transparent 58%),
+    linear-gradient(135deg, #0d1b25, #142a34 52%, #101f2a);
+  color: var(--color-ink);
+}
+.hud-superior {
+  background: rgba(12, 27, 37, .94);
+  border-bottom: 1px solid rgba(193, 163, 109, .55);
+  box-shadow: 0 8px 26px rgba(0,0,0,.24);
+}
+.logo-titulo { letter-spacing: .12em; color: #d2b77f; }
+.area-juego { max-width: 1320px; }
+.anexo-portada {
+  position: relative;
+  padding: clamp(24px, 4vw, 52px);
+  margin: 18px 0 30px;
+  border: 1px solid rgba(190,158,103,.62);
+  border-radius: 5px;
+  background:
+    linear-gradient(90deg, rgba(28,48,57,.97), rgba(20,39,49,.96)),
+    repeating-linear-gradient(0deg, transparent 0 4px, rgba(255,255,255,.025) 4px 5px);
+  box-shadow: inset 0 0 0 5px rgba(185,154,97,.08), 0 20px 46px rgba(0,0,0,.32);
+}
+.anexo-portada::before, .anexo-portada::after {
+  content: ""; position: absolute; pointer-events: none; width: 42px; height: 42px;
+  border-color: rgba(195,165,111,.68); border-style: solid;
+}
+.anexo-portada::before { top: 9px; left: 9px; border-width: 1px 0 0 1px; }
+.anexo-portada::after { right: 9px; bottom: 9px; border-width: 0 1px 1px 0; }
+.anexo-titulo {
+  margin: 0 0 22px;
+  color: #e4d5b5;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 3vw, 2.25rem);
+  letter-spacing: .045em;
+  text-shadow: 0 2px 12px rgba(0,0,0,.45);
+}
+.anexo-tabs {
+  gap: 7px; flex-wrap: wrap; overflow: visible;
+  border-top: 1px solid rgba(190,158,103,.35);
+  padding-top: 20px; margin-top: 0;
+}
+.tab-btn {
+  border: 1px solid rgba(190,158,103,.4);
+  border-radius: 3px 9px 3px 9px;
+  background: linear-gradient(145deg, #1d3b46, #142a34);
+  color: #d8cbb1;
+  font-family: var(--font-display);
+  font-size: .82rem;
+  letter-spacing: .025em;
+  box-shadow: inset 0 1px rgba(255,255,255,.06), 0 4px 10px rgba(0,0,0,.16);
+}
+.tab-btn:hover, .tab-btn.activa {
+  background: linear-gradient(145deg, #c8ad78, #9d7c4c);
+  border-color: #e1c58c; color: #1a2b33;
+}
+.seccion-anexo {
+  padding: clamp(18px, 3vw, 34px);
+  border: 1px solid rgba(190,158,103,.38);
+  border-radius: 4px;
+  background:
+    linear-gradient(90deg, rgba(235,224,200,.035) 1px, transparent 1px),
+    linear-gradient(#1b303a, #142832);
+  background-size: 22px 22px, auto;
+  box-shadow: 0 18px 42px rgba(0,0,0,.25), inset 0 0 0 4px rgba(190,158,103,.035);
+}
+.seccion-titulo {
+  color: #d7bd88;
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2vw, 1.55rem);
+  letter-spacing: .04em;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(190,158,103,.36);
+}
+.seccion-intro, .anexo-bajada, .logo-subtitulo, .intro-kicker, .intro-lema { display: none !important; }
+.cuadricula-tomos { gap: 18px; }
+.tomo-mision {
+  border: 1px solid rgba(195,165,111,.6);
+  border-radius: 4px 10px 4px 10px;
+  background: linear-gradient(145deg, #213e49, #142934);
+  box-shadow: 0 12px 24px rgba(0,0,0,.28), inset 4px 0 0 rgba(151,111,63,.35);
+  overflow: hidden;
+}
+.tomo-mision .lomo-libro {
+  background: linear-gradient(90deg, #263e47, #18313d 72%, #122630);
+  border-right: 1px solid rgba(190,158,103,.35);
+}
+.tomo-mision .titulo-tomo { color: #e5d7ba; font-family: var(--font-display); }
+.tomo-mision .numero-tomo, .tomo-mision .icono-estado { color: #c5a66c; }
+.tomo-mision .detalle-libro { background: linear-gradient(135deg, rgba(231,220,194,.97), rgba(210,194,160,.97)); color: #26333a; }
+.tomo-mision .detalle-libro p, .tomo-mision .subtitulo-libro, .tomo-mision .origen-libro { color: #4a493f; }
+.tomo-mision.bloqueada { filter: saturate(.55); opacity: .62; }
+.tarjeta-personaje {
+  cursor: pointer;
+  border: 1px solid rgba(190,158,103,.42);
+  border-radius: 4px 9px 4px 9px;
+  background: linear-gradient(145deg, #1c3540, #122630);
+  transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+.tarjeta-personaje[role="button"]:hover {
+  transform: translateY(-4px);
+  border-color: #d0b477;
+  box-shadow: 0 14px 28px rgba(0,0,0,.3);
+}
+.tarjeta-personaje[aria-current="true"] { border-color: #d6b77b; box-shadow: inset 0 0 0 2px rgba(214,183,123,.22); }
+.tarjeta-personaje .marco-pj { background: #e7dcc2; }
+.boton-dorado, .boton-dorado-sm {
+  border: 1px solid #d5b77c;
+  border-radius: 3px 8px 3px 8px;
+  background: linear-gradient(145deg, #c9ad78, #9a7949);
+  color: #1c2a30;
+  font-family: var(--font-display);
+  letter-spacing: .025em;
+  box-shadow: inset 0 1px rgba(255,255,255,.35), 0 5px 12px rgba(0,0,0,.2);
+}
+.panel-radio, .modal-pergamino, .guardado-card {
+  border: 1px solid rgba(190,158,103,.58);
+  border-radius: 4px 10px 4px 10px;
+  background: linear-gradient(145deg, #203b45, #142832);
+  box-shadow: 0 18px 42px rgba(0,0,0,.32), inset 0 0 0 4px rgba(190,158,103,.05);
+}
+.intro-titulo-main { color: #e2d2ad; text-shadow: 0 5px 24px rgba(0,0,0,.65); }
+.intro-sub { color: #d1b77f; letter-spacing: .28em; }
+.intro-entrar {
+  border: 1px solid #d2b67d;
+  border-radius: 2px 10px 2px 10px;
+  background: linear-gradient(145deg, #c7a96f, #8f7044);
+  color: #172933;
+  font-family: var(--font-display);
+  letter-spacing: .08em;
+}
+@media (max-width: 768px) {
+  .hud-contenedor { padding: 10px 14px; }
+  .area-juego { padding: 14px 12px 56px; }
+  .anexo-portada { padding: 24px 16px 18px; }
+  .anexo-tabs { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .tab-btn { min-width: 0; justify-content: center; padding: 10px 7px; font-size: .72rem; white-space: normal; }
+  .seccion-anexo { padding: 16px 12px; }
+}
+
+.tarjeta-personaje.personaje-archivo { cursor: default; }
+.tarjeta-personaje[role="button"]:focus-visible {
+  outline: 2px solid #e0c58f;
+  outline-offset: 3px;
+}
+
+.tag-protagonista {
+  display: inline-block;
+  margin: 3px 0 7px;
+  padding: 4px 8px;
+  border: 1px solid rgba(195,165,111,.58);
+  border-radius: 2px 6px 2px 6px;
+  color: #d7bd88;
+  background: rgba(190,158,103,.09);
+  font-family: var(--font-display);
+  font-size: .64rem;
+  letter-spacing: .045em;
+  text-transform: uppercase;
+}
