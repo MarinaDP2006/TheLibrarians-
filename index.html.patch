@@ -1,0 +1,8 @@
+--- a/index.html
++++ b/index.html
+@@
+   <script src="js/datos.js"></script>
+   <script src="js/juego.js"></script>
++  <script src="js/equipo-acceso.js"></script>
+ </body>
+ </html>
