@@ -2,7 +2,9 @@
 Fan game web inmersivo inspirado en *The Librarians*
 
 > **Versión preliminar 2.0.** Seguirá cambiando hasta que la versión final esté pulida.
+
 > Render: https://dashboard.render.com/static/srv-dc4v1eei0phs73bon7jg
+
 > Juego: https://the-librarians.onrender.com/
 
 ## Cómo es el juego
