@@ -78,3 +78,11 @@ Comprueba que todas las escenas enlazan bien, que cada habilidad la tiene alguie
 
 ## Créditos de imágenes libres
 Algunos escenarios y el artefacto del Vínculo usan fotos de [Unsplash](https://unsplash.com) (licencia Unsplash, uso libre): hospital, cámara, bar, círculo de piedras, Torre de Londres, túnel, laberinto, casa, cueva, contrato, recreativos, agencia, mar, casino, cine y el Vínculo. Los sonidos de `audio/` están generados por código para este juego.
+
+## Novedades de la versión preliminar
+
+- **Logo propio:** un sello con la Puerta Trasera y un libro abierto. También es el icono de la pestaña y de la intro.
+- **Conversaciones:** el equipo te habla durante las misiones según tu historia. Tus padres, tu hermana, tu pareja o tu amigo te tratan como familia; el resto, según cuánto confíe en ti. Si juegas como alguien del equipo, te hablan como a esa persona.
+- **Radio:** tiene dial, piloto y estática al sintonizar. Puedes pedir una pista, preguntar qué opinan, pedir ánimo o preguntar si confían en ti.
+- **Animaciones:** la página se pasa en 3D, flota polvo dorado sobre las escenas y saltan chispas al resolver un enigma.
+- **Sonido:** 16 ambientes que cambian según el lugar (mar, ciudad, bosque, cueva, casino, hospital…) con fundido entre ellos, y efectos con eco de sala. Todo generado para este juego.
