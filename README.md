@@ -9,15 +9,8 @@ Fan game web inmersivo inspirado en *The Librarians*
 
 ## Cómo es el juego
 - **Intro cinematográfica:** el vídeo ocupa toda la pantalla, con tratamiento de imagen, marco dorado, identidad tipográfica propia y controles para activar el sonido o saltar la introducción.
-- **Crea tu personaje** con foto, nombre, edad, chico o chica, y uno de estos orígenes:
-  - chica o chico normal,
-  - hija o hijo adoptivo de Flynn y Eve (Flynn te crió entre libros; pelo moreno, ojos grises, miedosa y sin saber luchar),
-  - hermana o hermano de Cassandra,
-  - novia o novio de Ezekiel,
-  - amiga o amigo de Jacob Stone,
-  - aspirante a Bibliotecaria o Bibliotecario.
-  - 
-  O **juega como alguien del equipo**: Flynn, Eve, Jenkins, Cassandra, Stone o Ezekiel.
+- **Crea tu personaje** con foto, nombre, edad, chico o chica, y uno de los orígenes.
+- O **juega como alguien del equipo**: Flynn, Eve, Jenkins, Cassandra, Stone o Ezekiel.
 
 - **Cada personaje te conoce según tu historia.** Los tuyos te tratan como familia desde el principio; si eres aspirante, nadie te conoce y tendrás que ganarte su confianza.
 - **Fiel al canon, sin viajes en el tiempo.** Las tres películas son *Los Relatos de Flynn*: él te los cuenta en el Anexo y los juegas como él. Desde la serie juegas tú.
