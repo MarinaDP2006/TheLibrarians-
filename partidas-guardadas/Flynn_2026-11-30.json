@@ -1,0 +1,576 @@
+{
+  "_juego": "TheLibrarians-CronicasDelAnexo",
+  "_version": "2.0.0-preliminar",
+  "_exportada": "2026-11-30T09:57:03.694Z",
+  "perfil": {
+    "nombre": "Flynn",
+    "rango": "El Bibliotecario Titular",
+    "fechaCreacion": "2026-11-30T07:27:32.762Z",
+    "oc": {
+      "tipo": "canon",
+      "canonId": "flynn",
+      "nombre": "Flynn",
+      "genero": "chico"
+    }
+  },
+  "misionesCompletadas": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "artefactosObtenidos": [
+    "lanza-del-destino",
+    "mapa-minas-salomon",
+    "caliz-de-judas",
+    "excalibur",
+    "libro-de-recortes",
+    "arbol-del-conocimiento",
+    "baculo-de-prospero"
+  ],
+  "conocimiento": 377,
+  "corazones": 5,
+  "corazonesMax": 5,
+  "misionActual": 6,
+  "escenaActual": "inicio",
+  "equipoSeleccionado": [
+    "cassandra",
+    "stone"
+  ],
+  "personajeActivo": "flynn",
+  "historial": [
+    {
+      "fecha": "08:27",
+      "evento": "Flynn entra en la Biblioteca: El Bibliotecario Titular."
+    },
+    {
+      "fecha": "08:28",
+      "evento": "Iniciada misión: Relato 1: La Lanza del Destino"
+    },
+    {
+      "fecha": "08:28",
+      "evento": "Decisión en El Robo en la Biblioteca Metropolitana: \"Revisar con Charlene los registros de entradas y salidas de la Biblioteca\""
+    },
+    {
+      "fecha": "08:28",
+      "evento": "Decisión en Interceptación Táctica: \"Tomar una avioneta directa hacia las coordenadas del Amazonas\""
+    },
+    {
+      "fecha": "08:28",
+      "evento": "Decisión en La Cripta del Templo Perdido: \"Descifrar el enigma solar de la puerta\""
+    },
+    {
+      "fecha": "08:28",
+      "evento": "Decisión en Enigma de la Puerta Sagrada: \"La cámara revela un segundo nivel de seguridad. Examinar las inscripciones antes de continuar.\""
+    },
+    {
+      "fecha": "08:29",
+      "evento": "Decisión en La Cámara de los Astrónomos: \"Alinear los discos según el ciclo lunar y abrir el compartimento interior\""
+    },
+    {
+      "fecha": "08:29",
+      "evento": "Decisión en El Juramento de la Lanza: \"Continuar al interior del templo tras abrir el portal\""
+    },
+    {
+      "fecha": "08:29",
+      "evento": "Decisión en Confrontación en el Tíbet: \"Desarmar a Wilde mediante una maniobra de combate cerrada\""
+    },
+    {
+      "fecha": "08:30",
+      "evento": "Decisión en La Lanza y el Ladrón: \"Entregar la Lanza entera al Anexo y a Wilde a las autoridades. Como manda la Biblioteca.\""
+    },
+    {
+      "fecha": "08:30",
+      "evento": "¡Misión completada con éxito! Relato 1: La Lanza del Destino. Artefacto rescatado."
+    },
+    {
+      "fecha": "08:30",
+      "evento": "Iniciada misión: Relato 2: Las Minas del Rey Salomón"
+    },
+    {
+      "fecha": "08:30",
+      "evento": "Decisión en El Paquete de Casablanca: \"Reconocer los símbolos de las antiguas tribus que aparecen en el papiro\""
+    },
+    {
+      "fecha": "08:30",
+      "evento": "Decisión en Persecución en el Valle del Rift: \"Tomar un atajo por un cauce seco que Emily conoce de sus excavaciones\""
+    },
+    {
+      "fecha": "08:30",
+      "evento": "Decisión en El Muro de las Doce Tribus: \"Resolver el puzle de alineación litúrgica\""
+    },
+    {
+      "fecha": "08:31",
+      "evento": "Decisión en Secuencia del Pectoral de Aarón: \"La cámara revela un segundo nivel de seguridad. Examinar las inscripciones antes de continuar.\""
+    },
+    {
+      "fecha": "08:31",
+      "evento": "Decisión en El Registro de los Mineros: \"Ordenar los sellos por dureza y liberar el torno antiguo\""
+    },
+    {
+      "fecha": "08:31",
+      "evento": "Decisión en La Cámara del Rey: \"Adentrarse en las galerías de oro y lava\""
+    },
+    {
+      "fecha": "08:31",
+      "evento": "Decisión en El Abismo de Diamantes: \"Desactivar los detonadores con la precisión de un arqueólogo\""
+    },
+    {
+      "fecha": "08:32",
+      "evento": "Decisión en El Tesoro del Rey: \"Sellar la mina con todo dentro. El tesoro pertenece a la leyenda.\""
+    },
+    {
+      "fecha": "08:32",
+      "evento": "¡Misión completada con éxito! Relato 2: Las Minas del Rey Salomón. Artefacto rescatado."
+    },
+    {
+      "fecha": "08:32",
+      "evento": "Iniciada misión: Relato 3: La Maldición del Cáliz de Judas"
+    },
+    {
+      "fecha": "08:32",
+      "evento": "Decisión en Noche en el Cementerio de St. Louis: \"Repeler a las criaturas con fuego y runas de plata bendita\""
+    },
+    {
+      "fecha": "08:33",
+      "evento": "Decisión en El Laboratorio del Profesor Lazlo: \"Descifrar el cifrado protector de la caja de contención\""
+    },
+    {
+      "fecha": "08:33",
+      "evento": "Decisión en La Placa del Inquisidor: \"La cámara revela un segundo nivel de seguridad. Examinar las inscripciones antes de continuar.\""
+    },
+    {
+      "fecha": "08:33",
+      "evento": "Decisión en El Coro de la Cripta: \"Reproducir el ciclo de las estaciones en el mecanismo coral\""
+    },
+    {
+      "fecha": "08:33",
+      "evento": "Decisión en La Copa y la Sombra: \"Abrir la cámara de contención e intervenir\""
+    },
+    {
+      "fecha": "08:33",
+      "evento": "Decisión en El Despertar del Señor de las Sombras: \"Recitar la antigua oración que Simone aprendió para debilitar a los vampiros\""
+    },
+    {
+      "fecha": "08:33",
+      "evento": "Decisión en El Precio de Judas: \"Ayudar a Simone a descansar por fin en paz.\""
+    },
+    {
+      "fecha": "08:33",
+      "evento": "¡Misión completada con éxito! Relato 3: La Maldición del Cáliz de Judas. Artefacto rescatado."
+    },
+    {
+      "fecha": "08:34",
+      "evento": "Iniciada misión: Misión 4: La Corona del Rey Arturo"
+    },
+    {
+      "fecha": "08:35",
+      "evento": "Iniciada misión: Misión 4: La Corona del Rey Arturo"
+    },
+    {
+      "fecha": "08:35",
+      "evento": "Decisión en Un asesinato en el vestíbulo: \"Pedir a Eve que asegure el perímetro y pensar con calma\""
+    },
+    {
+      "fecha": "08:35",
+      "evento": "Decisión en Tres cartas sin respuesta: \"Ir primero a Ginebra: el ladrón será el primero en huir\""
+    },
+    {
+      "fecha": "08:35",
+      "evento": "Decisión en Ezekiel Jones: \"Ofrecerle la única cosa que no puede robar: respuestas\""
+    },
+    {
+      "fecha": "08:35",
+      "evento": "Decisión en Jacob Stone: \"Ver el patrón del ataque y gritar por dónde vienen\""
+    },
+    {
+      "fecha": "08:35",
+      "evento": "Decisión en Un cuadro que miente: \"Comprobar qué pigmento delata la falsificación\""
+    },
+    {
+      "fecha": "08:37",
+      "evento": "Decisión en El rojo imposible: \"Descifrar el código binario del marco\""
+    },
+    {
+      "fecha": "08:43",
+      "evento": "Decisión en El alfabeto desplazado: \"Seguir las coordenadas hasta el reloj de sol\""
+    },
+    {
+      "fecha": "08:50",
+      "evento": "Decisión en El círculo de piedras: \"Calcular con Cassandra el punto exacto\""
+    },
+    {
+      "fecha": "08:50",
+      "evento": "Decisión en Las sombras de las piedras: \"Abrirlo entre todos a pico y pala\""
+    },
+    {
+      "fecha": "08:51",
+      "evento": "Decisión en La puerta abierta: \"Proteger la Corona con tácticas de Eve\""
+    },
+    {
+      "fecha": "08:51",
+      "evento": "Decisión en La herida que no se cierra: \"Taponar la herida de Flynn mientras Eve os saca de allí\""
+    },
+    {
+      "fecha": "08:51",
+      "evento": "Decisión en La Torre de Londres: \"Distraer a los guardias haciéndote pasar por turista [perdido|pérdida]\""
+    },
+    {
+      "fecha": "08:52",
+      "evento": "Decisión en La esmeralda que señala: \"Seguir la línea ley bajo Londres\""
+    },
+    {
+      "fecha": "08:52",
+      "evento": "Decisión en La piedra del rey: \"Decirle a Cassandra que la decisión es solo suya\""
+    },
+    {
+      "fecha": "08:52",
+      "evento": "Decisión en Adiós, Excalibur: \"Esperar junto a la carretera\""
+    },
+    {
+      "fecha": "08:52",
+      "evento": "Decisión en El hombre del té: \"Abrir el Libro de los Recortes\""
+    },
+    {
+      "fecha": "08:52",
+      "evento": "Decisión en Un laberinto en un rascacielos: \"Seguir las paredes con la mano derecha y no soltarte\""
+    },
+    {
+      "fecha": "08:52",
+      "evento": "Decisión en El hilo de Ariadna: \"Llegar hasta Eve siguiendo el hilo\""
+    },
+    {
+      "fecha": "08:52",
+      "evento": "Decisión en La Casa de todas las casas: \"Romper la ventana más cercana y salir corriendo\""
+    },
+    {
+      "fecha": "08:52",
+      "evento": "Decisión en La pirámide: \"Ignorarla y sellar la entrada\""
+    },
+    {
+      "fecha": "08:52",
+      "evento": "Decisión en Guardianes de la puerta: \"Recordar en voz alta a cada uno quién es\""
+    },
+    {
+      "fecha": "08:53",
+      "evento": "Decisión en Volver a tejer: \"La cámara revela un segundo nivel de seguridad. Examinar las inscripciones antes de continuar.\""
+    },
+    {
+      "fecha": "10:47",
+      "evento": "Decisión en El Archivo de los Caballeros: \"Colocar los escudos del juramento y abrir el pasadizo\""
+    },
+    {
+      "fecha": "10:47",
+      "evento": "Decisión en La Piedra que Recuerda: \"Recibir a Flynn y Eve\""
+    },
+    {
+      "fecha": "10:47",
+      "evento": "Decisión en El precio de volver: \"Quedarte con Flynn mientras Jenkins devuelve a Eve a la vida\""
+    },
+    {
+      "fecha": "10:47",
+      "evento": "¡Misión completada con éxito! Misión 4: La Corona del Rey Arturo. Artefacto rescatado."
+    },
+    {
+      "fecha": "10:49",
+      "evento": "Iniciada misión: Misión 5: La Tempestad de Próspero"
+    },
+    {
+      "fecha": "10:49",
+      "evento": "Decisión en Estanterías vacías: \"Leer las páginas que quedan con Jenkins\""
+    },
+    {
+      "fecha": "10:49",
+      "evento": "Decisión en Un caballero victoriano: \"Analizar la tarjeta como lo haría Holmes\""
+    },
+    {
+      "fecha": "10:50",
+      "evento": "Decisión en La obra del mago: \"Ir tras Próspero\""
+    },
+    {
+      "fecha": "10:50",
+      "evento": "Decisión en Un agujero en el cementerio: \"Bajar con cuerdas y linternas\""
+    },
+    {
+      "fecha": "10:50",
+      "evento": "Decisión en ¿Quién es quién?: \"Preguntar algo que solo te contó a ti\""
+    },
+    {
+      "fecha": "10:51",
+      "evento": "Decisión en La respuesta del verdadero: \"Volver al Anexo con el monstruo encerrado\""
+    },
+    {
+      "fecha": "10:51",
+      "evento": "Decisión en Una firma con fuego: \"Buscar el resquicio legal en la letra pequeña\""
+    },
+    {
+      "fecha": "10:51",
+      "evento": "Decisión en La cláusula: \"Romper el contrato\""
+    },
+    {
+      "fecha": "10:51",
+      "evento": "Decisión en Atrapados en un juego: \"Confiar en lo que Ezekiel recuerda y seguir su plan\""
+    },
+    {
+      "fecha": "10:51",
+      "evento": "Decisión en Un bosque en mitad de la ciudad: \"Avanzar entre las raíces con un mapa de la ciudad\""
+    },
+    {
+      "fecha": "10:51",
+      "evento": "Decisión en El villano que quiere su final: \"Aceptar su ayuda, pero sin quitarle el ojo\""
+    },
+    {
+      "fecha": "10:52",
+      "evento": "Decisión en El epílogo de Próspero: \"La cámara revela un segundo nivel de seguridad. Examinar las inscripciones antes de continuar.\""
+    },
+    {
+      "fecha": "10:55",
+      "evento": "Decisión en El Camerino de Próspero: \"Recomponer la secuencia teatral y detener la ilusión\""
+    },
+    {
+      "fecha": "10:55",
+      "evento": "Decisión en La Última Acotación: \"Leer el epílogo en voz alta\""
+    },
+    {
+      "fecha": "10:55",
+      "evento": "Decisión en El Trato de Moriarty: \"Rechazar el trato. Con los villanos de ficción no se firma nada\""
+    },
+    {
+      "fecha": "10:55",
+      "evento": "¡Misión completada con éxito! Misión 5: La Tempestad de Próspero. Artefacto rescatado."
+    },
+    {
+      "fecha": "10:56",
+      "evento": "Iniciada misión: Misión 6: El Dios del Caos"
+    }
+  ],
+  "puzlesResueltos": [
+    "recompensa_m1_inicio_emboscada_salida",
+    "recompensa_m1_emboscada_salida_templo_amazonas",
+    "puzle_m1_puzle_puerta",
+    "recompensa_m1_puzle_puerta_archivo_oculto_m1",
+    "puzle_m1_archivo_oculto_m1",
+    "recompensa_m1_archivo_oculto_m1_prueba_final_m1",
+    "puzle_m1_prueba_final_m1",
+    "recompensa_m1_prueba_final_m1_enfrentamiento_final",
+    "recompensa_m1_enfrentamiento_final_decision_lanza",
+    "recompensa_m2_inicio_caravana_desierto",
+    "recompensa_m2_caravana_desierto_puerta_minas",
+    "puzle_m2_puzle_secuencia",
+    "recompensa_m2_puzle_secuencia_archivo_oculto_m2",
+    "puzle_m2_archivo_oculto_m2",
+    "recompensa_m2_archivo_oculto_m2_prueba_final_m2",
+    "puzle_m2_prueba_final_m2",
+    "recompensa_m2_prueba_final_m2_camara_salomon",
+    "recompensa_m2_camara_salomon_decision_salomon",
+    "recompensa_m3_inicio_cripta_lafitte",
+    "puzle_m3_puzle_cifrado",
+    "recompensa_m3_puzle_cifrado_archivo_oculto_m3",
+    "puzle_m3_archivo_oculto_m3",
+    "recompensa_m3_archivo_oculto_m3_prueba_final_m3",
+    "puzle_m3_prueba_final_m3",
+    "recompensa_m3_prueba_final_m3_batalla_vlad",
+    "recompensa_m3_batalla_vlad_decision_caliz",
+    "recompensa_m4_candidatos_ezekiel_ginebra",
+    "recompensa_m4_stone_bar_cuadro_falso",
+    "puzle_m4_puzle_pigmento",
+    "recompensa_m4_puzle_pigmento_puzle_binario",
+    "puzle_m4_puzle_binario",
+    "recompensa_m4_puzle_binario_henge_selva",
+    "puzle_m4_puzle_henge",
+    "recompensa_m4_puzle_henge_traicion_cassandra",
+    "recompensa_m4_traicion_cassandra_excalibur_herida",
+    "recompensa_m4_torre_londres_puzle_magnetita",
+    "puzle_m4_puzle_magnetita",
+    "recompensa_m4_puzle_magnetita_bajo_buckingham",
+    "recompensa_m4_fin_espada_anexo_jenkins",
+    "recompensa_m4_anexo_jenkins_laberinto",
+    "recompensa_m4_laberinto_puzle_laberinto",
+    "puzle_m4_puzle_laberinto",
+    "recompensa_m4_puzle_laberinto_casa_encantada",
+    "recompensa_m4_casa_encantada_telar",
+    "recompensa_m4_guardar_puerta_puzle_telar",
+    "puzle_m4_puzle_telar",
+    "recompensa_m4_puzle_telar_archivo_oculto_m4",
+    "puzle_m4_archivo_oculto_m4",
+    "recompensa_m4_archivo_oculto_m4_prueba_final_m4",
+    "puzle_m4_prueba_final_m4",
+    "recompensa_m4_prueba_final_m4_decision_arbol",
+    "recompensa_m5_inicio_pista_moriarty",
+    "recompensa_m5_pista_moriarty_puzle_tempestad",
+    "puzle_m5_puzle_tempestad",
+    "recompensa_m5_puzle_tempestad_piedras",
+    "recompensa_m5_piedras_cambiaformas",
+    "puzle_m5_puzle_cambiaformas",
+    "recompensa_m5_puzle_cambiaformas_infierno",
+    "recompensa_m5_infierno_puzle_contrato",
+    "puzle_m5_puzle_contrato",
+    "recompensa_m5_puzle_contrato_salvacion",
+    "recompensa_m5_telón_moriarty_duda",
+    "puzle_m5_puzle_epílogo",
+    "recompensa_m5_puzle_epílogo_archivo_oculto_m5",
+    "puzle_m5_archivo_oculto_m5",
+    "recompensa_m5_archivo_oculto_m5_prueba_final_m5",
+    "puzle_m5_prueba_final_m5",
+    "recompensa_m5_prueba_final_m5_decision_prospero"
+  ],
+  "escenasVisitadas": [
+    "m1_inicio",
+    "m1_emboscada_salida",
+    "m1_templo_amazonas",
+    "m1_puzle_puerta",
+    "m1_archivo_oculto_m1",
+    "m1_prueba_final_m1",
+    "m1_enfrentamiento_final",
+    "m1_decision_lanza",
+    "m1_victoria",
+    "m2_inicio",
+    "m2_caravana_desierto",
+    "m2_puerta_minas",
+    "m2_puzle_secuencia",
+    "m2_archivo_oculto_m2",
+    "m2_prueba_final_m2",
+    "m2_camara_salomon",
+    "m2_decision_salomon",
+    "m2_victoria_salomon",
+    "m3_inicio",
+    "m3_cripta_lafitte",
+    "m3_puzle_cifrado",
+    "m3_archivo_oculto_m3",
+    "m3_prueba_final_m3",
+    "m3_batalla_vlad",
+    "m3_decision_caliz",
+    "m3_victoria_caliz",
+    "m4_inicio",
+    "m4_candidatos",
+    "m4_ezekiel_ginebra",
+    "m4_stone_bar",
+    "m4_cuadro_falso",
+    "m4_puzle_pigmento",
+    "m4_puzle_binario",
+    "m4_henge_selva",
+    "m4_puzle_henge",
+    "m4_traicion_cassandra",
+    "m4_excalibur_herida",
+    "m4_torre_londres",
+    "m4_puzle_magnetita",
+    "m4_bajo_buckingham",
+    "m4_fin_espada",
+    "m4_anexo_jenkins",
+    "m4_laberinto",
+    "m4_puzle_laberinto",
+    "m4_casa_encantada",
+    "m4_telar",
+    "m4_guardar_puerta",
+    "m4_puzle_telar",
+    "m4_archivo_oculto_m4",
+    "m4_prueba_final_m4",
+    "m4_decision_arbol",
+    "m4_victoria_arbol",
+    "m5_inicio",
+    "m5_pista_moriarty",
+    "m5_puzle_tempestad",
+    "m5_piedras",
+    "m5_cambiaformas",
+    "m5_puzle_cambiaformas",
+    "m5_infierno",
+    "m5_puzle_contrato",
+    "m5_salvacion",
+    "m5_telón",
+    "m5_moriarty_duda",
+    "m5_puzle_epílogo",
+    "m5_archivo_oculto_m5",
+    "m5_prueba_final_m5",
+    "m5_decision_prospero",
+    "m5_victoria_prospero",
+    "m6_inicio"
+  ],
+  "recordConocimiento": 377,
+  "confianza": {
+    "eve": 100,
+    "jenkins": 82,
+    "cassandra": 80,
+    "stone": 87,
+    "ezekiel": 88,
+    "nicole": 70,
+    "judson": 70,
+    "charlene": 70,
+    "emily": 70,
+    "simone": 70
+  },
+  "confianzaMision": {
+    "1": {},
+    "2": {},
+    "3": {},
+    "4": {
+      "eve": 38,
+      "ezekiel": 8,
+      "stone": 4,
+      "cassandra": 10
+    },
+    "5": {
+      "jenkins": 12,
+      "stone": 13,
+      "eve": 3,
+      "ezekiel": 10
+    },
+    "6": {}
+  },
+  "decisiones": {
+    "decision_lanza": {
+      "texto": "Entregar la Lanza entera al Anexo y a Wilde a las autoridades. Como manda la Biblioteca.",
+      "efectos": {
+        "vinculo": 2
+      },
+      "confianza": null,
+      "mision": 1
+    },
+    "decision_salomon": {
+      "texto": "Sellar la mina con todo dentro. El tesoro pertenece a la leyenda.",
+      "efectos": {
+        "vinculo": 1
+      },
+      "confianza": null,
+      "mision": 2
+    },
+    "decision_caliz": {
+      "texto": "Ayudar a Simone a descansar por fin en paz.",
+      "efectos": {
+        "vinculo": 2
+      },
+      "confianza": null,
+      "mision": 3
+    },
+    "decision_arbol": {
+      "texto": "Quedarte con Flynn mientras Jenkins devuelve a Eve a la vida",
+      "efectos": {
+        "vinculo": 2
+      },
+      "confianza": {
+        "flynn": 8,
+        "eve": 8
+      },
+      "mision": 4
+    },
+    "decision_prospero": {
+      "texto": "Rechazar el trato. Con los villanos de ficción no se firma nada",
+      "efectos": {
+        "vinculo": 1
+      },
+      "confianza": {
+        "eve": 6,
+        "jenkins": 4
+      },
+      "mision": 5
+    }
+  },
+  "finalesVistos": [],
+  "sonido": true,
+  "destino": {
+    "vinculo": 10,
+    "caos": 8,
+    "compasion": false,
+    "firmeza": false
+  }
+}
