@@ -1,14 +1,11 @@
 # THE LIBRARIANS: CRÓNICAS DEL ANEXO
 Fan game web inmersivo inspirado en *The Librarians*
 
-> **Versión preliminar 2.0.** Seguirá cambiando hasta que la versión final esté pulida.
-
 > Render: https://dashboard.render.com/static/srv-dc4v1eei0phs73bon7jg
-
 > Juego: https://the-librarians.onrender.com/
 
 ## Cómo es el juego
-- **Intro cinematográfica:** el vídeo ocupa toda la pantalla, con tratamiento de imagen, marco dorado, identidad tipográfica propia y controles para activar el sonido o saltar la introducción.
+- **Intro:** el vídeo ocupa toda la pantalla, con tratamiento de imagen, marco dorado, identidad tipográfica propia y controles para activar el sonido o saltar la introducción.
 - **Crea tu personaje** con foto, nombre, edad, chico o chica, y uno de los orígenes.
 - O **juega como alguien del equipo**: Flynn, Eve, Jenkins, Cassandra, Stone o Ezekiel.
 
@@ -68,14 +65,3 @@ TheLibrarians/
 node tests/validate-project.mjs
 ```
 Comprueba que todas las escenas enlazan bien, que cada habilidad la tiene alguien de esa parte de la historia, la estructura del guardado y los elementos de la página. Las 7 misiones y los 6 finales se han jugado de principio a fin con un bot, también jugando como Eve.
-
-## Créditos de imágenes libres
-Algunos escenarios y el artefacto del Vínculo usan fotos de [Unsplash](https://unsplash.com) (licencia Unsplash, uso libre): hospital, cámara, bar, círculo de piedras, Torre de Londres, túnel, laberinto, casa, cueva, contrato, recreativos, agencia, mar, casino, cine y el Vínculo. Los sonidos de `audio/` están generados por código para este juego.
-
-## Novedades de la versión preliminar
-
-- **Logo propio:** un sello con la Puerta Trasera y un libro abierto. También es el icono de la pestaña y de la intro.
-- **Conversaciones:** el equipo te habla durante las misiones según tu historia. Tus padres, tu hermana, tu pareja o tu amigo te tratan como familia; el resto, según cuánto confíe en ti. Si juegas como alguien del equipo, te hablan como a esa persona.
-- **Radio:** tiene dial, piloto y estática al sintonizar. Puedes pedir una pista, preguntar qué opinan, pedir ánimo o preguntar si confían en ti.
-- **Animaciones:** la página se pasa en 3D, flota polvo dorado sobre las escenas y saltan chispas al resolver un enigma.
-- **Sonido:** 16 ambientes que cambian según el lugar (mar, ciudad, bosque, cueva, casino, hospital…) con fundido entre ellos, y efectos con eco de sala. Todo generado para este juego.
