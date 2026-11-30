@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-labelledby="t">
+  <title id="t">Crónicas del Anexo</title>
+  <defs>
+    <linearGradient id="laton" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f3dc9a"/>
+      <stop offset=".45" stop-color="#c9a45a"/>
+      <stop offset="1" stop-color="#7d5a26"/>
+    </linearGradient>
+    <radialGradient id="luz" cx=".5" cy=".62" r=".5">
+      <stop offset="0" stop-color="#fff4cf"/>
+      <stop offset=".35" stop-color="#f1c96a"/>
+      <stop offset="1" stop-color="#f1c96a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="fondo" cx=".5" cy=".4" r=".7">
+      <stop offset="0" stop-color="#1f3a44"/>
+      <stop offset="1" stop-color="#0c1a20"/>
+    </radialGradient>
+    <path id="arco" d="M 30 120 A 90 90 0 0 1 210 120"/>
+    <path id="arcoBajo" d="M 38 128 A 82 82 0 0 0 202 128"/>
+  </defs>
+  <!-- Sello -->
+  <circle cx="120" cy="120" r="116" fill="url(#laton)"/>
+  <circle cx="120" cy="120" r="108" fill="url(#fondo)"/>
+  <circle cx="120" cy="120" r="104" fill="none" stroke="url(#laton)" stroke-width="1.5"/>
+  <circle cx="120" cy="120" r="74" fill="none" stroke="url(#laton)" stroke-width="1" stroke-dasharray="2 4"/>
+  <!-- Lemas en el anillo -->
+  <text font-family="Cinzel, Georgia, serif" font-size="15" letter-spacing="3" fill="url(#laton)"><textPath href="#arco" startOffset="50%" text-anchor="middle">THE LIBRARIANS</textPath></text>
+  <text font-family="Cinzel, Georgia, serif" font-size="11" letter-spacing="2.4" fill="url(#laton)"><textPath href="#arcoBajo" startOffset="50%" text-anchor="middle">CRÓNICAS DEL ANEXO</textPath></text>
+  <!-- La Puerta Trasera: un arco del que sale luz -->
+  <circle cx="120" cy="118" r="52" fill="url(#luz)" opacity=".55"/>
+  <path d="M96 150 V112 a24 24 0 0 1 48 0 V150 Z" fill="#0c1a20" stroke="url(#laton)" stroke-width="3"/>
+  <path d="M101 150 V113 a19 19 0 0 1 38 0 V150 Z" fill="url(#luz)"/>
+  <!-- Ojo de cerradura -->
+  <circle cx="120" cy="124" r="5" fill="#0c1a20"/>
+  <path d="M117 127 L115 139 H125 L123 127 Z" fill="#0c1a20"/>
+  <!-- Libro abierto en la base -->
+  <path d="M64 152 C 84 144, 104 146, 120 156 C 136 146, 156 144, 176 152 L176 166 C 156 158, 136 160, 120 170 C 104 160, 84 158, 64 166 Z" fill="url(#laton)"/>
+  <path d="M120 156 V170" stroke="#5c4119" stroke-width="2"/>
+  <path d="M72 156 C 88 151, 104 152, 116 158 M72 161 C 88 156, 104 157, 116 163 M168 156 C 152 151, 136 152, 124 158 M168 161 C 152 156, 136 157, 124 163" stroke="#5c4119" stroke-width="1" fill="none" opacity=".7"/>
+  <!-- Estrellas -->
+  <g fill="#f3dc9a">
+    <path d="M78 96 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z"/>
+    <path d="M162 96 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z"/>
+    <path d="M120 66 l1.6 4 4 1.6 -4 1.6 -1.6 4 -1.6 -4 -4 -1.6 4 -1.6z"/>
+  </g>
+</svg>
