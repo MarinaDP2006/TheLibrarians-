@@ -799,6 +799,13 @@ assert(jsEnciclopedia.includes("aria-label", jsEnciclopedia.indexOf("function re
   "La enciclopedia anuncia el total de resultados y ofrece un estado vacío útil");
 assert(jsEnciclopedia.includes("enc-card-desc") && cssEnciclopedia.includes(".enc-card-desc"),
   "Las fichas descubiertas muestran un extracto breve de su descripción");
+assert(jsEnciclopedia.includes('tipo:"PELÍCULA"') &&
+  jsEnciclopedia.includes('tipo:"EPISODIO"') &&
+  jsEnciclopedia.includes("renderizarReferencias"),
+  "Las fichas de lugares muestran su película o los episodios de origen");
+assert(jsEnciclopedia.includes("ref.titulo") && jsEnciclopedia.includes("ref.detalle") &&
+  jsEnciclopedia.includes("r.referencias"),
+  "Las referencias cronológicas también se pueden localizar desde la búsqueda");
 assert(htmlEnciclopedia.includes("Archivo de consulta del Anexo") &&
   !htmlEnciclopedia.includes("Archivo independiente de la Biblioteca"),
   "Los metadatos presentan la enciclopedia como parte del Anexo y del mismo sitio");
