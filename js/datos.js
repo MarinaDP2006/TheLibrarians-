@@ -607,7 +607,7 @@ const DATOS_JUEGO = {
       "estilo": [
         "¡Oh! ¡Oh! Mira esto:",
         "Vale, piensa como un Bibliotecario:",
-        "Te doy una pista, pero no se lo digas a Jenkins:"
+        "A ver, pensemos como Bibliotecarios:"
       ]
     },
     "eve": {
@@ -625,7 +625,7 @@ const DATOS_JUEGO = {
       "estilo": [
         "Si me permite la observación:",
         "Con el debido respeto, es evidente que:",
-        "Un caballero no hace trampas, pero sí da pistas:"
+        "Un caballero puede ayudarle a mirar el problema desde otro ángulo:"
       ]
     },
     "cassandra": {
@@ -652,7 +652,7 @@ const DATOS_JUEGO = {
       "estilo": [
         "Fácil, mira:",
         "Esto lo abro con los ojos cerrados:",
-        "Confía en mí, que nunca fallo:"
+        "Confía en mí. Casi siempre sé lo que hago:"
       ]
     },
     "judson": {
