@@ -68,6 +68,13 @@ const EstadoJuego = {
     this.pilaAtras = [];
     this.vincularEventosGlobales();
     document.body.classList.add("en-biblioteca");
+    this.musica("anexo");
+    this.aplicarSonido();
+    const videoPortal = document.querySelector(".portal-video");
+    if (videoPortal) {
+      const reproduccionPortal = videoPortal.play();
+      if (reproduccionPortal && typeof reproduccionPortal.catch === "function") reproduccionPortal.catch(() => videoPortal.classList.add("video-no-disponible"));
+    }
     const introInicial = document.getElementById("pantalla-intro");
     if (introInicial) introInicial.hidden = true;
     this.actualizarAccesoPartida();
@@ -1828,20 +1835,22 @@ const EstadoJuego = {
       btn.innerHTML = `<svg class="ico" aria-hidden="true"><use href="#i-${on ? "musica" : "silencio"}"/></svg>`;
     }
     const portalAudio = document.getElementById("btn-portal-sonido");
-    if (portalAudio) {
-      portalAudio.setAttribute("aria-pressed", String(on));
-      portalAudio.setAttribute("aria-label", on ? "Silenciar música de la Biblioteca" : "Activar música de la Biblioteca");
-      portalAudio.innerHTML = (on ? "♫" : "♪") + " <span>" + (on ? "MÚSICA" : "SONIDO DESACTIVADO") + "</span>";
-    }
     const A = this.prepararAudio();
     const M = this.prepararMusicaWeb();
+    const actualizarBotonPortal = reproduciendo => {
+      if (!portalAudio) return;
+      portalAudio.setAttribute("aria-pressed", String(Boolean(reproduciendo)));
+      portalAudio.setAttribute("aria-label", reproduciendo ? "Silenciar música ambiental" : "Activar música ambiental");
+      portalAudio.textContent = reproduciendo ? "♫ MÚSICA ACTIVADA" : "♪ ACTIVAR MÚSICA";
+    };
+    actualizarBotonPortal(Boolean(on && M && !M.paused));
     if (on) {
       if (A) {
         A.ctx.resume();
         A.maestro.gain.setTargetAtTime(0.9, A.ctx.currentTime, 0.6);
       }
       if (M && !this.musicaWebFallida) {
-        M.play().catch(() => {});
+        M.play().then(() => actualizarBotonPortal(true)).catch(() => actualizarBotonPortal(false));
       }
       if (this.estado.misionActual !== null) {
         const m = this.misionEnCurso();
@@ -1850,6 +1859,7 @@ const EstadoJuego = {
       } else this.cambiarAmbienteMision("annex");
     } else {
       if (M) M.pause();
+      actualizarBotonPortal(false);
       this.detenerAmbienteMision();
       if (A) A.maestro.gain.setTargetAtTime(0, A.ctx.currentTime, 0.2);
     }
@@ -2822,13 +2832,24 @@ const EstadoJuego = {
     const btnSonido = document.getElementById("btn-sonido");
     if (btnSonido) btnSonido.addEventListener("click", () => this.alternarSonido());
     // Los navegadores solo dejan sonar tras un toque: arranca con el primero
-    const arrancar = () => { if (this.estado.sonido) this.aplicarSonido(); document.removeEventListener("pointerdown", arrancar); };
+    const arrancar = (evento) => {
+      if (evento.target && evento.target.closest && evento.target.closest("#btn-portal-sonido,#btn-sonido")) return;
+      if (this.estado.sonido) this.aplicarSonido();
+      document.removeEventListener("pointerdown", arrancar);
+    };
     document.addEventListener("pointerdown", arrancar);
 
     // Portal de la Biblioteca y menú de crónicas.
     const on = (id, ev, fn) => { const el = document.getElementById(id); if (el) el.addEventListener(ev, fn); };
     on("portal-ir-cronicas", "click", (e) => { e.preventDefault(); this.mostrarMenuCronicas(); });
-    on("btn-portal-sonido", "click", () => this.alternarSonido());
+    on("btn-portal-sonido", "click", () => {
+      const pista = this.prepararMusicaWeb();
+      if (this.estado.sonido && pista && pista.paused) {
+        this.aplicarSonido();
+      } else {
+        this.alternarSonido();
+      }
+    });
     on("cronicas-volver-biblioteca", "click", () => this.volverBiblioteca());
     on("cronicas-seguir-biblioteca", "click", () => this.volverBiblioteca());
     on("cronicas-nueva", "click", () => this.iniciarDesdePortal());
