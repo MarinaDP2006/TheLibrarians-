@@ -976,10 +976,10 @@ assert(cssBiblioteca.includes(".portal-sala-lectura") &&
 // Se normaliza el CSS porque las hojas del proyecto no requieren espacios entre tokens.
 const cssExperiencia = fs.readFileSync(path.join(baseDir, "css/experiencia.css"), "utf-8");
 const cssExperienciaNormalizado = cssExperiencia.replace(/\s+/g, "");
-assert(html.includes('href="css/experiencia.css"') && html.includes('class="intro-lema"'),
-  "La introducción carga su capa visual y presenta una línea narrativa");
+assert(html.includes('href="css/experiencia.css"') && html.includes('id="intro-video"'),
+  "La introducción carga su capa visual y reproduce directamente el vídeo de bienvenida");
 
-assert(cssExperiencia.includes(".intro-video") && cssExperiencia.includes(".intro-lema") &&
+assert(cssExperiencia.includes(".intro-video") &&
   cssExperienciaNormalizado.includes("@media(prefers-reduced-motion:reduce)"),
   "La introducción tiene tratamiento cinematográfico accesible y movimiento reducido");
 assert(cssExperiencia.includes(":focus-visible") && cssExperienciaNormalizado.includes("@media(max-width:700px)"),
