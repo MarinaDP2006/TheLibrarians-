@@ -1,0 +1,141 @@
+(() => {
+  "use strict";
+  const D = window.DATOS_JUEGO;
+  if (!D) return;
+  const $ = selector => document.querySelector(selector);
+  const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const STORAGE_PREFIX = "TheLibrarians_Perfil_v2:";
+  const ACTIVE_KEY = "TheLibrarians_PerfilActivo_v2";
+  const INDEX_KEY = "TheLibrarians_Perfiles_v2";
+  let filtro = "todos";
+  let busqueda = "";
+  let perfilClave = localStorage.getItem(ACTIVE_KEY) || "";
+  let registros = [];
+  let mapa = new Map();
+  let descubiertos = new Set();
+
+  function agregar(lista, registro) {
+    registro.relaciones = registro.relaciones || [];
+    lista.push(registro);
+    return registro;
+  }
+  function construirRegistros() {
+    const lista = [], porId = new Map();
+    const add = r => { agregar(lista, r); porId.set(r.id, r); };
+    Object.values(D.personajes || {}).forEach(p => add({
+      id:"personaje:"+p.id, tipo:"personaje", nombre:p.nombre, subtitulo:p.rol,
+      descripcion:p.descripcion, imagen:p.imagen || "", clave:p.id
+    }));
+    Object.values(D.artefactos || {}).forEach(a => add({
+      id:"artefacto:"+a.id, tipo:"artefacto", nombre:a.nombre, subtitulo:a.origen || "Reliquia catalogada",
+      descripcion:a.poder, imagen:a.imagen || "", clave:a.id
+    }));
+    Object.values(D.villanos || {}).forEach(v => add({
+      id:"antagonista:"+v.id, tipo:"antagonista", nombre:v.nombre, subtitulo:v.titulo || "Expediente de amenaza",
+      descripcion:v.descripcion, imagen:v.imagen || "", clave:v.id
+    }));
+    const enlazar = (a,b) => {
+      const x=porId.get(a), y=porId.get(b);
+      if(!x||!y||a===b)return;
+      if(!x.relaciones.includes(b))x.relaciones.push(b);
+      if(!y.relaciones.includes(a))y.relaciones.push(a);
+    };
+    (D.archivoPeliculas || []).forEach(p => {
+      const relacionados=[];
+      (p.personajesRelacionados||[]).forEach(id=>relacionados.push("personaje:"+id));
+      (p.antagonistasRelacionados||[]).forEach(id=>relacionados.push("antagonista:"+id));
+      (p.artefactosRelacionados||[]).forEach(id=>relacionados.push("artefacto:"+id));
+      (p.lugares||[]).forEach((nombre,i)=>{
+        const id="lugar:"+p.id+":"+i;
+        add({id,tipo:"lugar",nombre,subtitulo:p.tituloEspanol,descripcion:"Escenario registrado en el archivo cinematográfico. "+(p.conexion||""),imagen:"",clave:id});
+        relacionados.push(id);
+      });
+      for(let i=0;i<relacionados.length;i++)for(let j=i+1;j<relacionados.length;j++)enlazar(relacionados[i],relacionados[j]);
+    });
+    (D.lugaresTemporada||[]).forEach(l=>{
+      const m=(D.misiones||[]).find(x=>x.id===l.misionId), escena=m&&m.escenas[l.escenaId];
+      const id="lugar:"+l.id;
+      add({id,tipo:"lugar",nombre:l.nombre,subtitulo:"Temporada "+l.temporada+" · "+(m?m.titulo:"Campaña"),descripcion:l.descripcion,imagen:escena&&escena.imagen||"",clave:l.id});
+      const rel=[];
+      if(m&&m.villano)rel.push("antagonista:"+m.villano);
+      if(m&&m.artefacto)rel.push("artefacto:"+m.artefacto);
+      (l.episodiosRelacionados||[]).forEach(eid=>{
+        const ep=(D.episodiosSerie||[]).find(x=>x.id===eid);
+        (ep&&ep.personajesRelacionados||[]).forEach(pid=>rel.push("personaje:"+pid));
+      });
+      [...new Set(rel)].forEach(ref=>enlazar(id,ref));
+    });
+    return lista;
+  }
+  function cargarPerfiles() {
+    let indice={};
+    try { indice=JSON.parse(localStorage.getItem(INDEX_KEY)||"{}"); } catch {}
+    const select=$("#enc-perfil-select");
+    const entradas=Object.entries(indice);
+    if(!entradas.length) {
+      select.innerHTML='<option value="">Sin partidas guardadas en este navegador</option>';
+      select.disabled=true; perfilClave=""; return;
+    }
+    if(!entradas.some(([key])=>key===perfilClave)) perfilClave=entradas[0][0];
+    select.innerHTML=entradas.map(([key,p])=>'<option value="'+esc(key)+'">'+esc(p.nombre||p.rango||key)+'</option>').join("");
+    select.value=perfilClave;
+    select.disabled=false;
+  }
+  function cargarDescubrimientos() {
+    descubiertos=new Set();
+    if(!perfilClave)return;
+    try {
+      const partida=JSON.parse(localStorage.getItem(STORAGE_PREFIX+perfilClave)||"null");
+      (partida&&Array.isArray(partida.descubrimientosBiblioteca)?partida.descubrimientosBiblioteca:[]).forEach(id=>descubiertos.add(id));
+      const oc=partida&&partida.perfil&&partida.perfil.oc;
+      const principal=oc&&oc.tipo==="canon"?oc.canonId:partida&&partida.personajeActivo;
+      if(principal&&D.personajes[principal])descubiertos.add("personaje:"+principal);
+    } catch {}
+  }
+  function tituloTipo(tipo){return ({personaje:"PERSONAJE",artefacto:"ARTEFACTO",antagonista:"AMENAZA",lugar:"LUGAR"})[tipo]||"REGISTRO";}
+  function renderizar() {
+    const filtrados=registros.filter(r=>(filtro==="todos"||r.tipo===filtro)&&
+      (r.nombre.toLocaleLowerCase("es").includes(busqueda)||r.subtitulo.toLocaleLowerCase("es").includes(busqueda)) );
+    const total=registros.length, totalDesc=registros.filter(r=>descubiertos.has(r.id)).length;
+    $("#enc-perfil").textContent=perfilClave?($("#enc-perfil-select").selectedOptions[0]?.textContent||"Perfil activo"):"Sin partida local";
+    $("#enc-progreso-num").textContent=totalDesc+" / "+total;
+    $("#enc-barra-progreso").style.width=(total?totalDesc/total*100:0)+"%";
+    const grupos=[["personaje","Personajes"],["artefacto","Artefactos"],["antagonista","Amenazas"],["lugar","Lugares y escenarios"]];
+    $("#enc-resultados").innerHTML=grupos.map(([tipo,titulo])=>{
+      const items=filtrados.filter(r=>r.tipo===tipo);
+      if(!items.length)return "";
+      const vistos=items.filter(r=>descubiertos.has(r.id)).length;
+      return '<section class="enc-grupo"><header class="enc-grupo-head"><div><span class="enc-label">ÍNDICE DE ARCHIVO</span><h2>'+titulo+'</h2></div><span class="enc-contador">'+vistos+' / '+items.length+'</span></header><div class="enc-grid">'+items.map(tarjeta).join("")+'</div></section>';
+    }).join("")||'<p class="enc-vacio">No hay expedientes que coincidan con esa búsqueda.</p>';
+    $("#enc-resultados").querySelectorAll("[data-registro]").forEach(b=>b.addEventListener("click",()=>abrirFicha(b.dataset.registro)));
+  }
+  function tarjeta(r) {
+    const abierto=descubiertos.has(r.id);
+    const imagen=abierto&&r.imagen?'<img src="'+esc(r.imagen)+'" alt="" loading="lazy" onerror="this.parentElement.classList.add(\'sin-imagen\');this.remove()">':'';
+    return '<button class="enc-card '+(abierto?"descubierto":"sellado")+'" type="button" data-registro="'+esc(r.id)+'"><span class="enc-card-imagen '+(!imagen?"sin-imagen":"")+'">'+imagen+'<span class="enc-card-sello">'+(abierto?"✦":"✧")+'</span></span><span class="enc-card-meta">'+tituloTipo(r.tipo)+'</span><strong>'+(abierto?esc(r.nombre):"Registro sellado")+'</strong><span class="enc-card-sub">'+(abierto?esc(r.subtitulo||""):"Descúbrelo durante una crónica")+'</span></button>';
+  }
+  function abrirFicha(id) {
+    const r=mapa.get(id); if(!r)return;
+    const abierto=descubiertos.has(id);
+    const relacionados=abierto?r.relaciones.map(ref=>mapa.get(ref)).filter(x=>x&&descubiertos.has(x.id)):[];
+    const dialogo=$("#enc-dialogo");
+    dialogo.innerHTML='<article class="enc-ficha"><button class="enc-cerrar" type="button" aria-label="Cerrar">×</button><span class="enc-label">EXPEDIENTE · '+tituloTipo(r.tipo)+'</span><h2>'+(abierto?esc(r.nombre):"Registro sellado")+'</h2>'+(abierto?'<p class="enc-ficha-sub">'+esc(r.subtitulo||"")+'</p>'+(r.imagen?'<img class="enc-ficha-img" src="'+esc(r.imagen)+'" alt="'+esc(r.nombre)+'" onerror="this.hidden=true">':'')+'<p class="enc-ficha-desc">'+esc(r.descripcion||"No hay más datos en este registro.")+'</p><section class="enc-relaciones"><h3>Registros relacionados</h3>'+(relacionados.length?relacionados.map(x=>'<button type="button" data-rel="'+esc(x.id)+'"><span>'+tituloTipo(x.tipo)+'</span>'+esc(x.nombre)+'</button>').join(""):'<p>Aún no hay conexiones descubiertas.</p>')+'</section>':'<p class="enc-ficha-desc">Este expediente todavía no forma parte del conocimiento de esta partida. Continúa explorando las crónicas para desbloquearlo.</p>')+'<button class="enc-cerrar-sec" type="button">Cerrar expediente</button></article>';
+    const cerrar=()=>dialogo.close();
+    dialogo.querySelectorAll(".enc-cerrar,.enc-cerrar-sec").forEach(b=>b.addEventListener("click",cerrar));
+    dialogo.querySelectorAll("[data-rel]").forEach(b=>b.addEventListener("click",()=>abrirFicha(b.dataset.rel)));
+    if(!dialogo.open)dialogo.showModal();
+  }
+  function iniciar() {
+    registros=construirRegistros(); mapa=new Map(registros.map(r=>[r.id,r]));
+    cargarPerfiles(); cargarDescubrimientos(); renderizar();
+    $("#enc-buscar").addEventListener("input",e=>{busqueda=e.target.value.trim().toLocaleLowerCase("es");renderizar();});
+    document.querySelectorAll("[data-filtro]").forEach(b=>b.addEventListener("click",()=>{
+      filtro=b.dataset.filtro;
+      document.querySelectorAll("[data-filtro]").forEach(x=>{const activo=x===b;x.classList.toggle("activo",activo);x.setAttribute("aria-pressed",String(activo));});
+      renderizar();
+    }));
+    $("#enc-perfil-select").addEventListener("change",e=>{perfilClave=e.target.value;cargarDescubrimientos();renderizar();});
+    window.addEventListener("storage",e=>{if(e.key===ACTIVE_KEY||e.key===INDEX_KEY||(perfilClave&&e.key===STORAGE_PREFIX+perfilClave)){perfilClave=localStorage.getItem(ACTIVE_KEY)||perfilClave;cargarPerfiles();cargarDescubrimientos();renderizar();}});
+  }
+  document.addEventListener("DOMContentLoaded",iniciar);
+})();
