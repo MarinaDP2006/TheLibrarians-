@@ -37,3 +37,10 @@
 .enc-origen li span{color:#b89b66;font:600 .52rem Cinzel,serif;letter-spacing:.14em}
 .enc-origen li strong{color:#e4dac7;font:600 .9rem Cinzel,serif}
 .enc-origen li small{color:#a99e8a;font:.9rem "EB Garamond",serif}
+
+
+/* Departamentos del personal: filtros compactos y etiquetas legibles. */
+.enc-filtros{align-items:center}
+.enc-filtro{min-height:36px}
+.enc-card-meta{min-height:1.4em}
+@media(max-width:700px){.enc-filtros{gap:7px}.enc-filtro{font-size:.57rem;padding:9px 10px}}
