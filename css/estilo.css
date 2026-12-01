@@ -1550,3 +1550,163 @@ body {
   .boton-ficha-pelicula { transition:none; }
   .boton-ficha-pelicula:hover { transform:none; }
 }
+
+
+/* ---------- Enciclopedia personal e interconectada ---------- */
+.enciclopedia-intro {
+  max-width:900px;
+  margin:-.35rem auto 1.5rem;
+  color:#c8b99f;
+  font: .9rem/1.7 var(--font-body);
+  text-align:center;
+}
+.enciclopedia-grupo { margin:1.6rem 0 2rem; }
+.enciclopedia-grupo-cabecera {
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:1rem;
+  margin-bottom:.8rem;
+  padding-bottom:.55rem;
+  border-bottom:1px solid rgba(194,151,82,.35);
+}
+.enciclopedia-grupo-cabecera h4 {
+  margin:0;
+  color:#e0c58f;
+  font:600 1rem/1.3 var(--font-display);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.enciclopedia-grupo-cabecera span { color:#a9977d; font:.75rem/1.4 var(--font-body); }
+.enciclopedia-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(190px,1fr));
+  gap:.75rem;
+}
+.enciclopedia-registro {
+  position:relative;
+  display:flex;
+  min-height:132px;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:flex-end;
+  gap:.35rem;
+  padding:1rem;
+  overflow:hidden;
+  border:1px solid rgba(194,151,82,.3);
+  border-left:3px solid rgba(194,151,82,.58);
+  border-radius:2px;
+  color:#e7d8bd;
+  background:
+    linear-gradient(145deg,rgba(117,81,43,.22),rgba(22,17,14,.96)),
+    #211a16;
+  text-align:left;
+  cursor:pointer;
+  transition:border-color .2s ease,transform .2s ease,background .2s ease;
+}
+.enciclopedia-registro:hover:not(:disabled) {
+  transform:translateY(-2px);
+  border-color:rgba(220,180,111,.8);
+  background:linear-gradient(145deg,rgba(137,97,51,.34),rgba(22,17,14,.96));
+}
+.enciclopedia-registro.sellado { opacity:.62; border-style:dashed; }
+.enciclopedia-registro strong { font:600 .94rem/1.35 var(--font-display); }
+.enciclopedia-tipo {
+  color:#c4a36e;
+  font:600 .61rem/1.2 var(--font-display);
+  letter-spacing:.13em;
+  text-transform:uppercase;
+}
+.enciclopedia-subtitulo { color:#b8a78d; font:.75rem/1.4 var(--font-body); }
+.enciclopedia-sello {
+  position:absolute;
+  top:.65rem;
+  right:.8rem;
+  color:#d5b77f;
+  font-size:1.1rem;
+}
+.dialogo-enciclopedia {
+  width:min(720px,calc(100vw - 1.5rem));
+  max-width:720px;
+  max-height:88vh;
+  padding:0;
+  overflow:auto;
+  border:1px solid rgba(194,151,82,.62);
+  color:#e8dcc5;
+  background:#211a16;
+  box-shadow:0 24px 90px rgba(0,0,0,.72);
+}
+.dialogo-enciclopedia::backdrop { background:rgba(8,7,6,.82); backdrop-filter:blur(5px); }
+.enciclopedia-ficha {
+  position:relative;
+  padding:clamp(1.2rem,4vw,2.2rem);
+  background:linear-gradient(135deg,rgba(132,94,50,.12),transparent 42%),#211a16;
+}
+.enciclopedia-cerrar {
+  position:absolute;
+  top:.75rem;
+  right:.85rem;
+  width:2.4rem;
+  height:2.4rem;
+  border:1px solid rgba(194,151,82,.45);
+  color:#e6d3ad;
+  background:rgba(0,0,0,.25);
+  font:1.6rem/1 Georgia,serif;
+  cursor:pointer;
+}
+.enciclopedia-ficha h3 {
+  max-width:88%;
+  margin:.85rem 0 .25rem;
+  color:#ead3a5;
+  font:600 clamp(1.35rem,3vw,2rem)/1.25 var(--font-display);
+}
+.enciclopedia-ficha-subtitulo { margin:0 0 1rem; color:#bda783; font-style:italic; }
+.enciclopedia-ficha-descripcion,.enciclopedia-bloqueo {
+  color:#e0d1b6;
+  font:.96rem/1.8 var(--font-body);
+}
+.enciclopedia-relaciones {
+  margin:1.5rem 0 1rem;
+  padding-top:1rem;
+  border-top:1px solid rgba(194,151,82,.25);
+}
+.enciclopedia-relaciones h4 {
+  margin:0 0 .75rem;
+  color:#d5b77f;
+  font:600 .78rem/1.3 var(--font-display);
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+.enciclopedia-relaciones-lista { display:flex; flex-wrap:wrap; gap:.5rem; }
+.enciclopedia-relaciones-lista button {
+  display:flex;
+  flex-direction:column;
+  gap:.18rem;
+  padding:.55rem .7rem;
+  border:1px solid rgba(194,151,82,.35);
+  color:#e6d3ad;
+  background:rgba(110,78,43,.22);
+  font:.8rem/1.35 var(--font-body);
+  text-align:left;
+  cursor:pointer;
+}
+.enciclopedia-relaciones-lista button:hover { border-color:#d5b77f; background:rgba(110,78,43,.42); }
+.enciclopedia-relaciones-lista button span {
+  color:#c4a36e;
+  font:.58rem/1.2 var(--font-display);
+  letter-spacing:.1em;
+  text-transform:uppercase;
+}
+.enciclopedia-relaciones-lista p { color:#b6a58b; font:.82rem/1.5 var(--font-body); }
+.enciclopedia-volver { margin-top:.7rem; }
+@media (max-width:600px) {
+  .enciclopedia-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; }
+  .enciclopedia-registro { min-height:118px; padding:.75rem; }
+  .enciclopedia-registro strong { font-size:.82rem; }
+  .enciclopedia-subtitulo { font-size:.68rem; }
+  .dialogo-enciclopedia { width:calc(100vw - 1rem); max-height:92vh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .enciclopedia-registro { transition:none; }
+  .enciclopedia-registro:hover { transform:none; }
+}
