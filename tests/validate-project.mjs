@@ -340,28 +340,52 @@ assert(contenidoJuego.includes("TheLibrarians_Perfil_v2:") && contenidoJuego.inc
 assert(contenidoJuego.includes("exportarPartidaJSON") && contenidoJuego.includes("importarPartidaJSON"),
   "La exportación e importación JSON siguen disponibles como copia portátil");
 
-// Prueba funcional aislada de la selección de protagonista: Eve debe abrir la misión 4.
+// Prueba funcional aislada de selección y aislamiento de perfiles de bibliotecario.
 const estadoOriginal = EstadoJuego.estado;
 const metodosOriginales = {};
-["iniciarConfianza", "registrarHistorial", "guardarPartida", "actualizarBarraSuperior",
- "renderizarEstanteriaMisiones", "sonido", "mostrarPreparacion"].forEach(k => {
-  metodosOriginales[k] = EstadoJuego[k];
-});
+["iniciarConfianza", "registrarHistorial", "guardarPartida", "cargarPartida", "normalizarPartida",
+ "clavePerfilActual", "oc", "actualizarBarraSuperior", "renderizarEstanteriaMisiones",
+ "sonido", "mostrarPreparacion"].forEach(k => { metodosOriginales[k] = EstadoJuego[k]; });
 let misionPreparada = null;
+let perfilGuardadoAntesDelCambio = false;
+let clavePerfilCargada = null;
 EstadoJuego.estado = {
   perfil: { nombre: "Prueba", oc: null },
   equipoSeleccionado: [],
   misionesCompletadas: [],
   personajeActivo: "flynn"
 };
+EstadoJuego.clavePerfilActual = () => "canon-flynn";
+EstadoJuego.guardarPartida = () => { perfilGuardadoAntesDelCambio = true; };
+EstadoJuego.cargarPartida = clave => {
+  clavePerfilCargada = clave;
+  EstadoJuego.estado = {
+    perfil: { nombre: "Bibliotecaria Aspirante", oc: null },
+    equipoSeleccionado: [],
+    misionesCompletadas: [],
+    artefactosObtenidos: [],
+    conocimiento: 0,
+    corazones: 5,
+    corazonesMax: 5,
+    personajeActivo: "flynn",
+    historial: [],
+    confianza: {},
+    confianzaMision: {},
+    decisiones: {},
+    finalesVistos: []
+  };
+};
+EstadoJuego.normalizarPartida = () => {};
+EstadoJuego.oc = () => EstadoJuego.estado.perfil.oc;
 EstadoJuego.iniciarConfianza = () => {};
 EstadoJuego.registrarHistorial = () => {};
-EstadoJuego.guardarPartida = () => {};
 EstadoJuego.actualizarBarraSuperior = () => {};
 EstadoJuego.renderizarEstanteriaMisiones = () => {};
 EstadoJuego.sonido = () => {};
 EstadoJuego.mostrarPreparacion = m => { misionPreparada = m.id; };
 EstadoJuego.seleccionarPersonajeActivo("eve");
+assert(perfilGuardadoAntesDelCambio, "El perfil actual se guarda antes de cambiar de bibliotecario");
+assert(clavePerfilCargada === "canon-eve", "El selector recupera la partida propia del bibliotecario elegido");
 assert(EstadoJuego.estado.perfil.oc.canonId === "eve", "La selección de Eve fija su identidad canónica");
 assert(misionPreparada === 1, "Eve puede comenzar también por la primera película");
 EstadoJuego.estado = estadoOriginal;
