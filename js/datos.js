@@ -2694,15 +2694,12 @@ const DATOS_JUEGO = {
             }
           ],
           "puzle": {
-            "tipo": "palabra",
-            "pregunta": "En el epílogo, Próspero no pide que el público lo admire ni que tema su magia. Pide una acción que permita al actor abandonar el escenario y al personaje dejar de controlar la historia. ¿Qué solicita?",
+            "tipo": "cifrado",
+            "cifrado": "FUQFZXT",
+            "desplazamiento": 5,
+            "pregunta": "La palabra final del epílogo está cifrada. El regidor anotó cinco golpes de bastón: el copista avanzó cada letra cinco posiciones en el alfabeto. Deshaz la transformación para recuperar la palabra que libera al actor del escenario.",
             "solucion": "APLAUSO",
-            "respuestasPosibles": [
-              "aplauso",
-              "los aplausos",
-              "aplausos"
-            ],
-            "pista": "Es la respuesta del público al terminar una representación.",
+            "pista": "El número de golpes indica la magnitud del desplazamiento. Invierte el movimiento letra por letra; la respuesta es una acción que el público puede realizar.",
             "dificultad": 4
           }
         },
@@ -2799,15 +2796,12 @@ const DATOS_JUEGO = {
           "imagen": "imagenes/escenarios/m5-final.jpg",
           "capitulo": "Capítulo 5 · El último telón",
           "puzle": {
-            "tipo": "palabra",
-            "pregunta": "Próspero puede conservar el báculo y seguir imponiendo su voluntad, o romper el ciclo que lo mantiene como dueño de todos. La última acotación dice: «El poder solo deja de ser una prisión cuando su dueño acepta no volver a usarlo para gobernar». ¿Qué acción resume el acto que libera a los demás?",
+            "tipo": "cifrado",
+            "cifrado": "WJSZSHNFW",
+            "desplazamiento": 5,
+            "pregunta": "La última acotación está cifrada. El manuscrito de Próspero está dividido en cinco actos y el copista desplazó cada letra cinco posiciones hacia delante. Revierte el desplazamiento para descubrir qué debe hacer con el báculo.",
             "solucion": "RENUNCIAR",
-            "respuestasPosibles": [
-              "renunciar",
-              "abandonarlo",
-              "renunciar al poder"
-            ],
-            "pista": "No consiste en esconder el báculo ni delegar su uso. Consiste en dejar de reclamar ese poder.",
+            "pista": "El número de actos es la clave. Invierte el desplazamiento y busca el verbo que describe abandonar voluntariamente el poder.",
             "dificultad": 4
           },
           "opciones": [
@@ -3297,13 +3291,12 @@ const DATOS_JUEGO = {
           "imagen": "imagenes/escenarios/m6-final.jpg",
           "capitulo": "Capítulo 5 · La ira del caos",
           "puzle": {
-            "tipo": "palabra",
-            "pregunta": "¿Qué llega cada mañana cuando Ra vence a Apep y la barca del sol sale del inframundo?",
+            "tipo": "cifrado",
+            "cifrado": "EQERIGIV",
+            "desplazamiento": 4,
+            "pregunta": "El disco solar contiene cuatro pilares y una frase cifrada. El escriba avanzó cada letra tantas posiciones como pilares sostienen la puerta oriental. Deshaz el desplazamiento para nombrar el fenómeno que sigue a la victoria de Ra.",
             "solucion": "AMANECER",
-            "respuestasPosibles": [
-              "amanecer"
-            ],
-            "pista": "Piensa en la última frase de la escena: la respuesta aparece en ella con otras palabras.",
+            "pista": "Cuenta los pilares, no los símbolos del borde. Aplica el desplazamiento inverso y comprueba que la palabra encaje con el ciclo solar.",
             "dificultad": 4
           },
           "opciones": [
@@ -3981,14 +3974,17 @@ const DATOS_JUEGO = {
           "imagen": "imagenes/escenarios/m7-recuerdos.jpg",
           "capitulo": "La última crónica",
           "puzle": {
-            "tipo": "palabra",
-            "pregunta": "El Telar ofrece tres futuros idénticos salvo por una variable: en uno, la decisión está impuesta; en otro, se elige sin conocer sus consecuencias; en el tercero, la persona puede aceptar o rechazar el camino incluso después de conocer el precio. La inscripción pregunta qué hace posible que el futuro no sea una repetición escrita por otro. ¿Qué principio es?",
-            "solucion": "LIBERTAD",
-            "respuestasPosibles": [
-              "libertad",
-              "la libertad"
+            "tipo": "test",
+            "pregunta": "El Telar muestra tres futuros. En uno la decisión está impuesta; en otro se elige sin conocer el precio; en el tercero, la persona puede aceptar o rechazar el camino incluso después de conocer sus consecuencias. ¿Qué principio hace posible que el futuro no sea una repetición escrita por otro?",
+            "opciones": [
+              "Destino: aceptar como inevitable el camino ya escrito.",
+              "Libertad: poder elegir con conocimiento de las consecuencias.",
+              "Azar: dejar que los hechos ocurran sin relación entre sí.",
+              "Voluntad: imponer el deseo propio sin considerar a los demás."
             ],
-            "pista": "No es ausencia de consecuencias. Es poder elegir de forma consciente, incluso cuando la elección cuesta algo.",
+            "respuestaCorrecta": 1,
+            "pista": "La diferencia está en poder rechazar una opción incluso después de conocer su coste. No confundas elegir con actuar sin información.",
+            "explicacion": "La libertad exige capacidad real de aceptar o rechazar una decisión, también cuando se conocen sus consecuencias.",
             "dificultad": 4
           },
           "opciones": [
