@@ -227,6 +227,20 @@ assert(DATOS.misiones.every(m => Object.values(m.escenas).filter(e => e.puzle).l
 assert(Object.keys(DATOS.personajes).length === 11, `Existen exactamente 11 personajes (Encontrados: ${Object.keys(DATOS.personajes).length})`);
 assert(Object.keys(DATOS.villanos).length === 11, `Existen exactamente 11 villanos (Encontrados: ${Object.keys(DATOS.villanos).length})`);
 assert(Object.keys(DATOS.artefactos).length === 11, `Existen exactamente 11 artefactos (Encontrados: ${Object.keys(DATOS.artefactos).length})`);
+
+// Integridad de identificadores: las claves del catálogo y los IDs públicos deben ser únicos.
+const catalogosConId = [
+  ["personajes", Object.entries(DATOS.personajes || {})],
+  ["antagonistas", Object.entries(DATOS.villanos || {})],
+  ["artefactos", Object.entries(DATOS.artefactos || {})],
+  ["episodios", (DATOS.episodiosSerie || []).map(registro => [registro.id, registro])],
+  ["lugares", (DATOS.lugaresTemporada || []).map(registro => [registro.id, registro])],
+  ["películas", (DATOS.archivoPeliculas || []).map(registro => [registro.id, registro])]
+];
+assert(catalogosConId.every(([, entradas]) =>
+  entradas.every(([clave, registro]) => Boolean(clave) && registro.id === clave) &&
+  new Set(entradas.map(([clave]) => clave)).size === entradas.length
+), "Todos los catálogos mantienen IDs no vacíos, coherentes con sus claves y sin duplicados");
 assert(Object.values(DATOS.artefactos).every(a => !a.imagen || fs.existsSync(path.join(baseDir, a.imagen))),
   "Los artefactos solo referencian imágenes existentes o usan el recurso alternativo");
 assert(Object.values(DATOS.villanos).every(v => !v.imagen || fs.existsSync(path.join(baseDir, v.imagen))),
@@ -570,6 +584,8 @@ assert(html.includes('id="tab-enciclopedia"') && html.includes('id="enciclopedia
   "La enciclopedia tiene una pestaña y un panel propios en el Anexo");
 const registrosEnciclopedia = EstadoJuego.obtenerRegistrosEnciclopedia();
 const idsEnciclopedia = new Set(registrosEnciclopedia.map(r => r.id));
+assert(idsEnciclopedia.size === registrosEnciclopedia.length,
+  "La enciclopedia no genera identificadores duplicados entre sus registros");
 assert(["personaje", "artefacto", "antagonista", "lugar"].every(tipo => registrosEnciclopedia.some(r => r.tipo === tipo)),
   "La enciclopedia contiene personajes, artefactos, antagonistas y lugares");
 assert(registrosEnciclopedia.every(r => r.relaciones.every(id => idsEnciclopedia.has(id))),
@@ -799,9 +815,32 @@ assert(jsEnciclopedia.includes("aria-label", jsEnciclopedia.indexOf("function re
   "La enciclopedia anuncia el total de resultados y ofrece un estado vacío útil");
 assert(jsEnciclopedia.includes("enc-card-desc") && cssEnciclopedia.includes(".enc-card-desc"),
   "Las fichas descubiertas muestran un extracto breve de su descripción");
+assert(jsEnciclopedia.includes('tipo:"PELÍCULA"') &&
+  jsEnciclopedia.includes('tipo:"EPISODIO"') &&
+  jsEnciclopedia.includes("renderizarReferencias"),
+  "Las fichas de lugares muestran su película o los episodios de origen");
+assert(jsEnciclopedia.includes("ref.titulo") && jsEnciclopedia.includes("ref.detalle") &&
+  jsEnciclopedia.includes("r.referencias"),
+  "Las referencias cronológicas también se pueden localizar desde la búsqueda");
 assert(htmlEnciclopedia.includes("Archivo de consulta del Anexo") &&
   !htmlEnciclopedia.includes("Archivo independiente de la Biblioteca"),
   "Los metadatos presentan la enciclopedia como parte del Anexo y del mismo sitio");
+
+// Portal de entrada: Biblioteca y selección explícita del modo de acceso.
+const cssBiblioteca = fs.readFileSync(path.join(baseDir, "css/biblioteca.css"), "utf-8");
+assert(html.includes('id="portal-biblioteca"') && html.includes('id="portal-ir-cronicas"') &&
+  html.includes('href="enciclopedia.html"'),
+  "La página inicial presenta la Biblioteca y enlaza con su archivo de conocimiento");
+assert(["cronicas-continuar", "cronicas-nueva", "cronicas-cargar", "cronicas-seguir-biblioteca"]
+  .every(id => html.includes('id="' + id + '"')),
+  "El acceso a Crónicas ofrece continuar, nueva partida, cargar archivo o permanecer en Biblioteca");
+assert(contenidoJuego.includes('TheLibrarians_PerfilActivo_v2') && contenidoJuego.includes("continuarDesdePortal") &&
+  contenidoJuego.includes("cargarDesdePortal") && contenidoJuego.includes("iniciarDesdePortal"),
+  "La continuidad y la importación reutilizan el guardado local y el creador de personaje existentes");
+assert(cssBiblioteca.includes(".portal-arquitectura") && cssBiblioteca.includes(".portal-sala:hover") &&
+  cssBiblioteca.includes("@media(prefers-reduced-motion:reduce)") &&
+  cssBiblioteca.includes("@media(max-width:520px)"),
+  "El portal incluye salas interactivas, diseño adaptable y respeto por movimiento reducido");
 
 // Renovación visual de la introducción y controles de interfaz.
 const cssExperiencia = fs.readFileSync(path.join(baseDir, "css/experiencia.css"), "utf-8");
