@@ -467,7 +467,7 @@
     };
     const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
     let pointerDown=null,dragged=false;
-    const onDown=e=>{if(!controlsEnabled)return;pointerDown={x:e.clientX,y:e.clientY};dragged=false;canvas.setPointerCapture(e.pointerId);};
+    const onDown=e=>{if(!controlsEnabled)return;pointerDown={x:e.clientX,y:e.clientY};dragged=false;if(canvas.setPointerCapture)canvas.setPointerCapture(e.pointerId);};
     const onMove=e=>{
       if(!pointerDown||!controlsEnabled)return;
       const dx=e.clientX-pointerDown.x,dy=e.clientY-pointerDown.y;
@@ -493,6 +493,50 @@
     canvas.addEventListener("pointercancel",()=>{pointerDown=null;});
     canvas.addEventListener("wheel",e=>{if(!controlsEnabled)return;e.preventDefault();distance=Math.max(7,Math.min(27,distance+e.deltaY*.012));updateCamera();},{passive:false});
     const keys=new Set();
+    // Controles táctiles visibles: desplazamiento continuo y zoom sin depender de una rueda.
+    const touchStyle=document.createElement("style");
+    touchStyle.textContent=`
+      .biblioteca-3d-movil{position:absolute;left:1rem;bottom:3.6rem;z-index:5;display:none;align-items:end;gap:.8rem;pointer-events:none}
+      .biblioteca-3d-pad{display:grid;grid-template-columns:repeat(3,42px);grid-template-rows:repeat(2,42px);gap:4px;pointer-events:auto}
+      .biblioteca-3d-pad button,.biblioteca-3d-zoom button{border:1px solid rgba(208,174,112,.7);border-radius:10px;background:rgba(12,13,14,.78);color:#f0dfbd;font:700 1rem Georgia;touch-action:none;user-select:none;box-shadow:0 3px 14px #0008}
+      .biblioteca-3d-pad button:active,.biblioteca-3d-zoom button:active{background:rgba(150,105,53,.9);transform:scale(.96)}
+      .biblioteca-3d-pad [data-move="w"]{grid-column:2}.biblioteca-3d-pad [data-move="a"]{grid-column:1;grid-row:2}.biblioteca-3d-pad [data-move="s"]{grid-column:2;grid-row:2}.biblioteca-3d-pad [data-move="d"]{grid-column:3;grid-row:2}
+      .biblioteca-3d-zoom{display:flex;flex-direction:column;gap:6px;pointer-events:auto}
+      .biblioteca-3d-zoom button{width:42px;height:42px;font-size:1.3rem}
+      .biblioteca-3d-movil small{display:block;color:#e5d5b6;font:600 .55rem Georgia;letter-spacing:.08em;text-shadow:0 2px 6px #000}
+      @media(pointer:coarse),(max-width:760px){.biblioteca-3d-movil{display:flex}.biblioteca-3d-controles{display:none!important}.biblioteca-3d-restablecer{bottom:auto;top:.7rem;right:.7rem;font-size:.55rem;padding:.55rem .65rem}}
+      @media(max-width:420px){.biblioteca-3d-movil{left:.55rem;bottom:3.2rem;gap:.45rem}.biblioteca-3d-pad{grid-template-columns:repeat(3,36px);grid-template-rows:repeat(2,36px)}.biblioteca-3d-zoom button{width:36px;height:36px}}
+    `;
+    document.head.appendChild(touchStyle);
+    const mobileControls=document.createElement("div");
+    mobileControls.className="biblioteca-3d-movil";
+    mobileControls.setAttribute("aria-label","Controles táctiles para explorar la Biblioteca");
+    mobileControls.innerHTML=`
+      <div><div class="biblioteca-3d-pad">
+        <button type="button" data-move="w" aria-label="Avanzar">▲</button>
+        <button type="button" data-move="a" aria-label="Mover a la izquierda">◀</button>
+        <button type="button" data-move="s" aria-label="Retroceder">▼</button>
+        <button type="button" data-move="d" aria-label="Mover a la derecha">▶</button>
+      </div><small>MOVERSE</small></div>
+      <div class="biblioteca-3d-zoom">
+        <button type="button" data-zoom="in" aria-label="Acercar">+</button>
+        <button type="button" data-zoom="out" aria-label="Alejar">−</button>
+        <small>ZOOM</small>
+      </div>`;
+    mount.appendChild(mobileControls);
+    mobileControls.querySelectorAll("[data-move]").forEach(button=>{
+      const key=button.dataset.move;
+      const release=()=>keys.delete(key);
+      button.addEventListener("pointerdown",event=>{event.preventDefault();keys.add(key);button.setPointerCapture(event.pointerId);});
+      button.addEventListener("pointerup",release);
+      button.addEventListener("pointercancel",release);
+      button.addEventListener("lostpointercapture",release);
+      button.addEventListener("contextmenu",event=>event.preventDefault());
+    });
+    mobileControls.querySelectorAll("[data-zoom]").forEach(button=>button.addEventListener("click",()=>{
+      distance=THREE.MathUtils.clamp(distance+(button.dataset.zoom==="in"?-2.2:2.2),5.5,29);
+      updateCamera();
+    }));
     window.addEventListener("keydown",e=>{if(["w","a","s","d","arrowup","arrowdown","arrowleft","arrowright"].includes(e.key.toLowerCase()))keys.add(e.key.toLowerCase());});
     window.addEventListener("keyup",e=>keys.delete(e.key.toLowerCase()));
     const resetButton=document.getElementById("biblioteca-3d-restablecer");
@@ -507,7 +551,7 @@
         const t=THREE.MathUtils.smoothstep(entryProgress,0,1);
         leftPivot.rotation.y=-1.24*t;rightPivot.rotation.y=1.24*t;
         camera.position.lerpVectors(entryFrom,entryTo,t);target.lerpVectors(targetFrom,targetTo,t);camera.lookAt(target);
-        if(entryProgress>=1){controlsEnabled=true;yaw=0;pitch=-.04;distance=11.5;target.copy(targetTo);updateCamera();if(estado)estado.textContent="Sala de Lectura · arrastra para mirar, desplázate con WASD y abre el portal del fondo.";}
+        if(entryProgress>=1){controlsEnabled=true;yaw=0;pitch=-.04;distance=11.5;target.copy(targetTo);updateCamera();if(estado)estado.textContent="Sala de Lectura · arrastra para mirar, usa WASD o los controles táctiles para moverte y selecciona las puertas para explorar.";}
       }
       if(controlsEnabled){
         const speed=dt*5.2,forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)),right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));
@@ -515,7 +559,8 @@
         if(keys.has("s")||keys.has("arrowdown"))target.addScaledVector(forward,-speed);
         if(keys.has("a")||keys.has("arrowleft"))target.addScaledVector(right,-speed);
         if(keys.has("d")||keys.has("arrowright"))target.addScaledVector(right,speed);
-        target.x=THREE.MathUtils.clamp(target.x,-14,14);target.z=THREE.MathUtils.clamp(target.z,-12,12);
+        const bounds=currentRoom==="lectura"?{x:17.2,z:14.2}:currentRoom==="corredor"?{x:10.1,z:9.6}:{x:10.5,z:9.5};
+        target.x=THREE.MathUtils.clamp(target.x,-bounds.x,bounds.x);target.z=THREE.MathUtils.clamp(target.z,-bounds.z,bounds.z);
         if(keys.size)updateCamera();
       }
       currentDoors.forEach(door=>{
@@ -535,7 +580,7 @@
     renderer.setAnimationLoop(renderLoop);
     document.addEventListener("visibilitychange",()=>renderer.setAnimationLoop(document.hidden?null:renderLoop));
     document.documentElement.classList.add("biblioteca-webgl-activa");
-    if(estado)estado.textContent="Entrada preparada · las puertas reales se abrirán al terminar la introducción.";
+    if(estado)estado.textContent="Entrada preparada · tras abrirse las puertas podrás mirar arrastrando, moverte con WASD o los controles táctiles y acercar/alejar la vista.";
     canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();renderer.setAnimationLoop(null);document.documentElement.classList.remove("biblioteca-webgl-activa");if(estado)estado.textContent="WebGL no está disponible. Usa el índice de salas accesible.";});
   }catch(error){
     console.warn("No se pudo iniciar el entorno 3D de The Library:",error);
