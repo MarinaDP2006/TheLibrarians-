@@ -120,3 +120,113 @@ body.en-biblioteca { overflow:hidden; }
 .portal-sala-cronicas .portal-sala-acceso{white-space:nowrap}
 @media(max-width:850px){.portal-sala-cronicas{grid-column:1/-1}}
 @media(max-width:520px){.portal-sala-cronicas{min-height:150px;flex-wrap:wrap;justify-content:center;gap:.45rem;padding:1rem}.portal-sala-cronicas .portal-sala-icono{flex-basis:48px;width:48px;height:48px}.portal-sala-cronicas small{width:100%;text-align:center}.portal-sala-cronicas strong{font-size:.9rem}}
+
+
+/* Biblioteca 3D: la cuadrícula se convierte en una galería de puertas con volumen. */
+.portal-contenido{perspective:1800px;perspective-origin:50% 42%}
+.portal-arquitectura{
+  position:relative;
+  isolation:isolate;
+  transform-style:preserve-3d;
+  perspective:1400px;
+  perspective-origin:50% 48%;
+  gap:clamp(.65rem,1.4vw,1.2rem);
+  border:0;
+  background:transparent;
+  box-shadow:none;
+  padding:clamp(1.2rem,3vw,2.4rem) clamp(.2rem,1vw,.8rem) 2rem;
+}
+.portal-arquitectura::before{
+  content:"";
+  position:absolute;
+  z-index:-2;
+  left:-5%;right:-5%;bottom:-1.6rem;height:42%;
+  transform-origin:center top;
+  transform:rotateX(68deg) translateZ(-105px);
+  background:
+    repeating-linear-gradient(90deg,transparent 0 8.2%,rgba(199,166,109,.11) 8.25%,transparent 8.5% 16.6%),
+    repeating-linear-gradient(0deg,rgba(105,76,45,.24) 0 2px,transparent 2px 68px),
+    linear-gradient(180deg,#302318,#100d0b);
+  border:1px solid rgba(199,166,109,.18);
+  box-shadow:0 40px 70px rgba(0,0,0,.45);
+  pointer-events:none;
+}
+.portal-arquitectura::after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  left:4%;right:4%;top:0;height:100%;
+  transform:translateZ(-190px);
+  background:
+    linear-gradient(90deg,rgba(5,7,8,.75),transparent 13% 87%,rgba(5,7,8,.75)),
+    repeating-linear-gradient(90deg,transparent 0 16.4%,rgba(199,166,109,.13) 16.5%,transparent 16.7% 33.2%),
+    linear-gradient(180deg,rgba(27,22,17,.92),rgba(12,11,10,.88));
+  border:1px solid rgba(199,166,109,.12);
+  box-shadow:inset 0 0 90px rgba(0,0,0,.7);
+  pointer-events:none;
+}
+.portal-sala{
+  --puerta-inclinacion:0deg;
+  min-height:clamp(230px,24vw,310px);
+  border:1px solid rgba(199,166,109,.35);
+  outline:1px solid rgba(199,166,109,.1);
+  outline-offset:5px;
+  transform-style:preserve-3d;
+  transform:translateZ(0) rotateY(var(--puerta-inclinacion)) rotateX(1deg);
+  transform-origin:center center;
+  box-shadow:0 18px 34px rgba(0,0,0,.42),inset 0 0 0 8px rgba(12,9,7,.35),inset 0 0 0 10px rgba(199,166,109,.13);
+  backface-visibility:hidden;
+  transition:transform .55s cubic-bezier(.2,.7,.2,1),filter .45s ease,box-shadow .45s ease;
+}
+.portal-sala:nth-child(3n+1){--puerta-inclinacion:2deg}
+.portal-sala:nth-child(3n){--puerta-inclinacion:-2deg}
+.portal-sala::before{
+  inset:10px;
+  border:1px solid rgba(225,193,137,.32);
+  box-shadow:inset 0 0 26px rgba(0,0,0,.28),0 0 0 5px rgba(18,13,9,.22);
+  transform:translateZ(12px);
+}
+.portal-sala::after{
+  top:0;left:8%;width:84%;height:100%;
+  border-left:3px solid rgba(205,167,108,.3);
+  border-right:3px solid rgba(205,167,108,.3);
+  background:linear-gradient(180deg,rgba(225,191,133,.18),transparent 18% 82%,rgba(225,191,133,.1));
+  transform:translateZ(7px);
+  opacity:.75;
+}
+.portal-sala:hover,.portal-sala:focus-visible{
+  z-index:3;
+  transform:translateY(-8px) translateZ(52px) rotateY(0) rotateX(0) scale(1.025);
+  filter:brightness(1.16);
+  box-shadow:0 32px 55px rgba(0,0,0,.58),inset 0 0 0 8px rgba(12,9,7,.35),inset 0 0 0 10px rgba(225,193,137,.32);
+}
+.portal-sala-numero,.portal-sala-icono,.portal-sala strong,.portal-sala small,.portal-sala-acceso{position:relative;z-index:2;transform:translateZ(22px)}
+.portal-sala-icono{box-shadow:0 12px 25px rgba(0,0,0,.38),inset 0 0 24px rgba(199,166,109,.12)}
+.portal-sala-cronicas{
+  min-height:clamp(145px,15vw,190px);
+  transform:translateZ(24px);
+  background-image:linear-gradient(90deg,rgba(13,10,8,.72),rgba(8,9,10,.94)),url("../imagenes/escenarios/m4-anexo.jpg");
+  background-size:cover;background-position:center 42%;
+}
+.portal-sala-lectura{background-image:linear-gradient(180deg,rgba(12,13,14,.2),rgba(8,9,10,.86)),url("../imagenes/escenarios/m1-biblioteca.jpg")}
+.portal-sala-artefactos{background-image:linear-gradient(180deg,rgba(12,13,14,.2),rgba(8,9,10,.88)),url("../imagenes/escenarios/sala-antiguedades.svg")}
+.portal-sala-puertas{background-image:linear-gradient(180deg,rgba(12,13,14,.18),rgba(8,9,10,.88)),url("../imagenes/escenarios/corredor-puertas.svg")}
+.portal-sala-ley{background-image:linear-gradient(180deg,rgba(8,12,13,.18),rgba(8,9,10,.88)),url("../imagenes/escenarios/confluencias-magicas.svg")}
+.portal-sala-magia{background-image:linear-gradient(180deg,rgba(13,10,15,.18),rgba(8,9,10,.88)),url("../imagenes/escenarios/camara-recuerdos.svg")}
+.portal-sala-restringida{background-image:linear-gradient(180deg,rgba(12,9,9,.18),rgba(8,9,10,.9)),url("../imagenes/escenarios/seccion-restringida.svg")}
+@media(max-width:850px){
+  .portal-contenido{perspective:1100px}
+  .portal-arquitectura{perspective:900px}
+  .portal-sala{transform:translateZ(0) rotateY(0) rotateX(.5deg);min-height:220px}
+}
+@media(max-width:520px){
+  .portal-arquitectura{padding:1rem .15rem 1.4rem;gap:.65rem}
+  .portal-arquitectura::before{height:28%;bottom:-.5rem}
+  .portal-arquitectura::after{left:1%;right:1%;transform:translateZ(-90px)}
+  .portal-sala{min-height:190px;outline-offset:2px;box-shadow:0 10px 22px rgba(0,0,0,.42),inset 0 0 0 5px rgba(12,9,7,.35)}
+  .portal-sala::before{inset:6px}
+}
+@media(prefers-reduced-motion:reduce){
+  .portal-arquitectura,.portal-sala{transform:none!important;perspective:none}
+  .portal-arquitectura::before,.portal-arquitectura::after{display:none}
+}

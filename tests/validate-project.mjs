@@ -890,6 +890,23 @@ assert(["biblioteca", "linea", "magia"].every(tipo => htmlEnciclopedia.includes(
 assert(jsEnciclopedia.includes('tipo:"biblioteca"') && jsEnciclopedia.includes('tipo:"linea"') &&
   jsEnciclopedia.includes('tipo:"magia"') && jsEnciclopedia.includes("renderizarFuente"),
   "Las fichas mágicas y de sedes se integran en la búsqueda y enlazan con sus fuentes");
+assert(html.includes('href="enciclopedia.html?categoria=todos"><span class="portal-sala-numero">I</span>') &&
+  html.includes('<span class="portal-sala-numero">VII</span><span class="portal-sala-icono" aria-hidden="true">◈</span>'),
+  "El portal numera sus siete accesos en orden y la Sala de Lectura abre el índice completo");
+assert(cssBiblioteca.includes(".portal-arquitectura{") && cssBiblioteca.includes("transform-style:preserve-3d") &&
+  cssBiblioteca.includes("perspective:1400px") && cssBiblioteca.includes("translateZ(52px)") &&
+  cssBiblioteca.includes("@media(prefers-reduced-motion:reduce)"),
+  "La Biblioteca usa una galería CSS 3D con profundidad, interacción y alternativa de movimiento reducido");
+assert([
+  "imagenes/escenarios/m1-biblioteca.jpg",
+  "imagenes/escenarios/sala-antiguedades.svg",
+  "imagenes/escenarios/corredor-puertas.svg",
+  "imagenes/escenarios/confluencias-magicas.svg",
+  "imagenes/escenarios/camara-recuerdos.svg",
+  "imagenes/escenarios/seccion-restringida.svg",
+  "imagenes/escenarios/m4-anexo.jpg"
+].every(ruta => fs.existsSync(path.join(baseDir, ruta))),
+  "Cada acceso 3D del portal dispone de su imagen de sala correspondiente");
 assert(html.includes('enciclopedia.html?categoria=linea') && html.includes('enciclopedia.html?categoria=magia') &&
   html.includes("Cartografía de líneas ley") && html.includes("Laboratorio de magia"),
   "El portal ofrece accesos directos a la cartografía mágica y sus expedientes");
