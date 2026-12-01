@@ -270,6 +270,16 @@ assert(DATOS.episodiosSerie.length === 42, "El catálogo contiene los 42 episodi
 });
 assert(DATOS.episodiosSerie.every(ep => ep.id && ep.tituloOriginal && ep.fechaEmision),
   "Todos los episodios tienen identificador, título original y fecha de emisión");
+assert(DATOS.episodiosSerie.every(ep => typeof ep.sinopsis === "string" && ep.sinopsis.length >= 80),
+  "Los 42 episodios incluyen una sinopsis narrativa en español");
+assert(DATOS.episodiosSerie.every(ep => ep.estadoContenido === "catalogo"),
+  "Las fichas distinguen el catálogo de las aventuras jugables");
+assert(DATOS.episodiosSerie.every(ep => Array.isArray(ep.personajesRelacionados) &&
+  ep.personajesRelacionados.every(id => DATOS.personajes[id])),
+  "Las relaciones de personajes de los episodios apuntan a fichas existentes");
+assert(contenidoJuego.includes("episodio.sinopsis") && contenidoJuego.includes("episodio.personajesRelacionados"),
+  "Las fichas muestran sinopsis y personajes relacionados");
+
 assert(contenidoJuego.includes("mostrarFichaEpisodio") && contenidoJuego.includes("episodiosSerie"),
   "La Biblioteca representa los episodios como libros consultables");
 assert(contenidoJuego.includes("renderizarSalaBiblioteca3D") && contenidoJuego.includes("sala-3d-escena"),
