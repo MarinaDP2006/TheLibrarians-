@@ -395,8 +395,9 @@ assert(/id=["']btn-intro-sonido["']/.test(html),
 
 assert(!html.includes('class="intro-insignia"'),
   "La intro no muestra el símbolo encima de Crónicas del Anexo");
-assert(html.includes('class="intro-lema"') && !html.includes('class="intro-kicker"'),
-  "La intro conserva el lema narrativo y evita un encabezado redundante");
+assert(html.includes('class="intro-titulo"') && !html.includes('class="intro-lema"') &&
+  !html.includes('class="intro-sub"') && !html.includes('class="intro-kicker"'),
+  "La intro conserva únicamente el título principal, sin subtítulos ornamentales");
 assert(!html.includes('class="anexo-bajada"') && !html.includes('class="seccion-intro"'),
   "El Anexo no muestra párrafos de instrucciones redundantes");
 
@@ -973,10 +974,10 @@ assert(cssBiblioteca.includes(".portal-sala-lectura") &&
 // Se normaliza el CSS porque las hojas del proyecto no requieren espacios entre tokens.
 const cssExperiencia = fs.readFileSync(path.join(baseDir, "css/experiencia.css"), "utf-8");
 const cssExperienciaNormalizado = cssExperiencia.replace(/\s+/g, "");
-assert(html.includes('href="css/experiencia.css"') && html.includes('class="intro-lema"'),
-  "La introducción carga su capa visual y presenta una línea narrativa");
+assert(html.includes('href="css/experiencia.css"') && html.includes('class="intro-titulo"'),
+  "La introducción carga su capa visual y presenta el título principal");
 
-assert(cssExperiencia.includes(".intro-video") && cssExperiencia.includes(".intro-lema") &&
+assert(cssExperiencia.includes(".intro-video") &&
   cssExperienciaNormalizado.includes("@media(prefers-reduced-motion:reduce)"),
   "La introducción tiene tratamiento cinematográfico accesible y movimiento reducido");
 assert(cssExperiencia.includes(":focus-visible") && cssExperienciaNormalizado.includes("@media(max-width:700px)"),
@@ -1047,6 +1048,24 @@ assert(contenidoDatos.includes("m.media-amazon.com/images/M/MV5BMTg1MDkyMjQ3MF5B
   "Emily y Simone usan fotogramas verificados y descripciones ajustadas al canon");
 
 // -----------------------------------------------------------------
+// -----------------------------------------------------------------
+// 13. CONTINUACIÓN VISIBLE, INTERFAZ MÓVIL Y AUSENCIA DE FOOTER
+// -----------------------------------------------------------------
+assert(contenidoJuego.includes('className = "boton-dorado puzle-continuar"') &&
+  contenidoJuego.includes('disponibles[0].click()') &&
+  contenidoJuego.includes('Mostrar las opciones para continuar'),
+  "Todo puzle resuelto ofrece una continuación visible y ejecuta la única salida disponible");
+assert(!portalHtml.includes('class="portal-footer"') &&
+  !portalHtml.includes('class="pie-pagina"') &&
+  !portalHtml.includes('class="intro-sub"') &&
+  !portalHtml.includes('class="intro-lema"') &&
+  cssExperiencia.includes('.pie-pagina{display:none!important}'),
+  "La entrada elimina subtítulos ornamentales y el footer de todas las pantallas");
+assert(cssExperiencia.includes('#pantalla-mision.activa{grid-template-columns:minmax(0,1fr);}') &&
+  cssExperiencia.includes('.puzle-continuar{position:sticky') &&
+  cssExperiencia.includes('#pantalla-mision .panel-confianza{position:static'),
+  "La interfaz de misión adapta el panel de confianza y mantiene visible la acción de continuar en móvil");
+
 // RESULTADOS FINALES
 // -----------------------------------------------------------------
 console.log("\n=================================================");
