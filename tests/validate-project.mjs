@@ -1030,8 +1030,9 @@ assert(archivoJs.includes('["biblioteca","Bibliotecas y Anexos"]') && archivoJs.
 assert(archivoCss.includes(".enc-libro-cubierta") && archivoCss.includes(".enc-libro-abierto") &&
   archivoCss.includes("IM Fell English") && archivoCss.includes("@keyframes enc-libro-abre"),
   "El diseño usa lomos de libros, papel envejecido y animación de apertura");
-assert(archivoHtml.includes("Los registros no se consultan en tarjetas") && archivoHtml.includes("enc-estanterias"),
-  "La presentación explica el archivo físico y organiza los resultados como estanterías");
+assert(archivoHtml.includes("Los registros no se consultan en tarjetas") && archivoHtml.includes("enc-estanterias") &&
+  archivoHtml.includes("ARCHIVO DEL ANEXO · PORTLAND") && !archivoHtml.includes("BIBLIOTECA METAFÍSICA · PORTLAND"),
+  "La presentación usa el archivo físico del Anexo y no confunde Portland con la sede de la Biblioteca");
 
 // -----------------------------------------------------------------
 // RESULTADOS FINALES
