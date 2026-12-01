@@ -914,9 +914,9 @@ assert([
   "imagenes/escenarios/m4-anexo.jpg"
 ].every(ruta => fs.existsSync(path.join(baseDir, ruta))),
   "Cada acceso 3D del portal dispone de su imagen de sala correspondiente");
-assert(html.includes('enciclopedia.html?categoria=linea') && html.includes('enciclopedia.html?categoria=magia') &&
-  html.includes("Cartografía de líneas ley") && html.includes("Laboratorio de magia"),
-  "El portal ofrece accesos directos a la cartografía mágica y sus expedientes");
+assert(biblioteca3dJs.includes('id:"antiguedades"') && biblioteca3dJs.includes('id:"catalogo"') &&
+  biblioteca3dJs.includes('id:"moderna"') && biblioteca3dJs.includes('id:"recuerdos"'),
+  "El motor 3D separa las dependencias canónicas y sus colecciones del índice temático");
 assert(DATOS.bibliotecas.some(x => x.id === "biblioteca-principal" && x.imagen === "imagenes/escenarios/m7-biblioteca.jpg") &&
   DATOS.bibliotecas.some(x => x.id === "anexo-portland" && x.imagen === "imagenes/escenarios/m4-anexo.jpg") &&
   DATOS.lineasLey.some(x => x.id === "lineas-ley") && DATOS.magia.some(x => x.id === "magia-restaurada"),
@@ -959,8 +959,9 @@ assert(["imagenes/escenarios/anexo-serbia.svg", "imagenes/escenarios/sala-antigu
 
 assert(!html.includes(String.fromCharCode(92) + "n  <link rel=\"stylesheet\"") &&
   html.includes("Sala de Antigüedades") && html.includes("Corredor de las Puertas") &&
-  html.includes("Cámara de los Recuerdos") && html.includes("Catacumbas"),
-  "La cabecera no contiene saltos escapados y el índice usa dependencias documentadas del canon");
+  html.includes("Cámara de los Recuerdos") && html.includes("Catacumbas") &&
+  !html.includes("Cartografía de líneas ley") && !html.includes("Laboratorio de magia"),
+  "La cabecera no contiene saltos escapados y el índice prioriza salas documentadas, no departamentos inventados");
 assert(cssBiblioteca.includes(".portal-sala-lectura") &&
   cssBiblioteca.includes(".portal-sala-ley") &&
   cssBiblioteca.includes("sala-antiguedades.svg") &&
@@ -1039,8 +1040,9 @@ assert(archivoCss.includes(".enc-libro-cubierta") && archivoCss.includes(".enc-l
   archivoCss.includes("IM Fell English") && archivoCss.includes("@keyframes enc-libro-abre"),
   "El diseño usa lomos de libros, papel envejecido y animación de apertura");
 assert(archivoHtml.includes("El archivo está abierto desde el primer acceso") && archivoHtml.includes("enc-estanterias") &&
-  archivoHtml.includes("ARCHIVO DEL ANEXO · PORTLAND") && !archivoHtml.includes("registros sellados"),
-  "La enciclopedia presenta volúmenes abiertos desde el primer acceso y sitúa Portland en el Anexo");
+  archivoHtml.includes("ARCHIVO DEL ANEXO · PORTLAND") && !archivoHtml.includes("registros sellados") &&
+  jsEnciclopedia.includes("fuenteImagen:d.fuenteImagen||\"\""),
+  "La enciclopedia presenta volúmenes abiertos y conserva la procedencia de las fotografías de salas");
 
 assert(contenidoDatos.includes("m.media-amazon.com/images/M/MV5BMTg1MDkyMjQ3MF5BMl5BanBnXkFtZTYwNTY0MDg3") &&
   contenidoDatos.includes("m.media-amazon.com/images/M/MV5BNDA4NjU1NjcxNV5BMl5BanBnXkFtZTcwNzUwOTkwMg") &&
