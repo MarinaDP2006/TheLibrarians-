@@ -32,7 +32,7 @@
     }));
     Object.values(D.dependenciasBiblioteca || []).forEach(d => add({
       id:"dependencia:"+d.id, tipo:"dependencia", nombre:d.nombre, subtitulo:d.tipo,
-      descripcion:d.descripcion, imagen:d.imagen||"", clave:d.id, fuente:d.fuente||"", metadatos:[{etiqueta:"Tipo de dependencia",valor:d.tipo}]
+      descripcion:d.descripcion, imagen:d.imagen||"", clave:d.id, fuente:d.fuente||"", fuenteImagen:d.fuenteImagen||"", metadatos:[{etiqueta:"Tipo de dependencia",valor:d.tipo}]
     }));
     Object.values(D.bibliotecas || {}).forEach(b => add({
       id:"biblioteca:"+b.id, tipo:"biblioteca", nombre:b.nombre, subtitulo:b.tipo+" · "+b.ubicacion,
