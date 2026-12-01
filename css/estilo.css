@@ -1743,3 +1743,14 @@ body {
   font-size: .9rem;
   line-height: 1.55;
 }
+
+.boton-episodio-campana {
+  display: inline-flex;
+  margin-top: .9rem;
+  align-items: center;
+  justify-content: center;
+}
+.boton-episodio-campana:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
