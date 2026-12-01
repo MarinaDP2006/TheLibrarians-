@@ -23,5 +23,6 @@ jobs:
         run: |
           node --check js/datos.js
           node --check js/juego.js
+          node --check js/biblioteca-3d.js
       - name: Validar datos y rutas de las misiones
         run: node tests/validate-project.mjs
