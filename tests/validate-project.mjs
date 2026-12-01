@@ -264,7 +264,7 @@ assert(imagenesFaltantes.length === 0,
 const carpetasVisuales = ["personajes", "artefactos", "villanos", "escenarios"];
 const imagenesDisponibles = carpetasVisuales.flatMap(carpeta =>
   fs.readdirSync(path.join(baseDir, "imagenes", carpeta))
-    .filter(nombre => /\.(png|jpe?g|webp|gif)$/i.test(nombre))
+    .filter(nombre => /\.(png|jpe?g|webp|gif|svg)$/i.test(nombre))
     .map(nombre => `imagenes/${carpeta}/${nombre}`)
 );
 const referenciasUnicas = new Set(referenciasImagenes);
@@ -898,6 +898,15 @@ assert(DATOS.personajes.charlene.rol.includes("Guardiana") &&
   "Charlene figura como Guardiana histórica y entra en el filtro correspondiente");
 assert(html.includes("Sección Restringida") && cssBiblioteca.includes(".portal-sala-restringida"),
   "El portal presenta una entrada visual específica a la Sección Restringida");
+
+assert(DATOS.artefactos["llave-de-salomon"].imagen === "imagenes/artefactos/llave-de-salomon.svg" &&
+  DATOS.artefactos["piedra-filosofal"].imagen === "imagenes/artefactos/piedra-filosofal.svg" &&
+  DATOS.villanos["uncle-jerry"].imagen === "imagenes/villanos/uncle-jerry.svg" &&
+  DATOS.villanos["sergei-kubichek"].imagen === "imagenes/villanos/sergei-kubichek.svg",
+  "Los cuatro registros sin imagen ahora cuentan con ilustraciones SVG originales");
+assert(["imagenes/artefactos/llave-de-salomon.svg", "imagenes/artefactos/piedra-filosofal.svg",
+  "imagenes/villanos/uncle-jerry.svg", "imagenes/villanos/sergei-kubichek.svg"].every(ruta => fs.existsSync(path.join(baseDir, ruta))),
+  "Las nuevas ilustraciones originales existen en sus carpetas de catálogo");
 
 // Renovación visual de la introducción y controles de interfaz.
 const cssExperiencia = fs.readFileSync(path.join(baseDir, "css/experiencia.css"), "utf-8");
