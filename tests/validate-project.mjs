@@ -1061,10 +1061,13 @@ assert(biblioteca3dJs.includes("WASD") || html.includes("<kbd>W</kbd>"),
 assert(html.includes('href="imagenes/logo.svg"') &&
   fs.readFileSync(path.join(baseDir,"imagenes/logo.svg"),"utf-8").includes('viewBox="0 0 256 256"'),
   "El icono del sitio usa el nuevo emblema de la puerta y el libro");
-assert(contenidoDatos.includes("ovationtv.com/app/uploads/2019/05/Noah_Wyle_as_Flynn_Carsen") &&
-  contenidoDatos.includes("ovationtv.com/app/uploads/2019/05/Rebecca_Romijn_as_Eve_Baird") &&
-  contenidoDatos.includes('"fuenteImagen": "https://ovationtv.com/librarians/"'),
-  "Los retratos principales usan fotografías reales con fuente oficial identificada");
+assert(["flynn","eve","cassandra","stone","ezekiel","jenkins"].every(id =>
+  DATOS.personajes[id].estadoImagen === "verificada" &&
+  DATOS.personajes[id].imagen === DATOS.personajes[id].fuenteImagen &&
+  DATOS.personajes[id].imagen.startsWith("https://ovationtv.com/app/uploads/2019/05/")),
+  "Los seis retratos principales enlazan directamente con la imagen oficial de Ovation y declaran su verificación");
+assert(["nicole","judson","charlene","emily","simone"].every(id => DATOS.personajes[id].estadoImagen === "pendiente"),
+  "Los otros cinco retratos no se presentan como verificados mientras su procedencia visual siga pendiente");
 
 // -----------------------------------------------------------------
 // 12. ARCHIVO EN VOLÚMENES Y PÁGINAS DE PERGAMINO
@@ -1089,9 +1092,8 @@ assert(archivoHtml.includes("El archivo está abierto desde el primer acceso") &
 
 assert(contenidoDatos.includes("m.media-amazon.com/images/M/MV5BMTg1MDkyMjQ3MF5BMl5BanBnXkFtZTYwNTY0MDg3") &&
   contenidoDatos.includes("m.media-amazon.com/images/M/MV5BNDA4NjU1NjcxNV5BanBnXkFtZTcwNzUwOTkwMg") &&
-  contenidoDatos.includes("Arqueóloga británica con veinticinco titulaciones") &&
-  contenidoDatos.includes("Cantante francesa de Nueva Orleans nacida en 1603"),
-  "Emily y Simone usan fotogramas verificados y descripciones ajustadas al canon");
+  DATOS.personajes.emily.estadoImagen === "pendiente" && DATOS.personajes.simone.estadoImagen === "pendiente",
+  "Los retratos atribuidos a Emily y Simone quedan marcados como pendientes de verificación visual");
 
 // -----------------------------------------------------------------
 // 13. CONTINUACIÓN VISIBLE, INTERFAZ MÓVIL Y AUSENCIA DE FOOTER
