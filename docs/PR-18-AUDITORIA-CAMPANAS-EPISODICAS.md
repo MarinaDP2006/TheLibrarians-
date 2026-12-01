@@ -53,10 +53,10 @@ Las nuevas escenas tienen enlaces explícitos y forman parte del recorrido princ
 - No se han inventado 42 aventuras independientes.
 - No se ha dividido artificialmente cada arco de temporada en misiones sin diseño narrativo.
 - No se han ampliado todavía los cuatro arcos de temporada ni se han convertido los 42 episodios en aventuras independientes.
-- No se ha revisado todavía la dificultad real de los acertijos. El código actual asigna dificultad 1 a las tres campañas cinematográficas y 2 a las cuatro campañas de temporada; las pruebas también limitan sus valores a 1 y 2. La progresión de cuatro niveles debe resolverse en el PR específico de acertijos, no falsearse aquí.
+- No se han convertido los 42 episodios en aventuras independientes. El PR #17 ya aporta la reescritura integral de los 35 acertijos, con cuatro niveles, disciplinas, evidencias y explicaciones; este PR hereda esa base.
 - No se ha hecho una partida manual completa ni una revisión visual de todos los recorridos.
 
-## Siguiente trabajo dentro del PR #18
+## Integración con el rediseño de acertijos\n\nEste PR está ahora apilado sobre el PR #17, por lo que incorpora su reescritura de los 35 acertijos y la actualización del motor para mostrar enunciados específicos en las secuencias. La integración conserva tanto los nuevos retos como las 12 escenas cinematográficas y el vínculo de los 42 episodios.\n\n## Siguiente trabajo dentro del PR #18
 
 1. Auditar el grafo de escenas de cada campaña: inicio, rutas alternativas, convergencias, escenas opcionales, cierres y referencias rotas.
 2. Revisar la continuidad entre escenas y la coherencia de los artefactos, antagonistas y lugares.
@@ -66,8 +66,8 @@ Las nuevas escenas tienen enlaces explícitos y forman parte del recorrido princ
 
 ## Verificaciones
 
-La suite CI se ejecutó sobre el commit de implementación `1740128fd380b26f9773696bce23705b7e0c9477` y terminó correctamente: **675/675 pruebas superadas**. Después se hizo un cambio únicamente documental; ese último commit no ha vuelto a ejecutar CI. El resultado valida la implementación funcional probada, pero no sustituye la partida manual ni la revisión visual.
+La suite CI del commit histórico `1740128fd380b26f9773696bce23705b7e0c9477` terminó correctamente con **675/675 pruebas superadas**, antes de integrar la reescritura de acertijos y los cambios recientes. No debe interpretarse como validación del estado actual de esta rama. El workflow se ha ampliado en PR #16 para aceptar pull requests dirigidos a ramas `mejora/**`; falta confirmar una ejecución sobre el commit actual.
 
 - Se añaden pruebas para exigir que los 42 episodios tengan un `misionId` válido según su temporada.
 - Se comprueba que las fichas muestran el arco vinculado y siguen distinguiendo catálogo de aventura jugable.
-- CI del commit de implementación `1740128`: **675/675 pruebas superadas**; el último cambio es documental y no ha vuelto a ejecutar CI.\n- La aprobación final depende también de pruebas manuales de navegación. La validación estructural exige 131 escenas alcanzables, 35 pruebas y rutas alternativas verificadas en las tres campañas cinematográficas.
+- La validación estática combinada confirma 131 escenas alcanzables, 35 acertijos con metadatos completos y rutas alternativas verificadas en las tres campañas cinematográficas.\n- Falta CI del commit actual y una partida manual con revisión visual.
