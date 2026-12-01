@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101b20">
+  <meta name="description" content="Archivo independiente de la Biblioteca: personajes, reliquias, amenazas y lugares de The Librarians.">
+  <title>Enciclopedia de la Biblioteca · The Librarians</title>
+  <link rel="icon" type="image/svg+xml" href="imagenes/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/enciclopedia.css">
+</head>
+<body class="pagina-enciclopedia">
+  <header class="enc-header">
+    <a class="enc-volver" href="index.html" aria-label="Volver al Anexo">← <span>Volver al Anexo</span></a>
+    <a class="enc-marca" href="index.html"><img src="imagenes/logo.svg" alt="" width="42" height="42"><span>THE LIBRARIANS<small>ARCHIVO DEL ANEXO</small></span></a>
+    <span class="enc-sello">ARCHIVO DE CONSULTA</span>
+  </header>
+  <main class="enc-main">
+    <section class="enc-portada">
+      <p class="enc-kicker">BIBLIOTECA METAFÍSICA · PORTLAND</p>
+      <h1>Enciclopedia <em>de la Biblioteca</em></h1>
+      <p>Un registro de personas, objetos, amenazas y lugares vinculados a las crónicas. Los expedientes se abren conforme los descubres durante tus partidas.</p>
+      <div class="enc-portada-regla"><span></span> <b>ARCHIVO CLASIFICADO</b> <span></span></div>
+    </section>
+    <section class="enc-control" aria-label="Herramientas de consulta">
+      <div class="enc-progreso">
+        <div><span class="enc-label">ARCHIVO PERSONAL</span><strong id="enc-perfil">Perfil activo</strong></div>
+        <label for="enc-perfil-select" class="sr-only">Perfil de partida</label>
+        <select id="enc-perfil-select" aria-label="Seleccionar perfil"></select>
+        <div class="enc-progreso-dato"><strong id="enc-progreso-num">0 / 0</strong><span>registros descubiertos</span></div>
+      </div>
+      <div class="enc-barra" aria-hidden="true"><span id="enc-barra-progreso"></span></div>
+      <div class="enc-busqueda">
+        <label class="sr-only" for="enc-buscar">Buscar en la enciclopedia</label>
+        <input id="enc-buscar" type="search" placeholder="Buscar personaje, reliquia, amenaza o lugar…" autocomplete="off">
+        <span aria-hidden="true">⌕</span>
+      </div>
+      <nav class="enc-filtros" aria-label="Filtrar por categoría">
+        <button class="enc-filtro activo" data-filtro="todos" aria-pressed="true">Todos</button>
+        <button class="enc-filtro" data-filtro="personaje" aria-pressed="false">Personajes</button>
+        <button class="enc-filtro" data-filtro="artefacto" aria-pressed="false">Artefactos</button>
+        <button class="enc-filtro" data-filtro="antagonista" aria-pressed="false">Amenazas</button>
+        <button class="enc-filtro" data-filtro="lugar" aria-pressed="false">Lugares</button>
+      </nav>
+    </section>
+    <div id="enc-resultados" class="enc-resultados" aria-live="polite"></div>
+    <p class="enc-nota">Los registros sellados forman parte del catálogo, pero sus detalles permanecen ocultos hasta que la partida los descubra.</p>
+  </main>
+  <dialog id="enc-dialogo" class="enc-dialogo" aria-label="Ficha de archivo"></dialog>
+  <footer class="enc-footer">THE LIBRARIANS · CRÓNICAS DEL ANEXO <span>ARCHIVO DE CONSULTA · FAN PROJECT</span></footer>
+  <script src="js/datos.js"></script>
+  <script src="js/enciclopedia.js"></script>
+</body>
+</html>
