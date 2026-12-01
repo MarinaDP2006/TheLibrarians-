@@ -857,6 +857,21 @@ assert(cssBiblioteca.includes(".portal-arquitectura") && cssBiblioteca.includes(
   cssBiblioteca.includes("@media(max-width:520px)"),
   "El portal incluye salas interactivas, diseño adaptable y respeto por movimiento reducido");
 
+assert(html.includes('class="portal-video"') && html.includes('src="intro.mp4"') &&
+  html.includes('poster="imagenes/escenarios/m4-anexo.jpg"'),
+  "El portal reproduce el vídeo ambiental de inicio con imagen de respaldo de la Biblioteca");
+assert(html.includes('id="btn-portal-sonido"') && contenidoJuego.includes('on("btn-portal-sonido", "click"') &&
+  contenidoJuego.includes('getElementById("btn-portal-sonido")'),
+  "La música ambiental MP3 se puede activar y silenciar desde el portal");
+assert(html.includes('enciclopedia.html?categoria=artefacto') &&
+  html.includes('enciclopedia.html?categoria=lugar') &&
+  jsEnciclopedia.includes('new URLSearchParams(window.location.search)'),
+  "Las salas enlazan directamente con las categorías correspondientes del archivo");
+assert(DATOS.lugaresTemporada.some(l => l.id === "anexo-jenkins" && l.imagen === "imagenes/escenarios/m4-anexo.jpg") &&
+  DATOS.lugaresTemporada.some(l => l.id === "museo-cientifico-apep" && l.imagen === "imagenes/escenarios/m4-museo.jpg" && (l.episodiosRelacionados || []).includes("s3e01")) &&
+  jsEnciclopedia.includes('imagen:l.imagen||escena&&escena.imagen||""'),
+  "El archivo asigna imágenes disponibles a la sede del Anexo y al museo descrito en el episodio 3x01");
+
 // Renovación visual de la introducción y controles de interfaz.
 const cssExperiencia = fs.readFileSync(path.join(baseDir, "css/experiencia.css"), "utf-8");
 assert(html.includes('href="css/experiencia.css"') && html.includes('class="intro-lema"'),
