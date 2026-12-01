@@ -826,6 +826,20 @@ assert(htmlEnciclopedia.includes("Archivo de consulta del Anexo") &&
   !htmlEnciclopedia.includes("Archivo independiente de la Biblioteca"),
   "Los metadatos presentan la enciclopedia como parte del Anexo y del mismo sitio");
 
+assert(["bibliotecarios", "guardianes", "custodios"].every(filtro => htmlEnciclopedia.includes('data-filtro="' + filtro + '"')),
+  "El índice ofrece filtros separados para Bibliotecarios, Guardianes y Cuidadores/Custodios");
+assert(jsEnciclopedia.includes("clasificarDepartamento") &&
+  jsEnciclopedia.includes('texto.includes("bibliotecario")') &&
+  jsEnciclopedia.includes('texto.includes("guardian")') &&
+  jsEnciclopedia.includes('texto.includes("cuidador")') &&
+  jsEnciclopedia.includes('texto.includes("custodio")'),
+  "La clasificación del personal se deriva de los roles declarados en los datos, sin duplicar registros");
+assert(jsEnciclopedia.includes("coincideFiltro") &&
+  jsEnciclopedia.includes('filtro==="bibliotecarios"') &&
+  jsEnciclopedia.includes('filtro==="guardianes"') &&
+  jsEnciclopedia.includes('filtro==="custodios"'),
+  "Los filtros departamentales aplican criterios específicos sobre el personal catalogado");
+
 // Portal de entrada: Biblioteca y selección explícita del modo de acceso.
 const cssBiblioteca = fs.readFileSync(path.join(baseDir, "css/biblioteca.css"), "utf-8");
 assert(html.includes('id="portal-biblioteca"') && html.includes('id="portal-ir-cronicas"') &&
