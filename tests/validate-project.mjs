@@ -1021,6 +1021,32 @@ assert(contenidoDatos.includes("m.media-amazon.com/images/M/MV5BMTg1MDkyMjQ3MF5B
   "Emily y Simone usan fotogramas verificados y descripciones ajustadas al canon");
 
 // -----------------------------------------------------------------
+// 12. ARCHIVO EN VOLÚMENES Y PÁGINAS DE PERGAMINO
+// -----------------------------------------------------------------
+const archivoJs = fs.readFileSync(path.join(baseDir, "js/enciclopedia.js"), "utf-8");
+const archivoCss = fs.readFileSync(path.join(baseDir, "css/enciclopedia.css"), "utf-8");
+const archivoHtml = fs.readFileSync(path.join(baseDir, "enciclopedia.html"), "utf-8");
+assert(archivoJs.includes("enc-libro-abierto") && archivoJs.includes("enc-pagina-izq") && archivoJs.includes("enc-pagina-der"),
+  "Las fichas se abren como libros de dos páginas y no como tarjetas");
+assert(archivoJs.includes("fuenteImagen:p.fuenteImagen") && archivoJs.includes("Procedencia del retrato"),
+  "Los retratos de personajes conservan su procedencia dentro del archivo");
+assert(archivoJs.includes('["biblioteca","Bibliotecas y Anexos"]') && archivoJs.includes('["dependencia","Salas y Dependencias"]') &&
+  archivoJs.includes('["linea","Cartografía de Líneas Ley"]') && archivoJs.includes('["magia","Fenómenos y Prácticas Mágicas"]'),
+  "El archivo muestra bibliotecas, dependencias, líneas ley y magia como colecciones consultables");
+assert(archivoCss.includes(".enc-libro-cubierta") && archivoCss.includes(".enc-libro-abierto") &&
+  archivoCss.includes("IM Fell English") && archivoCss.includes("@keyframes enc-libro-abre"),
+  "El diseño usa lomos de libros, papel envejecido y animación de apertura");
+assert(archivoHtml.includes("Los registros no se consultan en tarjetas") && archivoHtml.includes("enc-estanterias") &&
+  archivoHtml.includes("ARCHIVO DEL ANEXO · PORTLAND") && !archivoHtml.includes("BIBLIOTECA METAFÍSICA · PORTLAND"),
+  "La presentación usa el archivo físico del Anexo y no confunde Portland con la sede de la Biblioteca");
+
+assert(contenidoDatos.includes("m.media-amazon.com/images/M/MV5BMTg1MDkyMjQ3MF5BMl5BanBnXkFtZTYwNTY0MDg3") &&
+  contenidoDatos.includes("m.media-amazon.com/images/M/MV5BNDA4NjU1NjcxNV5BMl5BanBnXkFtZTcwNzUwOTkwMg") &&
+  contenidoDatos.includes("Arqueóloga británica con veinticinco titulaciones") &&
+  contenidoDatos.includes("Cantante francesa de Nueva Orleans nacida en 1603"),
+  "Emily y Simone usan fotogramas verificados y descripciones ajustadas al canon");
+
+// -----------------------------------------------------------------
 // RESULTADOS FINALES
 // -----------------------------------------------------------------
 console.log("\n=================================================");
