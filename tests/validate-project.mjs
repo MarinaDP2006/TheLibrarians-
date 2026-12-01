@@ -1047,6 +1047,25 @@ assert(contenidoDatos.includes("m.media-amazon.com/images/M/MV5BMTg1MDkyMjQ3MF5B
   "Emily y Simone usan fotogramas verificados y descripciones ajustadas al canon");
 
 // -----------------------------------------------------------------
+// -----------------------------------------------------------------
+// 13. CONTINUACIÓN VISIBLE, INTERFAZ MÓVIL Y AUSENCIA DE FOOTER
+// -----------------------------------------------------------------
+assert(contenidoJuego.includes('className = "boton-dorado puzle-continuar"') &&
+  contenidoJuego.includes('disponibles[0].click()') &&
+  contenidoJuego.includes('Mostrar las opciones para continuar'),
+  "Todo puzle resuelto ofrece una continuación visible y ejecuta la única salida disponible");
+assert(!portalHtml.includes('class="portal-footer"') &&
+  !portalHtml.includes('class="pie-pagina"') &&
+  !portalHtml.includes('class="intro-sub"') &&
+  !portalHtml.includes('class="intro-lema"') &&
+  !portalHtml.includes('class="portal-kicker"') &&
+  portalCss.includes('.pie-pagina{display:none!important}'),
+  "La entrada elimina subtítulos ornamentales y el footer de todas las pantallas");
+assert(portalCss.includes('#pantalla-mision.activa{grid-template-columns:minmax(0,1fr)}') &&
+  portalCss.includes('.puzle-continuar{position:sticky') &&
+  portalCss.includes('#pantalla-mision .panel-confianza{position:static'),
+  "La interfaz de misión adapta el panel de confianza y mantiene visible la acción de continuar en móvil");
+
 // RESULTADOS FINALES
 // -----------------------------------------------------------------
 console.log("\n=================================================");
