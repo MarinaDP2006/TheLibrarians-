@@ -66,8 +66,8 @@ Las nuevas escenas tienen enlaces explícitos y forman parte del recorrido princ
 
 ## Verificaciones
 
-La suite CI del repositorio se ejecutó sobre el commit actual de esta rama y terminó correctamente: **675/675 pruebas superadas**. Este resultado valida la estructura automatizada, pero no sustituye la partida manual ni la revisión visual.
+La suite CI se ejecutó sobre el commit de implementación `1740128fd380b26f9773696bce23705b7e0c9477` y terminó correctamente: **675/675 pruebas superadas**. Después se hizo un cambio únicamente documental; ese último commit no ha vuelto a ejecutar CI. El resultado valida la implementación funcional probada, pero no sustituye la partida manual ni la revisión visual.
 
 - Se añaden pruebas para exigir que los 42 episodios tengan un `misionId` válido según su temporada.
 - Se comprueba que las fichas muestran el arco vinculado y siguen distinguiendo catálogo de aventura jugable.
-- CI del commit actual: **675/675 pruebas superadas**.\n- La aprobación final depende también de pruebas manuales de navegación. La validación estructural exige 131 escenas alcanzables, 35 pruebas y rutas alternativas verificadas en las tres campañas cinematográficas.
+- CI del commit de implementación `1740128`: **675/675 pruebas superadas**; el último cambio es documental y no ha vuelto a ejecutar CI.\n- La aprobación final depende también de pruebas manuales de navegación. La validación estructural exige 131 escenas alcanzables, 35 pruebas y rutas alternativas verificadas en las tres campañas cinematográficas.
