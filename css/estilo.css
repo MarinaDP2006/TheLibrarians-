@@ -1760,3 +1760,13 @@ body {
   opacity: .55;
   cursor: not-allowed;
 }
+
+
+/* Escenas de misión como dioramas 3D: profundidad de fondo, plano visual y cámara suave. */
+.escena-marco-visual[data-escena-3d="true"]{perspective:1450px;perspective-origin:50% 46%;transform-style:preserve-3d;border:1px solid rgba(198,166,108,.38);box-shadow:0 24px 60px rgba(0,0,0,.42),inset 0 0 0 8px rgba(9,12,13,.28);background:linear-gradient(180deg,#152126,#090d10)}
+.escena-marco-visual[data-escena-3d="true"]::before{inset:-4%;transform:translate3d(calc(var(--escena-fondo-x,0px)*-.45),calc(var(--escena-fondo-y,0px)*-.45),-55px) scale(1.14);filter:blur(16px) brightness(.42) saturate(.72);transition:transform .28s ease-out}
+.escena-marco-visual[data-escena-3d="true"]::after{background:linear-gradient(180deg,rgba(5,9,11,.08),transparent 25% 72%,rgba(5,8,10,.48)),radial-gradient(120% 90% at 50% 50%,transparent 55%,rgba(0,0,0,.62));box-shadow:inset 0 0 0 1px rgba(221,190,130,.18),inset 0 0 70px rgba(0,0,0,.22);transform:translateZ(48px)}
+.escena-marco-visual[data-escena-3d="true"] .escena-imagen{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;transform:translate3d(var(--escena-x,0px),var(--escena-y,0px),28px) rotateY(var(--escena-giro-y,0deg)) rotateX(var(--escena-giro-x,0deg)) scale(.94);transform-origin:center;filter:drop-shadow(0 18px 22px rgba(0,0,0,.28));animation:escena-revelar-3d .9s cubic-bezier(.2,.7,.2,1) both;transition:transform .22s ease-out,filter .35s ease;backface-visibility:hidden}
+@keyframes escena-revelar-3d{from{opacity:0;transform:translate3d(0,18px,4px) rotateX(3deg) scale(.9);filter:blur(5px)}to{opacity:1;transform:translate3d(var(--escena-x,0px),var(--escena-y,0px),28px) rotateY(var(--escena-giro-y,0deg)) rotateX(var(--escena-giro-x,0deg)) scale(.94);filter:blur(0)}}
+@media(max-width:700px){.escena-marco-visual[data-escena-3d="true"]{perspective:900px}.escena-marco-visual[data-escena-3d="true"] .escena-imagen{transform:translateZ(12px) scale(.98)}}
+@media(prefers-reduced-motion:reduce){.escena-marco-visual[data-escena-3d="true"],.escena-marco-visual[data-escena-3d="true"]::before,.escena-marco-visual[data-escena-3d="true"]::after,.escena-marco-visual[data-escena-3d="true"] .escena-imagen{transition:none!important;animation:none!important;transform:none!important}}

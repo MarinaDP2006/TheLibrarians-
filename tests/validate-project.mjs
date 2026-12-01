@@ -786,6 +786,14 @@ assert(css.includes("@media (prefers-reduced-motion: reduce)") &&
   css.includes("animation-duration: 0.01ms !important") &&
   css.includes("transition-duration: 0.01ms !important"),
   "Todas las animaciones y transiciones respetan la preferencia de movimiento reducido");
+const inmersion = fs.readFileSync(path.join(baseDir, "js/inmersion.js"), "utf-8");
+assert(html.includes('data-escena-3d="true"') && css.includes('.escena-marco-visual[data-escena-3d="true"]') &&
+  css.includes("perspective:1450px") && css.includes("translate3d(var(--escena-x,0px),var(--escena-y,0px),28px)") &&
+  css.includes("@media(prefers-reduced-motion:reduce)"),
+  "Las escenas de misión tienen profundidad 3D y respetan movimiento reducido");
+assert(inmersion.includes('marcoEscena3D.addEventListener("pointermove"') &&
+  inmersion.includes("pointerleave") && inmersion.includes("pointer: coarse"),
+  "La cámara de escena responde al puntero en escritorio y evita gestos intrusivos en pantallas táctiles");
 assert(css.includes('.opcion-bloqueada'), "CSS define la clase .opcion-bloqueada");
 assert(css.includes('.badge-habilidad'), "CSS define la clase .badge-habilidad");
 assert(css.includes('.tarjeta-puzle'), "CSS define la clase .tarjeta-puzle");
