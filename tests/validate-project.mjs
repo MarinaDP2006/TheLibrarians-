@@ -286,11 +286,32 @@ assert(contenidoJuego.includes('audio/efectos/libro-abrir.wav') && contenidoJueg
   "El motor reproduce efectos propios de apertura de libros y carrera");
 assert(contenidoJuego.includes('audio/ambientes/${nombre}.wav') && contenidoJuego.includes('4: "castle"'),
   "Cada misión cambia a su propio ambiente sonoro contextual");
+assert([
+  'victoria: "audio/efectos/victoria.wav"',
+  'exito: "audio/efectos/exito.wav"',
+  'fallo: "audio/efectos/fallo.wav"',
+  'puerta: "audio/efectos/puerta-madera.wav"',
+  'magia: "audio/efectos/magia.wav"',
+  '"radio-conectar": "audio/efectos/radio-conectar.wav"',
+  'clic: "audio/efectos/clic.wav"'
+].every(ref => contenidoJuego.includes(ref)),
+  "Los eventos principales usan efectos WAV específicos en vez de reutilizar sonidos genéricos");
+assert(["m3-nueva-orleans", "m4-circulo-piedras", "m5-tormenta", "m6-mar", "m7-cine"]
+  .every(ref => contenidoJuego.includes(ref)),
+  "Los ambientes se seleccionan por el escenario representado, no solo por el número de misión");
+
 for (const archivo of [
-  'audio/efectos/libro-abrir.wav','audio/efectos/pagina-pasar.wav','audio/efectos/pasos-correr.wav',
-  'audio/efectos/templo-piedra.wav','audio/efectos/mecanismo-antiguo.wav','audio/efectos/radio-estatica.wav',
-  'audio/ambientes/annex.wav','audio/ambientes/jungle.wav','audio/ambientes/mine.wav','audio/ambientes/crypt.wav',
-  'audio/ambientes/castle.wav','audio/ambientes/storm.wav','audio/ambientes/egypt.wav','audio/ambientes/loom.wav'
+  'audio/efectos/clic.wav','audio/efectos/exito.wav','audio/efectos/fallo.wav',
+  'audio/efectos/libro-abrir.wav','audio/efectos/magia.wav','audio/efectos/mecanismo-antiguo.wav',
+  'audio/efectos/pagina-pasar.wav','audio/efectos/pasos-correr.wav','audio/efectos/puerta-madera.wav',
+  'audio/efectos/radio-conectar.wav','audio/efectos/radio-estatica.wav','audio/efectos/tecla.wav',
+  'audio/efectos/templo-piedra.wav','audio/efectos/victoria.wav',
+  'audio/ambientes/annex.wav','audio/ambientes/bosque.wav','audio/ambientes/castle.wav',
+  'audio/ambientes/ciudad.wav','audio/ambientes/crypt.wav','audio/ambientes/cueva.wav',
+  'audio/ambientes/egypt.wav','audio/ambientes/fuego.wav','audio/ambientes/interior.wav',
+  'audio/ambientes/jungle.wav','audio/ambientes/loom.wav','audio/ambientes/mar.wav',
+  'audio/ambientes/mine.wav','audio/ambientes/multitud.wav','audio/ambientes/storm.wav',
+  'audio/ambientes/temple.wav'
 ]) assert(fs.existsSync(path.join(baseDir, archivo)), `Existe el recurso sonoro ${archivo}`);
 
 // Catálogo de episodios oficiales: 10 + 10 + 10 + 12 = 42.
@@ -511,6 +532,10 @@ console.log("\n5. Validación de reglas CSS:");
 const css = fs.readFileSync(path.join(baseDir, 'css/estilo.css'), 'utf-8');
 assert(css.includes("transform-style:preserve-3d") && css.includes(".sala-3d-libro:hover"),
   "La sala y los libros tienen profundidad y animación CSS 3D");
+assert(css.includes("@media (prefers-reduced-motion: reduce)") &&
+  css.includes("animation-duration: 0.01ms !important") &&
+  css.includes("transition-duration: 0.01ms !important"),
+  "Todas las animaciones y transiciones respetan la preferencia de movimiento reducido");
 assert(css.includes('.opcion-bloqueada'), "CSS define la clase .opcion-bloqueada");
 assert(css.includes('.badge-habilidad'), "CSS define la clase .badge-habilidad");
 assert(css.includes('.tarjeta-puzle'), "CSS define la clase .tarjeta-puzle");
