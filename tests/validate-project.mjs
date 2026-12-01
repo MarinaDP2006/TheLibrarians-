@@ -118,9 +118,34 @@ assert(rutasCinematograficas.every(({ mision, enlaces }) => {
     (escenas[origen].opciones || []).some(opcion => opcion.ir === destino));
 }), "Las tres películas incorporan rutas narrativas alternativas que convergen antes de sus clímax");
 
+assert([22, 21].every((total, index) => Object.keys(DATOS.misiones[index + 4].escenas).length === total),
+  "Los arcos de las temporadas dos y tres incluyen 22 y 21 escenas, respectivamente");
+const rutasTemporadas = [
+  { mision: 4, enlaces: [
+    ["salvacion", "bucle_m5"], ["bucle_m5", "nucleo_bucle_m5"],
+    ["nucleo_bucle_m5", "salida_bucle_m5"], ["salida_bucle_m5", "telón"],
+    ["moriarty_duda", "pueblo_ideal_m5"], ["pueblo_ideal_m5", "ariel_m5"],
+    ["ariel_m5", "puzle_epílogo"], ["prueba_final_m5", "shakespeare_1611_m5"],
+    ["shakespeare_1611_m5", "decision_prospero"]
+  ] },
+  { mision: 5, enlaces: [
+    ["charlene", "convencion_demonios_m6"], ["convencion_demonios_m6", "puzle_apep"],
+    ["profecia", "vision_baird_m6"], ["vision_baird_m6", "triangulo"],
+    ["pandora", "spa_vampiros_m6"], ["spa_vampiros_m6", "rescate"],
+    ["rescate", "shangrila_m6"], ["shangrila_m6", "puzle_caja"],
+    ["prueba_final_m6", "wrath_dosa_m6"], ["wrath_dosa_m6", "decision_apep"]
+  ] }
+];
+assert(rutasTemporadas.every(({ mision, enlaces }) => {
+  const escenas = DATOS.misiones[mision].escenas;
+  return enlaces.every(([origen, destino]) => escenas[origen] && escenas[destino] &&
+    (escenas[origen].opciones || []).some(opcion => opcion.ir === destino));
+}), "Las temporadas dos y tres incluyen rutas jugables para sus episodios y convergencias narrativas");
+
+
 const totalEscenasAmpliadas = DATOS.misiones.reduce((n, m) => n + Object.keys(m.escenas).length, 0);
 const totalPuzlesAmpliados = DATOS.misiones.reduce((n, m) => n + Object.values(m.escenas).filter(e => e.puzle).length, 0);
-assert(totalEscenasAmpliadas === 131, `Las siete campañas suman 131 escenas (Encontradas: ${totalEscenasAmpliadas})`);
+assert(totalEscenasAmpliadas === 142, `Las siete campañas suman 142 escenas (Encontradas: ${totalEscenasAmpliadas})`);
 assert(totalPuzlesAmpliados === 35, `Las siete campañas contienen 35 acertijos y pruebas (Encontrados: ${totalPuzlesAmpliados})`);
 assert(DATOS.misiones.every((m, i) => m.dificultad === [1, 2, 2, 3, 3, 4, 4][i]),
   "Las siete campañas siguen una progresión de cuatro niveles: fácil, medio, difícil y experto");
