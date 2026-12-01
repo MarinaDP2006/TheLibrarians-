@@ -1006,6 +1006,11 @@ assert(portalJs.includes('this.transicionPuerta(() => this.mostrarMenuCronicas()
 // 11. BIBLIOTECA WEBGL, IMÁGENES REALES Y ACCESOS FÍSICOS
 // -----------------------------------------------------------------
 const biblioteca3dJs = fs.readFileSync(path.join(baseDir, "js/biblioteca-3d.js"), "utf-8");
+let sintaxis3DValida = true;
+try { new Function(biblioteca3dJs); new Function(contenidoJuego); } catch (error) { sintaxis3DValida = false; }
+assert(sintaxis3DValida, "Los módulos de la Biblioteca 3D y el motor de juego pasan una comprobación de sintaxis JavaScript");
+assert(!/image:"imagenes\\/artefactos\\/[^"]+\\.svg"/.test(biblioteca3dJs),
+  "Las fichas 3D no usan ilustraciones SVG como si fueran fotografías reales de artefactos");
 assert(biblioteca3dJs.includes("three.module.js") && biblioteca3dJs.includes("WebGLRenderer"),
   "La Biblioteca incorpora un motor WebGL real con Three.js");
 assert(biblioteca3dJs.includes("Raycaster") && biblioteca3dJs.includes('leaf.userData.kind="door"') && biblioteca3dJs.includes('book.userData.kind="book"'),
