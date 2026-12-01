@@ -305,3 +305,18 @@ html.biblioteca-webgl-activa .biblioteca-3d{height:clamp(460px,66vh,760px)}
  html.biblioteca-webgl-activa .portal-lema{margin:.45rem auto .7rem}
  html.biblioteca-webgl-activa .biblioteca-3d{height:64svh}
 }
+
+
+/* Navegación alternativa sin tarjetas cuando WebGL no está disponible. */
+.portal-arquitectura{display:flex;flex-wrap:wrap;justify-content:center;gap:.35rem 1rem;padding:1rem 0;border:0;background:transparent;box-shadow:none;perspective:none;transform:none}
+.portal-arquitectura::before,.portal-arquitectura::after{display:none}
+.portal-sala{flex:1 1 190px;min-height:0;display:flex;flex-direction:row;justify-content:flex-start;align-items:center;gap:.65rem;padding:.7rem .8rem;border:0;outline:0;box-shadow:none;background:rgba(15,17,18,.48)!important;transform:none!important;text-align:left}
+.portal-sala::before,.portal-sala::after{display:none}
+.portal-sala-icono{flex:0 0 auto;width:auto;height:auto;margin:0;border:0;border-radius:0;box-shadow:none;font-size:1.15rem;transform:none}
+.portal-sala-numero{position:static;flex:0 0 auto}
+.portal-sala strong{font-size:.82rem}
+.portal-sala small{display:none}
+.portal-sala-acceso{margin-left:auto;font-size:.48rem;white-space:nowrap}
+.portal-sala-cronicas{flex:1 1 100%;min-height:0;justify-content:center;padding:.85rem 1rem}
+.portal-sala-cronicas .portal-sala-icono{flex:0 0 auto;width:auto;height:auto}
+@media(max-width:520px){.portal-sala{flex:1 1 100%;padding:.55rem .65rem}.portal-sala-cronicas{flex-wrap:nowrap}.portal-sala-acceso{font-size:.43rem}}
