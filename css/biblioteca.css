@@ -1,4 +1,5 @@
 /* Portal inmersivo de la Biblioteca */
+.portal-biblioteca[hidden] { display:none; }
 .portal-biblioteca {
   --portal-oro:#c7a66d; --portal-marfil:#e9dfca; --portal-muted:#a99b83;
   position:fixed; inset:0; z-index:1000; display:flex; flex-direction:column; min-height:100svh;
