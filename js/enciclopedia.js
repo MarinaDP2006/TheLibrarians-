@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const D = window.DATOS_JUEGO;
+  const D = DATOS_JUEGO;
   if (!D) return;
   const $ = selector => document.querySelector(selector);
   const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -95,7 +95,7 @@
   function tituloTipo(tipo){return ({personaje:"PERSONAJE",artefacto:"ARTEFACTO",antagonista:"AMENAZA",lugar:"LUGAR"})[tipo]||"REGISTRO";}
   function renderizar() {
     const filtrados=registros.filter(r=>(filtro==="todos"||r.tipo===filtro)&&
-      (r.nombre.toLocaleLowerCase("es").includes(busqueda)||r.subtitulo.toLocaleLowerCase("es").includes(busqueda)) );
+      (String(r.nombre||"").toLocaleLowerCase("es").includes(busqueda)||String(r.subtitulo||"").toLocaleLowerCase("es").includes(busqueda)) );
     const total=registros.length, totalDesc=registros.filter(r=>descubiertos.has(r.id)).length;
     $("#enc-perfil").textContent=perfilClave?($("#enc-perfil-select").selectedOptions[0]?.textContent||"Perfil activo"):"Sin partida local";
     $("#enc-progreso-num").textContent=totalDesc+" / "+total;
