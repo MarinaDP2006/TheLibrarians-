@@ -858,6 +858,7 @@ assert(jsEnciclopedia.includes("coincideFiltro") &&
 
 // Portal de entrada: Biblioteca y selección explícita del modo de acceso.
 const cssBiblioteca = fs.readFileSync(path.join(baseDir, "css/biblioteca.css"), "utf-8");
+const biblioteca3dJs = fs.readFileSync(path.join(baseDir, "js/biblioteca-3d.js"), "utf-8");
 assert(!html.includes('portal-sala-icono') && !html.includes('portal-sala-numero') &&
   !html.includes('portal-sala-acceso') && !html.includes('class="portal-sala portal-sala-'),
   "El inicio no usa tarjetas: la navegación alternativa es un índice textual y las salas se recorren en 3D");
@@ -902,9 +903,9 @@ assert(["biblioteca", "linea", "magia"].every(tipo => htmlEnciclopedia.includes(
 assert(jsEnciclopedia.includes('tipo:"biblioteca"') && jsEnciclopedia.includes('tipo:"linea"') &&
   jsEnciclopedia.includes('tipo:"magia"') && jsEnciclopedia.includes("renderizarFuente"),
   "Las fichas mágicas y de sedes se integran en la búsqueda y enlazan con sus fuentes");
-assert(["lectura","antiguedades","catalogo","corredor","moderna","restringida","recuerdos","catacumbas","mazmorra"].every(id => html.includes('data-room-target="'+id+'"')) &&
+assert(["lectura","antiguedades","catalogo","corredor","moderna","restringida","recuerdos","catacumbas","mazmorra","anexo","magia","lineas"].every(id => html.includes('data-room-target="'+id+'"')) &&
   html.includes("THE LIBRARY · ESPACIO INTERDIMENSIONAL") && !html.includes("PORTLAND · OREGON"),
-  "El portal presenta nueve accesos de salas canónicas y no confunde la Biblioteca con el Anexo de Portland");
+  "El índice de salas incluye las dependencias principales y distingue el Anexo de Portland de la Biblioteca interdimensional");
 assert(cssBiblioteca.includes(".portal-arquitectura{") && cssBiblioteca.includes("transform-style:preserve-3d") &&
   cssBiblioteca.includes("perspective:1400px") && cssBiblioteca.includes("translateZ(52px)") &&
   cssBiblioteca.includes("@media(prefers-reduced-motion:reduce)"),
@@ -1008,7 +1009,6 @@ assert(portalJs.includes('this.transicionPuerta(() => this.mostrarMenuCronicas()
 // -----------------------------------------------------------------
 // 11. BIBLIOTECA WEBGL, IMÁGENES REALES Y ACCESOS FÍSICOS
 // -----------------------------------------------------------------
-const biblioteca3dJs = fs.readFileSync(path.join(baseDir, "js/biblioteca-3d.js"), "utf-8");
 let sintaxis3DValida = true;
 try { new Function(biblioteca3dJs); new Function(contenidoJuego); } catch (error) { sintaxis3DValida = false; }
 assert(sintaxis3DValida, "Los módulos de la Biblioteca 3D y el motor de juego pasan una comprobación de sintaxis JavaScript");
