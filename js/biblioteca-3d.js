@@ -14,6 +14,7 @@
   const roomTitle=document.getElementById("biblioteca-3d-sala-titulo");
   const roomText=document.getElementById("biblioteca-3d-sala-texto");
   const roomImage=document.getElementById("biblioteca-3d-sala-imagen");
+  const roomSource=document.getElementById("biblioteca-3d-sala-fuente");
   const roomArchive=document.getElementById("biblioteca-3d-sala-archivo");
   const roomBack=document.getElementById("biblioteca-3d-sala-volver");
   const roomClose=document.getElementById("biblioteca-3d-sala-cerrar");
@@ -184,27 +185,27 @@
 
     const roomInfo={
       lectura:{title:"Sala de Lectura",text:"La mayor colección de libros de la Biblioteca y su imagen más reconocible. La sala conserva el conocimiento escrito a través de sus galerías y estanterías.",image:"imagenes/escenarios/m1-biblioteca.jpg",category:"todos"},
-      antiguedades:{title:"Sala de Antigüedades",text:"La sala más antigua de esta encarnación de la Biblioteca. Conserva artefactos poderosos, entre ellos piezas de origen grecorromano.",image:"imagenes/escenarios/sala-antiguedades.svg",category:"artefacto"},
-      catalogo:{title:"Catálogo de Fichas",text:"El catálogo tiene acceso a los libros conservados en la Biblioteca y funciona como espacio de trabajo de los Bibliotecarios.",image:"imagenes/escenarios/catalogo-fichas.svg",category:"todos"},
-      corredor:{title:"Corredor de las Puertas",text:"Un pasillo de umbrales que conectan con lugares dentro y fuera de la Biblioteca. Las puertas son portales físicos, no enlaces decorativos.",image:"imagenes/escenarios/corredor-puertas.svg",category:"biblioteca"},
-      moderna:{title:"Ala de Artefactos Modernos",text:"El ala más reciente de la Biblioteca, destinada a objetos creados en épocas modernas.",image:"imagenes/escenarios/ala-artefactos-modernos.svg",category:"artefacto"},
-      restringida:{title:"Sección Restringida",text:"Aquí se custodian artefactos especialmente peligrosos. Algunos objetos incorporan sistemas de seguridad para impedir que vuelvan a causar daño.",image:"imagenes/escenarios/seccion-restringida.svg",category:"dependencia"},
-      recuerdos:{title:"Cámara de los Recuerdos",text:"La Sala de las Velas. Cada llama está vinculada al alma de alguien relacionado con la Biblioteca: una llama encendida indica que sigue con vida.",image:"imagenes/escenarios/camara-recuerdos.svg",category:"dependencia"},
-      catacumbas:{title:"Catacumbas",text:"La red subterránea de la Biblioteca. Su fractura puede liberar el Mal Puro.",image:"imagenes/escenarios/catacumbas.svg",category:"dependencia"},
-      mazmorra:{title:"Calabozo de la Biblioteca",text:"Una dependencia oculta bajo la entrada principal. Fue el lugar donde Nicole Noone permaneció cautiva durante un siglo.",image:"imagenes/escenarios/mazmorra-biblioteca.svg",category:"dependencia"},
-      anexo:{title:"Anexo de Portland",text:"El Anexo está bajo el puente St. Johns, en Portland. Es un punto de conexión con la Biblioteca, no la sede de la Biblioteca interdimensional.",image:"imagenes/escenarios/m4-anexo.jpg",category:"biblioteca"},
-      magia:{title:"Archivo de Fenómenos Mágicos",text:"Una sala de consulta para fenómenos, manifestaciones y prácticas mágicas documentadas en los expedientes.",image:"imagenes/escenarios/confluencias-magicas.svg",category:"magia"},
-      lineas:{title:"Cartografía de Líneas Ley",text:"Mapas, confluencias y rutas de energía mágica reunidos para su estudio.",image:"imagenes/escenarios/confluencias-magicas.svg",category:"linea"}
+      antiguedades:{title:"Sala de Antigüedades",text:"La sala más antigua de esta encarnación de la Biblioteca. Conserva artefactos poderosos, entre ellos piezas de origen grecorromano.",image:"https://m.media-amazon.com/images/S/pv-target-images/da84f2ea9956d32bdc88f4a9ad7290054b3651025db0eda0a3b497ba7300f32a._BR-6_AC_SX720_FMjpg_.jpg",source:"https://www.primevideo.com/-/ta/detail/The-Librarians/0L03EVKD4BF85UL54CE4MBG645",category:"artefacto"},
+      catalogo:{title:"Catálogo de Fichas",text:"El catálogo tiene acceso a los libros conservados en la Biblioteca y funciona como espacio de trabajo de los Bibliotecarios. Su distribución es idéntica a la del Anexo.",image:"imagenes/escenarios/m4-anexo.jpg",source:"https://thelibrarians.fandom.com/wiki/The_Library",category:"todos"},
+      corredor:{title:"Corredor de las Puertas",text:"Un pasillo de umbrales que conectan con lugares dentro y fuera de la Biblioteca. Las puertas son portales físicos, no enlaces decorativos.",image:"",category:"dependencia"},
+      moderna:{title:"Ala de Artefactos Modernos",text:"El ala más reciente de la Biblioteca, destinada a objetos creados en épocas modernas.",image:"",category:"dependencia"},
+      restringida:{title:"Sección Restringida",text:"Aquí se custodian artefactos especialmente peligrosos. Algunos objetos incorporan sistemas de seguridad para impedir que vuelvan a causar daño.",image:"",category:"dependencia"},
+      recuerdos:{title:"Cámara de los Recuerdos",text:"La Sala de las Velas. Cada llama está vinculada al alma de alguien relacionado con la Biblioteca: una llama encendida indica que sigue con vida.",image:"",category:"dependencia"},
+      catacumbas:{title:"Catacumbas",text:"La red subterránea de la Biblioteca. Su fractura puede liberar el Mal Puro.",image:"",category:"dependencia"},
+      mazmorra:{title:"Calabozo de la Biblioteca",text:"Una dependencia oculta bajo la entrada principal. Fue el lugar donde Nicole Noone permaneció cautiva durante un siglo.",image:"",category:"dependencia"},
+      anexo:{title:"Anexo de Portland",text:"El Anexo está bajo el puente St. Johns, en Portland. Es un punto de conexión con la Biblioteca, no la sede de la Biblioteca interdimensional.",image:"imagenes/escenarios/m4-anexo.jpg",source:"https://whatimwatchingblog.wordpress.com/2015/10/19/the-librarians/",category:"biblioteca"},
+      magia:{title:"Archivo de Fenómenos Mágicos",text:"Una sala de consulta para fenómenos, manifestaciones y prácticas mágicas documentadas en los expedientes.",image:"",category:"magia"},
+      lineas:{title:"Cartografía de Líneas Ley",text:"Mapas, confluencias y rutas de energía mágica reunidos para su estudio.",image:"",category:"linea"}
     };
     const artifactInfo=[
-      {name:"Cáliz de Judas",description:"Reliquia vinculada a la historia de Simone Renoir y a la búsqueda de Flynn Carsen. Modelo tridimensional de recreación basado en el objeto documentado.",image:"imagenes/artefactos/caliz-de-judas.jpg",model:"chalice"},
-      {name:"Excalibur",description:"La espada consciente asociada al ciclo artúrico y custodiada por la Biblioteca.",image:"imagenes/artefactos/excalibur.jpg",model:"sword"},
-      {name:"Llave de Salomón",description:"Objeto de la colección de artefactos de la Biblioteca. La recreación 3D se basa en la imagen de referencia del archivo.",image:"imagenes/artefactos/llave-de-salomon.svg",model:"key"},
-      {name:"Caja de Pandora",description:"Recipiente mítico conservado como artefacto de alto riesgo.",image:"imagenes/artefactos/caja-de-pandora.jpg",model:"box"},
-      {name:"Báculo de Próspero",description:"Objeto mágico asociado a Próspero y a los fenómenos de su obra.",image:"imagenes/artefactos/baculo-de-prospero.jpg",model:"staff"},
-      {name:"Piedra Filosofal",description:"Objeto alquímico de la colección de la Biblioteca.",image:"imagenes/artefactos/piedra-filosofal.svg",model:"stone"},
-      {name:"Lanza del Destino",description:"Arma legendaria conservada entre los objetos de poder.",image:"imagenes/artefactos/lanza-del-destino.jpg",model:"spear"},
-      {name:"Libro de Recortes",description:"Volumen que reúne noticias y recortes relacionados con artefactos y sucesos que requieren la atención de la Biblioteca.",image:"imagenes/artefactos/libro-de-recortes.jpg",model:"book"}
+      {name:"Cáliz de Judas",description:"Contraparte vampírica del Santo Grial, formada según el canon con las treinta monedas de plata de Judas. El modelo 3D es una recreación del objeto mostrado en pantalla.",image:"imagenes/artefactos/caliz-de-judas.jpg",source:"https://thelibrarians.fandom.com/wiki/Judas_Chalice",model:"chalice"},
+      {name:"Excalibur",description:"La espada consciente asociada al ciclo artúrico y custodiada por la Biblioteca.",image:"imagenes/artefactos/excalibur.jpg",source:"https://thelibrarians.fandom.com/wiki/Excalibur",model:"sword"},
+      {name:"Ankh",description:"Artefacto egipcio que abre el portal del Mal Puro. El modelo tridimensional es una recreación; la fotografía de referencia procede de una imagen promocional del episodio.",image:"https://icdn.cda.pl/vid/premium/25886677/548x767/49778a448881548c207be6640dd59024.webp",source:"https://thelibrarians.fandom.com/wiki/The_Library",model:"ankh"},
+      {name:"Caja de Pandora",description:"Recipiente mítico que contiene un espíritu maligno y que la Biblioteca conserva como artefacto de alto riesgo.",image:"imagenes/artefactos/caja-de-pandora.jpg",source:"https://thelibrarians.fandom.com/wiki/List_of_known_artifacts",model:"box"},
+      {name:"Báculo de Próspero",description:"Objeto mágico asociado a Próspero y a los fenómenos de su obra.",image:"imagenes/artefactos/baculo-de-prospero.jpg",source:"https://thelibrarians.fandom.com/wiki/List_of_known_artifacts",model:"staff"},
+      {name:"Mapa de las Minas de Salomón",description:"Documento cartográfico asociado a la búsqueda de las Minas del Rey Salomón. Se presenta como objeto de archivo, no como artefacto mágico.",image:"imagenes/artefactos/mapa-minas-salomon.jpg",source:"https://thelibrarians.fandom.com/wiki/List_of_known_artifacts",model:"map"},
+      {name:"Lanza del Destino",description:"Arma legendaria conservada entre los objetos de poder.",image:"imagenes/artefactos/lanza-del-destino.jpg",source:"https://thelibrarians.fandom.com/wiki/List_of_known_artifacts",model:"spear"},
+      {name:"Libro de Recortes",description:"Volumen que reúne noticias y recortes relacionados con artefactos y sucesos que requieren la atención de la Biblioteca.",image:"imagenes/artefactos/libro-de-recortes.jpg",source:"https://thelibrarians.fandom.com/wiki/The_Library",model:"book"}
     ];
     const modelArtifact=(kind,parent)=>{
       const g=new THREE.Group();parent.add(g);
@@ -221,6 +222,16 @@
         const guard=addBox(g,1.05,.14,.22,materials.gold,0,.78,.02);guard.rotation.z=-.05;
         addCylinder(g,.11,.11,.75,materials.walnut,0,.3,0,18);
         const pommel=new THREE.Mesh(new THREE.SphereGeometry(.18,20,16),materials.gold);pommel.position.y=-.12;g.add(pommel);
+      }else if(kind==="ankh"){
+        const ring=new THREE.Mesh(new THREE.TorusGeometry(.43,.105,16,48),materials.gold);ring.position.y=1.55;g.add(ring);
+        addBox(g,.2,1.45,.18,materials.gold,0,.72,0);
+        addBox(g,1.02,.18,.2,materials.gold,0,.92,0);
+        addBox(g,.45,.12,.23,materials.brass,0,.15,0);
+      }else if(kind==="map"){
+        addBox(g,1.75,.12,1.2,materials.walnut,0,.12,0);
+        const paper=new THREE.Mesh(new THREE.PlaneGeometry(1.55,1.0),new THREE.MeshBasicMaterial({color:0xbba77c,side:THREE.DoubleSide}));paper.rotation.x=-Math.PI/2;paper.position.y=.2;g.add(paper);
+        loadTexture("imagenes/artefactos/mapa-minas-salomon.jpg",tex=>{paper.material.map=tex;paper.material.color.set(0xffffff);paper.material.needsUpdate=true;});
+        for(const x of [-.88,.88]){const rod=addCylinder(g,.06,.06,1.35,materials.brass,x,.24,0,16);rod.rotation.z=Math.PI/2;}
       }else if(kind==="key"){
         const bow=new THREE.Mesh(new THREE.TorusGeometry(.38,.09,14,40),materials.gold);bow.position.set(-.42,1.55,0);g.add(bow);
         const shaft=addCylinder(g,.07,.07,1.45,materials.brass,.35,1.55,0,20);shaft.rotation.z=Math.PI/2;
@@ -363,6 +374,7 @@
     mainPortal.to="corredor";
     const mainInteractive=[...mainPortal.interactive];
     for(let i=0;i<8;i++){const book=makeBook(mainRoom,-2.5+i*.72,1.58,2.2+(i%2)*.25,.02,bookColors[i%bookColors.length],.8);book.userData.kind="book";book.userData.info={name:"Volumen de la Biblioteca",description:"Un registro de consulta. Abre el Catálogo de Fichas para localizar su entrada.",image:"",category:"todos"};mainInteractive.push(book);}
+    activeInteractive=mainInteractive;
 
     // Las puertas de entrada son dos hojas 3D con bisagras, no una animación dibujada en CSS.
     const entrance=new THREE.Group();scene.add(entrance);
@@ -420,6 +432,7 @@
         if(roomTitle)roomTitle.textContent=info.title;
         if(roomText)roomText.textContent=info.text;
         if(roomImage){if(info.image){roomImage.src=info.image;roomImage.alt=info.title;roomImage.hidden=false;}else roomImage.hidden=true;}
+        if(roomSource){if(info.source){roomSource.href=info.source;roomSource.hidden=false;}else roomSource.hidden=true;}
         if(roomArchive)roomArchive.href="enciclopedia.html?categoria="+(info.category||"todos");
         if(roomBack)roomBack.hidden=false;
         if(roomPanel)roomPanel.hidden=false;
@@ -436,6 +449,7 @@
       if(roomTitle)roomTitle.textContent=info.name;
       if(roomText)roomText.textContent=info.description;
       if(roomImage){roomImage.src=info.image;roomImage.alt=info.name;roomImage.hidden=false;}
+      if(roomSource){if(info.source){roomSource.href=info.source;roomSource.hidden=false;}else roomSource.hidden=true;}
       if(roomArchive)roomArchive.href="enciclopedia.html?categoria=artefacto";
       if(roomBack)roomBack.hidden=true;
       if(roomPanel)roomPanel.hidden=false;
@@ -446,6 +460,7 @@
       if(roomTitle)roomTitle.textContent=info.name;
       if(roomText)roomText.textContent=info.description;
       if(roomImage)roomImage.hidden=true;
+      if(roomSource)roomSource.hidden=true;
       if(roomArchive)roomArchive.href="enciclopedia.html?categoria="+(info.category||"todos");
       if(roomBack)roomBack.hidden=true;
       if(roomPanel)roomPanel.hidden=false;
