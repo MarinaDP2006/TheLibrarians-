@@ -2174,8 +2174,12 @@ const EstadoJuego = {
         <h3>${escHTML(episodio.tituloOriginal)}</h3>
         <p class="ficha-episodio-fecha">Primera emisión: ${fecha}</p>
         <div class="ficha-episodio-separador" aria-hidden="true">✦</div>
-        <p>Este volumen pertenece a la temporada ${episodio.temporada} de <em>The Librarians</em>.</p>
-        <p class="ficha-episodio-nota">Ficha de catálogo. La aventura jugable individual de este episodio todavía no está desarrollada; no se presenta como una misión disponible hasta que tenga escenas, decisiones y acertijos propios.</p>
+        <p class="ficha-episodio-resumen">${escHTML(episodio.sinopsis || "Este registro todavía no contiene una sinopsis.")}</p>
+        <section class="ficha-episodio-relaciones" aria-label="Personajes relacionados">
+          <h4>Personajes relacionados</h4>
+          <div class="ficha-episodio-etiquetas">${(episodio.personajesRelacionados || []).map(id => DATOS_JUEGO.personajes[id]).filter(Boolean).map(personaje => `<span class="ficha-episodio-etiqueta">${escHTML(personaje.nombre)}</span>`).join("") || "<span class='ficha-episodio-sin-datos'>Sin personajes indexados en este registro.</span>"}</div>
+        </section>
+        <p class="ficha-episodio-nota">Registro de catálogo de la temporada ${episodio.temporada}. Esta ficha describe el episodio de la serie; no es una aventura jugable individual. Para considerarlo jugable tendrá que contar con escenas, decisiones y acertijos propios.</p>
         <button class="boton-dorado cerrar-ficha-episodio-final" type="button">Volver a la estantería</button>
       </div>
     `;
