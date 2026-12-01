@@ -1,40 +1,63 @@
-# Revisión integral de acertijos y dificultad
-
-## Criterio aplicado
-
-Se han sustituido los 35 acertijos y pruebas anteriores. No se conserva ninguno por obligación. Cada reto debe tener una solución verificable, una relación lógica entre las pistas y la respuesta, y una función dentro de la localización o del artefacto de la campaña.
+# Revisión de acertijos y progresión de dificultad
 
 ## Escala de dificultad
 
-- **1 · Fácil:** una deducción principal y pistas directas, sin regalar la respuesta.
+- **1 · Fácil:** una deducción principal y pistas directas.
 - **2 · Media:** relacionar dos indicios o interpretar una inscripción.
 - **3 · Difícil:** combinar información contextual, descartar señuelos y aplicar conocimiento histórico, científico o simbólico.
-- **4 · Experta:** resolver una cadena de deducciones, interpretar un cifrado o reconstruir un mecanismo con varios elementos plausibles.
+- **4 · Experta:** resolver una cadena de deducciones, interpretar códigos o reconstruir un mecanismo con varios elementos plausibles.
 
-Cada prueba guarda su propio nivel. La interfaz muestra cuatro estrellas y el nombre del nivel. Las pistas de acertijos y cifrados se mantienen ocultas hasta que el jugador las solicita. La primera ayuda de radio ofrece una pista conceptual; no revela automáticamente la respuesta.
+La progresión general de las campañas queda definida como **1 → 2 → 2 → 3 → 3 → 4 → 4**. Cada acertijo tiene además su nivel propio, que controla la presentación y la cantidad de letras ocultas en los retos de palabra.
 
-## Tipos de retos
+## Estado técnico aplicado
 
-- Acertijos de deducción contextual.
-- Cifrados César con desplazamiento verificable.
-- Secuencias con elementos señuelo y reglas descritas en el escenario.
-- Pruebas de conocimiento con cuatro respuestas plausibles y explicación de la correcta.
-- Reconstrucción de palabras cuando el mecanismo exige recuperar un término.
+El catálogo conserva 35 pruebas. Su distribución actual es:
 
-## Campañas
+| Nivel | Pruebas |
+|---|---:|
+| 1 · Fácil | 1 |
+| 2 · Media | 8 |
+| 3 · Difícil | 13 |
+| 4 · Experta | 13 |
+| **Total** | **35** |
 
-Se han reescrito los 35 retos repartidos entre las siete campañas: Lanza del Destino, Minas del Rey Salomón, Cáliz de Judas, Corona del Rey Arturo, Próspero, Apep y El Vínculo. Los temas se vinculan a sus escenarios: astronomía, arqueología, mineralogía, historia del arte, heráldica, mitología, óptica, teatro, contratos, geometría, egiptología y memoria.
+Tipos de interacción:
+
+| Tipo | Cantidad |
+|---|---:|
+| Reconstrucción de palabra | 11 |
+| Secuencia | 11 |
+| Deducción de opción múltiple | 7 |
+| Cifrado César | 6 |
+| **Total** | **35** |
+
+Se han reescrito los 35 acertijos, no solo sus niveles. Cada prueba ahora tiene una disciplina, dos evidencias, una explicación de la solución y una pista gradual para la radio. Los seis cifrados César se verifican automáticamente y las once secuencias tienen enunciados específicos que obligan a interpretar el contexto.
+
+Los retos de palabra escalan la cantidad de letras ocultas por nivel: aproximadamente un tercio en el nivel 1, la mitad en el nivel 2, tres cuartas partes en el nivel 3 y cuatro quintas partes en el nivel 4. También se incrementan los señuelos.
+
+## Radio y ayudas
+
+La radio es el canal de ayuda contextual. La primera intervención utiliza la orientación específica del acertijo; las siguientes ofrecen estrategias generales según el tipo de prueba. Las 11 ayudas de secuencia se han normalizado al campo `pista`, que es el que consume la radio. No se muestran botones de pista duplicados en la pantalla, no se colocan letras automáticamente y la radio no revela la solución.
+
+La ayuda no sustituye la investigación ni completa el mecanismo por la persona que juega.
 
 ## Reglas de juego
 
-La vida solo disminuye al fallar una respuesta de un reto. Explorar, desplazarse, correr, investigar, consultar pistas o elegir una ruta no resta corazones. La dificultad no se basa en penalizar al jugador por probar: se basa en exigir razonamiento y ofrecer información suficiente para llegar a una solución justa.
+La vida solo disminuye al fallar una respuesta de un reto. Explorar, desplazarse, investigar, consultar la radio o elegir una ruta narrativa no resta corazones. La dificultad debe venir del razonamiento exigido, no de castigos arbitrarios.
 
-## Verificación
+## Pendiente antes de cerrar el bloque
 
-- 35 de 35 retos sustituidos.
-- Cuatro niveles de dificultad presentes y validados.
-- Secuencias con al menos tres pasos y señuelos.
-- Pruebas de deducción con cuatro opciones y solución definida.
-- Cifrados con texto, desplazamiento y solución definidos.
-- Suite automatizada: 623/623 pruebas superadas.
-- No se ha realizado una partida manual completa ni una revisión visual en navegador.
+- Revisar los 32 retos que no se han convertido en cifrado para eliminar respuestas demasiado evidentes, pistas que revelen el orden completo y distractores débiles.
+- Comprobar que cada nivel representa dificultad real y no solo un número distinto.
+- Hacer una partida manual completa de las siete campañas y comprobar el comportamiento de cada interacción.
+- Ejecutar CI sobre el commit final y resolver cualquier regresión detectada.
+
+## Verificaciones estructurales realizadas
+
+- Los 35 acertijos han sido reescritos con contenido contextualizado en el canon, disciplinas y evidencias verificables.
+- Los cuatro niveles están presentes y el tramo experto contiene 13 pruebas.
+- Los seis cifrados incluyen texto, solución y desplazamiento entero, y se descifran correctamente.
+- Los 11 retos de secuencia conservan al menos tres pasos y elementos señuelo; sus ayudas se han normalizado para la radio y se han reescrito para no revelar el orden completo.
+- La progresión de dificultad de las siete campañas es 1, 2, 2, 3, 3, 4 y 4.
+- El análisis estático confirma que las 119 escenas de la rama del PR #17 siguen siendo alcanzables.
+- La validación estática confirma 35 pruebas, 11 secuencias contextualizadas, 7 pruebas de deducción, 11 respuestas de palabra y 6 cifrados válidos. La CI del último commit todavía debe confirmarse; no se declara cerrado el bloque hasta entonces.
