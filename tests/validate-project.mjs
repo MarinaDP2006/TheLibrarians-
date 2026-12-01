@@ -790,6 +790,18 @@ assert(jsEnciclopedia.includes("TheLibrarians_Perfil_v2:") &&
 assert(cssEnciclopedia.includes("@media(prefers-reduced-motion:reduce)") &&
   cssEnciclopedia.includes(".enc-card:hover"),
   "La enciclopedia incorpora microinteracciones y respeta movimiento reducido");
+assert(jsEnciclopedia.includes("normalizarTexto") &&
+  jsEnciclopedia.includes("r.descripcion") &&
+  jsEnciclopedia.includes("busqueda=normalizarTexto"),
+  "La búsqueda encuentra nombres, subtítulos y descripciones sin distinguir acentos");
+assert(jsEnciclopedia.includes("aria-label", jsEnciclopedia.indexOf("function renderizar")) &&
+  jsEnciclopedia.includes("Prueba con otro término o cambia la categoría"),
+  "La enciclopedia anuncia el total de resultados y ofrece un estado vacío útil");
+assert(jsEnciclopedia.includes("enc-card-desc") && cssEnciclopedia.includes(".enc-card-desc"),
+  "Las fichas descubiertas muestran un extracto breve de su descripción");
+assert(htmlEnciclopedia.includes("Archivo de consulta del Anexo") &&
+  !htmlEnciclopedia.includes("Archivo independiente de la Biblioteca"),
+  "Los metadatos presentan la enciclopedia como parte del Anexo y del mismo sitio");
 
 // Renovación visual de la introducción y controles de interfaz.
 const cssExperiencia = fs.readFileSync(path.join(baseDir, "css/experiencia.css"), "utf-8");
