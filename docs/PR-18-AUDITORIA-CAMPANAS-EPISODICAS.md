@@ -88,7 +88,7 @@ Este PR está ahora apilado sobre el PR #17, por lo que incorpora su reescritura
 
 ## Verificaciones
 
-La CI del head actualizado `aab30c1` terminó correctamente. La ejecución valida el catálogo episódico, las rutas de las 153 escenas, las 35 pruebas y la nueva comprobación que impide que las ayudas de secuencias expertas enumeren la solución completa. El resultado anterior de `54b6ee3` fue 724/724; esta ejecución posterior también terminó en verde.
+La CI del head actualizado `f9f5f52` terminó correctamente (y la sincronización funcional previa `aab30c1` también pasó). La ejecución valida el catálogo episódico, las rutas de las 153 escenas, las 35 pruebas y la nueva comprobación que impide que las ayudas de secuencias expertas enumeren la solución completa. El resultado anterior de `54b6ee3` fue 724/724; esta ejecución posterior también terminó en verde.
 
 - Se añaden pruebas para exigir que los 42 episodios tengan un `misionId` válido según su temporada.
 - Se comprueba que las fichas muestran el arco vinculado y siguen distinguiendo catálogo de aventura jugable.
