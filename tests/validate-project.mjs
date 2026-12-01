@@ -744,6 +744,24 @@ assert(css.includes('.badge-habilidad'), "CSS define la clase .badge-habilidad")
 assert(css.includes('.tarjeta-puzle'), "CSS define la clase .tarjeta-puzle");
 assert(css.includes('@media (max-width: 768px)'), "CSS incluye diseño responsive para móvil (@media max-width: 768px)");
 
+// Enciclopedia independiente: su consulta ya no ocupa una pestaña dentro del juego.
+const htmlEnciclopedia = fs.readFileSync(path.join(baseDir, "enciclopedia.html"), "utf-8");
+const jsEnciclopedia = fs.readFileSync(path.join(baseDir, "js/enciclopedia.js"), "utf-8");
+const cssEnciclopedia = fs.readFileSync(path.join(baseDir, "css/enciclopedia.css"), "utf-8");
+assert(html.includes('href="enciclopedia.html"') && html.includes('id="tab-enciclopedia"'),
+  "El Anexo enlaza a la enciclopedia como página independiente");
+assert(htmlEnciclopedia.includes('id="enc-resultados"') && htmlEnciclopedia.includes('id="enc-buscar"'),
+  "La enciclopedia independiente incorpora resultados y búsqueda");
+assert(["personaje", "artefacto", "antagonista", "lugar"].every(tipo => jsEnciclopedia.includes('tipo:"' + tipo + '"')),
+  "La enciclopedia independiente conserva las cuatro categorías de archivo");
+assert(jsEnciclopedia.includes("TheLibrarians_Perfil_v2:") &&
+  jsEnciclopedia.includes("TheLibrarians_Perfiles_v2") &&
+  jsEnciclopedia.includes("descubrimientosBiblioteca"),
+  "La enciclopedia consulta los descubrimientos guardados por perfil sin crear progreso paralelo");
+assert(cssEnciclopedia.includes("@media(prefers-reduced-motion:reduce)") &&
+  cssEnciclopedia.includes(".enc-card:hover"),
+  "La enciclopedia incorpora microinteracciones y respeta movimiento reducido");
+
 // -----------------------------------------------------------------
 // RESULTADOS FINALES
 // -----------------------------------------------------------------
