@@ -20,7 +20,7 @@
     Object.values(D.personajes || {}).forEach(p => add({
       id:"personaje:"+p.id, tipo:"personaje", nombre:p.nombre, subtitulo:p.rol,
       descripcion:p.descripcion, imagen:p.imagen || "", fuente:p.fuente || "", fuenteImagen:p.fuenteImagen || "", clave:p.id,
-      departamentos:clasificarDepartamento(p.rol), metadatos:[{etiqueta:"Época",valor:p.epoca},{etiqueta:"Cargo",valor:p.rol},{etiqueta:"Habilidades",valor:(p.habilidades||[]).join(" · ")},{etiqueta:"Frase de ambientación (no es diálogo literal)",valor:p.cita}]
+      departamentos:clasificarDepartamento(p.rol), metadatos:[{etiqueta:"Época",valor:p.epoca},{etiqueta:"Cargo",valor:p.rol},{etiqueta:"Habilidades",valor:(p.habilidades||[]).join(" · ")},{etiqueta:"Estado del retrato",valor:p.estadoImagen==="verificada"?"Verificado en fuente oficial":"Pendiente de verificación"},{etiqueta:"Frase de ambientación (no es diálogo literal)",valor:p.cita}]
     }));
     Object.values(D.artefactos || {}).forEach(a => add({
       id:"artefacto:"+a.id, tipo:"artefacto", nombre:a.nombre, subtitulo:a.origen || "Reliquia catalogada",
@@ -161,7 +161,7 @@
   function renderizarFuente(r) {
     const enlaces=[];
     if(r.fuente) enlaces.push('<a href="'+esc(r.fuente)+'" target="_blank" rel="noopener noreferrer">Referencia del registro ↗</a>');
-    if(r.fuenteImagen) enlaces.push('<a href="'+esc(r.fuenteImagen)+'" target="_blank" rel="noopener noreferrer">Procedencia del retrato ↗</a>');
+    if(r.fuenteImagen) enlaces.push('<a href="'+esc(r.fuenteImagen)+'" target="_blank" rel="noopener noreferrer">'+(r.estadoImagen==="verificada"?"Imagen original del retrato ↗":"Referencia de imagen pendiente de verificar ↗")+"</a>");
     if(!enlaces.length)return "";
     return '<p class="enc-fuente"><span>PROCEDENCIA Y REFERENCIAS</span>'+enlaces.join('<span class="enc-fuente-separador"> · </span>')+'</p>';
   }
