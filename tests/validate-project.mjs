@@ -257,11 +257,11 @@ const referenciasImagenes = [
     ...Object.values(m.escenas || {}).map(escena => escena.imagen)
   ])
 ].filter(Boolean);
-const referenciasLocales = referenciasImagenes.filter(ruta => !/^https:\\/\\//i.test(ruta));
+const referenciasLocales = referenciasImagenes.filter(ruta => !String(ruta).startsWith("https://"));
 const imagenesFaltantes = [...new Set(referenciasLocales)]
   .filter(ruta => !fs.existsSync(path.join(baseDir, ruta)));
 const retratosExternosSinFuente = Object.values(DATOS.personajes || {}).filter(p =>
-  /^https:\\/\\//i.test(p.imagen || "") && !/^https:\\/\\/ovationtv\\.com\\//i.test(p.fuenteImagen || ""));
+  String(p.imagen || "").startsWith("https://") && !String(p.fuenteImagen || "").startsWith("https://ovationtv.com/"));
 assert(imagenesFaltantes.length === 0 && retratosExternosSinFuente.length === 0,
   `Las referencias locales existen y las imágenes externas tienen una fuente identificada (faltan: ${imagenesFaltantes.join(", ")}; sin fuente: ${retratosExternosSinFuente.map(p => p.nombre).join(", ")})`);
 
