@@ -9,6 +9,26 @@
   const reducido = () => typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
   const azar = lista => lista[Math.floor(Math.random() * lista.length)];
 
+  // Cámara 3D ligera para las ilustraciones de misión. No requiere WebGL ni librerías externas.
+  const marcoEscena3D = document.querySelector("[data-escena-3d='true']");
+  if (marcoEscena3D && !reducido() && !matchMedia("(pointer: coarse)").matches) {
+    marcoEscena3D.addEventListener("pointermove", evento => {
+      const r = marcoEscena3D.getBoundingClientRect();
+      const nx = Math.max(-1, Math.min(1, ((evento.clientX - r.left) / r.width - .5) * 2));
+      const ny = Math.max(-1, Math.min(1, ((evento.clientY - r.top) / r.height - .5) * 2));
+      marcoEscena3D.style.setProperty("--escena-x", `${(-nx * 9).toFixed(1)}px`);
+      marcoEscena3D.style.setProperty("--escena-y", `${(-ny * 7).toFixed(1)}px`);
+      marcoEscena3D.style.setProperty("--escena-fondo-x", `${(nx * 13).toFixed(1)}px`);
+      marcoEscena3D.style.setProperty("--escena-fondo-y", `${(ny * 10).toFixed(1)}px`);
+      marcoEscena3D.style.setProperty("--escena-giro-y", `${(nx * -1.15).toFixed(2)}deg`);
+      marcoEscena3D.style.setProperty("--escena-giro-x", `${(ny * 1.05).toFixed(2)}deg`);
+    }, { passive: true });
+    marcoEscena3D.addEventListener("pointerleave", () => {
+      ["--escena-x","--escena-y","--escena-fondo-x","--escena-fondo-y","--escena-giro-y","--escena-giro-x"]
+        .forEach(propiedad => marcoEscena3D.style.removeProperty(propiedad));
+    });
+  }
+
   // ---------------------------------------------------------------
   // QUIÉN TE HABLA Y CÓMO
   // ---------------------------------------------------------------
