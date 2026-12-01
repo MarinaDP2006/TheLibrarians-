@@ -4,10 +4,8 @@ Fan game web inmersivo inspirado en *The Librarians*.
 
 - **Web/Juego:** https://the-librarians.onrender.com/
 - **Render:** https://dashboard.render.com/static/srv-dc4v1eei0phs73bon7jg/deploys
-- **Repositorio:** https://github.com/MarinaDP2006/TheLibrarians-
 
 ## Experiencia
-
 - Introducción audiovisual y acceso al Anexo.
 - Creación de personaje original y selección de bibliotecarios del equipo.
 - Biblioteca organizada en tres películas y cuatro temporadas.
@@ -20,13 +18,11 @@ Fan game web inmersivo inspirado en *The Librarians*.
 - Música, ambientes y efectos sonoros, además de animaciones de interfaz y transiciones.
 
 ## Partidas y perfiles
-
 - El juego guarda automáticamente el progreso en el almacenamiento local del navegador, separado por perfil de bibliotecario o personaje original.
 - El progreso también puede exportarse e importarse mediante archivos JSON para trasladarlo manualmente a otro dispositivo.
 - El guardado local no sincroniza automáticamente entre dispositivos ni utiliza una cuenta remota.
 
 ## Desarrollo local
-
 1. Descarga o clona el repositorio.
 2. Abre una terminal en la carpeta del proyecto.
 3. Ejecuta:
@@ -36,11 +32,9 @@ python3 -m http.server 8000
 ```
 
 4. Abre http://localhost:8000 en el navegador.
-
 También puedes abrir `index.html` directamente, aunque un servidor local evita algunas restricciones del navegador al cargar recursos.
 
 ## Estructura principal
-
 ```text
 TheLibrarians/
 ├── index.html
@@ -58,9 +52,7 @@ TheLibrarians/
 ```
 
 ## Pruebas automatizadas
-
 Con Node.js instalado:
-
 ```bash
 node --check js/datos.js
 node --check js/dialogos.js
@@ -68,5 +60,4 @@ node --check js/inmersion.js
 node --check js/juego.js
 node tests/validate-project.mjs
 ```
-
 Las pruebas automatizadas comprueban estructura, integridad de datos, relaciones narrativas, guardado, radio y reglas de juego. No sustituyen una prueba manual completa en navegador ni una revisión visual de todas las escenas.
