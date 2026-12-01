@@ -1018,15 +1018,15 @@ assert(biblioteca3dJs.includes("const buildCorridor=") && biblioteca3dJs.include
   "Las puertas abren estancias 3D dentro de la Biblioteca y permiten regresar por el corredor");
 assert(["lectura","antiguedades","catalogo","corredor","moderna","restringida","recuerdos","catacumbas","mazmorra"].every(id => biblioteca3dJs.includes('id:"'+id+'"')),
   "El motor WebGL dispone de nueve puertas con destinos de sala diferenciados");
-assert(html.includes('id="biblioteca-3d-sala"') && html.includes('id="biblioteca-3d-sala-volver"') &&
+assert(html.includes('id="biblioteca-3d-sala"') && html.includes('id="biblioteca-3d-sala-volver"') && html.includes('id="biblioteca-3d-sala-fuente"') &&
   biblioteca3dJs.includes('window.addEventListener("biblioteca:entrada",startEntry)'),
   "Cada estancia tiene identificación y la entrada abre dos puertas 3D reales al finalizar el vídeo");
 
 assert(biblioteca3dJs.includes('imagenes/escenarios/m1-biblioteca.jpg') &&
   biblioteca3dJs.includes('imagenes/escenarios/m7-biblioteca.jpg') &&
   biblioteca3dJs.includes('const modelArtifact=') &&
-  ["Cáliz de Judas","Excalibur","Caja de Pandora","Báculo de Próspero","Piedra Filosofal","Lanza del Destino","Llave de Salomón","Libro de Recortes"].every(nombre => biblioteca3dJs.includes(nombre)),
-  "La sala 3D usa fotogramas locales de la serie y modelos tridimensionales de ocho artefactos documentados");
+  ["Cáliz de Judas","Excalibur","Caja de Pandora","Báculo de Próspero","Ankh","Lanza del Destino","Mapa de las Minas de Salomón","Libro de Recortes"].every(nombre => biblioteca3dJs.includes(nombre)),
+  "La sala 3D usa fotogramas de la serie, fotos de referencia y modelos 3D de objetos canónicos");
 assert(biblioteca3dJs.includes("WASD") || html.includes("<kbd>W</kbd>"),
   "La cámara dispone de controles de desplazamiento además de giro y zoom");
 assert(html.includes('href="imagenes/logo.svg"') &&
