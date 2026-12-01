@@ -20,7 +20,7 @@ El cambio de ambiente mantiene el fundido progresivo existente para evitar corte
 
 La regla `prefers-reduced-motion: reduce` reduce de forma global la duración de animaciones y transiciones, limita las iteraciones y desactiva el desplazamiento suave. Se mantienen los ajustes específicos que evitan movimientos innecesarios en libros, radio y paneles.
 
-## Integración con los bloques anteriores\n\nEste PR está apilado sobre PR #18 y hereda el rediseño de los 35 acertijos, las 142 escenas narrativas y el catálogo de 42 episodios. La radio conserva las ayudas contextuales del bloque de acertijos y ahora diferencia el aviso entrante del sonido de conexión.\n\n## Verificación
+## Integración con los bloques anteriores\n\nEste PR está apilado sobre PR #18 y hereda el rediseño de los 35 acertijos, las 153 escenas narrativas y el catálogo de 42 episodios. La radio conserva las ayudas contextuales del bloque de acertijos y ahora diferencia el aviso entrante del sonido de conexión.\n\n## Verificación
 
 Las pruebas comprueban:
 - que los eventos principales apuntan a efectos WAV específicos;
