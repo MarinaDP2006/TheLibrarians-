@@ -1010,3 +1010,19 @@ assert(portalJs.includes('intro.classList.add("puertas-abiertas")') && portalCss
   "La secuencia de entrada abre las dos hojas de la puerta antes del vídeo");
 assert(portalJs.includes('this.transicionPuerta(() => this.mostrarMenuCronicas())') && portalJs.includes('window.location.href = destino'),
   "Los accesos de sala atraviesan una transición de puerta antes de navegar");
+
+
+// -----------------------------------------------------------------
+// 11. BIBLIOTECA WEBGL, IMÁGENES REALES Y ACCESOS FÍSICOS
+// -----------------------------------------------------------------
+const biblioteca3dJs = fs.readFileSync(path.join(baseDir, "js/biblioteca-3d.js"), "utf-8");
+assert(biblioteca3dJs.includes("three.module.js") && biblioteca3dJs.includes("WebGLRenderer"),
+  "La Biblioteca incorpora un motor WebGL real con Three.js");
+assert(biblioteca3dJs.includes("Raycaster") && biblioteca3dJs.includes("kind: \"door\"") && biblioteca3dJs.includes("kind: \"book\""),
+  "La escena 3D permite seleccionar puertas y libros mediante interacción espacial");
+assert(html.includes('id="biblioteca-3d-canvas"') && html.includes('id="biblioteca-3d-ficha"'),
+  "El portal incluye el escenario WebGL y la ficha interactiva de los libros");
+assert(contenidoDatos.includes("ovationtv.com/app/uploads/2019/05/Noah_Wyle_as_Flynn_Carsen") &&
+  contenidoDatos.includes("ovationtv.com/app/uploads/2019/05/Rebecca_Romijn_as_Eve_Baird") &&
+  contenidoDatos.includes('"fuenteImagen": "https://ovationtv.com/librarians/"'),
+  "Los retratos principales usan fotografías reales con fuente oficial identificada");
