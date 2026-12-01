@@ -23,7 +23,11 @@ El juego y la enciclopedia forman parte del mismo sitio estático y del mismo re
 - Radio del Anexo para conversar con el equipo, pedir orientación contextual, solicitar ánimo y consultar la confianza. La ayuda orienta sin revelar automáticamente las soluciones. Las llamadas entrantes son opcionales y no interrumpen la escena.
 - Música, ambientes y efectos sonoros, además de animaciones de interfaz y transiciones.
 
-## Fuentes del archivo\n\nLa enciclopedia toma como referencia de consulta la [The Librarians Wiki](https://thelibrarians.fandom.com/wiki/The_Librarians_Wiki). Las fichas incluyen enlaces a las páginas concretas utilizadas. El contenido de la wiki comunitaria está sujeto a sus condiciones de atribución y licencia; las descripciones del proyecto se redactan y resumen de forma propia.\n\n## Acertijos y dificultad
+## Fuentes del archivo
+
+La enciclopedia toma como referencia de consulta la [The Librarians Wiki](https://thelibrarians.fandom.com/wiki/The_Librarians_Wiki). Las fichas incluyen enlaces a las páginas concretas utilizadas. El contenido de la wiki comunitaria está sujeto a sus condiciones de atribución y licencia; las descripciones del proyecto se redactan y resumen de forma propia.
+
+## Acertijos y dificultad
 
 El catálogo contiene **35 pruebas** distribuidas entre las siete campañas. El rediseño incorpora cuatro niveles de dificultad, retos de palabra, secuencias, deducción y seis cifrados César. Cada prueba incluye disciplina, evidencias y explicación de la solución. La radio es el canal de ayuda contextual: orienta por etapas, pero no completa letras, secuencias ni revela la respuesta.
 
