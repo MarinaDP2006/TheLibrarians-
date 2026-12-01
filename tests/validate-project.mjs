@@ -90,15 +90,36 @@ assert(totalPuzlesAmpliados === 35, `Las siete campañas contienen 35 acertijos 
 assert([16, 13, 12].every((total, index) => Object.keys(DATOS.misiones[index].escenas).length === total),
   "Las tres campañas cinematográficas amplían sus rutas a 16, 13 y 12 escenas");
 const rutasCinematograficas = [
-  ["observatorio_himalaya_m1", "cornisa_estelar_m1", "puesto_vigilancia_m1", "umbral_hielo_m1", "enfrentamiento_final"],
-  ["registro_minero_m2", "conducto_ventilacion_m2", "galeria_agua_m2", "camara_previa_m2", "camara_salomon"],
-  ["salon_jazz_m3", "archivo_sangre_m3", "galeria_espejos_m3", "antecámara_m3", "batalla_vlad"]
+  { mision: 0, enlaces: [
+    ["prueba_final_m1", "observatorio_himalaya_m1"],
+    ["observatorio_himalaya_m1", "cornisa_estelar_m1"],
+    ["observatorio_himalaya_m1", "puesto_vigilancia_m1"],
+    ["cornisa_estelar_m1", "umbral_hielo_m1"],
+    ["puesto_vigilancia_m1", "umbral_hielo_m1"],
+    ["umbral_hielo_m1", "enfrentamiento_final"]
+  ] },
+  { mision: 1, enlaces: [
+    ["prueba_final_m2", "registro_minero_m2"],
+    ["registro_minero_m2", "conducto_ventilacion_m2"],
+    ["registro_minero_m2", "galeria_agua_m2"],
+    ["conducto_ventilacion_m2", "camara_previa_m2"],
+    ["galeria_agua_m2", "camara_previa_m2"],
+    ["camara_previa_m2", "camara_salomon"]
+  ] },
+  { mision: 2, enlaces: [
+    ["prueba_final_m3", "salon_jazz_m3"],
+    ["salon_jazz_m3", "archivo_sangre_m3"],
+    ["salon_jazz_m3", "galeria_espejos_m3"],
+    ["archivo_sangre_m3", "antecámara_m3"],
+    ["galeria_espejos_m3", "antecámara_m3"],
+    ["antecámara_m3", "batalla_vlad"]
+  ] }
 ];
-assert(rutasCinematograficas.every((ruta, index) => {
-  const escenas = DATOS.misiones[index].escenas;
-  return ruta.every(id => escenas[id]) &&
-    Object.values(escenas).some(e => (e.opciones || []).some(o => o.ir === ruta[0])) &&
-    ruta.slice(1).every((id, i) => Object.values(escenas).some(e => e.id === ruta[i] && (e.opciones || []).some(o => o.ir === id)));
+assert(rutasCinematograficas.every(({ mision, enlaces }) => {
+  const escenas = DATOS.misiones[mision].escenas;
+  return enlaces.every(([origen, destino]) =>
+    escenas[origen] && escenas[destino] &&
+    (escenas[origen].opciones || []).some(opcion => opcion.ir === destino));
 }), "Las tres películas incorporan rutas narrativas alternativas que convergen antes de sus clímax");
 assert(DATOS.misiones.every(m => [1, 2].includes(m.dificultad)), "Las siete campañas son de nivel fácil o medio");
 const todosLosPuzles = DATOS.misiones.flatMap(m => Object.values(m.escenas).filter(e => e.puzle).map(e => e.puzle));
