@@ -4,7 +4,7 @@
 
 La Biblioteca ya contiene 42 fichas de episodios (10 + 10 + 10 + 12), pero estas fichas se encuentran marcadas como catálogo. No deben presentarse como 42 aventuras jugables mientras no tengan escenas, decisiones, acertijos, consecuencias y progreso propios.
 
-El juego dispone actualmente de siete campañas principales: las tres películas y cuatro arcos de temporada. La estructura de campañas documentada suma 142 escenas y 35 pruebas. Este PR empieza a conectar ambos niveles sin fingir que el contenido episódico individual ya está implementado.
+El juego dispone actualmente de siete campañas principales: las tres películas y cuatro arcos de temporada. La estructura de campañas documentada suma 153 escenas y 35 pruebas. Este PR empieza a conectar ambos niveles sin fingir que el contenido episódico individual ya está implementado.
 
 ## Cambio aplicado
 
@@ -28,15 +28,15 @@ La inspección de los datos de las siete campañas arroja esta distribución:
 | La Lanza del Destino | 16 | 3 |
 | Las Minas del Rey Salomón | 13 | 3 |
 | La Maldición del Cáliz de Judas | 12 | 3 |
-| La Corona del Rey Arturo | 27 | 8 |
+| La Corona del Rey Arturo | 32 | 8 |
 | La Tempestad de Próspero | 22 | 6 |
 | El Dios del Caos | 21 | 6 |
-| El Vínculo | 31 | 6 |
-| **Total** | **142** | **35** |
+| El Vínculo | 37 | 6 |
+| **Total** | **153** | **35** |
 
-La auditoría de grafo ha comprobado que todas las referencias de opciones apuntan a escenas existentes dentro de su campaña. También se han tenido en cuenta las transiciones especiales por cuenta atrás y por nivel de Caos: con esas aristas incluidas, las **142 escenas son alcanzables desde el inicio**. Por tanto, no se debe confundir una escena con cero opciones entrantes ordinarias con una escena inalcanzable.
+La auditoría de grafo ha comprobado que todas las referencias de opciones apuntan a escenas existentes dentro de su campaña. También se han tenido en cuenta las transiciones especiales por cuenta atrás y por nivel de Caos: con esas aristas incluidas, las **153 escenas son alcanzables desde el inicio**. Por tanto, no se debe confundir una escena con cero opciones entrantes ordinarias con una escena inalcanzable.
 
-La distribución revela además un desequilibrio: las tres campañas cinematográficas tienen ahora entre 12 y 16 escenas y tres pruebas cada una, mientras que los arcos de temporada tienen entre 21 y 31 escenas y entre 6 y 8 pruebas. La ampliación debe reforzar especialmente las campañas cortas, sin inflar escenas con texto repetido.
+La distribución revela además un desequilibrio: las tres campañas cinematográficas tienen ahora entre 12 y 16 escenas y tres pruebas cada una, mientras que los arcos de temporada tienen entre 21 y 37 escenas y entre 6 y 8 pruebas. La ampliación debe reforzar especialmente las campañas cortas, sin inflar escenas con texto repetido.
 
 ## Ampliación narrativa aplicada a las tres películas
 
@@ -57,11 +57,11 @@ La segunda entrega amplía dos arcos que antes comprimían demasiados episodios 
 
 Las rutas se integran en los puntos de la campaña donde tienen sentido y vuelven a converger con el arco principal. No se han creado once misiones independientes ni se han añadido acertijos para inflar el contador: se amplían las escenas, decisiones y consecuencias narrativas de los episodios.
 
-## Qué no se ha hecho todavía
+## Expansión de los arcos de temporada uno y cuatro\n\nLa tercera entrega incorpora once escenas nuevas que dan espacio a episodios que antes solo aparecían como referencias generales:\n\n- **Temporada 1 · La Corona del Rey Arturo:** cinco escenas para la carrera del trineo de Santa y la puerta mágica, la Manzana de la Discordia y el conflicto entre dragones, la escalada de hechizos de la Regla de Tres, las fábulas que cobran vida y la investigación de la Ciudad de Luz.\n- **Temporada 4 · El Vínculo:** seis escenas para el robo navideño y el Santo de los Ladrones, el regreso de Darrington Dare y la Corona Sangrienta, la misión de Eve y Nicole en las Tumbas del Tiempo, el refugio de Havenport, los fantasmas de Feud y el intercambio de cuerpos de Jenkins con Jeff.\n\nCada tramo se integra en una ruta que ya existe y converge antes de continuar el arco principal. La expansión no transforma los episodios en doce o cuarenta y dos campañas independientes: añade escenas jugables a los arcos que los agrupan.\n\n## Qué no se ha hecho todavía
 
 - No se han inventado 42 aventuras independientes.
 - No se ha dividido artificialmente cada arco de temporada en misiones sin diseño narrativo.
-- No se han ampliado todavía los arcos de las temporadas uno y cuatro. Tampoco se han convertido los 42 episodios en aventuras independientes.
+- No se han convertido los 42 episodios en aventuras independientes; siguen siendo fichas de catálogo conectadas a los cuatro arcos de temporada.
 - El PR #17 aporta la reescritura integral de los 35 acertijos, con cuatro niveles, disciplinas, evidencias y explicaciones; este PR hereda esa base.
 - No se ha hecho una partida manual completa ni una revisión visual de todos los recorridos.
 
@@ -73,7 +73,7 @@ Este PR está ahora apilado sobre el PR #17, por lo que incorpora su reescritura
 
 1. Auditar el grafo de escenas de cada campaña: inicio, rutas alternativas, convergencias, escenas opcionales, cierres y referencias rotas.
 2. Revisar la continuidad entre escenas y la coherencia de los artefactos, antagonistas y lugares.
-3. Completar la expansión de los arcos de las temporadas uno y cuatro para que los episodios pendientes tengan funciones narrativas reconocibles, evitando repetir el mismo patrón de misión.
+3. Revisar la continuidad de los cuatro arcos y decidir qué episodios necesitan escenas adicionales, sin convertir el catálogo en una lista de misiones independientes.
 4. Implementar por entregas las escenas y decisiones adicionales, con validación de enlaces y guardado de progreso.
 5. Verificar que todas las elecciones de protagonista siguen permitidas y que Flynn conserva su papel en los relatos que le corresponden.
 
@@ -83,5 +83,5 @@ La suite CI del commit histórico `1740128fd380b26f9773696bce23705b7e0c9477` ter
 
 - Se añaden pruebas para exigir que los 42 episodios tengan un `misionId` válido según su temporada.
 - Se comprueba que las fichas muestran el arco vinculado y siguen distinguiendo catálogo de aventura jugable.
-- La validación estática combinada confirma 142 escenas alcanzables, 35 acertijos con metadatos completos y rutas alternativas verificadas en las tres campañas cinematográficas y en los arcos de las temporadas dos y tres.
+- La validación estática combinada confirma 153 escenas alcanzables, 35 acertijos con metadatos completos y rutas alternativas verificadas en las tres campañas cinematográficas y en los cuatro arcos de temporada.
 - Falta CI del commit actual y una partida manual con revisión visual.
