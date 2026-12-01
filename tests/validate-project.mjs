@@ -142,10 +142,36 @@ assert(rutasTemporadas.every(({ mision, enlaces }) => {
     (escenas[origen].opciones || []).some(opcion => opcion.ir === destino));
 }), "Las temporadas dos y tres incluyen rutas jugables para sus episodios y convergencias narrativas");
 
+assert([32, 37].every((total, index) => Object.keys(DATOS.misiones[index === 0 ? 3 : 6].escenas).length === total),
+  "Los arcos de las temporadas uno y cuatro incluyen 32 y 37 escenas, respectivamente");
+const rutasTemporadasUnoCuatro = [
+  { mision: 3, enlaces: [
+    ["anexo_jenkins", "trineo_m4"], ["trineo_m4", "laberinto"],
+    ["puzle_henge", "manzana_discordia_m4"], ["manzana_discordia_m4", "traicion_cassandra"],
+    ["puzle_laberinto", "regla_tres_m4"], ["regla_tres_m4", "casa_encantada"],
+    ["casa_encantada", "fabulas_m4"], ["fabulas_m4", "telar"],
+    ["telar", "ciudad_luz_m4"], ["ciudad_luz_m4", "guardar_puerta"]
+  ] },
+  { mision: 6, enlaces: [
+    ["puzle_alejandria", "robo_navidad_m7"], ["robo_navidad_m7", "fortuna"],
+    ["fortuna", "corona_sangrienta_m7"], ["corona_sangrienta_m7", "pantalla"],
+    ["tumbas", "artefacto_tumbas_m7"], ["artefacto_tumbas_m7", "bosque"],
+    ["puzle_bosque", "havenport_m7"], ["havenport_m7", "campanas"],
+    ["campanas", "pueblo_feud_m7"], ["pueblo_feud_m7", "jenkins_jeff_m7"],
+    ["jenkins_jeff_m7", "juicio_uno"]
+  ] }
+];
+assert(rutasTemporadasUnoCuatro.every(({ mision, enlaces }) => {
+  const escenas = DATOS.misiones[mision].escenas;
+  return enlaces.every(([origen, destino]) => escenas[origen] && escenas[destino] &&
+    (escenas[origen].opciones || []).some(opcion => opcion.ir === destino));
+}), "Las temporadas uno y cuatro conectan sus episodios seleccionados con rutas y convergencias válidas");
+
+
 
 const totalEscenasAmpliadas = DATOS.misiones.reduce((n, m) => n + Object.keys(m.escenas).length, 0);
 const totalPuzlesAmpliados = DATOS.misiones.reduce((n, m) => n + Object.values(m.escenas).filter(e => e.puzle).length, 0);
-assert(totalEscenasAmpliadas === 142, `Las siete campañas suman 142 escenas (Encontradas: ${totalEscenasAmpliadas})`);
+assert(totalEscenasAmpliadas === 153, `Las siete campañas suman 153 escenas (Encontradas: ${totalEscenasAmpliadas})`);
 assert(totalPuzlesAmpliados === 35, `Las siete campañas contienen 35 acertijos y pruebas (Encontrados: ${totalPuzlesAmpliados})`);
 assert(DATOS.misiones.every((m, i) => m.dificultad === [1, 2, 2, 3, 3, 4, 4][i]),
   "Las siete campañas siguen una progresión de cuatro niveles: fácil, medio, difícil y experto");
