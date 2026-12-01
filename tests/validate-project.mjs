@@ -74,6 +74,23 @@ assert(todosLosPuzles.filter(p => p.tipo === "secuencia").every(p => p.pista && 
   "Las ayudas de secuencia están normalizadas para que la radio las pueda ofrecer sin revelar el orden");
 assert(todosLosPuzles.every(p => p.tipo !== "test" || (p.opciones?.length >= 4 && Number.isInteger(p.respuestaCorrecta) && p.opciones[p.respuestaCorrecta])), "Las pruebas de deducción tienen cuatro opciones plausibles y solución definida");
 assert(todosLosPuzles.every(p => p.tipo !== "cifrado" || (p.cifrado && p.solucion && Number.isInteger(p.desplazamiento))), "Los cifrados tienen texto, solución y desplazamiento definidos");
+assert(todosLosPuzles.every(p => typeof p.disciplina === "string" && p.disciplina.length > 3 &&
+  typeof p.explicacion === "string" && p.explicacion.length > 20 &&
+  Array.isArray(p.evidencias) && p.evidencias.length >= 2),
+  "Los 35 retos incluyen disciplina, explicación y al menos dos evidencias verificables");
+assert(todosLosPuzles.filter(p => p.tipo === "secuencia").every(p =>
+  typeof p.enunciado === "string" && p.enunciado.length > 30 &&
+  p.patron.every(item => p.opcionesDisponibles.includes(item)) &&
+  new Set(p.patron).size === p.patron.length),
+  "Las secuencias tienen instrucciones propias, patrón válido y elementos sin repetir");
+assert(todosLosPuzles.filter(p => ["palabra", "test", "cifrado"].includes(p.tipo))
+  .every(p => typeof p.pregunta === "string" && p.pregunta.length > 60),
+  "Los retos de palabra, deducción y cifrado presentan enunciados desarrollados");
+assert(contenidoJuego.includes('this.texto(puzle.enunciado || "Selecciona los elementos en el orden indicado por las evidencias:")'),
+  "El motor presenta el enunciado específico de cada secuencia");
+assert(!todosLosPuzles.some(p => ["HONOR", "ECO", "FIN"].includes(p.solucion)),
+  "Se han retirado respuestas triviales heredadas del catálogo anterior");
+
 const cifrados = todosLosPuzles.filter(p => p.tipo === "cifrado");
 const descifrarCesar = (texto, desplazamiento) => [...texto].map(letra =>
   String.fromCharCode(65 + (letra.charCodeAt(0) - 65 - desplazamiento + 26) % 26)).join("");
