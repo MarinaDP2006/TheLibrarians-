@@ -18,7 +18,7 @@ El juego y la enciclopedia forman parte del mismo sitio estático y del mismo re
 - Sala de Biblioteca construida con CSS 3D: estanterías, volúmenes seleccionables, iluminación y controles de giro.
 - Archivo cinematográfico con fichas de las tres películas, personajes, antagonistas, artefactos y lugares relacionados.
 - Catálogo de los **42 episodios** de las cuatro temporadas (10 + 10 + 10 + 12), con título original, fecha de emisión y sinopsis en español. Las fichas episódicas son registros de catálogo; no son todavía 42 aventuras jugables independientes.
-- Archivo de personajes, artefactos, antagonistas y lugares integrado en la web. Incluye búsqueda contextual sin distinción de acentos, filtros, progreso por perfil, extractos, fichas conectadas y referencias a las películas o episodios de origen; los registros se descubren durante las crónicas.
+- Archivo de personajes, artefactos, antagonistas y lugares integrado en la web. Incluye búsqueda contextual sin distinción de acentos, filtros por tipo de registro y por departamento del personal (Bibliotecarios, Guardianes y Cuidadores/Custodios, según el rol catalogado), progreso por perfil, extractos, fichas conectadas y referencias a las películas o episodios de origen; los registros se descubren durante las crónicas.
 - Siete campañas narrativas con escenas, decisiones, acertijos, consecuencias y finales.
 - Radio del Anexo para conversar con el equipo, pedir orientación contextual, solicitar ánimo y consultar la confianza. La ayuda orienta sin revelar automáticamente las soluciones. Las llamadas entrantes son opcionales y no interrumpen la escena.
 - Música, ambientes y efectos sonoros, además de animaciones de interfaz y transiciones.
