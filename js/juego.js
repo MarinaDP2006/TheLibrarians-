@@ -731,12 +731,16 @@ const EstadoJuego = {
         setTimeout(() => {
           if (intro.hidden || !intro.isConnected) return;
           intro.classList.remove("puertas-abriendo");
-          intro.classList.add("video-activo");
-          const reproduccion = video.play();
-          if (reproduccion && typeof reproduccion.catch === "function") reproduccion.catch(() => {
-            const boton = document.getElementById("btn-intro-entrar");
-            if (boton) boton.hidden = false;
-          });
+          intro.classList.add("puertas-abiertas");
+          setTimeout(() => {
+            if (intro.hidden || !intro.isConnected) return;
+            intro.classList.add("video-activo");
+            const reproduccion = video.play();
+            if (reproduccion && typeof reproduccion.catch === "function") reproduccion.catch(() => {
+              const boton = document.getElementById("btn-intro-entrar");
+              if (boton) boton.hidden = false;
+            });
+          }, esperaPuertas);
         }, esperaPuertas);
       } else {
         intro.classList.remove("puertas-abriendo");
@@ -777,7 +781,7 @@ const EstadoJuego = {
     const portal = document.getElementById("portal-biblioteca");
     setTimeout(() => {
       intro.hidden = true;
-      intro.classList.remove("cerrando", "video-activo", "puertas-abriendo");
+      intro.classList.remove("cerrando", "video-activo", "puertas-abriendo", "puertas-abiertas");
       if (portal) portal.hidden = false;
       document.body.classList.add("en-biblioteca");
       this.actualizarAccesoPartida();
