@@ -763,6 +763,7 @@ assert(cssEnciclopedia.includes("@media(prefers-reduced-motion:reduce)") &&
   "La enciclopedia incorpora microinteracciones y respeta movimiento reducido");
 
 // Renovación visual de la introducción y controles de interfaz.
+// Se normaliza el CSS porque las hojas del proyecto no requieren espacios entre tokens.
 const cssExperiencia = fs.readFileSync(path.join(baseDir, "css/experiencia.css"), "utf-8");
 const cssExperienciaNormalizado = cssExperiencia.replace(/\s+/g, "");
 assert(html.includes('href="css/experiencia.css"') && html.includes('class="intro-lema"'),
