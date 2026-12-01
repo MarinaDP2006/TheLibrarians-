@@ -375,8 +375,8 @@ assert(/id=["']btn-intro-sonido["']/.test(html),
 
 assert(!html.includes('class="intro-insignia"'),
   "La intro no muestra el símbolo encima de Crónicas del Anexo");
-assert(!html.includes('class="intro-lema"') && !html.includes('class="intro-kicker"'),
-  "La intro elimina el lema y el encabezado redundantes");
+assert(html.includes('class="intro-lema"') && !html.includes('class="intro-kicker"'),
+  "La intro conserva el lema narrativo y evita un encabezado redundante");
 assert(!html.includes('class="anexo-bajada"') && !html.includes('class="seccion-intro"'),
   "El Anexo no muestra párrafos de instrucciones redundantes");
 
@@ -818,7 +818,7 @@ const cssExperienciaNormalizado = cssExperiencia.replace(/\s+/g, "");
 assert(cssExperiencia.includes(".intro-video") && cssExperiencia.includes(".intro-lema") &&
   cssExperienciaNormalizado.includes("@media(prefers-reduced-motion:reduce)"),
   "La introducción tiene tratamiento cinematográfico accesible y movimiento reducido");
-assert(cssExperiencia.includes(":focus-visible") && cssExperiencia.includes("@media (max-width: 700px)"),
+assert(cssExperiencia.includes(":focus-visible") && cssExperienciaNormalizado.includes("@media(max-width:700px)"),
   "La interfaz renovada incorpora foco visible y ajustes para pantallas pequeñas");
 
 // -----------------------------------------------------------------
