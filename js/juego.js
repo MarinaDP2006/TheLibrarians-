@@ -501,6 +501,7 @@ const EstadoJuego = {
       this.estado.recordConocimiento = this.estado.conocimiento;
     }
     try {
+      if (typeof localStorage === "undefined") throw new Error("Almacenamiento local no disponible");
       const clave = this.clavePerfilActual();
       const prefijo = "TheLibrarians_Perfil_v2:";
       localStorage.setItem(prefijo + clave, JSON.stringify(this.estado));
@@ -527,6 +528,7 @@ const EstadoJuego = {
 
   cargarPartida(claveSolicitada) {
     const prefijo = "TheLibrarians_Perfil_v2:";
+    if (typeof localStorage === "undefined") { this.estado = JSON.parse(JSON.stringify(this.datosPorDefecto)); this.estado.perfil.fechaCreacion = new Date().toISOString(); return false; }
     const clave = claveSolicitada || localStorage.getItem("TheLibrarians_PerfilActivo_v2");
     if (clave) {
       try {
@@ -1931,43 +1933,66 @@ const EstadoJuego = {
     if (!contenedor) return;
     contenedor.innerHTML = "";
 
-    DATOS_JUEGO.misiones.forEach((mision, index) => {
-      const estaCompletada = this.estado.misionesCompletadas.includes(mision.id);
-      const canonSeleccionado = this.oc() && this.oc().tipo === "canon" ? this.oc().canonId : null;
-      const rutaSoloTemporadas = Boolean(canonSeleccionado && canonSeleccionado !== "flynn");
-      // Los relatos 1-3 son exclusivos de Flynn. Los demás protagonistas entran
-      // en la historia de la Biblioteca desde la misión 4; después se respeta el orden.
-      const perteneceRuta = !rutaSoloTemporadas || mision.id >= 4;
-      const anteriorCompletada = mision.id === (rutaSoloTemporadas ? 4 : 1)
-        || this.estado.misionesCompletadas.includes(mision.id - 1);
-      const estaDesbloqueada = perteneceRuta && (anteriorCompletada || estaCompletada);
+    // La Biblioteca separa la colección cinematográfica de las cuatro temporadas.
+    // Cada tomo conserva su campaña y sus escenas jugables existentes.
+    const colecciones = [
+      { id: "peliculas", titulo: "Archivo cinematográfico", subtitulo: "Los tres relatos que abrieron el camino de la Biblioteca.", ids: [1, 2, 3], etiqueta: "Película" },
+      { id: "temporadas", titulo: "Crónicas de la serie", subtitulo: "Los cuatro volúmenes correspondientes a las temporadas.", ids: [4, 5, 6, 7], etiqueta: "Temporada" }
+    ];
 
-      const libro = document.createElement("div");
-      libro.className = `tomo-mision ${estaCompletada ? 'completada' : ''} ${!estaDesbloqueada ? 'bloqueada' : ''}`;
-      libro.innerHTML = `
-        <div class="lomo-libro">
-          <span class="numero-tomo">Tomo ${mision.id}</span>
-          <span class="titulo-tomo">${mision.titulo.replace(/^Misión \d+:\s*/, '')}</span>
-          <span class="icono-estado">${estaCompletada ? icono("hecho") + " Asegurado" : (estaDesbloqueada ? icono("libro") + " Abierto" : icono("candado") + " Sellado")}</span>
-        </div>
-        <div class="detalle-libro">
-          <p class="subtitulo-libro">${mision.subtitulo}</p>
-          <p class="origen-libro">${mision.relato ? "Relato de Flynn · juegas como él" : (this.oc() && this.oc().tipo === "canon" ? `Protagonista: ${escHTML(this.personajeOC().nombre)}` : "Tu crónica")} · ${Object.keys(mision.escenas).length} escenas</p>
-          <button class="boton-abrir-mision boton-dorado" ${!estaDesbloqueada ? 'disabled' : ''}>
-            ${estaCompletada ? 'Rejugar Misión' : 'Emprender Misión'}
-          </button>
-        </div>
+    colecciones.forEach(coleccion => {
+      const seccion = document.createElement("section");
+      seccion.className = "estanteria-coleccion estanteria-" + coleccion.id;
+      seccion.innerHTML = `
+        <header class="estanteria-cabecera">
+          <span class="estanteria-kicker">CATÁLOGO DEL ANEXO · ${coleccion.id === "peliculas" ? "COLECCIÓN I" : "COLECCIÓN II"}</span>
+          <h4>${coleccion.titulo}</h4>
+          <p>${coleccion.subtitulo}</p>
+        </header>
+        <div class="estanteria-fila" role="list"></div>
       `;
+      const fila = seccion.querySelector(".estanteria-fila");
 
-      if (estaDesbloqueada) {
-        libro.querySelector(".boton-abrir-mision").addEventListener("click", () => {
+      coleccion.ids.forEach((id, index) => {
+        const mision = DATOS_JUEGO.misiones.find(m => m.id === id);
+        if (!mision) return;
+        const estaCompletada = this.estado.misionesCompletadas.includes(mision.id);
+        const anteriorCompletada = index === 0 || this.estado.misionesCompletadas.includes(mision.id - 1);
+        const estaDesbloqueada = anteriorCompletada || estaCompletada;
+        const libro = document.createElement("article");
+        libro.className = `tomo-mision ${estaCompletada ? "completada" : ""} ${!estaDesbloqueada ? "bloqueada" : ""}`;
+        libro.setAttribute("role", "listitem");
+        const numero = coleccion.id === "peliculas" ? index + 1 : index + 1;
+        const tipo = coleccion.etiqueta + " " + numero;
+        const escenas = Object.keys(mision.escenas || {}).length;
+
+        libro.innerHTML = `
+          <button class="lomo-libro boton-tapa-libro" type="button" aria-label="Consultar ${escHTML(tipo)}: ${escHTML(mision.titulo)}" ${!estaDesbloqueada ? "disabled" : ""}>
+            <span class="numero-tomo">${tipo}</span>
+            <span class="titulo-tomo">${escHTML(mision.titulo.replace(/^(Relato \\d+:|Misión \\d+:)\\s*/, ""))}</span>
+            <span class="icono-estado">${estaCompletada ? icono("hecho") + " Descubierto" : (estaDesbloqueada ? icono("libro") + " Disponible" : icono("candado") + " Sellado")}</span>
+            <span class="adorno-lomo" aria-hidden="true">✦</span>
+          </button>
+          <div class="detalle-libro">
+            <p class="subtitulo-libro">${escHTML(mision.subtitulo || "")}</p>
+            <p class="origen-libro">${coleccion.id === "peliculas" ? "Película · relato de Flynn" : "Temporada " + numero} · ${escenas} escenas jugables</p>
+            <button class="boton-abrir-mision boton-dorado" type="button" ${!estaDesbloqueada ? "disabled" : ""}>
+              ${estaCompletada ? "Volver a explorar" : "Abrir este tomo"}
+            </button>
+          </div>
+        `;
+
+        const abrir = () => {
+          if (!estaDesbloqueada) return;
           if (!this.oc()) { this.mostrarCreadorOC(true); return; }
           this.sonido("libro");
           this.mostrarPreparacion(mision);
-        });
-      }
-
-      contenedor.appendChild(libro);
+        };
+        libro.querySelector(".boton-tapa-libro").addEventListener("click", abrir);
+        libro.querySelector(".boton-abrir-mision").addEventListener("click", abrir);
+        fila.appendChild(libro);
+      });
+      contenedor.appendChild(seccion);
     });
   },
 

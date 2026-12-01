@@ -960,3 +960,95 @@ body {
 .panel-radio .radio-mensajes { flex: 1 1 auto; min-height: 140px; max-height: none; }
 .panel-radio.conectada .radio-intro { display: none; }
 @media (max-width: 560px) { .panel-radio.conectada .voz-radio img { width: 38px; height: 38px; } .panel-radio.conectada .radio-voces { gap: 2px; } }
+
+
+/* ---------- Biblioteca explorable: colecciones y estantes ---------- */
+.cuadricula-tomos {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  perspective: 1400px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(194,151,82,.10), transparent 58%),
+    linear-gradient(180deg, #21170f, #130e0a 78%);
+  border: 1px solid rgba(194,151,82,.36);
+  border-radius: 8px;
+  box-shadow: inset 0 1px 0 rgba(255,230,177,.10), 0 24px 60px rgba(0,0,0,.28);
+}
+.estanteria-coleccion { min-width: 0; }
+.estanteria-cabecera {
+  position: relative;
+  margin: 0 0 1.25rem;
+  padding: 0 0 .9rem;
+  border-bottom: 1px solid rgba(194,151,82,.28);
+}
+.estanteria-kicker {
+  display: block;
+  margin-bottom: .45rem;
+  color: #b99a65;
+  font: 600 .68rem/1.3 var(--font-display);
+  letter-spacing: .19em;
+}
+.estanteria-cabecera h4 {
+  margin: 0;
+  color: #ead9b7;
+  font: 600 clamp(1.15rem, 2vw, 1.55rem)/1.2 var(--font-display);
+}
+.estanteria-cabecera p {
+  margin: .35rem 0 0;
+  color: #b6a58b;
+  font: italic 1rem/1.4 var(--font-body);
+}
+.estanteria-fila {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr));
+  align-items: end;
+  gap: clamp(1rem, 2.4vw, 2rem);
+  padding: 1rem 1rem 1.65rem;
+  border-bottom: 13px solid #382719;
+  border-radius: 0 0 5px 5px;
+  background:
+    linear-gradient(180deg, transparent 0 94%, rgba(0,0,0,.28) 94%),
+    linear-gradient(90deg, #2a1c12, #4a321f 12%, #302014 50%, #513723 88%, #2a1b11);
+  box-shadow: 0 13px 18px rgba(0,0,0,.36), inset 0 2px 0 rgba(220,180,112,.18), inset 0 -3px 0 rgba(0,0,0,.55);
+}
+.estanteria-fila .tomo-mision {
+  min-width: 0;
+  gap: .75rem;
+  align-self: stretch;
+}
+.tomo-mision .boton-tapa-libro {
+  width: 100%;
+  min-height: 255px;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+  isolation: isolate;
+}
+.tomo-mision .boton-tapa-libro:disabled { cursor: not-allowed; }
+.tomo-mision .lomo-libro::after { pointer-events: none; }
+.tomo-mision .adorno-lomo {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  color: rgba(232,201,143,.7);
+  font-size: 1.2rem;
+  text-shadow: 0 0 12px rgba(226,181,99,.35);
+}
+.tomo-mision .detalle-libro {
+  min-height: 112px;
+  padding: .8rem .75rem;
+  border: 1px solid rgba(194,151,82,.18);
+  border-radius: 3px;
+  background: rgba(12,9,7,.55);
+}
+.tomo-mision .subtitulo-libro { color: #dfcfb3; }
+.tomo-mision .origen-libro { color: #a9987d; }
+.tomo-mision.bloqueada .boton-tapa-libro { filter: grayscale(.85) brightness(.48); }
+.tomo-mision .boton-abrir-mision { width: 100%; }
+@media (max-width: 600px) {
+  .cuadricula-tomos { padding: 1rem .7rem; }
+  .estanteria-fila { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; padding-inline: .55rem; }
+  .tomo-mision .boton-tapa-libro { min-height: 220px; padding: 1rem .8rem .8rem 1rem; }
+}
