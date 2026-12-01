@@ -306,6 +306,14 @@ assert(DATOS.episodiosSerie.every(ep => typeof ep.sinopsis === "string" && ep.si
   "Los 42 episodios incluyen una sinopsis narrativa en español");
 assert(DATOS.episodiosSerie.every(ep => ep.estadoContenido === "catalogo"),
   "Las fichas distinguen el catálogo de las aventuras jugables");
+assert(DATOS.episodiosSerie.every(ep => ep.misionId === ep.temporada + 3),
+  "Cada episodio está vinculado al arco narrativo de su temporada: S1→M4, S2→M5, S3→M6 y S4→M7");
+assert(DATOS.episodiosSerie.every(ep => DATOS.misiones.some(m => m.id === ep.misionId)),
+  "Todos los vínculos episódicos apuntan a una campaña existente");
+assert(contenidoJuego.includes("campanaTemporada") && contenidoJuego.includes("ficha-episodio-campana"),
+  "La ficha episódica muestra el volumen narrativo de temporada al que pertenece");
+assert(contenidoJuego.includes("no es una aventura jugable individual"),
+  "La ficha deja claro que la relación con una campaña no inventa una misión individual");
 assert(DATOS.episodiosSerie.every(ep => Array.isArray(ep.personajesRelacionados) &&
   ep.personajesRelacionados.every(id => DATOS.personajes[id])),
   "Las relaciones de personajes de los episodios apuntan a fichas existentes");
