@@ -19,7 +19,8 @@ const DATOS_JUEGO = {
       "descripcion": "Erudito con una formación académica extraordinaria. Su curiosidad y sus conocimientos de historia, lenguas y culturas antiguas lo convierten en el Bibliotecario titular.",
       "imagen": "https://ovationtv.com/app/uploads/2019/05/Noah_Wyle_as_Flynn_Carsen_Librarians_thumb-255x260-c-default.jpg",
       "fuente": "https://ovationtv.com/librarians/",
-      "fuenteImagen": "https://ovationtv.com/librarians/",
+      "fuenteImagen": "https://ovationtv.com/app/uploads/2019/05/Noah_Wyle_as_Flynn_Carsen_Librarians_thumb-255x260-c-default.jpg",
+      "estadoImagen": "verificada",
       "cita": "¡Es magia, no una ciencia exacta... bueno, en realidad es ambas cosas!"
     },
     "eve": {
@@ -35,7 +36,8 @@ const DATOS_JUEGO = {
       "descripcion": "Exagente antiterrorista de la OTAN. La Biblioteca la elige como Guardiana y pone su experiencia táctica al servicio de la protección de Flynn y del nuevo equipo.",
       "imagen": "https://ovationtv.com/app/uploads/2019/05/Rebecca_Romijn_as_Eve_Baird_Librarians_thumb-255x260-c-default.jpg",
       "fuente": "https://ovationtv.com/librarians/",
-      "fuenteImagen": "https://ovationtv.com/librarians/",
+      "fuenteImagen": "https://ovationtv.com/app/uploads/2019/05/Rebecca_Romijn_as_Eve_Baird_Librarians_thumb-255x260-c-default.jpg",
+      "estadoImagen": "verificada",
       "cita": "Mi trabajo es mantenerte con vida hasta que salves el mundo."
     },
     "jenkins": {
@@ -51,7 +53,8 @@ const DATOS_JUEGO = {
       "descripcion": "Cuidador reservado del Anexo de la Biblioteca en Oregón. Conoce la historia oculta tras numerosos mitos y leyendas, y guarda secretos vinculados a la época del rey Arturo.",
       "imagen": "https://ovationtv.com/app/uploads/2019/05/John_Larroquette_as_Jenkins_Librarians_thumb-255x260-c-default.jpg",
       "fuente": "https://ovationtv.com/librarians/",
-      "fuenteImagen": "https://ovationtv.com/librarians/",
+      "fuenteImagen": "https://ovationtv.com/app/uploads/2019/05/John_Larroquette_as_Jenkins_Librarians_thumb-255x260-c-default.jpg",
+      "estadoImagen": "verificada",
       "cita": "Lamento interrumpir su entusiasmo, pero ese grimorio podría pulverizar este hemisferio."
     },
     "cassandra": {
@@ -67,7 +70,8 @@ const DATOS_JUEGO = {
       "descripcion": "Matemática con sinestesia, capaz de asociar sus sentidos y recuerdos de una forma extraordinaria. Su talento para las matemáticas y las ciencias la ayuda a interpretar fenómenos que otros no perciben.",
       "imagen": "https://ovationtv.com/app/uploads/2019/05/Lindy_Booth_as_Cassandra_Cillian_Librarians_thumb-255x260-c-default.jpg",
       "fuente": "https://ovationtv.com/librarians/",
-      "fuenteImagen": "https://ovationtv.com/librarians/",
+      "fuenteImagen": "https://ovationtv.com/app/uploads/2019/05/Lindy_Booth_as_Cassandra_Cillian_Librarians_thumb-255x260-c-default.jpg",
+      "estadoImagen": "verificada",
       "cita": "Los números no mienten: la trayectoria mágica converge exactamente aquí."
     },
     "stone": {
@@ -83,7 +87,8 @@ const DATOS_JUEGO = {
       "descripcion": "Trabajador de una plataforma petrolífera de Oklahoma y erudito autodidacta. Oculta una gran preparación en arte, arquitectura e historia tras una apariencia de hombre corriente.",
       "imagen": "https://ovationtv.com/app/uploads/2019/05/Christian_Kane_as_Jacob_Stone_Librarians_thumb-255x260-c-default.jpg",
       "fuente": "https://ovationtv.com/librarians/",
-      "fuenteImagen": "https://ovationtv.com/librarians/",
+      "fuenteImagen": "https://ovationtv.com/app/uploads/2019/05/Christian_Kane_as_Jacob_Stone_Librarians_thumb-255x260-c-default.jpg",
+      "estadoImagen": "verificada",
       "cita": "Ese capitel corintio no pertenece a esta época... es una trampa de presión."
     },
     "ezekiel": {
@@ -99,7 +104,8 @@ const DATOS_JUEGO = {
       "descripcion": "Ladrón de talla internacional y técnico excepcional. Su habilidad para abrir cerraduras, manejar tecnología y salir de situaciones comprometidas lo convierte en un recurso imprevisible para el equipo.",
       "imagen": "https://ovationtv.com/app/uploads/2019/05/John_Kim_as_Ezekiel_Jone_Librarians_thumb-255x260-c-default.jpg",
       "fuente": "https://ovationtv.com/librarians/",
-      "fuenteImagen": "https://ovationtv.com/librarians/",
+      "fuenteImagen": "https://ovationtv.com/app/uploads/2019/05/John_Kim_as_Ezekiel_Jone_Librarians_thumb-255x260-c-default.jpg",
+      "estadoImagen": "verificada",
       "cita": "La cerradura más segura del planeta me llevó cuarenta y tres segundos."
     },
     "nicole": {
@@ -116,6 +122,7 @@ const DATOS_JUEGO = {
       "imagen": "https://static.tvmaze.com/uploads/images/medium_portrait/138/346178.jpg",
       "fuente": "https://www.tvmaze.com/shows/340/the-librarians/characters",
       "fuenteImagen": "https://www.tvmaze.com/shows/340/the-librarians/characters",
+      "estadoImagen": "pendiente",
       "cita": "Menos discursos académicos y más correr si quieres conservar la cabeza."
     },
     "judson": {
@@ -132,6 +139,7 @@ const DATOS_JUEGO = {
       "imagen": "https://static.tvmaze.com/uploads/images/medium_portrait/23/58334.jpg",
       "fuente": "https://www.tvmaze.com/shows/340/the-librarians/characters",
       "fuenteImagen": "https://www.tvmaze.com/shows/340/the-librarians/characters",
+      "estadoImagen": "pendiente",
       "cita": "La Biblioteca elige a quienes tienen el coraje de creer en lo imposible."
     },
     "charlene": {
@@ -148,6 +156,7 @@ const DATOS_JUEGO = {
       "imagen": "https://static.tvmaze.com/uploads/images/medium_portrait/5/14570.jpg",
       "fuente": "https://www.tvmaze.com/shows/340/the-librarians/characters",
       "fuenteImagen": "https://www.tvmaze.com/shows/340/the-librarians/characters",
+      "estadoImagen": "pendiente",
       "cita": "Salva el mundo, pero no te olvides de traer los justificantes de gastos."
     },
     "emily": {
@@ -163,6 +172,7 @@ const DATOS_JUEGO = {
       "descripcion": "Arqueóloga británica con veinticinco titulaciones. Conoce el cifrado Akon, acompaña a Flynn en la búsqueda de las Minas del Rey Salomón y continúa su búsqueda de la Reina de Saba.",
       "imagen": "https://m.media-amazon.com/images/M/MV5BMTg1MDkyMjQ3MF5BMl5BanBnXkFtZTYwNTY0MDg3._V1_.jpg",
       "fuenteImagen": "https://www.imdb.com/",
+      "estadoImagen": "pendiente",
       "cita": "Este sello no es una bendición real; es una advertencia para los saqueadores."
     },
     "simone": {
@@ -178,6 +188,7 @@ const DATOS_JUEGO = {
       "descripcion": "Cantante francesa de Nueva Orleans nacida en 1603. Vampira convertida por Lazlo/Drácula, protege la pista del Cáliz de Judas y ayuda a Flynn en su búsqueda.",
       "imagen": "https://m.media-amazon.com/images/M/MV5BNDA4NjU1NjcxNV5BanBnXkFtZTcwNzUwOTkwMg%40%40._V1_.jpg",
       "fuenteImagen": "https://www.imdb.com/",
+      "estadoImagen": "pendiente",
       "cita": "La música conecta el mundo de los vivos con los secretos que la tierra intentó olvidar."
     }
   },
