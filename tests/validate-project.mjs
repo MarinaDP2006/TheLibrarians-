@@ -979,23 +979,6 @@ assert(cssExperiencia.includes(":focus-visible") && cssExperienciaNormalizado.in
   "La interfaz renovada incorpora foco visible y ajustes para pantallas pequeñas");
 
 // -----------------------------------------------------------------
-// RESULTADOS FINALES
-// -----------------------------------------------------------------
-console.log("\n=================================================");
-console.log(`RESUMEN: ${pruebasExitosas} de ${totalPruebas} pruebas superadas.`);
-if (errores.length === 0) {
-  console.log("¡TODAS LAS PRUEBAS AUTOMATIZADAS HAN PASADO CON ÉXITO! (100% OK)");
-  console.log("=================================================\n");
-  process.exit(0);
-} else {
-  console.error(`SE ENCONTRARON ${errores.length} ERRORES:`);
-  errores.forEach(e => console.error(` - ${e}`));
-  console.log("=================================================\n");
-  process.exit(1);
-}
-
-
-// -----------------------------------------------------------------
 // 10. ENTRADA CINEMATOGRÁFICA Y TRANSICIONES DE PUERTA
 // -----------------------------------------------------------------
 const portalJs = fs.readFileSync(path.join(baseDir, "js/juego.js"), "utf-8");
@@ -1026,3 +1009,19 @@ assert(contenidoDatos.includes("ovationtv.com/app/uploads/2019/05/Noah_Wyle_as_F
   contenidoDatos.includes("ovationtv.com/app/uploads/2019/05/Rebecca_Romijn_as_Eve_Baird") &&
   contenidoDatos.includes('"fuenteImagen": "https://ovationtv.com/librarians/"'),
   "Los retratos principales usan fotografías reales con fuente oficial identificada");
+
+// -----------------------------------------------------------------
+// RESULTADOS FINALES
+// -----------------------------------------------------------------
+console.log("\n=================================================");
+console.log(`RESUMEN: ${pruebasExitosas} de ${totalPruebas} pruebas superadas.`);
+if (errores.length === 0) {
+  console.log("¡TODAS LAS PRUEBAS AUTOMATIZADAS HAN PASADO CON ÉXITO! (100% OK)");
+  console.log("=================================================\n");
+  process.exit(0);
+} else {
+  console.error(`SE ENCONTRARON ${errores.length} ERRORES:`);
+  errores.forEach(e => console.error(` - ${e}`));
+  console.log("=================================================\n");
+  process.exit(1);
+}
