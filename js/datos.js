@@ -151,8 +151,9 @@ const DATOS_JUEGO = {
         "antropologia",
         "historia"
       ],
-      "descripcion": "Especialista en jeroglíficos predinásticos y dialectos cuneiformes de Mesopotamia. Aguda observadora de costumbres arcaicas.",
-      "imagen": "imagenes/personajes/emily.jpg",
+      "descripcion": "Arqueóloga británica con veinticinco titulaciones y una formación excepcional en historia antigua, textos bíblicos y geografía. Conoce el cifrado Akon y acompaña a Flynn en la búsqueda de las Minas del Rey Salomón antes de continuar su propia investigación sobre la Reina de Saba.",
+      "imagen": "https://m.media-amazon.com/images/M/MV5BMTg1MDkyMjQ3MF5BMl5BanBnXkFtZTYwNTY0MDg3._V1_.jpg",
+      "fuenteImagen": "https://www.imdb.com/title/tt0455596/mediaindex/",
       "cita": "Este sello no es una bendición real; es una advertencia para los saqueadores."
     },
     "simone": {
@@ -165,8 +166,9 @@ const DATOS_JUEGO = {
         "ocultismo",
         "combate"
       ],
-      "descripcion": "Vampiresa renegada de Nueva Orleans, cantante de jazz y custodia centenaria de la clave musical del Cáliz de Judas.",
-      "imagen": "imagenes/personajes/simone.jpg",
+      "descripcion": "Cantante francesa de Nueva Orleans nacida en 1603 y convertida en vampira por el profesor Lazlo, que resulta ser Vlad Dracul. Protege una de las pistas del Cáliz de Judas y ayuda a Flynn a impedir que el cáliz devuelva el poder a su creador.",
+      "imagen": "https://m.media-amazon.com/images/M/MV5BNDA4NjU1NjcxNV5BMl5BanBnXkFtZTcwNzUwOTkwMg%40%40._V1_.jpg",
+      "fuenteImagen": "https://www.imdb.com/title/tt1146438/mediaindex/",
       "cita": "La música conecta el mundo de los vivos con los secretos que la tierra intentó olvidar."
     }
   },
