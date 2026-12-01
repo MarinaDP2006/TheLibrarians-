@@ -770,7 +770,7 @@ assert(cssEnciclopedia.includes("@media(prefers-reduced-motion:reduce)") &&
 const cssExperiencia = fs.readFileSync(path.join(baseDir, "css/experiencia.css"), "utf-8");
 assert(html.includes('href="css/experiencia.css"') && html.includes('class="intro-lema"'),
   "La introducción carga su capa visual y presenta una línea narrativa");
-const cssExperienciaNormalizado = cssExperiencia.replace(/\s+/g, "");
+
 assert(cssExperiencia.includes(".intro-video") && cssExperiencia.includes(".intro-lema") &&
   cssExperienciaNormalizado.includes("@media(prefers-reduced-motion:reduce)"),
   "La introducción tiene tratamiento cinematográfico accesible y movimiento reducido");
