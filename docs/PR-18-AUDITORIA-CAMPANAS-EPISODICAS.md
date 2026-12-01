@@ -79,9 +79,9 @@ Este PR está ahora apilado sobre el PR #17, por lo que incorpora su reescritura
 
 ## Verificaciones
 
-La suite CI del commit histórico `1740128fd380b26f9773696bce23705b7e0c9477` terminó correctamente con **675/675 pruebas superadas**, antes de integrar la reescritura de acertijos y los cambios recientes. No debe interpretarse como validación del estado actual de esta rama. El workflow se ha ampliado en PR #16 para aceptar pull requests dirigidos a ramas `mejora/**`; falta confirmar una ejecución sobre el commit actual.
+La CI del commit integrado `54b6ee3` terminó correctamente con **724/724 pruebas superadas**. La ejecución cubre las 153 escenas, los 42 vínculos episódicos, las 35 pruebas y las rutas de las cuatro temporadas.
 
 - Se añaden pruebas para exigir que los 42 episodios tengan un `misionId` válido según su temporada.
 - Se comprueba que las fichas muestran el arco vinculado y siguen distinguiendo catálogo de aventura jugable.
 - La validación estática combinada confirma 153 escenas alcanzables, 35 acertijos con metadatos completos y rutas alternativas verificadas en las tres campañas cinematográficas y en los cuatro arcos de temporada.
-- Falta CI del commit actual y una partida manual con revisión visual.
+- Falta una partida manual y revisión visual de todos los recorridos.
