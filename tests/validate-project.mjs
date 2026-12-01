@@ -858,6 +858,9 @@ assert(jsEnciclopedia.includes("coincideFiltro") &&
 
 // Portal de entrada: Biblioteca y selección explícita del modo de acceso.
 const cssBiblioteca = fs.readFileSync(path.join(baseDir, "css/biblioteca.css"), "utf-8");
+assert(!html.includes('portal-sala-icono') && !html.includes('portal-sala-numero') &&
+  !html.includes('portal-sala-acceso') && !html.includes('class="portal-sala portal-sala-'),
+  "El inicio no usa tarjetas: la navegación alternativa es un índice textual y las salas se recorren en 3D");
 assert(html.includes('id="portal-biblioteca"') && html.includes('id="portal-ir-cronicas"') &&
   html.includes('href="enciclopedia.html?categoria=todos"'),
   "La página inicial presenta la Biblioteca y enlaza con su archivo de conocimiento");
