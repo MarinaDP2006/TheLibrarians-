@@ -250,7 +250,7 @@ assert(imagenesFaltantes.length === 0,
 const carpetasVisuales = ["personajes", "artefactos", "villanos", "escenarios"];
 const imagenesDisponibles = carpetasVisuales.flatMap(carpeta =>
   fs.readdirSync(path.join(baseDir, "imagenes", carpeta))
-    .filter(nombre => /\\.(png|jpe?g|webp|gif)$/i.test(nombre))
+    .filter(nombre => /\.(png|jpe?g|webp|gif)$/i.test(nombre))
     .map(nombre => `imagenes/${carpeta}/${nombre}`)
 );
 const referenciasUnicas = new Set(referenciasImagenes);
