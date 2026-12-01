@@ -1165,7 +1165,8 @@ const EstadoJuego = {
       `;
     } else if (puzle.tipo === "cifrado") {
       contenidoHTML += `
-        <p class="puzle-enunciado">Texto Cifrado: <strong class="texto-cifrado">${puzle.cifrado}</strong> (Desplazamiento César: ${puzle.desplazamiento})</p>
+        <p class="puzle-enunciado">${this.texto(puzle.pregunta || "Descifra el texto y escribe el mensaje original.")}</p>
+        <p class="texto-cifrado-linea">Texto cifrado: <strong class="texto-cifrado">${puzle.cifrado}</strong></p>
         <div class="puzle-input-area">
           <input type="text" id="input-puzle-cifrado" class="input-pergamino" placeholder="Palabra descifrada..." ${yaResuelto ? 'disabled value="' + puzle.solucion + '"' : ''}>
           <button id="btn-resolver-cifrado" class="boton-dorado" ${yaResuelto ? 'disabled' : ''}>Descifrar</button>
@@ -1174,7 +1175,7 @@ const EstadoJuego = {
       `;
     } else if (puzle.tipo === "secuencia") {
       contenidoHTML += `
-        <p class="puzle-enunciado">Selecciona los elementos en el orden ritual correcto:</p>
+        <p class="puzle-enunciado">${this.texto(puzle.enunciado || "Selecciona los elementos en el orden indicado por las evidencias:")}</p>
         <div class="secuencia-display" id="secuencia-display">Secuencia ingresada: [ ]</div>
         <div class="secuencia-botones" id="secuencia-botones">
           ${puzle.opcionesDisponibles.map(op => `<button class="btn-secuencia boton-dorado-sm" data-val="${op}" ${yaResuelto ? 'disabled' : ''}>${op.toUpperCase()}</button>`).join(" ")}
@@ -1323,8 +1324,13 @@ const EstadoJuego = {
   prepararPalabra(puzle, dif) {
     const palabra = puzle.solucion.toUpperCase();
     const esLetra = c => /[A-ZÁÉÍÓÚÜÑ]/.test(c);
-    // Cuantas más estrellas, más letras ocultas (la primera siempre se ve)
-    const oculta = (i) => (dif <= 1 ? i % 3 === 1 : dif === 2 ? i % 2 === 1 : i % 3 !== 0);
+    // Cuatro escalones reales: cada nivel oculta más letras y añade más señuelos.
+    const oculta = (i) => {
+      if (dif <= 1) return i % 3 === 1;
+      if (dif === 2) return i % 2 === 1;
+      if (dif === 3) return i % 4 !== 0;
+      return i % 5 !== 0;
+    };
     let n = 0;
     this.palabra = {
       huecos: [...palabra].map(c => {
@@ -1358,18 +1364,6 @@ const EstadoJuego = {
     const zona = document.getElementById("palabra-zona");
     const P = this.palabra;
     const refrescar = () => { zona.innerHTML = this.htmlPalabra(); enlazar(); };
-    // La radio rellena el siguiente hueco con la letra correcta
-    this.ayudaPalabra = () => {
-      P.huecos.forEach(h => { if (h.ok && h.v && h.v !== h.ok) { P.letras[h.de].usada = false; h.v = ""; } });
-      const h = P.huecos.find(x => x.ok && !x.v);
-      if (!h) return false;
-      const i = P.letras.findIndex(l => !l.usada && l.c === h.ok);
-      if (i < 0) return false;
-      h.v = h.ok; h.de = i; P.letras[i].usada = true; h.radio = true;
-      refrescar();
-      if (P.huecos.every(x => !x.ok || x.v)) this.programarTemporizadorEscena(comprobar, 400);
-      return true;
-    };
     const comprobar = () => {
       const mal = P.huecos.filter(h => h.ok && h.v !== h.ok);
       if (!mal.length) { this.procesarResultadoPuzle(true, mision, escena, puzle); return; }
@@ -2240,6 +2234,7 @@ const EstadoJuego = {
     if (!episodio) return;
     this.sonido("pagina");
     const fecha = new Date(episodio.fechaEmision + "T12:00:00").toLocaleDateString("es-ES", {day:"numeric",month:"long",year:"numeric"});
+    const campanaTemporada = DATOS_JUEGO.misiones.find(m => m.id === episodio.misionId);
     let dialogo = document.getElementById("dialogo-ficha-episodio");
     if (!dialogo) {
       dialogo = document.createElement("dialog");
@@ -2259,13 +2254,31 @@ const EstadoJuego = {
           <h4>Personajes relacionados</h4>
           <div class="ficha-episodio-etiquetas">${(episodio.personajesRelacionados || []).map(id => DATOS_JUEGO.personajes[id]).filter(Boolean).map(personaje => `<span class="ficha-episodio-etiqueta">${escHTML(personaje.nombre)}</span>`).join("") || "<span class='ficha-episodio-sin-datos'>Sin personajes indexados en este registro.</span>"}</div>
         </section>
-        <p class="ficha-episodio-nota">Registro de catálogo de la temporada ${episodio.temporada}. Esta ficha describe el episodio de la serie; no es una aventura jugable individual. Para considerarlo jugable tendrá que contar con escenas, decisiones y acertijos propios.</p>
+        <section class="ficha-episodio-campana">
+          <h4>Volumen narrativo relacionado</h4>
+          <p>${campanaTemporada ? escHTML(campanaTemporada.titulo) : "Campaña de temporada pendiente de vincular"}</p>
+          <span>El episodio está indexado dentro del arco de su temporada. La campaña conserva su propio recorrido y no convierte esta ficha en una misión individual.</span>
+          <button class="boton-dorado boton-episodio-campana" type="button" ${campanaTemporada ? "" : "disabled"}>Abrir campaña de temporada</button>
+        </section>
+        <p class="ficha-episodio-nota">Registro de catálogo de la temporada ${episodio.temporada}. Esta ficha describe el episodio de la serie; no es una aventura jugable individual. La campaña vinculada representa el arco general de temporada.</p>
         <button class="boton-dorado cerrar-ficha-episodio-final" type="button">Volver a la estantería</button>
       </div>
     `;
     const cerrar = () => { if (dialogo.open) dialogo.close(); };
     dialogo.querySelector(".cerrar-ficha-episodio").addEventListener("click", cerrar);
     dialogo.querySelector(".cerrar-ficha-episodio-final").addEventListener("click", cerrar);
+    const botonCampana = dialogo.querySelector(".boton-episodio-campana");
+    if (botonCampana && campanaTemporada) {
+      botonCampana.addEventListener("click", () => {
+        cerrar();
+        const tomo = document.getElementById("tomo-mision-" + episodio.misionId);
+        if (!tomo) return;
+        tomo.scrollIntoView({behavior: "smooth", block: "center"});
+        const botonTomo = tomo.querySelector(".boton-tapa-libro");
+        if (botonTomo && !botonTomo.disabled) botonTomo.click();
+        else this.mostrarNotificacionGuardado("Este volumen sigue sellado. Completa primero las campañas anteriores.", 3500);
+      });
+    }
     dialogo.addEventListener("click", event => { if (event.target === dialogo) cerrar(); }, {once:true});
     if (!dialogo.open) dialogo.showModal();
   },
