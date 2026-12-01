@@ -307,14 +307,12 @@ const DATOS_JUEGO = {
       "nombre": "La Llave de Salomón",
       "origen": "Minas del rey Salomón",
       "poder": "Libro arcano que permite a quien lo lee controlar el tiempo y el espacio.",
-      "imagen": "imagenes/artefactos/llave-de-salomon.jpg"
     },
     "piedra-filosofal": {
       "id": "piedra-filosofal",
       "nombre": "La Piedra Filosofal",
       "origen": "Tradición alquímica",
       "poder": "Sustancia legendaria capaz de transmutar aquello que toca en oro.",
-      "imagen": "imagenes/artefactos/piedra-filosofal.jpg"
     }
   },
   "origenesOC": {
