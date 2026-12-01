@@ -829,10 +829,10 @@ assert(htmlEnciclopedia.includes("Archivo de consulta del Anexo") &&
 assert(["bibliotecarios", "guardianes", "custodios"].every(filtro => htmlEnciclopedia.includes('data-filtro="' + filtro + '"')),
   "El índice ofrece filtros separados para Bibliotecarios, Guardianes y Cuidadores/Custodios");
 assert(jsEnciclopedia.includes("clasificarDepartamento") &&
-  jsEnciclopedia.includes('texto.includes("bibliotecario")') &&
+  jsEnciclopedia.includes('texto.includes("bibliotecari")') &&
   jsEnciclopedia.includes('texto.includes("guardian")') &&
   jsEnciclopedia.includes('texto.includes("cuidador")') &&
-  jsEnciclopedia.includes('texto.includes("custodio")'),
+  jsEnciclopedia.includes('texto.includes("custodi")||jsEnciclopedia.includes('texto.includes("cuidadora")')'),
   "La clasificación del personal se deriva de los roles declarados en los datos, sin duplicar registros");
 assert(jsEnciclopedia.includes("coincideFiltro") &&
   jsEnciclopedia.includes('filtro==="bibliotecarios"') &&
