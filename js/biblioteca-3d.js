@@ -289,6 +289,7 @@
 
     const closeBook = () => {
       if(!libroSeleccionado) { if(ficha) ficha.hidden=true; return; }
+      libroSeleccionado.userData.selected=false;
       libroSeleccionado.userData.returning=true;
       libroSeleccionado = null;
       if(ficha) ficha.hidden=true;
