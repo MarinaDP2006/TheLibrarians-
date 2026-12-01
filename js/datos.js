@@ -5158,6 +5158,283 @@ const DATOS_JUEGO = {
         "estadoContenido": "catalogo"
       }
   ],
+  "lugaresTemporada": [
+    {
+      "id": "hospital-cassandra",
+      "temporada": 1,
+      "misionId": 4,
+      "escenaId": "cassandra_hospital",
+      "nombre": "Hospital de Cassandra",
+      "descripcion": "El hospital donde Cassandra trabaja ocultando su capacidad extraordinaria para detectar patrones y corregir diagnósticos. Allí el equipo descubre también la gravedad de su enfermedad.",
+      "episodiosRelacionados": [
+        "s1e01"
+      ]
+    },
+    {
+      "id": "ginebra",
+      "temporada": 1,
+      "misionId": 4,
+      "escenaId": "ezekiel_ginebra",
+      "nombre": "Cámara acorazada de Ginebra",
+      "descripcion": "Una cámara acorazada en Ginebra donde Ezekiel se infiltra como ladrón profesional y descubre que la Hermandad ya le esperaba.",
+      "episodiosRelacionados": [
+        "s1e01"
+      ]
+    },
+    {
+      "id": "circulo-selva-negra",
+      "temporada": 1,
+      "misionId": 4,
+      "escenaId": "henge_selva",
+      "nombre": "Círculo celta de la Selva Negra",
+      "descripcion": "Un círculo de piedras oculto en la Selva Negra. La luz del atardecer cruza sus monolitos y señala la ubicación de la Corona del rey Arturo.",
+      "episodiosRelacionados": [
+        "s1e02"
+      ]
+    },
+    {
+      "id": "torre-londres",
+      "temporada": 1,
+      "misionId": 4,
+      "escenaId": "torre_londres",
+      "nombre": "Torre de Londres",
+      "descripcion": "La fortaleza que custodia la Piedra de Marrakech, una pieza necesaria para localizar la piedra de la que Arturo extrajo Excalibur.",
+      "episodiosRelacionados": [
+        "s1e02"
+      ]
+    },
+    {
+      "id": "anexo-jenkins",
+      "temporada": 1,
+      "misionId": 4,
+      "escenaId": "anexo_jenkins",
+      "nombre": "Anexo de la Biblioteca",
+      "descripcion": "La sede oculta bajo un puente colgante. Jenkins mantiene aquí el acceso a la información de la Biblioteca y consulta el Libro de los Recortes para seguir los despertares de la magia.",
+      "episodiosRelacionados": [
+        "s1e10"
+      ]
+    },
+    {
+      "id": "ciudad-luz",
+      "temporada": 1,
+      "misionId": 4,
+      "escenaId": "ciudad_luz_m4",
+      "nombre": "Ciudad de Luz",
+      "descripcion": "Una localidad aislada donde las luces sobre los campos ocultan a personas desaparecidas. La señal no las transporta al espacio: las esconde bajo la ciudad.",
+      "episodiosRelacionados": [
+        "s1e09"
+      ]
+    },
+    {
+      "id": "cementerio-cueva",
+      "temporada": 2,
+      "misionId": 5,
+      "escenaId": "piedras",
+      "nombre": "Cueva bajo el cementerio",
+      "descripcion": "Una cavidad bajo un cementerio nativo americano. Sus paredes conservan marcas antiguas y en su interior acecha una criatura capaz de adoptar la apariencia de cualquier miembro del equipo.",
+      "episodiosRelacionados": [
+        "s2e03"
+      ]
+    },
+    {
+      "id": "centro-investigacion",
+      "temporada": 2,
+      "misionId": 5,
+      "escenaId": "bucle_m5",
+      "nombre": "Centro de investigación temporal",
+      "descripcion": "Un centro científico atrapado en los últimos minutos de actividad. Puertas, ascensores y alarmas repiten el mismo ciclo porque un artefacto ha encerrado el edificio en el tiempo.",
+      "episodiosRelacionados": [
+        "s2e08"
+      ]
+    },
+    {
+      "id": "pueblo-vidas-ideales",
+      "temporada": 2,
+      "misionId": 5,
+      "escenaId": "pueblo_ideal_m5",
+      "nombre": "Pueblo de las vidas ideales",
+      "descripcion": "Un pueblo aparentemente perfecto donde cada visitante vive una versión distinta de la vida que habría elegido. Sus calles conectan recuerdos incompatibles y mantienen al equipo separado.",
+      "episodiosRelacionados": [
+        "s2e09"
+      ]
+    },
+    {
+      "id": "portland-isla-prospero",
+      "temporada": 2,
+      "misionId": 5,
+      "escenaId": "telón",
+      "nombre": "Portland, convertida en la isla de Próspero",
+      "descripcion": "Próspero transforma Portland en el escenario de su obra: los árboles rompen el asfalto y la tecnología deja de funcionar mientras la ciudad adopta la lógica de la isla.",
+      "episodiosRelacionados": [
+        "s2e10"
+      ]
+    },
+    {
+      "id": "londres-1611",
+      "temporada": 2,
+      "misionId": 5,
+      "escenaId": "shakespeare_1611_m5",
+      "nombre": "Londres, 1611",
+      "descripcion": "La ciudad donde Flynn y Eve encuentran a Shakespeare mientras prepara la obra. El equipo debe coordinar el pasado y el presente sin alterar el texto que llegará al escenario.",
+      "episodiosRelacionados": [
+        "s2e10"
+      ]
+    },
+    {
+      "id": "excavacion-egipto",
+      "temporada": 3,
+      "misionId": 6,
+      "escenaId": "inicio",
+      "nombre": "Excavación de Egipto",
+      "descripcion": "Un yacimiento bajo la arena donde los arqueólogos empiezan a enloquecer tras el despertar de Apep, la serpiente que amenaza el ciclo solar.",
+      "episodiosRelacionados": [
+        "s3e01"
+      ]
+    },
+    {
+      "id": "retiro-vampiros",
+      "temporada": 3,
+      "misionId": 6,
+      "escenaId": "spa_vampiros_m6",
+      "nombre": "Retiro de bienestar vampírico",
+      "descripcion": "Un centro de bienestar dirigido por vampiros que han encontrado una forma de caminar bajo la luz del día. La supuesta cura oculta un precio mortal para sus huéspedes.",
+      "episodiosRelacionados": [
+        "s3e02"
+      ]
+    },
+    {
+      "id": "hotel-convencion-demonios",
+      "temporada": 3,
+      "misionId": 6,
+      "escenaId": "convencion_demonios_m6",
+      "nombre": "Hotel de la convención demoníaca",
+      "descripcion": "Un hotel aislado por una ventisca donde se celebra una convención de demonios. Un artefacto adherido a Cassandra convierte el lugar en una trampa para el equipo.",
+      "episodiosRelacionados": [
+        "s3e03"
+      ]
+    },
+    {
+      "id": "triangulo-bermudas",
+      "temporada": 3,
+      "misionId": 6,
+      "escenaId": "triangulo",
+      "nombre": "Triángulo de las Bermudas",
+      "descripcion": "Una región marítima donde desaparecen barcos y aviones. Las brújulas pierden el norte y el horizonte parece doblarse alrededor de una fuerza desconocida.",
+      "episodiosRelacionados": [
+        "s3e06"
+      ]
+    },
+    {
+      "id": "shangri-la",
+      "temporada": 3,
+      "misionId": 6,
+      "escenaId": "shangrila_m6",
+      "nombre": "Shangri-La",
+      "descripcion": "La patria sagrada del Rey Mono, ocupada por un coleccionista que busca reliquias capaces de alterar el equilibrio del universo.",
+      "episodiosRelacionados": [
+        "s3e08"
+      ]
+    },
+    {
+      "id": "biblioteca-asediada",
+      "temporada": 3,
+      "misionId": 6,
+      "escenaId": "wrath_dosa_m6",
+      "nombre": "Biblioteca bajo asedio",
+      "descripcion": "El Anexo recibe dos ataques simultáneos: la entrada de D.O.S.A. y el intento de Apep de liberar el caos. La Biblioteca se convierte en el campo de batalla final.",
+      "episodiosRelacionados": [
+        "s3e10"
+      ]
+    },
+    {
+      "id": "faro-alejandria",
+      "temporada": 4,
+      "misionId": 7,
+      "escenaId": "puzle_alejandria",
+      "nombre": "Faro de Alejandría",
+      "descripcion": "Una torre escalonada levantada en una isla frente al puerto de Alejandría. Su nombre antiguo permite recuperar una de las pistas sobre las piedras angulares de la Biblioteca.",
+      "episodiosRelacionados": [
+        "s4e01"
+      ]
+    },
+    {
+      "id": "casino-suerte",
+      "temporada": 4,
+      "misionId": 7,
+      "escenaId": "fortuna",
+      "nombre": "Casino de la suerte robada",
+      "descripcion": "Un casino donde los clientes ganan sin parar mientras la gente de las calles sufre accidentes absurdos. El dueño utiliza un artefacto para robar la suerte.",
+      "episodiosRelacionados": [
+        "s4e02"
+      ]
+    },
+    {
+      "id": "estudio-cine-negro",
+      "temporada": 4,
+      "misionId": 7,
+      "escenaId": "pantalla",
+      "nombre": "Escenario de cine negro",
+      "descripcion": "El interior de una película de cine negro, el género favorito de Eve. El guion cambia desde dentro y mantiene a Flynn y Eve atrapados en una ficción que se reescribe.",
+      "episodiosRelacionados": [
+        "s4e04"
+      ]
+    },
+    {
+      "id": "tumbas-tiempo",
+      "temporada": 4,
+      "misionId": 7,
+      "escenaId": "tumbas",
+      "nombre": "Tumbas del Tiempo",
+      "descripcion": "Un complejo funerario donde Eve se reúne con Nicole Noone para recuperar un artefacto peligroso y afrontar la herida que dejó la Biblioteca en la primera Guardiana.",
+      "episodiosRelacionados": [
+        "s4e06"
+      ]
+    },
+    {
+      "id": "bosque-encantado",
+      "temporada": 4,
+      "misionId": 7,
+      "escenaId": "bosque",
+      "nombre": "Bosque de las desapariciones",
+      "descripcion": "Un bosque junto a un campamento de convivencia. Las desapariciones están conectadas con las tensiones del equipo y con una criatura que se alimenta de las disputas.",
+      "episodiosRelacionados": [
+        "s4e07"
+      ]
+    },
+    {
+      "id": "havenport",
+      "temporada": 4,
+      "misionId": 7,
+      "escenaId": "havenport_m7",
+      "nombre": "Havenport",
+      "descripcion": "Una localidad que presume de ser la más segura del país. La ausencia de accidentes y riesgos esconde un sistema que impide a sus habitantes elegir quiénes quieren ser.",
+      "episodiosRelacionados": [
+        "s4e08"
+      ]
+    },
+    {
+      "id": "feud",
+      "temporada": 4,
+      "misionId": 7,
+      "escenaId": "pueblo_feud_m7",
+      "nombre": "Pueblo de Feud",
+      "descripcion": "Un pueblo que recrea la Guerra Civil y recibe la visita de fantasmas. Las apariciones revelan contradicciones entre el relato turístico y los hechos históricos.",
+      "episodiosRelacionados": [
+        "s4e09"
+      ]
+    },
+    {
+      "id": "entrada-trasera-biblioteca",
+      "temporada": 4,
+      "misionId": 7,
+      "escenaId": "jenkins_jeff_m7",
+      "nombre": "Entrada trasera de la Biblioteca",
+      "descripcion": "El acceso secundario que Jenkins necesita para regresar al Anexo después de intercambiar su cuerpo con Jeff. La puerta principal ya no reconoce su identidad.",
+      "episodiosRelacionados": [
+        "s4e10"
+      ]
+    }
+  ],
   "protagonistas": [
     "flynn",
     "eve",
