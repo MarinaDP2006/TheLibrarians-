@@ -129,9 +129,9 @@
           <button class="tab-btn" data-tab="tab-villanos" role="tab" aria-selected="false" aria-controls="tab-villanos">
             <svg class="ico" aria-hidden="true"><use href="#i-serpiente"/></svg> Archivo de Amenazas
           </button>
-          <button class="tab-btn" data-tab="tab-enciclopedia" role="tab" aria-selected="false" aria-controls="tab-enciclopedia">
-            <svg class="ico" aria-hidden="true"><use href="#i-pergamino"/></svg> Enciclopedia
-          </button>
+          <a id="tab-enciclopedia" class="tab-btn enlace-enciclopedia" href="enciclopedia.html">
+            <svg class="ico" aria-hidden="true"><use href="#i-pergamino"/></svg> Enciclopedia independiente ↗
+          </a>
           <button class="tab-btn" data-tab="tab-bitacora" role="tab" aria-selected="false" aria-controls="tab-bitacora">
             <svg class="ico" aria-hidden="true"><use href="#i-pergamino"/></svg> Bitácora del Destino
           </button>
@@ -156,11 +156,7 @@
         <h3 class="seccion-titulo">Expedientes de la Hermandad y Entidades Oscuras</h3>
         <div id="archivo-villanos" class="cuadricula-villanos"></div>
       </div>
-      <div id="tab-enciclopedia" class="seccion-anexo" role="tabpanel" aria-labelledby="tab-enciclopedia">
-        <h3 class="seccion-titulo">Enciclopedia de la Biblioteca</h3>
-        <p class="enciclopedia-intro">Los registros se incorporan a tu archivo personal a medida que descubres sus historias. Consulta sus vínculos con personajes, reliquias, amenazas y lugares.</p>
-        <div id="enciclopedia-biblioteca" class="enciclopedia-contenido"></div>
-      </div>
+      <div id="enciclopedia-biblioteca" hidden aria-hidden="true"></div>
       <div id="tab-bitacora" class="seccion-anexo" role="tabpanel" aria-labelledby="tab-bitacora">
         <h3 class="seccion-titulo">Registro Histórico del Telar</h3>
         <div id="panel-destino" class="panel-destino"></div>
