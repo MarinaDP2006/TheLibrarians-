@@ -1077,8 +1077,11 @@ const archivoCss = fs.readFileSync(path.join(baseDir, "css/enciclopedia.css"), "
 const archivoHtml = fs.readFileSync(path.join(baseDir, "enciclopedia.html"), "utf-8");
 assert(archivoJs.includes("enc-libro-abierto") && archivoJs.includes("enc-pagina-izq") && archivoJs.includes("enc-pagina-der"),
   "Las fichas se abren como libros de dos páginas y no como tarjetas");
-assert(archivoJs.includes("fuenteImagen:p.fuenteImagen") && archivoJs.includes("Procedencia del retrato"),
-  "Los retratos de personajes conservan su procedencia dentro del archivo");
+assert(archivoJs.includes("fuenteImagen:p.fuenteImagen") &&
+  archivoJs.includes("Imagen original del retrato") &&
+  archivoJs.includes("Referencia de imagen pendiente de verificar") &&
+  archivoJs.includes("Estado del retrato"),
+  "Las fichas distinguen retratos oficiales verificados de referencias visuales pendientes");
 assert(archivoJs.includes('["biblioteca","Bibliotecas y Anexos"]') && archivoJs.includes('["dependencia","Salas y Dependencias"]') &&
   archivoJs.includes('["linea","Cartografía de Líneas Ley"]') && archivoJs.includes('["magia","Fenómenos y Prácticas Mágicas"]'),
   "El archivo muestra bibliotecas, dependencias, líneas ley y magia como colecciones consultables");
