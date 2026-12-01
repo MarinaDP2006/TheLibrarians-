@@ -886,6 +886,19 @@ assert(DATOS.bibliotecas.some(x => x.id === "biblioteca-principal" && x.imagen =
   DATOS.lineasLey.some(x => x.id === "lineas-ley") && DATOS.magia.some(x => x.id === "magia-restaurada"),
   "Los registros de sedes, líneas ley y magia conservan sus recursos visuales y referencias");
 
+assert(htmlEnciclopedia.includes('data-filtro="dependencia"') &&
+  html.includes('enciclopedia.html?categoria=dependencia') &&
+  jsEnciclopedia.includes('tipo:"dependencia"'),
+  "La Sección Restringida abre el catálogo de salas y dependencias de la Biblioteca");
+assert(Array.isArray(DATOS.dependenciasBiblioteca) &&
+  ["sala-lectura", "sala-antiguedades", "corredor-puertas", "seccion-restringida", "catacumbas", "camara-recuerdos"].every(id => DATOS.dependenciasBiblioteca.some(x => x.id === id)),
+  "El catálogo recoge las principales salas y dependencias documentadas");
+assert(DATOS.personajes.charlene.rol.includes("Guardiana") &&
+  jsEnciclopedia.includes('texto.includes("guardian")'),
+  "Charlene figura como Guardiana histórica y entra en el filtro correspondiente");
+assert(html.includes("Sección Restringida") && cssBiblioteca.includes(".portal-sala-restringida"),
+  "El portal presenta una entrada visual específica a la Sección Restringida");
+
 // Renovación visual de la introducción y controles de interfaz.
 const cssExperiencia = fs.readFileSync(path.join(baseDir, "css/experiencia.css"), "utf-8");
 assert(html.includes('href="css/experiencia.css"') && html.includes('class="intro-lema"'),
