@@ -365,10 +365,8 @@
   const mostrarMisionOriginal = J.mostrarMision;
   J.mostrarMision = function (mision, idEscena) {
     mostrarMisionOriginal.call(this, mision, idEscena);
-    const escena = mision && mision.escenas[idEscena];
     this.pasarPagina3D();
     this.iniciarPolvo();
-    this.mostrarDialogoEscena(mision, escena);
   };
 
   const resultadoOriginal = J.procesarResultadoPuzle;
