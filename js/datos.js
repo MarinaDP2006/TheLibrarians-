@@ -5477,7 +5477,7 @@ const DATOS_JUEGO = {
       "tipo": "Anexo vinculado a un pozo de energía mágica",
       "ubicacion": "Castillo de Vikram Chamberlain, Belgrado, Serbia",
       "descripcion": "El castillo de Vikram Chamberlain alberga un Anexo conectado a un pozo de energía mágica. La liberación de esa energía puede reactivar líneas ley latentes y potenciar artefactos de la región.",
-      "imagen": "",
+      "imagen": "imagenes/escenarios/anexo-serbia.svg",
       "fuente": "https://thelibrarians.fandom.com/wiki/Vikram_Chamberlain%27s_castle"
     }
   ],
@@ -5497,7 +5497,7 @@ const DATOS_JUEGO = {
       "tipo": "Puntos de convergencia",
       "descripcion": "Lugares donde la energía mágica de las líneas ley converge. Su actividad aumenta cuando las líneas recuperan fuerza; no todas las confluencias tienen una ubicación o descripción individual documentada en el catálogo actual.",
       "referencias": ["s1e02", "s2e10"],
-      "imagen": "",
+      "imagen": "imagenes/escenarios/confluencias-magicas.svg",
       "fuente": "https://thelibrarians.fandom.com/wiki/Ley_lines"
     }
   ],
@@ -5535,7 +5535,7 @@ const DATOS_JUEGO = {
       "nombre": "Cámara de Antigüedades",
       "tipo": "Sala de colección",
       "descripcion": "Una de las dependencias más antiguas de la Biblioteca. Conserva artefactos de las culturas grecorromanas.",
-      "imagen": "",
+      "imagen": "imagenes/escenarios/sala-antiguedades.svg",
       "fuente": "https://thelibrarians.fandom.com/wiki/The_Library"
     },
     {
@@ -5543,7 +5543,7 @@ const DATOS_JUEGO = {
       "nombre": "Corredor de las Puertas",
       "tipo": "Red de accesos",
       "descripcion": "Pasillo cuyas puertas funcionan como portales hacia lugares dentro y fuera de la Biblioteca. Sus destinos conectan la sede con distintas ubicaciones.",
-      "imagen": "",
+      "imagen": "imagenes/escenarios/corredor-puertas.svg",
       "fuente": "https://thelibrarians.fandom.com/wiki/The_Library"
     },
     {
@@ -5551,7 +5551,7 @@ const DATOS_JUEGO = {
       "nombre": "Catálogo de Fichas",
       "tipo": "Sala de consulta",
       "descripcion": "Dependencia con la misma disposición que la sala principal del Anexo. Permite acceder a los libros y documentos de la Biblioteca.",
-      "imagen": "",
+      "imagen": "imagenes/escenarios/catalogo-fichas.svg",
       "fuente": "https://thelibrarians.fandom.com/wiki/The_Library"
     },
     {
@@ -5559,7 +5559,7 @@ const DATOS_JUEGO = {
       "nombre": "Sección Restringida",
       "tipo": "Área de acceso restringido",
       "descripcion": "Zona donde se guardan artefactos especialmente peligrosos. Algunos objetos incorporan mecanismos de seguridad para impedir que sigan causando daños.",
-      "imagen": "",
+      "imagen": "imagenes/escenarios/seccion-restringida.svg",
       "fuente": "https://thelibrarians.fandom.com/wiki/The_Library"
     },
     {
@@ -5567,7 +5567,7 @@ const DATOS_JUEGO = {
       "nombre": "Catacumbas",
       "tipo": "Dependencia subterránea",
       "descripcion": "Red subterránea de la Biblioteca. Su fractura puede abrir el camino para liberar el Mal Puro.",
-      "imagen": "",
+      "imagen": "imagenes/escenarios/catacumbas.svg",
       "fuente": "https://thelibrarians.fandom.com/wiki/The_Library"
     },
     {
@@ -5575,7 +5575,7 @@ const DATOS_JUEGO = {
       "nombre": "Cámara de los Recuerdos",
       "tipo": "Sala vinculada a las almas",
       "descripcion": "También conocida como la Sala de las Velas. Cada vela está vinculada al alma de alguien relacionado con la Biblioteca: si arde, la persona sigue viva; si se apaga, queda como recuerdo.",
-      "imagen": "",
+      "imagen": "imagenes/escenarios/camara-recuerdos.svg",
       "fuente": "https://thelibrarians.fandom.com/wiki/The_Library"
     },
     {
@@ -5583,7 +5583,7 @@ const DATOS_JUEGO = {
       "nombre": "Mazmorra de la Biblioteca",
       "tipo": "Área de custodia",
       "descripcion": "Calabozo oculto bajo la entrada principal. Nicole Noone permaneció retenida allí durante un siglo.",
-      "imagen": "",
+      "imagen": "imagenes/escenarios/mazmorra-biblioteca.svg",
       "fuente": "https://thelibrarians.fandom.com/wiki/The_Library"
     },
     {
@@ -5591,7 +5591,7 @@ const DATOS_JUEGO = {
       "nombre": "Ala de Artefactos Modernos",
       "tipo": "Ala de colección",
       "descripcion": "Ala más reciente de la Biblioteca, destinada a conservar artefactos creados en épocas modernas.",
-      "imagen": "",
+      "imagen": "imagenes/escenarios/ala-artefactos-modernos.svg",
       "fuente": "https://thelibrarians.fandom.com/wiki/The_Library"
     }
   ],
