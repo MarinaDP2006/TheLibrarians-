@@ -418,3 +418,5 @@ html.biblioteca-webgl-activa .biblioteca-3d{display:block}
 .biblioteca-3d-sala-fuente{display:inline-block;margin:-.35rem 0 .8rem;color:#d4b77f;font:600 .47rem "Cinzel",serif;letter-spacing:.08em;text-decoration:none}
 .biblioteca-3d-sala-fuente[hidden]{display:none}
 .biblioteca-3d-sala-fuente:hover,.biblioteca-3d-sala-fuente:focus-visible{color:#f0e2c4;text-decoration:underline}
+
+body.en-intro{overflow:hidden}
