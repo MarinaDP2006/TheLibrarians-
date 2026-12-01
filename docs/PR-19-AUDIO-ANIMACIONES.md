@@ -22,7 +22,7 @@ La regla `prefers-reduced-motion: reduce` reduce de forma global la duración de
 
 ## Integración con los bloques anteriores
 
-Este PR está apilado sobre PR #18 y hereda el rediseño de los 35 acertijos, las 153 escenas narrativas y el catálogo de 42 episodios. La radio conserva las ayudas contextuales del bloque de acertijos y ahora diferencia el aviso entrante del sonido de conexión.
+Este PR está apilado sobre PR #18 y hereda el rediseño de los 35 acertijos, las 153 escenas narrativas y el catálogo de 42 episodios. La rama está sincronizada con la última versión de #18. La radio conserva las ayudas contextuales del bloque de acertijos y diferencia el aviso entrante del sonido de conexión.
 
 ## Verificación
 
@@ -35,7 +35,7 @@ Las pruebas comprueban:
 
 ## Pendiente antes de cerrar
 
-- CI del commit integrado `fa358ce`: **744/744 pruebas superadas**.
+- El commit integrado anterior `fa358ce` pasó **744/744 pruebas**. El head sincronizado `f52530c` también ha pasado la CI, incluidas las comprobaciones heredadas de acertijos y campañas.
 - Probar en navegador los cambios de ambiente durante una partida completa.
 - Escuchar los efectos con auriculares y altavoces de móvil para comprobar niveles, repetición y transiciones.
 - Revisar visualmente las animaciones con movimiento normal y con movimiento reducido.
