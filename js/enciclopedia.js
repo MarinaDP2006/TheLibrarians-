@@ -60,7 +60,7 @@
         const ep=(D.episodiosSerie||[]).find(x=>x.id===eid);
         return ep?{tipo:"EPISODIO",titulo:ep.tituloOriginal,detalle:"Temporada "+ep.temporada+" · Episodio "+ep.episodio+" · "+ep.fechaEmision}:null;
       }).filter(Boolean);
-      add({id,tipo:"lugar",nombre:l.nombre,subtitulo:"Temporada "+l.temporada+" · "+(m?m.titulo:"Campaña"),descripcion:l.descripcion,imagen:escena&&escena.imagen||"",clave:l.id,referencias});
+      add({id,tipo:"lugar",nombre:l.nombre,subtitulo:"Temporada "+l.temporada+" · "+(m?m.titulo:"Campaña"),descripcion:l.descripcion,imagen:l.imagen||escena&&escena.imagen||"",clave:l.id,referencias});
       const rel=[];
       if(m&&m.villano)rel.push("antagonista:"+m.villano);
       if(m&&m.artefacto)rel.push("artefacto:"+m.artefacto);
