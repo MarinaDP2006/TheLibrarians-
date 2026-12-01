@@ -13,8 +13,8 @@
     { id:"lectura", nombre:"Sala de Lectura", detalle:"La gran colección de libros de la Biblioteca. El corazón del conocimiento preservado.", href:"enciclopedia.html?categoria=todos", color:0x9b7545 },
     { id:"artefactos", nombre:"Cámara de Antigüedades", detalle:"Reliquias y objetos de poder bajo custodia. El archivo distingue los artefactos documentados del contenido propio del juego.", href:"enciclopedia.html?categoria=artefacto", color:0x9d633f },
     { id:"puertas", nombre:"Corredor de las Puertas", detalle:"Un corredor de umbrales que conectan con lugares dentro y fuera de la Biblioteca.", href:"enciclopedia.html?categoria=biblioteca", color:0x7d8b8b },
-    { id:"ley", nombre:"Cartografía de Líneas Ley", detalle:"Mapas, confluencias y rutas de energía mágica catalogadas en el archivo.", href:"enciclopedia.html?categoria=linea", color:0x668d83 },
-    { id:"magia", nombre:"Laboratorio de Magia", detalle:"Fenómenos, prácticas y manifestaciones arcanas documentadas.", href:"enciclopedia.html?categoria=magia", color:0x76618e },
+    { id:"ley", nombre:"Archivo de Líneas Ley", detalle:"Mapas, confluencias y rutas de energía mágica catalogadas en el archivo.", href:"enciclopedia.html?categoria=linea", color:0x668d83 },
+    { id:"magia", nombre:"Archivo de Fenómenos Mágicos", detalle:"Fenómenos, prácticas y manifestaciones arcanas documentadas.", href:"enciclopedia.html?categoria=magia", color:0x76618e },
     { id:"restringida", nombre:"Sección Restringida", detalle:"Expedientes y dependencias selladas. El acceso a ciertos registros requiere descubrimientos previos.", href:"enciclopedia.html?categoria=dependencia", color:0x8e5147 },
     { id:"cronicas", nombre:"Crónicas del Anexo", detalle:"Las misiones, los expedientes y las decisiones que escribirán tu propia crónica.", href:"#cronicas", color:0xb38a4d }
   ];
