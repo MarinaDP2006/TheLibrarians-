@@ -222,7 +222,7 @@
       <h2 id="radio-titulo">Radio del Anexo</h2>
       <button id="btn-cerrar-radio" class="btn-micro" aria-label="Cerrar la radio">✕</button>
     </div>
-    <p class="radio-intro">¿Te has atascado? Llama a quien quieras: te ayudará poco a poco hasta que salgas, sin perder nada. Si pasas 2 minutos en el mismo sitio, alguien de tu equipo te llamará.</p>
+    <p class="radio-intro">Contacta con cualquier miembro del equipo para pedir orientación, escuchar su opinión o simplemente charlar. Si alguien intenta localizarte durante una misión, podrás responder a su llamada cuando quieras.</p>
     <div class="radio-aparato" aria-hidden="true">
       <span id="radio-led" class="radio-led"></span>
       <div class="radio-dial"><span id="radio-frecuencia" class="radio-frecuencia">Canal libre · 88.0</span><span id="radio-aguja" class="radio-aguja"></span></div>
@@ -235,6 +235,13 @@
       <button class="radio-accion" data-accion="animo">Necesito ánimo</button>
       <button class="radio-accion" data-accion="confianza">¿Confías en mí?</button>
     </div>
+    <aside id="radio-llamada" class="radio-llamada" role="status" aria-live="polite" hidden>
+      <p id="radio-llamada-texto">Alguien del equipo intenta contactar contigo.</p>
+      <div class="radio-llamada-acciones">
+        <button id="btn-radio-responder" class="radio-accion">Responder</button>
+        <button id="btn-radio-rechazar" class="radio-accion radio-accion-secundaria">Ahora no</button>
+      </div>
+    </aside>
     <div id="radio-mensajes" class="radio-mensajes" aria-live="polite"></div>
   </aside>
   <aside id="notificacion-toast" class="toast-guardado" aria-live="polite"></aside>
