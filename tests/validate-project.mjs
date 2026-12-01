@@ -207,12 +207,29 @@ assert(!html.includes('class="anexo-bajada"') && !html.includes('class="seccion-
 console.log("\n4. Validación de lógica del motor y seguridad de guardado:");
 const rutaJuego = path.join(baseDir, 'js/juego.js');
 const contenidoJuego = fs.readFileSync(rutaJuego, 'utf-8');
+const contenidoInmersion = fs.readFileSync(path.join(baseDir, 'js/inmersion.js'), 'utf-8');
+const contenidoHTML = fs.readFileSync(path.join(baseDir, 'index.html'), 'utf-8');
 assert(/Math\.min\(4, Math\.max\(1, puzle\.dificultad/.test(contenidoJuego), "La interfaz muestra cuatro niveles de dificultad por acertijo");
-assert(/btn-mostrar-pista/.test(contenidoJuego), "Las pistas de acertijos y cifrados permanecen ocultas hasta solicitarlas");
+assert(!contenidoJuego.includes("btn-mostrar-pista") && !contenidoJuego.includes("palabra-pista") &&
+  !contenidoJuego.includes("puzle-pista"),
+  "Los acertijos no duplican las ayudas de la radio con pistas en pantalla");
 
 const juegoMod = await import(`file://${rutaJuego}`);
 const EstadoJuego = juegoMod.default || juegoMod;
 
+const inicioAyudaRadio = contenidoJuego.indexOf("  pistaPuzle(P) {");
+const finAyudaRadio = contenidoJuego.indexOf("\n  // ==========================================", inicioAyudaRadio);
+const codigoAyudaRadio = contenidoJuego.slice(inicioAyudaRadio, finAyudaRadio);
+assert(codigoAyudaRadio.includes("this.texto(puzle.pista)") &&
+  !codigoAyudaRadio.includes("puzle.solucion") &&
+  !codigoAyudaRadio.includes("radio-marca") &&
+  !codigoAyudaRadio.includes("ayudaPalabra"),
+  "La radio orienta sin revelar respuestas, marcar opciones ni colocar letras");
+assert(contenidoHTML.includes('data-accion="pista">Ayúdame con esto</button>'),
+  "La radio conserva la acción explícita para pedir ayuda");
+assert(!contenidoInmersion.includes("mostrarDialogoEscena") &&
+  !contenidoInmersion.includes("oradorEscena"),
+  "Se elimina el comentario automático redundante en pantalla; las conversaciones quedan en la radio");
 assert(typeof EstadoJuego.validarEstructuraPartida === 'function', "EstadoJuego contiene función de validación de partidas");
 
 const inicioEjecutarOpcion = contenidoJuego.indexOf("  ejecutarOpcion(opc, mision, escena) {");
