@@ -995,13 +995,17 @@ assert(cssExperiencia.includes(":focus-visible") && cssExperienciaNormalizado.in
 const portalJs = fs.readFileSync(path.join(baseDir, "js/juego.js"), "utf-8");
 const portalHtml = fs.readFileSync(path.join(baseDir, "index.html"), "utf-8");
 const portalCss = fs.readFileSync(path.join(baseDir, "css/biblioteca.css"), "utf-8");
-assert(portalHtml.includes('<div class="portal-arquitectura-atmosfera"') && !portalHtml.includes('class="portal-video"') && !portalHtml.includes('id="intro-video" class="intro-video" autoplay'),
-  "El vídeo deja de ser un fondo permanente de la Biblioteca");
+assert(portalHtml.includes('id="intro-video"') && portalHtml.includes('id="biblioteca-3d-canvas"') &&
+  !portalHtml.includes('class="portal-video"') && !portalHtml.includes('id="intro-video" class="intro-video" autoplay'),
+  "El vídeo se usa como introducción y después da paso al escenario 3D, no como fondo permanente");
 assert(portalJs.includes('this.mostrarIntro(false)') && portalJs.includes('this.cerrarIntro()') &&
   portalJs.includes('document.body.classList.remove("en-biblioteca")'),
   "La introducción se reproduce antes de mostrar la Biblioteca, permanece visible y puede omitirse");
-assert(portalJs.includes('intro.classList.add("puertas-abiertas")') && portalCss.includes(".intro.puertas-abiertas::before") && portalCss.includes(".intro.puertas-abiertas::after"),
-  "La secuencia de entrada abre las dos hojas de la puerta antes del vídeo");
+assert(portalJs.includes('const reproduccion = video.play()') &&
+  portalJs.includes('window.dispatchEvent(new CustomEvent("biblioteca:entrada"))') &&
+  biblioteca3dJs.includes('leftPivot.rotation.y=-1.24*t') &&
+  biblioteca3dJs.includes('rightPivot.rotation.y=1.24*t'),
+  "El vídeo comienza inmediatamente y al terminar se abren las dos hojas físicas 3D de entrada");
 assert(portalJs.includes('this.transicionPuerta(() => this.mostrarMenuCronicas())') && portalJs.includes('window.location.href = destino'),
   "Los accesos de sala atraviesan una transición de puerta antes de navegar");
 
