@@ -61,16 +61,6 @@
     return frase;
   };
 
-  J.oradorEscena = function () {
-    const m = this.misionEnCurso();
-    const excluir = m && m.protagonistaFijo ? m.protagonistaFijo : "oc";
-    const equipo = this.miembrosActivos().filter(id => id !== excluir && DIALOGOS.personajes[id]);
-    if (!equipo.length) return null;
-    const suyos = equipo.filter(id => this.cercanos().includes(id));
-    if (suyos.length && Math.random() < 0.6) return azar(suyos);
-    return azar(equipo);
-  };
-
   // Escribe un texto letra a letra, como si lo dijeran en voz alta
   J.escribirTexto = function (el, texto, alTerminar) {
     if (reducido()) { el.textContent = texto; if (alTerminar) alTerminar(); return; }
@@ -84,25 +74,6 @@
       else if (alTerminar) alTerminar();
     };
     paso();
-  };
-
-  J.mostrarDialogoEscena = function (mision, escena) {
-    document.querySelectorAll(".dialogo-escena").forEach(n => n.remove());
-    if (!escena || escena.fin || typeof DIALOGOS === "undefined") return;
-    // No todas las escenas: la gente no habla sin parar
-    if (escena.id !== "inicio" && !escena.decisionMoral && Math.random() < 0.35) return;
-    const id = this.oradorEscena();
-    if (!id) return;
-    const frase = this.texto(this.fraseDe(id, this.contextoEscena(escena)));
-    if (!frase) return;
-    const p = DATOS_JUEGO.personajes[id];
-    const caja = document.createElement("aside");
-    caja.className = "dialogo-escena";
-    caja.innerHTML = `<img src="${p.imagen}" alt="" class="dialogo-retrato"><div class="dialogo-cuerpo"><span class="dialogo-nombre">${escHTML(p.nombre.split(" ")[0])}</span><p class="dialogo-texto"></p></div>`;
-    const opciones = document.getElementById("escena-opciones");
-    if (!opciones || !opciones.parentNode) return;
-    opciones.parentNode.insertBefore(caja, opciones);
-    this.escribirTexto(caja.querySelector(".dialogo-texto"), `«${frase}»`);
   };
 
   // ---------------------------------------------------------------
