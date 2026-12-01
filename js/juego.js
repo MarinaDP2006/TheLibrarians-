@@ -1827,6 +1827,12 @@ const EstadoJuego = {
       btn.setAttribute("aria-label", on ? "Silenciar música y sonido" : "Activar música y sonido");
       btn.innerHTML = `<svg class="ico" aria-hidden="true"><use href="#i-${on ? "musica" : "silencio"}"/></svg>`;
     }
+    const portalAudio = document.getElementById("btn-portal-sonido");
+    if (portalAudio) {
+      portalAudio.setAttribute("aria-pressed", String(on));
+      portalAudio.setAttribute("aria-label", on ? "Silenciar música de la Biblioteca" : "Activar música de la Biblioteca");
+      portalAudio.innerHTML = (on ? "♫" : "♪") + " <span>" + (on ? "MÚSICA" : "SONIDO DESACTIVADO") + "</span>";
+    }
     const A = this.prepararAudio();
     const M = this.prepararMusicaWeb();
     if (on) {
@@ -2822,6 +2828,7 @@ const EstadoJuego = {
     // Portal de la Biblioteca y menú de crónicas.
     const on = (id, ev, fn) => { const el = document.getElementById(id); if (el) el.addEventListener(ev, fn); };
     on("portal-ir-cronicas", "click", (e) => { e.preventDefault(); this.mostrarMenuCronicas(); });
+    on("btn-portal-sonido", "click", () => this.alternarSonido());
     on("cronicas-volver-biblioteca", "click", () => this.volverBiblioteca());
     on("cronicas-seguir-biblioteca", "click", () => this.volverBiblioteca());
     on("cronicas-nueva", "click", () => this.iniciarDesdePortal());
