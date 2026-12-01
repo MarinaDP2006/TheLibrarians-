@@ -537,8 +537,9 @@
       distance=THREE.MathUtils.clamp(distance+(button.dataset.zoom==="in"?-2.2:2.2),5.5,29);
       updateCamera();
     }));
-    window.addEventListener("keydown",e=>{if(["w","a","s","d","arrowup","arrowdown","arrowleft","arrowright"].includes(e.key.toLowerCase()))keys.add(e.key.toLowerCase());});
+    window.addEventListener("keydown",e=>{const key=e.key.toLowerCase();if(["w","a","s","d","arrowup","arrowdown","arrowleft","arrowright"].includes(key)){if(controlsEnabled)e.preventDefault();keys.add(key);}});
     window.addEventListener("keyup",e=>keys.delete(e.key.toLowerCase()));
+    window.addEventListener("blur",()=>keys.clear());
     const resetButton=document.getElementById("biblioteca-3d-restablecer");
     if(resetButton)resetButton.addEventListener("click",()=>{yaw=0;pitch=-.04;distance=currentRoom==="corredor"?17:15;target.set(0,3.6,-.4);updateCamera();});
     const resize=()=>{const r=mount.getBoundingClientRect();if(!r.width||!r.height)return;renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix();};
