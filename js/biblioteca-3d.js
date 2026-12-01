@@ -160,10 +160,10 @@
         addBox(shelf,.14,4.75,.88,wood,2.42,2.42,.54);
       }
       for(let row=0;row<3;row++){
-        for(let col=0;col<17;col++){
+        for(let col=0;col<10;col++){
           const bookColor = bookColors[(col*3+row+shelfIndex)%bookColors.length];
           const targetIndex = (col+row+shelfIndex)%puertas.length;
-          const bx = -2.16+col*.27;
+          const bx = -1.25+col*.27;
           const by = .46+row*1.22;
           const bz = .11 + ((col+shelfIndex)%3)*.018;
           const book = makeBook(x+side*0,by,zCenter, inward, bookColor,targetIndex,false);
@@ -172,6 +172,8 @@
           book.position.add(new THREE.Vector3(Math.cos(inward)*bx,0,Math.sin(inward)*bx));
           book.position.z += .45;
           book.rotation.y = inward;
+          book.userData.originalPosition.copy(book.position);
+          book.userData.originalRotation.copy(book.rotation);
         }
       }
       // Travesaño superior tallado.
