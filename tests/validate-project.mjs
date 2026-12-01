@@ -67,6 +67,22 @@ assert(referenciasEscenaRota.length === 0,
   `Todas las opciones enlazan con escenas de su propia campaña (referencias rotas: ${referenciasEscenaRota.join(", ")})`);
 assert(DATOS.misiones.every(m => Object.entries(m.escenas).every(([clave, escena]) => escena.id === clave)),
   "Las claves de escena coinciden con sus identificadores internos");
+const escenasInalcanzables = DATOS.misiones.flatMap(m => {
+  const visitadas = new Set();
+  const pendientes = ["inicio"];
+  while (pendientes.length) {
+    const id = pendientes.pop();
+    if (visitadas.has(id) || !m.escenas[id]) continue;
+    visitadas.add(id);
+    const escena = m.escenas[id];
+    (escena.opciones || []).forEach(opcion => { if (opcion.ir) pendientes.push(opcion.ir); });
+    if (escena.cuentaAtras && escena.cuentaAtras.ir) pendientes.push(escena.cuentaAtras.ir);
+    if (escena.escenaCaos) pendientes.push(escena.escenaCaos);
+  }
+  return Object.keys(m.escenas).filter(id => !visitadas.has(id)).map(id => `${m.slug}:${id}`);
+});
+assert(escenasInalcanzables.length === 0,
+  `Todas las escenas son alcanzables desde el inicio por opciones o transiciones especiales (inalcanzables: ${escenasInalcanzables.join(", ")})`);
 const totalEscenasAmpliadas = DATOS.misiones.reduce((n, m) => n + Object.keys(m.escenas).length, 0);
 const totalPuzlesAmpliados = DATOS.misiones.reduce((n, m) => n + Object.values(m.escenas).filter(e => e.puzle).length, 0);
 assert(totalEscenasAmpliadas === 119, `Las siete campañas suman 119 escenas (Encontradas: ${totalEscenasAmpliadas})`);
