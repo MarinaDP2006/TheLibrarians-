@@ -153,7 +153,7 @@
   }
   function tarjeta(r) {
     const abierto=descubiertos.has(r.id);
-    const imagen=abierto&&r.imagen?'<img src="'+esc(r.imagen)+'" alt="'+esc(r.nombre)+'" loading="lazy" onerror="this.parentElement.classList.add("sin-retrato");this.remove()">':'';
+    const imagen=abierto&&r.imagen?'<img src="'+esc(r.imagen)+'" alt="'+esc(r.nombre)+'" loading="lazy" onerror="this.remove()">':'';
     const titulo=abierto?esc(r.nombre):"Registro sellado";
     const tipo=esc((r.departamentos||[]).join(" · ")||tituloTipo(r.tipo));
     return '<button class="enc-card enc-libro '+(abierto?"descubierto":"sellado")+'" type="button" data-registro="'+esc(r.id)+'" aria-label="'+(abierto?"Abrir volumen: "+titulo:"Abrir registro sellado")+'">'+
