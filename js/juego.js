@@ -895,13 +895,13 @@ const EstadoJuego = {
     const idx = this.estado.equipoSeleccionado.indexOf(idPersonaje);
     if (idx >= 0) {
       if (this.estado.equipoSeleccionado.length <= 1) {
-        alert("Debes llevar al menos a un miembro en el equipo de expedición.");
+        this.mostrarNotificacionGuardado("Tu equipo necesita al menos un miembro de expedición.", 3200);
         return;
       }
       this.estado.equipoSeleccionado.splice(idx, 1);
     } else {
       if (this.estado.equipoSeleccionado.length >= 3) {
-        alert("El equipo de expedición solo puede llevar un máximo de 3 miembros.");
+        this.mostrarNotificacionGuardado("El equipo de expedición admite un máximo de tres miembros.", 3200);
         return;
       }
       this.estado.equipoSeleccionado.push(idPersonaje);
