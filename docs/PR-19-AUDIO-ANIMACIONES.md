@@ -20,7 +20,11 @@ El cambio de ambiente mantiene el fundido progresivo existente para evitar corte
 
 La regla `prefers-reduced-motion: reduce` reduce de forma global la duración de animaciones y transiciones, limita las iteraciones y desactiva el desplazamiento suave. Se mantienen los ajustes específicos que evitan movimientos innecesarios en libros, radio y paneles.
 
-## Integración con los bloques anteriores\n\nEste PR está apilado sobre PR #18 y hereda el rediseño de los 35 acertijos, las 153 escenas narrativas y el catálogo de 42 episodios. La radio conserva las ayudas contextuales del bloque de acertijos y ahora diferencia el aviso entrante del sonido de conexión.\n\n## Verificación
+## Integración con los bloques anteriores
+
+Este PR está apilado sobre PR #18 y hereda el rediseño de los 35 acertijos, las 153 escenas narrativas y el catálogo de 42 episodios. La radio conserva las ayudas contextuales del bloque de acertijos y ahora diferencia el aviso entrante del sonido de conexión.
+
+## Verificación
 
 Las pruebas comprueban:
 - que los eventos principales apuntan a efectos WAV específicos;
@@ -34,4 +38,8 @@ Las pruebas comprueban:
 - CI del commit integrado `fa358ce`: **744/744 pruebas superadas**.
 - Probar en navegador los cambios de ambiente durante una partida completa.
 - Escuchar los efectos con auriculares y altavoces de móvil para comprobar niveles, repetición y transiciones.
-- Revisar visualmente las animaciones con movimiento normal y con movimiento reducido.\n\n## Dependencia\n\nEste PR está apilado sobre `mejora/campanas-episodicas-v1` (PR #18), que depende de PR #17 y PR #16. La cadena es #16 → #17 → #18 → #19. No fusionar ni desplegar antes de completar las verificaciones.
+- Revisar visualmente las animaciones con movimiento normal y con movimiento reducido.
+
+## Dependencia
+
+Este PR está apilado sobre `mejora/campanas-episodicas-v1` (PR #18), que depende de PR #17 y PR #16. La cadena es #16 → #17 → #18 → #19. No fusionar ni desplegar antes de completar las verificaciones.
