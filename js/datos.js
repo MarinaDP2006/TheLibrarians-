@@ -1055,8 +1055,69 @@ const DATOS_JUEGO = {
           "opciones": [
             {
               "texto": "Continuar al interior del templo tras abrir el portal",
-              "ir": "enfrentamiento_final",
+              "ir": "observatorio_himalaya_m1",
               "gana": 5
+            }
+          ]
+        },
+        "observatorio_himalaya_m1": {
+          "id": "observatorio_himalaya_m1",
+          "titulo": "El Observatorio bajo la Nieve",
+          "texto": "El segundo fragmento reacciona a las estrellas grabadas en el techo del templo. Flynn reconoce que Wilde no ha elegido el altar al azar: el hielo refleja una constelación que señala una entrada secundaria al santuario. El equipo debe decidir cómo acercarse antes de que los mercenarios cierren el paso.",
+          "imagen": "imagenes/escenarios/m1-himalaya.jpg",
+          "capitulo": "Relato de Flynn",
+          "opciones": [
+            {
+              "texto": "Seguir la alineación estelar por la cornisa oriental",
+              "ir": "cornisa_estelar_m1",
+              "gana": 4
+            },
+            {
+              "texto": "Aprovechar las huellas recientes para localizar el puesto de vigilancia",
+              "ir": "puesto_vigilancia_m1",
+              "gana": 4
+            }
+          ]
+        },
+        "cornisa_estelar_m1": {
+          "id": "cornisa_estelar_m1",
+          "titulo": "La Cornisa de los Tres Picos",
+          "texto": "La ruta astronómica conduce a una cornisa estrecha. Desde allí se ve el altar, pero también tres espejos de señalización instalados por la Hermandad. Si se orientan hacia el valle, podrían revelar la posición del equipo.",
+          "imagen": "imagenes/escenarios/m1-himalaya.jpg",
+          "capitulo": "Relato de Flynn",
+          "opciones": [
+            {
+              "texto": "Girar los espejos hacia la pared de hielo y avanzar al santuario",
+              "ir": "umbral_hielo_m1",
+              "gana": 4
+            }
+          ]
+        },
+        "puesto_vigilancia_m1": {
+          "id": "puesto_vigilancia_m1",
+          "titulo": "El Puesto de la Hermandad",
+          "texto": "El puesto está abandonado, pero conserva un mapa de patrulla y una radio encendida. La conversación interceptada confirma que Wilde espera completar la Lanza durante el siguiente cambio de guardia.",
+          "imagen": "imagenes/escenarios/m1-himalaya.jpg",
+          "capitulo": "Relato de Flynn",
+          "opciones": [
+            {
+              "texto": "Usar el cambio de guardia para alcanzar el santuario",
+              "ir": "umbral_hielo_m1",
+              "gana": 4
+            }
+          ]
+        },
+        "umbral_hielo_m1": {
+          "id": "umbral_hielo_m1",
+          "titulo": "El Umbral de Hielo",
+          "texto": "La entrada secundaria desemboca tras el altar. El fragmento de la Lanza vibra al otro lado de la cámara y la voz de Wilde resuena entre las columnas. Ya no hay una ruta discreta: toca entrar y detenerlo.",
+          "imagen": "imagenes/escenarios/m1-himalaya.jpg",
+          "capitulo": "Relato de Flynn",
+          "opciones": [
+            {
+              "texto": "Irrumpir en el santuario antes de que Wilde una los fragmentos",
+              "ir": "enfrentamiento_final",
+              "gana": 3
             }
           ]
         }
@@ -1312,8 +1373,69 @@ const DATOS_JUEGO = {
           "opciones": [
             {
               "texto": "Adentrarse en las galerías de oro y lava",
-              "ir": "camara_salomon",
+              "ir": "registro_minero_m2",
               "gana": 5
+            }
+          ]
+        },
+        "registro_minero_m2": {
+          "id": "registro_minero_m2",
+          "titulo": "El Archivo de los Capataces",
+          "texto": "Antes de entrar en la cámara principal, Emily encuentra un registro de los capataces. Las anotaciones revelan que Samir ha cambiado los soportes de carga: la ruta más corta pasa ahora por una galería que se inunda con el agua termal.",
+          "imagen": "imagenes/escenarios/m2-minas.jpg",
+          "capitulo": "Relato de Flynn",
+          "opciones": [
+            {
+              "texto": "Seguir el conducto de ventilación hasta el mecanismo de compuertas",
+              "ir": "conducto_ventilacion_m2",
+              "gana": 4
+            },
+            {
+              "texto": "Cruzar la galería de agua y comprobar los soportes desde abajo",
+              "ir": "galeria_agua_m2",
+              "gana": 4
+            }
+          ]
+        },
+        "conducto_ventilacion_m2": {
+          "id": "conducto_ventilacion_m2",
+          "titulo": "El Conducto de Ventilación",
+          "texto": "El conducto desemboca sobre una cámara de válvulas. El aire caliente transporta polvo de explosivo: Samir ha conectado los detonadores a la presión de la mina. Si se altera una compuerta sin descargar el vapor, la galería entera puede venirse abajo.",
+          "imagen": "imagenes/escenarios/m2-minas.jpg",
+          "capitulo": "Relato de Flynn",
+          "opciones": [
+            {
+              "texto": "Abrir la compuerta de descarga y reunirse con el equipo",
+              "ir": "camara_previa_m2",
+              "gana": 4
+            }
+          ]
+        },
+        "galeria_agua_m2": {
+          "id": "galeria_agua_m2",
+          "titulo": "La Galería Sumergida",
+          "texto": "El agua llega a la cintura y cubre las marcas de los explosivos. Emily localiza una inscripción de mantenimiento que señala qué pilares siguen soportando el techo. El mapa de Samir está incompleto: la mina es mucho más inestable de lo que parecía.",
+          "imagen": "imagenes/escenarios/m2-minas.jpg",
+          "capitulo": "Relato de Flynn",
+          "opciones": [
+            {
+              "texto": "Marcar los pilares seguros y alcanzar la cámara principal",
+              "ir": "camara_previa_m2",
+              "gana": 4
+            }
+          ]
+        },
+        "camara_previa_m2": {
+          "id": "camara_previa_m2",
+          "titulo": "El Corazón de la Mina",
+          "texto": "Las dos rutas convergen frente al mecanismo central. Los detonadores siguen activos, pero ahora conocéis el sistema de ventilación y los pilares que no deben tocarse. Samir aparece al fondo, junto al tesoro.",
+          "imagen": "imagenes/escenarios/m2-minas.jpg",
+          "capitulo": "Relato de Flynn",
+          "opciones": [
+            {
+              "texto": "Entrar en la cámara y detener a Samir",
+              "ir": "camara_salomon",
+              "gana": 3
             }
           ]
         }
@@ -1536,8 +1658,69 @@ const DATOS_JUEGO = {
           "opciones": [
             {
               "texto": "Abrir la cámara de contención e intervenir",
-              "ir": "batalla_vlad",
+              "ir": "salon_jazz_m3",
               "gana": 5
+            }
+          ]
+        },
+        "salon_jazz_m3": {
+          "id": "salon_jazz_m3",
+          "titulo": "La Última Sesión de Simone",
+          "texto": "La melodía de Simone cambia cuando el Cáliz responde desde la cámara. Ella reconoce un compás que tocaba en Nueva Orleans antes de conocer a Lazlo. La música no es una llave: es un recuerdo que puede revelar cómo preparó el vampiro su defensa.",
+          "imagen": "imagenes/escenarios/m3-profesor.jpg",
+          "capitulo": "Relato de Flynn",
+          "opciones": [
+            {
+              "texto": "Seguir la partitura anotada en el reverso del atril",
+              "ir": "archivo_sangre_m3",
+              "gana": 4
+            },
+            {
+              "texto": "Examinar los espejos de la sala para localizar el punto ciego",
+              "ir": "galeria_espejos_m3",
+              "gana": 4
+            }
+          ]
+        },
+        "archivo_sangre_m3": {
+          "id": "archivo_sangre_m3",
+          "titulo": "El Registro de las Treinta Monedas",
+          "texto": "La partitura conduce a un libro de cuentas oculto. Cada moneda aparece asociada a una fecha y a una víctima, pero la última página está arrancada. Simone confirma que Lazlo ha preparado una reserva de sangre para resistir la luz del amanecer.",
+          "imagen": "imagenes/escenarios/m3-cripta.jpg",
+          "capitulo": "Relato de Flynn",
+          "opciones": [
+            {
+              "texto": "Llevar el registro a la cámara y advertir al equipo",
+              "ir": "antecámara_m3",
+              "gana": 4
+            }
+          ]
+        },
+        "galeria_espejos_m3": {
+          "id": "galeria_espejos_m3",
+          "titulo": "La Galería de los Espejos Negros",
+          "texto": "Los espejos no reflejan a quienes llevan sangre humana. Uno de ellos muestra una silueta detrás de la pared: Lazlo ha abierto un pasadizo para escapar si el ritual falla. Eve bloquea la salida mientras Simone prepara el último acorde.",
+          "imagen": "imagenes/escenarios/m3-cripta.jpg",
+          "capitulo": "Relato de Flynn",
+          "opciones": [
+            {
+              "texto": "Cerrar el pasadizo y reunirse ante la cámara de contención",
+              "ir": "antecámara_m3",
+              "gana": 4
+            }
+          ]
+        },
+        "antecámara_m3": {
+          "id": "antecámara_m3",
+          "titulo": "La Antecámara del Alba",
+          "texto": "El equipo se reúne frente a la cámara. Conocéis el escondite de sangre de Lazlo y habéis cerrado su vía de escape. La primera luz comienza a filtrarse por las rendijas del mausoleo: el enfrentamiento ya no puede aplazarse.",
+          "imagen": "imagenes/escenarios/m3-cripta.jpg",
+          "capitulo": "Relato de Flynn",
+          "opciones": [
+            {
+              "texto": "Entrar en la cámara y enfrentarse al Señor de las Sombras",
+              "ir": "batalla_vlad",
+              "gana": 3
             }
           ]
         }
