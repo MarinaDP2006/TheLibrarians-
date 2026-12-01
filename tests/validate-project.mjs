@@ -908,6 +908,19 @@ assert(["imagenes/artefactos/llave-de-salomon.svg", "imagenes/artefactos/piedra-
   "imagenes/villanos/uncle-jerry.svg", "imagenes/villanos/sergei-kubichek.svg"].every(ruta => fs.existsSync(path.join(baseDir, ruta))),
   "Las nuevas ilustraciones originales existen en sus carpetas de catálogo");
 
+assert(DATOS.bibliotecas.every(x => Boolean(x.imagen)) &&
+  DATOS.dependenciasBiblioteca.every(x => Boolean(x.imagen)) &&
+  DATOS.lineasLey.every(x => Boolean(x.imagen)) &&
+  DATOS.magia.every(x => Boolean(x.imagen)),
+  "Todos los registros de sedes, dependencias, líneas ley y magia disponen de una imagen asignada");
+assert(["imagenes/escenarios/anexo-serbia.svg", "imagenes/escenarios/sala-antiguedades.svg",
+  "imagenes/escenarios/corredor-puertas.svg", "imagenes/escenarios/catalogo-fichas.svg",
+  "imagenes/escenarios/seccion-restringida.svg", "imagenes/escenarios/catacumbas.svg",
+  "imagenes/escenarios/camara-recuerdos.svg", "imagenes/escenarios/mazmorra-biblioteca.svg",
+  "imagenes/escenarios/ala-artefactos-modernos.svg", "imagenes/escenarios/confluencias-magicas.svg"]
+  .every(ruta => fs.existsSync(path.join(baseDir, ruta))),
+  "Las ilustraciones SVG de salas, Anexo y confluencias están presentes en el repositorio");
+
 // Renovación visual de la introducción y controles de interfaz.
 const cssExperiencia = fs.readFileSync(path.join(baseDir, "css/experiencia.css"), "utf-8");
 assert(html.includes('href="css/experiencia.css"') && html.includes('class="intro-lema"'),
