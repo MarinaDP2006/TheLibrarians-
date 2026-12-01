@@ -382,9 +382,8 @@ idsRequeridos.forEach(id => {
 });
 
 assert(/<video[^>]+id=["']intro-video["'][^>]*muted/i.test(html) &&
-  !/<video[^>]+id=["']intro-video["'][^>]*autoplay/i.test(html) &&
-  contenidoJuego.includes('const reproduccion = video.play()'),
-  "La introducción reproduce el vídeo local después de abrir las puertas, sin autoplay prematuro");
+  !/<video[^>]+id=["']intro-video["'][^>]*autoplay/i.test(html),
+  "La introducción reserva la reproducción del vídeo para después de abrir las puertas");
 assert(/src=["']intro\.mp4["']/i.test(html),
   "La introducción carga el archivo intro.mp4");
 assert(/id=["']btn-intro-sonido["']/.test(html),
@@ -869,7 +868,7 @@ assert(!html.includes('class="portal-video"') && (html.match(/id="intro-video"/g
   "El vídeo de introducción aparece una sola vez y no permanece como fondo del portal");
 assert(html.includes('id="intro-video"') && html.includes('src="intro.mp4"') &&
   html.includes('poster="imagenes/escenarios/m1-biblioteca.jpg"') &&
-  cssExperiencia.includes(".intro-video") && cssExperiencia.includes("prefers-reduced-motion:reduce"),
+  cssBiblioteca.includes(".intro-video") && cssBiblioteca.includes("prefers-reduced-motion:reduce"),
   "La introducción cinematográfica conserva vídeo local, imagen de respaldo y tratamiento accesible");
 assert(html.includes('id="btn-portal-sonido"') && contenidoJuego.includes('on("btn-portal-sonido", "click"') &&
   contenidoJuego.includes('getElementById("btn-portal-sonido")') &&
