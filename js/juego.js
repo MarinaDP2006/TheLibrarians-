@@ -490,7 +490,7 @@ const EstadoJuego = {
     const oc = perfil.oc;
     if (oc && oc.tipo === "canon" && oc.canonId) return "canon-" + oc.canonId;
     if (oc && oc.id) return "oc-" + oc.id;
-    if (oc && oc.nombre) return "oc-" + oc.nombre.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+    if (oc && oc.nombre) return "oc-" + oc.nombre.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-");
     return "canon-" + ((this.estado && this.estado.personajeActivo) || "sin-seleccionar");
   },
 
