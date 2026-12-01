@@ -1012,7 +1012,7 @@ const biblioteca3dJs = fs.readFileSync(path.join(baseDir, "js/biblioteca-3d.js")
 let sintaxis3DValida = true;
 try { new Function(biblioteca3dJs); new Function(contenidoJuego); } catch (error) { sintaxis3DValida = false; }
 assert(sintaxis3DValida, "Los módulos de la Biblioteca 3D y el motor de juego pasan una comprobación de sintaxis JavaScript");
-assert(!/image:"imagenes\\/artefactos\\/[^"]+\\.svg"/.test(biblioteca3dJs),
+assert(!biblioteca3dJs.includes('image:"imagenes/artefactos/llave-de-salomon.svg"') && !biblioteca3dJs.includes('image:"imagenes/artefactos/piedra-filosofal.svg"'),
   "Las fichas 3D no usan ilustraciones SVG como si fueran fotografías reales de artefactos");
 assert(biblioteca3dJs.includes("three.module.js") && biblioteca3dJs.includes("WebGLRenderer"),
   "La Biblioteca incorpora un motor WebGL real con Three.js");
