@@ -10,13 +10,15 @@
   if (!mount || !canvas) return;
 
   const puertas = [
-    { id:"lectura", nombre:"Sala de Lectura", detalle:"La gran colección de libros de la Biblioteca. El corazón del conocimiento preservado.", href:"enciclopedia.html?categoria=todos", color:0x9b7545 },
-    { id:"artefactos", nombre:"Cámara de Antigüedades", detalle:"Reliquias y objetos de poder bajo custodia. El archivo distingue los artefactos documentados del contenido propio del juego.", href:"enciclopedia.html?categoria=artefacto", color:0x9d633f },
-    { id:"puertas", nombre:"Corredor de las Puertas", detalle:"Un corredor de umbrales que conectan con lugares dentro y fuera de la Biblioteca.", href:"enciclopedia.html?categoria=biblioteca", color:0x7d8b8b },
-    { id:"ley", nombre:"Cartografía de Líneas Ley", detalle:"Mapas, confluencias y rutas de energía mágica catalogadas en el archivo.", href:"enciclopedia.html?categoria=linea", color:0x668d83 },
-    { id:"magia", nombre:"Laboratorio de Magia", detalle:"Fenómenos, prácticas y manifestaciones arcanas documentadas.", href:"enciclopedia.html?categoria=magia", color:0x76618e },
-    { id:"restringida", nombre:"Sección Restringida", detalle:"Expedientes y dependencias selladas. El acceso a ciertos registros requiere descubrimientos previos.", href:"enciclopedia.html?categoria=dependencia", color:0x8e5147 },
-    { id:"cronicas", nombre:"Crónicas del Anexo", detalle:"Las misiones, los expedientes y las decisiones que escribirán tu propia crónica.", href:"#cronicas", color:0xb38a4d }
+    { id:"lectura", nombre:"Sala de Lectura", detalle:"La mayor colección de libros de la Biblioteca y su imagen más reconocible.", href:"enciclopedia.html?categoria=todos", color:0x9b7545 },
+    { id:"antiguedades", nombre:"Sala de Antigüedades", detalle:"La sala más antigua de esta encarnación de la Biblioteca; conserva artefactos de gran poder.", href:"enciclopedia.html?categoria=artefacto", color:0x9d633f },
+    { id:"catalogo", nombre:"Catálogo de Fichas", detalle:"El índice que permite localizar libros y acceder al conocimiento de la Biblioteca.", href:"enciclopedia.html?categoria=todos", color:0x7d8b8b },
+    { id:"corredor", nombre:"Corredor de las Puertas", detalle:"Pasillo de umbrales que funcionan como portales hacia lugares dentro y fuera de la Biblioteca.", href:"enciclopedia.html?categoria=biblioteca", color:0x668d83 },
+    { id:"moderna", nombre:"Ala de Artefactos Modernos", detalle:"El ala más reciente, destinada a objetos creados en épocas modernas.", href:"enciclopedia.html?categoria=artefacto", color:0x76618e },
+    { id:"restringida", nombre:"Sección Restringida", detalle:"Área donde se custodian artefactos especialmente peligrosos y sistemas de seguridad.", href:"enciclopedia.html?categoria=dependencia", color:0x8e5147 },
+    { id:"recuerdos", nombre:"Cámara de los Recuerdos", detalle:"La Sala de las Velas: cada llama está vinculada al alma de alguien relacionado con la Biblioteca.", href:"enciclopedia.html?categoria=dependencia", color:0xb38a4d },
+    { id:"catacumbas", nombre:"Catacumbas", detalle:"Red subterránea de la Biblioteca; su fractura puede liberar el Mal Puro.", href:"enciclopedia.html?categoria=dependencia", color:0x665b52 },
+    { id:"mazmorra", nombre:"Calabozo de la Biblioteca", detalle:"Dependencia oculta bajo la entrada principal, vinculada a la custodia de Nicole Noone.", href:"enciclopedia.html?categoria=dependencia", color:0x714b45 }
   ];
 
   const retratos = [
@@ -32,6 +34,8 @@
     const THREE = await import("https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js");
     const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const scene = new THREE.Scene();
+    const libraryInterior = new THREE.Group();
+    scene.add(libraryInterior);
     scene.background = new THREE.Color(0x080b0e);
     scene.fog = new THREE.FogExp2(0x080b0e, 0.018);
 
@@ -72,20 +76,20 @@
     floor.rotation.x = -Math.PI/2;
     floor.position.set(0,0,1);
     floor.receiveShadow = true;
-    scene.add(floor);
+    libraryInterior.add(floor);
     for(let i=0;i<34;i++){
-      const plank = addBox(scene,30.5,0.025,0.025,mat(i%2?0x5a402a:0x47311f),0,0.018,-10.5+i*0.72,false,false);
+      const plank = addBox(libraryInterior,30.5,0.025,0.025,mat(i%2?0x5a402a:0x47311f),0,0.018,-10.5+i*0.72,false,false);
       plank.receiveShadow = false;
     }
-    addBox(scene,31,9.5,0.55,darkWood,0,4.7,-9.3);
-    addBox(scene,0.55,9.5,25,stone,-15.25,4.7,1);
+    addBox(libraryInterior,31,9.5,0.55,darkWood,0,4.7,-9.3);
+    addBox(libraryInterior,0.55,9.5,25,stone,-15.25,4.7,1);
     addBox(scene,0.55,9.5,25,stone,15.25,4.7,1);
-    addBox(scene,31,0.45,25,darkWood,0,9.45,1,false,false);
-    addBox(scene,31,0.38,0.75,woodLight,0,0.18,-9.0);
+    addBox(libraryInterior,31,0.45,25,darkWood,0,9.45,1,false,false);
+    addBox(libraryInterior,31,0.38,0.75,woodLight,0,0.18,-9.0);
     for(const x of [-14,-10,10,14]){
       const pillar = new THREE.Group();
       pillar.position.set(x,0,-2.5);
-      scene.add(pillar);
+      libraryInterior.add(pillar);
       addBox(pillar,.62,8.5,.72,stone,0,4.25,0);
       addBox(pillar,.9,.42,1.0,brass,0,8.3,0);
       addBox(pillar,.9,.35,1.0,woodLight,0,.2,0);
@@ -151,7 +155,7 @@
       const shelf = new THREE.Group();
       shelf.position.set(x,0,zCenter);
       shelf.rotation.y = inward;
-      scene.add(shelf);
+      libraryInterior.add(shelf);
       addBox(shelf,4.9,4.8,.72,darkWood,0,2.4,0);
       addBox(shelf,4.7,4.55,.18,wood,0,2.42,.39);
       addBox(shelf,.14,4.75,.88,wood,-2.42,2.42,.54);
@@ -196,12 +200,12 @@
       texture.colorSpace = THREE.SRGBColorSpace;
       return new THREE.MeshBasicMaterial({map:texture});
     };
-    const doorSpacing = 2.72;
+    const doorSpacing = 2.65;
     puertas.forEach((door,index)=>{
-      const x = (index-3)*doorSpacing;
+      const x = (index-(puertas.length-1)/2)*doorSpacing;
       const frame = new THREE.Group();
       frame.position.set(x,0,-8.92);
-      scene.add(frame);
+      libraryInterior.add(frame);
       addBox(frame,2.15,4.2,.36,wood,-.0,2.1,0);
       addBox(frame,1.82,3.8,.18,mat(0x17120e),0,2.0,.22,false,false);
       addBox(frame,.15,4.1,.48,brass,-1.03,2.05,.12);
@@ -233,7 +237,7 @@
     // Mesa de consulta con siete volúmenes destacados que se pueden extraer y abrir.
     const table = new THREE.Group();
     table.position.set(0,0,3.0);
-    scene.add(table);
+    libraryInterior.add(table);
     addBox(table,5.2,.28,2.35,woodLight,0,1.22,0);
     addBox(table,4.9,.08,2.12,brass,0,1.39,0,false,false);
     for(const x of [-2.15,2.15]) for(const z of [-.88,.88]) addBox(table,.24,1.2,.24,darkWood,x,.62,z);
@@ -275,10 +279,134 @@
     });
 
     // Una escalera y una galería superior dan escala vertical a la sala.
-    addBox(scene,6.8,.35,1.15,woodLight,-10,2.5,2.8);
-    for(let i=0;i<8;i++) addBox(scene,.68,.28,1.05,woodLight,-12.7+i*.68,2.5+i*.34,2.25-i*.18);
-    addBox(scene,7.8,.18,.24,brass,-10,5.3,-1.0);
+    addBox(libraryInterior,6.8,.35,1.15,woodLight,-10,2.5,2.8);
+    for(let i=0;i<8;i++) addBox(libraryInterior,.68,.28,1.05,woodLight,-12.7+i*.68,2.5+i*.34,2.25-i*.18);
+    addBox(libraryInterior,7.8,.18,.24,brass,-10,5.3,-1.0);
     addBox(scene,7.8,.18,.24,brass,10,5.3,-1.0);
+
+
+    // Cada puerta conduce a una dependencia 3D propia. No se abandona la Biblioteca para ver una tarjeta.
+    const roomGroups = new Map();
+    let activeRoom = null;
+    const roomHud = document.getElementById("biblioteca-3d-sala");
+    const roomTitle = document.getElementById("biblioteca-3d-sala-titulo");
+    const roomText = document.getElementById("biblioteca-3d-sala-texto");
+    const roomArchive = document.getElementById("biblioteca-3d-sala-archivo");
+    const roomBack = document.getElementById("biblioteca-3d-sala-volver");
+    const buildRoom = door => {
+      const group = new THREE.Group();
+      const wall = mat(0x282522), trim = mat(0x927247,.42,.35), floor = mat(0x30271f);
+      addBox(group,24,.24,20,floor,0,.02,0);
+      addBox(group,24,7,.35,wall,0,3.5,-9.8);
+      addBox(group,.35,7,20,wall,-11.8,3.5,0);
+      addBox(group,.35,7,20,wall,11.8,3.5,0);
+      addBox(group,24,.25,20,mat(0x151719),0,7.1,0,false,false);
+      for(const x of [-10.8,10.8]) addBox(group,.28,6.7,.3,trim,x,3.35,-9.5);
+      if(door.id==="lectura"){
+        for(const x of [-9,-5,5,9]) {
+          addBox(group,2.2,5.7,.65,wood,x,2.85,-7.7);
+          for(const y of [1.0,2.25,3.5,4.75,5.55]) addBox(group,2.28,.13,.9,woodLight,x,y,-7.25);
+          for(let row=0;row<4;row++) for(let col=0;col<7;col++) addBox(group,.18,.72,.24,mat(bookColors[(row*7+col)%bookColors.length]),x-0.88+col*.29,1.35+row*1.12,-6.95);
+        }
+        addBox(group,5.8,.25,2.4,woodLight,0,1.25,1.5);
+        for(const x of [-2.4,2.4]) addBox(group,.22,1.2,.22,wood,x,.6,1.5);
+        for(let i=0;i<5;i++) addBox(group,.3,.11,.45,mat(bookColors[i]),-1.6+i*.72,1.44,1.45);
+      } else if(door.id==="antiguedades"||door.id==="moderna"){
+        for(let i=0;i<5;i++){
+          const x=-8+i*4;
+          addBox(group,2.15,.22,2.1,trim,x,.8,-1.5);
+          addBox(group,1.65,1.25,1.6,mat(door.id==="moderna"?0x293a42:0x4a3828),x,1.55,-1.5);
+          const glass=new THREE.Mesh(new THREE.BoxGeometry(1.9,1.7,1.85),new THREE.MeshPhysicalMaterial({color:0xb7c9c7,transparent:true,opacity:.12,roughness:.08,metalness:.1}));
+          glass.position.set(x,1.75,-1.5); group.add(glass);
+          const artifact=new THREE.Mesh(i%2?new THREE.TorusKnotGeometry(.38,.12,80,12):new THREE.IcosahedronGeometry(.48,1),mat(i%2?0xb18a50:0x8c7654,.32,.72));
+          artifact.position.set(x,1.65,-1.5); group.add(artifact);
+        }
+        for(const x of [-8,-4,0,4,8]) { const light=new THREE.PointLight(0xffd49a,10,5);light.position.set(x,4,-1.5);group.add(light); }
+      } else if(door.id==="catalogo"){
+        for(let row=0;row<2;row++) for(let col=0;col<5;col++){
+          const x=-8+col*4, z=-5+row*5;
+          addBox(group,2.7,2.4,1.2,wood,x,1.3,z);
+          for(let drawer=0;drawer<3;drawer++){
+            addBox(group,2.45,.58,.08,woodLight,x,0.48+drawer*.72,z+.64);
+            addBox(group,.16,.12,.08,brass,x,0.48+drawer*.72,z+.71,false,false);
+          }
+        }
+        addBox(group,5,.22,2.2,woodLight,0,1.05,3);
+        for(let i=0;i<8;i++) addBox(group,.42,.035,.68,mat(0xc8b78f),-1.65+i*.46,1.19,2.8,false,false);
+      } else if(door.id==="corredor"){
+        for(let i=0;i<7;i++){
+          const z=-7+i*2.15;
+          addBox(group,.35,5.6,.4,trim,-8,2.8,z);
+          addBox(group,.35,5.6,.4,trim,8,2.8,z);
+          addBox(group,16,.3,.4,trim,0,5.6,z);
+          for(const x of [-8,8]){
+            addBox(group,1.65,3.8,.18,wood,x,1.95,z-.22);
+            addBox(group,1.25,.12,.06,trim,x,2.0,z-.1,false,false);
+          }
+        }
+      } else if(door.id==="restringida"){
+        for(const x of [-9,-5,5,9]){
+          addBox(group,2,5.8,.75,darkWood,x,2.9,-7.6);
+          for(const y of [1.1,2.3,3.5,4.7,5.5]) addBox(group,2.1,.14,.9,trim,x,y,-7.2);
+        }
+        for(let i=0;i<13;i++) addBox(group,.09,4.8,.12,trim,-2.4+i*.4,2.4,-8.7);
+        const warning=new THREE.PointLight(0x9d3027,18,8);warning.position.set(0,4,-5);group.add(warning);
+      } else if(door.id==="recuerdos"){
+        for(let row=0;row<4;row++) for(let col=0;col<7;col++){
+          const x=-8+col*2.65,z=-5+row*3.1;
+          addBox(group,.8,.42,.8,trim,x,.22,z);
+          addBox(group,.18,.95,.18,mat(0x9b7a50),x,.85,z);
+          const flame=new THREE.Mesh(new THREE.SphereGeometry(.12,12,10),new THREE.MeshBasicMaterial({color:0xffc56c}));
+          flame.position.set(x,1.42,z);group.add(flame);
+          const glow=new THREE.PointLight(0xffb85e,1.7,2.2);glow.position.set(x,1.55,z);group.add(glow);
+        }
+      } else if(door.id==="catacumbas"){
+        for(let i=0;i<8;i++){
+          const x=-9+i*2.55;
+          addBox(group,.65,5.8,.7,stone,x,2.9,-6.8);
+          addBox(group,.65,5.8,.7,stone,x,2.9,6.8);
+        }
+        addBox(group,8,.35,2.8,stone,0,.35,-2);
+        const fissure=new THREE.PointLight(0xd05c28,22,10);fissure.position.set(0,.8,-2);group.add(fissure);
+      } else if(door.id==="mazmorra"){
+        for(const x of [-8,-3,3,8]){
+          addBox(group,.2,5.8,.2,trim,x,2.9,-6.8);
+          addBox(group,.2,5.8,.2,trim,x,2.9,-1.5);
+          addBox(group,5.2,.2,.2,trim,(x===-8||x===-3)?-5.5:5.5,5.5,-4.15);
+          for(let bar=0;bar<7;bar++) addBox(group,.08,4.8,.12,trim,x-1.2+bar*.4,2.4,-6.5);
+        }
+      }
+      group.visible=false;
+      scene.add(group);
+      roomGroups.set(door.id,group);
+      return group;
+    };
+    const returnToLibrary = () => {
+      if(activeRoom) activeRoom.visible=false;
+      activeRoom=null;
+      libraryInterior.visible=true;
+      if(roomHud) roomHud.hidden=true;
+      yaw=0; pitch=-.035; distance=13.8; target.set(0,2.25,-2.7);
+      doorRefs.forEach(door=>{door.opening=false;door.navigated=false;door.openAmount=0;door.pivot.rotation.y=0;});
+      updateCamera();
+      if(estado) estado.textContent="Sala central · arrastra para explorar y abre cualquiera de las puertas.";
+    };
+    const enterRoom = door => {
+      if(!door)return;
+      libraryInterior.visible=false;
+      activeRoom=roomGroups.get(door.id)||buildRoom(door);
+      activeRoom.visible=true;
+      door.opening=false;
+      yaw=0; pitch=-.025; distance=13.2; target.set(0,2.2,-2.1);
+      updateCamera();
+      if(roomTitle) roomTitle.textContent=door.nombre;
+      if(roomText) roomText.textContent=door.detalle;
+      if(roomArchive) roomArchive.href=door.href;
+      if(roomHud) roomHud.hidden=false;
+      if(estado) estado.textContent="Has entrado en "+door.nombre+". Explora la estancia y sus elementos.";
+    };
+    if(roomBack) roomBack.addEventListener("click",returnToLibrary);
+    if(roomArchive) roomArchive.addEventListener("click",()=>{if(activeRoom&&roomArchive.href)window.location.href=roomArchive.href;});
 
     const ficha = document.getElementById("biblioteca-3d-ficha");
     const fichaTitulo = document.getElementById("biblioteca-3d-ficha-titulo");
@@ -335,7 +463,7 @@
     };
     updateCamera();
 
-    const resetView = () => { yaw=0; pitch=-.035; distance=13.8; target.set(0,2.25,-2.7); updateCamera(); };
+    const resetView = () => { if(activeRoom){returnToLibrary();return;} yaw=0; pitch=-.035; distance=13.8; target.set(0,2.25,-2.7); updateCamera(); };
     const resetButton=document.getElementById("biblioteca-3d-restablecer");
     if(resetButton) resetButton.addEventListener("click",resetView);
 
@@ -435,9 +563,7 @@
           door.pivot.rotation.y=goal;
           if(!door.navigated){
             door.navigated=true;
-            const anchor=document.querySelector('.portal-sala[data-door-id="'+door.id+'"]');
-            if(anchor) anchor.click();
-            else if(door.href && door.href!=="#cronicas") window.location.href=door.href;
+            enterRoom(door);
           }
         }
       });
@@ -445,7 +571,7 @@
     };
     renderer.setAnimationLoop(()=>animate());
     document.documentElement.classList.add("biblioteca-webgl-activa");
-    if(estado) estado.textContent="Biblioteca activa · arrastra para mirar, rueda para acercarte y selecciona libros o puertas.";
+    if(estado) estado.textContent="Sala central · arrastra para mirar, rueda para acercarte y abre una puerta para entrar en una dependencia.";
     const contextLost=event=>{
       event.preventDefault();
       renderer.setAnimationLoop(null);
