@@ -122,7 +122,7 @@ const DATOS_JUEGO = {
       "id": "charlene",
       "epoca": "Películas y temporada 1",
       "nombre": "Charlene",
-      "rol": "Administradora de la Biblioteca",
+      "rol": "Primera Guardiana · Administradora de la Biblioteca",
       "habilidades": [
         "gestion",
         "recursos",
@@ -5515,6 +5515,80 @@ const DATOS_JUEGO = {
       "referencias": ["s1e02", "s2e10"],
       "imagen": "imagenes/artefactos/arbol-del-conocimiento.jpg",
       "fuente": "https://thelibrarians.fandom.com/wiki/Ley_lines"
+    }
+  ],
+  "dependenciasBiblioteca": [
+    {
+      "id": "sala-lectura",
+      "nombre": "Sala de Lectura",
+      "tipo": "Sala principal",
+      "descripcion": "La mayor colección de libros de la Biblioteca. Es una de las imágenes más reconocibles de la sede principal y forma parte del espacio dedicado al conocimiento escrito.",
+      "imagen": "imagenes/escenarios/m7-biblioteca.jpg",
+      "fuente": "https://thelibrarians.fandom.com/wiki/The_Library"
+    },
+    {
+      "id": "sala-antiguedades",
+      "nombre": "Cámara de Antigüedades",
+      "tipo": "Sala de colección",
+      "descripcion": "Una de las dependencias más antiguas de la Biblioteca. Conserva artefactos de las culturas grecorromanas.",
+      "imagen": "",
+      "fuente": "https://thelibrarians.fandom.com/wiki/The_Library"
+    },
+    {
+      "id": "corredor-puertas",
+      "nombre": "Corredor de las Puertas",
+      "tipo": "Red de accesos",
+      "descripcion": "Pasillo cuyas puertas funcionan como portales hacia lugares dentro y fuera de la Biblioteca. Sus destinos conectan la sede con distintas ubicaciones.",
+      "imagen": "",
+      "fuente": "https://thelibrarians.fandom.com/wiki/The_Library"
+    },
+    {
+      "id": "catalogo-fichas",
+      "nombre": "Catálogo de Fichas",
+      "tipo": "Sala de consulta",
+      "descripcion": "Dependencia con la misma disposición que la sala principal del Anexo. Permite acceder a los libros y documentos de la Biblioteca.",
+      "imagen": "",
+      "fuente": "https://thelibrarians.fandom.com/wiki/The_Library"
+    },
+    {
+      "id": "seccion-restringida",
+      "nombre": "Sección Restringida",
+      "tipo": "Área de acceso restringido",
+      "descripcion": "Zona donde se guardan artefactos especialmente peligrosos. Algunos objetos incorporan mecanismos de seguridad para impedir que sigan causando daños.",
+      "imagen": "",
+      "fuente": "https://thelibrarians.fandom.com/wiki/The_Library"
+    },
+    {
+      "id": "catacumbas",
+      "nombre": "Catacumbas",
+      "tipo": "Dependencia subterránea",
+      "descripcion": "Red subterránea de la Biblioteca. Su fractura puede abrir el camino para liberar el Mal Puro.",
+      "imagen": "",
+      "fuente": "https://thelibrarians.fandom.com/wiki/The_Library"
+    },
+    {
+      "id": "camara-recuerdos",
+      "nombre": "Cámara de los Recuerdos",
+      "tipo": "Sala vinculada a las almas",
+      "descripcion": "También conocida como la Sala de las Velas. Cada vela está vinculada al alma de alguien relacionado con la Biblioteca: si arde, la persona sigue viva; si se apaga, queda como recuerdo.",
+      "imagen": "",
+      "fuente": "https://thelibrarians.fandom.com/wiki/The_Library"
+    },
+    {
+      "id": "mazmorra-biblioteca",
+      "nombre": "Mazmorra de la Biblioteca",
+      "tipo": "Área de custodia",
+      "descripcion": "Calabozo oculto bajo la entrada principal. Nicole Noone permaneció retenida allí durante un siglo.",
+      "imagen": "",
+      "fuente": "https://thelibrarians.fandom.com/wiki/The_Library"
+    },
+    {
+      "id": "ala-artefactos-modernos",
+      "nombre": "Ala de Artefactos Modernos",
+      "tipo": "Ala de colección",
+      "descripcion": "Ala más reciente de la Biblioteca, destinada a conservar artefactos creados en épocas modernas.",
+      "imagen": "",
+      "fuente": "https://thelibrarians.fandom.com/wiki/The_Library"
     }
   ],
   "protagonistas": [
