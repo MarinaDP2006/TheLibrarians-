@@ -261,6 +261,18 @@ for (const archivo of [
   'audio/ambientes/castle.wav','audio/ambientes/storm.wav','audio/ambientes/egypt.wav','audio/ambientes/loom.wav'
 ]) assert(fs.existsSync(path.join(baseDir, archivo)), `Existe el recurso sonoro ${archivo}`);
 
+// Catálogo de episodios oficiales: 10 + 10 + 10 + 12 = 42.
+assert(Array.isArray(DATOS.episodiosSerie), "Existe un catálogo independiente de episodios");
+assert(DATOS.episodiosSerie.length === 42, "El catálogo contiene los 42 episodios de la serie original");
+[10, 10, 10, 12].forEach((total, index) => {
+  assert(DATOS.episodiosSerie.filter(ep => ep.temporada === index + 1).length === total,
+    `La temporada ${index + 1} contiene ${total} episodios`);
+});
+assert(DATOS.episodiosSerie.every(ep => ep.id && ep.tituloOriginal && ep.fechaEmision),
+  "Todos los episodios tienen identificador, título original y fecha de emisión");
+assert(contenidoJuego.includes("mostrarFichaEpisodio") && contenidoJuego.includes("episodiosSerie"),
+  "La Biblioteca representa los episodios como libros consultables");
+
 // Probar validador con objeto correcto
 const partidaValida = {
   perfil: { nombre: "Cassandra Test" },

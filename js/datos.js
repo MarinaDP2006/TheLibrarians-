@@ -3877,6 +3877,302 @@ const DATOS_JUEGO = {
       }
     }
   ],
+  "episodiosSerie": [
+    {
+        "id": "s1e01",
+        "temporada": 1,
+        "episodio": 1,
+        "tituloOriginal": "And the Crown of King Arthur",
+        "fechaEmision": "2014-12-07"
+    },
+    {
+        "id": "s1e02",
+        "temporada": 1,
+        "episodio": 2,
+        "tituloOriginal": "And the Sword in the Stone",
+        "fechaEmision": "2014-12-07"
+    },
+    {
+        "id": "s1e03",
+        "temporada": 1,
+        "episodio": 3,
+        "tituloOriginal": "And the Horns of a Dilemma",
+        "fechaEmision": "2014-12-14"
+    },
+    {
+        "id": "s1e04",
+        "temporada": 1,
+        "episodio": 4,
+        "tituloOriginal": "And Santa's Midnight Run",
+        "fechaEmision": "2014-12-21"
+    },
+    {
+        "id": "s1e05",
+        "temporada": 1,
+        "episodio": 5,
+        "tituloOriginal": "And the Apple of Discord",
+        "fechaEmision": "2014-12-28"
+    },
+    {
+        "id": "s1e06",
+        "temporada": 1,
+        "episodio": 6,
+        "tituloOriginal": "And the Fables of Doom",
+        "fechaEmision": "2015-01-04"
+    },
+    {
+        "id": "s1e07",
+        "temporada": 1,
+        "episodio": 7,
+        "tituloOriginal": "And the Rule of Three",
+        "fechaEmision": "2015-01-11"
+    },
+    {
+        "id": "s1e08",
+        "temporada": 1,
+        "episodio": 8,
+        "tituloOriginal": "And the Heart of Darkness",
+        "fechaEmision": "2015-01-11"
+    },
+    {
+        "id": "s1e09",
+        "temporada": 1,
+        "episodio": 9,
+        "tituloOriginal": "And the City of Light",
+        "fechaEmision": "2015-01-18"
+    },
+    {
+        "id": "s1e10",
+        "temporada": 1,
+        "episodio": 10,
+        "tituloOriginal": "And the Loom of Fate",
+        "fechaEmision": "2015-01-18"
+    },
+    {
+        "id": "s2e01",
+        "temporada": 2,
+        "episodio": 1,
+        "tituloOriginal": "And the Drowned Book",
+        "fechaEmision": "2015-11-01"
+    },
+    {
+        "id": "s2e02",
+        "temporada": 2,
+        "episodio": 2,
+        "tituloOriginal": "And the Broken Staff",
+        "fechaEmision": "2015-11-01"
+    },
+    {
+        "id": "s2e03",
+        "temporada": 2,
+        "episodio": 3,
+        "tituloOriginal": "And What Lies Beneath the Stones",
+        "fechaEmision": "2015-11-08"
+    },
+    {
+        "id": "s2e04",
+        "temporada": 2,
+        "episodio": 4,
+        "tituloOriginal": "And the Cost of Education",
+        "fechaEmision": "2015-11-15"
+    },
+    {
+        "id": "s2e05",
+        "temporada": 2,
+        "episodio": 5,
+        "tituloOriginal": "And the Hollow Men",
+        "fechaEmision": "2015-11-22"
+    },
+    {
+        "id": "s2e06",
+        "temporada": 2,
+        "episodio": 6,
+        "tituloOriginal": "And the Infernal Contract",
+        "fechaEmision": "2015-11-29"
+    },
+    {
+        "id": "s2e07",
+        "temporada": 2,
+        "episodio": 7,
+        "tituloOriginal": "And the Image of Image",
+        "fechaEmision": "2015-12-06"
+    },
+    {
+        "id": "s2e08",
+        "temporada": 2,
+        "episodio": 8,
+        "tituloOriginal": "And the Point of Salvation",
+        "fechaEmision": "2015-12-13"
+    },
+    {
+        "id": "s2e09",
+        "temporada": 2,
+        "episodio": 9,
+        "tituloOriginal": "And the Happily Ever Afters",
+        "fechaEmision": "2015-12-20"
+    },
+    {
+        "id": "s2e10",
+        "temporada": 2,
+        "episodio": 10,
+        "tituloOriginal": "And the Final Curtain",
+        "fechaEmision": "2015-12-27"
+    },
+    {
+        "id": "s3e01",
+        "temporada": 3,
+        "episodio": 1,
+        "tituloOriginal": "And the Rise of Chaos",
+        "fechaEmision": "2016-11-20"
+    },
+    {
+        "id": "s3e02",
+        "temporada": 3,
+        "episodio": 2,
+        "tituloOriginal": "And the Fangs of Death",
+        "fechaEmision": "2016-11-27"
+    },
+    {
+        "id": "s3e03",
+        "temporada": 3,
+        "episodio": 3,
+        "tituloOriginal": "And the Reunion of Evil",
+        "fechaEmision": "2016-12-04"
+    },
+    {
+        "id": "s3e04",
+        "temporada": 3,
+        "episodio": 4,
+        "tituloOriginal": "And the Self-Fulfilling Prophecy",
+        "fechaEmision": "2016-12-11"
+    },
+    {
+        "id": "s3e05",
+        "temporada": 3,
+        "episodio": 5,
+        "tituloOriginal": "And the Tears of a Clown",
+        "fechaEmision": "2016-12-18"
+    },
+    {
+        "id": "s3e06",
+        "temporada": 3,
+        "episodio": 6,
+        "tituloOriginal": "And the Trial of the Triangle",
+        "fechaEmision": "2016-12-25"
+    },
+    {
+        "id": "s3e07",
+        "temporada": 3,
+        "episodio": 7,
+        "tituloOriginal": "And the Curse of Cindy",
+        "fechaEmision": "2017-01-01"
+    },
+    {
+        "id": "s3e08",
+        "temporada": 3,
+        "episodio": 8,
+        "tituloOriginal": "And the Eternal Question",
+        "fechaEmision": "2017-01-08"
+    },
+    {
+        "id": "s3e09",
+        "temporada": 3,
+        "episodio": 9,
+        "tituloOriginal": "And the Fatal Separation",
+        "fechaEmision": "2017-01-15"
+    },
+    {
+        "id": "s3e10",
+        "temporada": 3,
+        "episodio": 10,
+        "tituloOriginal": "And the Wrath of Chaos",
+        "fechaEmision": "2017-01-22"
+    },
+    {
+        "id": "s4e01",
+        "temporada": 4,
+        "episodio": 1,
+        "tituloOriginal": "And the Dark Secret",
+        "fechaEmision": "2017-12-13"
+    },
+    {
+        "id": "s4e02",
+        "temporada": 4,
+        "episodio": 2,
+        "tituloOriginal": "And the Steal of Fortune",
+        "fechaEmision": "2017-12-13"
+    },
+    {
+        "id": "s4e03",
+        "temporada": 4,
+        "episodio": 3,
+        "tituloOriginal": "And the Christmas Thief",
+        "fechaEmision": "2017-12-20"
+    },
+    {
+        "id": "s4e04",
+        "temporada": 4,
+        "episodio": 4,
+        "tituloOriginal": "And the Silver Screen",
+        "fechaEmision": "2017-12-20"
+    },
+    {
+        "id": "s4e05",
+        "temporada": 4,
+        "episodio": 5,
+        "tituloOriginal": "And the Bleeding Crown",
+        "fechaEmision": "2017-12-27"
+    },
+    {
+        "id": "s4e06",
+        "temporada": 4,
+        "episodio": 6,
+        "tituloOriginal": "And the Graves of Time",
+        "fechaEmision": "2017-12-27"
+    },
+    {
+        "id": "s4e07",
+        "temporada": 4,
+        "episodio": 7,
+        "tituloOriginal": "And the Disenchanted Forest",
+        "fechaEmision": "2018-01-03"
+    },
+    {
+        "id": "s4e08",
+        "temporada": 4,
+        "episodio": 8,
+        "tituloOriginal": "And the Hidden Sanctuary",
+        "fechaEmision": "2018-01-10"
+    },
+    {
+        "id": "s4e09",
+        "temporada": 4,
+        "episodio": 9,
+        "tituloOriginal": "And a Town Called Feud",
+        "fechaEmision": "2018-01-17"
+    },
+    {
+        "id": "s4e10",
+        "temporada": 4,
+        "episodio": 10,
+        "tituloOriginal": "And Some Dude Named Jeff",
+        "fechaEmision": "2018-01-24"
+    },
+    {
+        "id": "s4e11",
+        "temporada": 4,
+        "episodio": 11,
+        "tituloOriginal": "And the Trial of the One",
+        "fechaEmision": "2018-01-31"
+    },
+    {
+        "id": "s4e12",
+        "temporada": 4,
+        "episodio": 12,
+        "tituloOriginal": "And the Echoes of Memory",
+        "fechaEmision": "2018-02-07"
+    }
+],
   "protagonistas": [
     "flynn",
     "eve",

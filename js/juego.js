@@ -1988,6 +1988,99 @@ const EstadoJuego = {
       });
       contenedor.appendChild(seccion);
     });
+
+    // Índice físico de los 42 episodios: cada temporada se despliega como una balda propia.
+    const temporadas = [1, 2, 3, 4];
+    const archivoEpisodios = document.createElement("section");
+    archivoEpisodios.className = "archivo-episodios";
+    archivoEpisodios.innerHTML = `
+      <header class="estanteria-cabecera">
+        <span class="estanteria-kicker">ÍNDICE DE LA SERIE · 42 REGISTROS</span>
+        <h4>Los volúmenes de las cuatro temporadas</h4>
+        <p>Cada episodio ocupa su propio libro. Los títulos originales se conservan para evitar traducciones inventadas.</p>
+      </header>
+    `;
+
+    temporadas.forEach(numeroTemporada => {
+      const episodios = (DATOS_JUEGO.episodiosSerie || []).filter(ep => ep.temporada === numeroTemporada);
+      const volumen = document.createElement("section");
+      volumen.className = "estanteria-temporada";
+      const boton = document.createElement("button");
+      boton.className = "tapa-temporada";
+      boton.type = "button";
+      boton.setAttribute("aria-expanded", "false");
+      boton.innerHTML = `
+        <span class="tapa-temporada-kicker">COLECCIÓN II · VOLUMEN ${numeroTemporada}</span>
+        <span class="tapa-temporada-titulo">The Librarians · Temporada ${numeroTemporada}</span>
+        <span class="tapa-temporada-meta">${episodios.length} episodios catalogados</span>
+        <span class="tapa-temporada-accion">Abrir índice <span aria-hidden="true">⌄</span></span>
+      `;
+      const indice = document.createElement("div");
+      indice.className = "indice-episodios";
+      indice.hidden = true;
+      indice.setAttribute("aria-label", "Episodios de la temporada " + numeroTemporada);
+      const balda = document.createElement("div");
+      balda.className = "estanteria-fila estanteria-fila-episodios";
+
+      episodios.forEach(ep => {
+        const tomo = document.createElement("article");
+        tomo.className = "tomo-episodio";
+        const fecha = new Date(ep.fechaEmision + "T12:00:00").toLocaleDateString("es-ES", {day:"2-digit",month:"short",year:"numeric"});
+        tomo.innerHTML = `
+          <button class="libro-episodio" type="button" aria-label="Abrir ficha del episodio ${ep.temporada} por ${ep.episodio}: ${escHTML(ep.tituloOriginal)}">
+            <span class="libro-episodio-numero">S${String(ep.temporada).padStart(2,"0")} · E${String(ep.episodio).padStart(2,"0")}</span>
+            <span class="libro-episodio-titulo">${escHTML(ep.tituloOriginal)}</span>
+            <span class="libro-episodio-fecha">${fecha}</span>
+            <span class="libro-episodio-simbolo" aria-hidden="true">✦</span>
+          </button>
+        `;
+        tomo.querySelector("button").addEventListener("click", () => this.mostrarFichaEpisodio(ep));
+        balda.appendChild(tomo);
+      });
+      indice.appendChild(balda);
+      boton.addEventListener("click", () => {
+        const abierto = boton.getAttribute("aria-expanded") === "true";
+        boton.setAttribute("aria-expanded", String(!abierto));
+        indice.hidden = abierto;
+        boton.querySelector(".tapa-temporada-accion").innerHTML = abierto
+          ? 'Abrir índice <span aria-hidden="true">⌄</span>'
+          : 'Cerrar índice <span aria-hidden="true">⌃</span>';
+        if (!abierto) this.sonido("libro");
+      });
+      volumen.append(boton, indice);
+      archivoEpisodios.appendChild(volumen);
+    });
+    contenedor.appendChild(archivoEpisodios);
+  },
+
+  mostrarFichaEpisodio(episodio) {
+    if (!episodio) return;
+    this.sonido("pagina");
+    const fecha = new Date(episodio.fechaEmision + "T12:00:00").toLocaleDateString("es-ES", {day:"numeric",month:"long",year:"numeric"});
+    let dialogo = document.getElementById("dialogo-ficha-episodio");
+    if (!dialogo) {
+      dialogo = document.createElement("dialog");
+      dialogo.id = "dialogo-ficha-episodio";
+      dialogo.className = "dialogo-ficha-episodio";
+      document.body.appendChild(dialogo);
+    }
+    dialogo.innerHTML = `
+      <div class="ficha-episodio-marco">
+        <button class="cerrar-ficha-episodio" type="button" aria-label="Cerrar ficha">×</button>
+        <span class="estanteria-kicker">ARCHIVO DE LA BIBLIOTECA · REGISTRO S${String(episodio.temporada).padStart(2,"0")}E${String(episodio.episodio).padStart(2,"0")}</span>
+        <h3>${escHTML(episodio.tituloOriginal)}</h3>
+        <p class="ficha-episodio-fecha">Primera emisión: ${fecha}</p>
+        <div class="ficha-episodio-separador" aria-hidden="true">✦</div>
+        <p>Este volumen pertenece a la temporada ${episodio.temporada} de <em>The Librarians</em>.</p>
+        <p class="ficha-episodio-nota">Ficha de catálogo. La aventura jugable individual de este episodio todavía no está desarrollada; no se presenta como una misión disponible hasta que tenga escenas, decisiones y acertijos propios.</p>
+        <button class="boton-dorado cerrar-ficha-episodio-final" type="button">Volver a la estantería</button>
+      </div>
+    `;
+    const cerrar = () => { if (dialogo.open) dialogo.close(); };
+    dialogo.querySelector(".cerrar-ficha-episodio").addEventListener("click", cerrar);
+    dialogo.querySelector(".cerrar-ficha-episodio-final").addEventListener("click", cerrar);
+    dialogo.addEventListener("click", event => { if (event.target === dialogo) cerrar(); }, {once:true});
+    if (!dialogo.open) dialogo.showModal();
   },
 
   renderizarVitrinaArtefactos() {
