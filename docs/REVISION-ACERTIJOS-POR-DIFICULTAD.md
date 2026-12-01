@@ -60,4 +60,4 @@ La vida solo disminuye al fallar una respuesta de un reto. Explorar, desplazarse
 - Los 11 retos de secuencia conservan al menos tres pasos y elementos señuelo; sus ayudas se han normalizado para la radio y se han reescrito para no revelar el orden completo.
 - La progresión de dificultad de las siete campañas es 1, 2, 2, 3, 3, 4 y 4.
 - El análisis estático confirma que las 119 escenas de la rama del PR #17 siguen siendo alcanzables.
-- La validación estática confirma 35 pruebas, 11 secuencias contextualizadas, 7 pruebas de deducción, 11 respuestas de palabra y 6 cifrados válidos. La CI del último commit todavía debe confirmarse; no se declara cerrado el bloque hasta entonces.
+- La validación estática confirma 35 pruebas, 11 secuencias contextualizadas, 7 pruebas de deducción, 11 respuestas de palabra y 6 cifrados válidos. CI del commit `b2f9ed1`: **677/677 pruebas superadas**. La validación automatizada está verde; queda la partida manual para cerrar la experiencia jugable.
