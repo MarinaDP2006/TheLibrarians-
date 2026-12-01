@@ -810,10 +810,9 @@ assert(htmlEnciclopedia.includes('href="index.html"') &&
   "El juego y la enciclopedia son páginas del mismo sitio y comparten estilos y datos");
 assert(["personaje", "artefacto", "antagonista", "lugar"].every(tipo => jsEnciclopedia.includes('tipo:"' + tipo + '"')),
   "La enciclopedia independiente conserva las cuatro categorías de archivo");
-assert(jsEnciclopedia.includes("TheLibrarians_Perfil_v2:") &&
-  jsEnciclopedia.includes("TheLibrarians_Perfiles_v2") &&
-  jsEnciclopedia.includes("descubrimientosBiblioteca"),
-  "La enciclopedia consulta los descubrimientos guardados por perfil sin crear progreso paralelo");
+assert(!jsEnciclopedia.includes("descubrimientos") && !jsEnciclopedia.includes("localStorage") &&
+  jsEnciclopedia.includes("CONSULTA ABIERTA") && jsEnciclopedia.includes("renderizarMetadatos"),
+  "La enciclopedia muestra todos los registros y sus metadatos sin depender del progreso del juego");
 assert(cssEnciclopedia.includes("@media(prefers-reduced-motion:reduce)") &&
   cssEnciclopedia.includes(".enc-card:hover"),
   "La enciclopedia incorpora microinteracciones y respeta movimiento reducido");
@@ -825,11 +824,14 @@ assert(jsEnciclopedia.includes("aria-label", jsEnciclopedia.indexOf("function re
   jsEnciclopedia.includes("Prueba con otro término o cambia la categoría"),
   "La enciclopedia anuncia el total de resultados y ofrece un estado vacío útil");
 assert(jsEnciclopedia.includes("enc-card-desc") && cssEnciclopedia.includes(".enc-card-desc"),
-  "Las fichas descubiertas muestran un extracto breve de su descripción");
+  "Los volúmenes del archivo muestran sus descripciones desde la primera visita");
 assert(jsEnciclopedia.includes('tipo:"PELÍCULA"') &&
   jsEnciclopedia.includes('tipo:"EPISODIO"') &&
   jsEnciclopedia.includes("renderizarReferencias"),
   "Las fichas de lugares muestran su película o los episodios de origen");
+assert(jsEnciclopedia.includes('tipo:"episodio"') && jsEnciclopedia.includes('tipo:"pelicula"') &&
+  htmlEnciclopedia.includes('data-filtro="episodio"') && htmlEnciclopedia.includes('data-filtro="pelicula"'),
+  "El archivo incluye películas y episodios completos como entradas consultables");
 assert(jsEnciclopedia.includes("ref.titulo") && jsEnciclopedia.includes("ref.detalle") &&
   jsEnciclopedia.includes("r.referencias"),
   "Las referencias cronológicas también se pueden localizar desde la búsqueda");
@@ -895,9 +897,9 @@ assert(["biblioteca", "linea", "magia"].every(tipo => htmlEnciclopedia.includes(
 assert(jsEnciclopedia.includes('tipo:"biblioteca"') && jsEnciclopedia.includes('tipo:"linea"') &&
   jsEnciclopedia.includes('tipo:"magia"') && jsEnciclopedia.includes("renderizarFuente"),
   "Las fichas mágicas y de sedes se integran en la búsqueda y enlazan con sus fuentes");
-assert(html.includes('href="enciclopedia.html?categoria=todos"><span class="portal-sala-numero">I</span>') &&
-  html.includes('<span class="portal-sala-numero">VII</span><span class="portal-sala-icono" aria-hidden="true">◈</span>'),
-  "El portal numera sus siete accesos en orden y la Sala de Lectura abre el índice completo");
+assert(["lectura","antiguedades","catalogo","corredor","moderna","restringida","recuerdos","catacumbas","mazmorra"].every(id => html.includes('data-door-id="'+id+'"')) &&
+  html.includes("THE LIBRARY · ESPACIO INTERDIMENSIONAL") && !html.includes("PORTLAND · OREGON"),
+  "El portal presenta nueve accesos de salas canónicas y no confunde la Biblioteca con el Anexo de Portland");
 assert(cssBiblioteca.includes(".portal-arquitectura{") && cssBiblioteca.includes("transform-style:preserve-3d") &&
   cssBiblioteca.includes("perspective:1400px") && cssBiblioteca.includes("translateZ(52px)") &&
   cssBiblioteca.includes("@media(prefers-reduced-motion:reduce)"),
@@ -956,11 +958,9 @@ assert(["imagenes/escenarios/anexo-serbia.svg", "imagenes/escenarios/sala-antigu
   "Las ilustraciones SVG de salas, Anexo y confluencias están presentes en el repositorio");
 
 assert(!html.includes(String.fromCharCode(92) + "n  <link rel=\"stylesheet\"") &&
-  html.includes('enciclopedia.html?categoria=linea') &&
-  html.includes('enciclopedia.html?categoria=magia') &&
-  html.includes("Cartografía de líneas ley") &&
-  html.includes("Laboratorio de magia"),
-  "La cabecera HTML no contiene saltos de línea escapados y los accesos del portal apuntan a los índices correctos");
+  html.includes("Sala de Antigüedades") && html.includes("Corredor de las Puertas") &&
+  html.includes("Cámara de los Recuerdos") && html.includes("Catacumbas"),
+  "La cabecera no contiene saltos escapados y el índice usa dependencias documentadas del canon");
 assert(cssBiblioteca.includes(".portal-sala-lectura") &&
   cssBiblioteca.includes(".portal-sala-ley") &&
   cssBiblioteca.includes("sala-antiguedades.svg") &&
@@ -1009,6 +1009,14 @@ assert(biblioteca3dJs.includes("Raycaster") && biblioteca3dJs.includes('userData
   "La escena 3D permite seleccionar puertas y libros mediante interacción espacial");
 assert(html.includes('id="biblioteca-3d-canvas"') && html.includes('id="biblioteca-3d-ficha"'),
   "El portal incluye el escenario WebGL y la ficha interactiva de los libros");
+assert(biblioteca3dJs.includes("const buildRoom = door") && biblioteca3dJs.includes("const enterRoom = door") &&
+  biblioteca3dJs.includes("const returnToLibrary") && !biblioteca3dJs.includes("anchor.click()"),
+  "Las puertas abren estancias 3D dentro de la Biblioteca y permiten regresar a la sala central");
+assert(["lectura","antiguedades","catalogo","corredor","moderna","restringida","recuerdos","catacumbas","mazmorra"].every(id => biblioteca3dJs.includes('id:"'+id+'"')),
+  "El motor WebGL dispone de nueve puertas con destinos de sala diferenciados");
+assert(html.includes('id="biblioteca-3d-sala"') && html.includes('id="biblioteca-3d-sala-volver"'),
+  "Cada estancia dispone de placa de identificación y control para regresar al vestíbulo");
+
 assert(contenidoDatos.includes("ovationtv.com/app/uploads/2019/05/Noah_Wyle_as_Flynn_Carsen") &&
   contenidoDatos.includes("ovationtv.com/app/uploads/2019/05/Rebecca_Romijn_as_Eve_Baird") &&
   contenidoDatos.includes('"fuenteImagen": "https://ovationtv.com/librarians/"'),
@@ -1030,9 +1038,9 @@ assert(archivoJs.includes('["biblioteca","Bibliotecas y Anexos"]') && archivoJs.
 assert(archivoCss.includes(".enc-libro-cubierta") && archivoCss.includes(".enc-libro-abierto") &&
   archivoCss.includes("IM Fell English") && archivoCss.includes("@keyframes enc-libro-abre"),
   "El diseño usa lomos de libros, papel envejecido y animación de apertura");
-assert(archivoHtml.includes("Los registros no se consultan en tarjetas") && archivoHtml.includes("enc-estanterias") &&
-  archivoHtml.includes("ARCHIVO DEL ANEXO · PORTLAND") && !archivoHtml.includes("BIBLIOTECA METAFÍSICA · PORTLAND"),
-  "La presentación usa el archivo físico del Anexo y no confunde Portland con la sede de la Biblioteca");
+assert(archivoHtml.includes("El archivo está abierto desde el primer acceso") && archivoHtml.includes("enc-estanterias") &&
+  archivoHtml.includes("ARCHIVO DEL ANEXO · PORTLAND") && !archivoHtml.includes("registros sellados"),
+  "La enciclopedia presenta volúmenes abiertos desde el primer acceso y sitúa Portland en el Anexo");
 
 assert(contenidoDatos.includes("m.media-amazon.com/images/M/MV5BMTg1MDkyMjQ3MF5BMl5BanBnXkFtZTYwNTY0MDg3") &&
   contenidoDatos.includes("m.media-amazon.com/images/M/MV5BNDA4NjU1NjcxNV5BMl5BanBnXkFtZTcwNzUwOTkwMg") &&
