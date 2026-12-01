@@ -59,6 +59,13 @@ assert(codigoBiblioteca3D.includes('data-zoom="in"') && codigoBiblioteca3D.inclu
 assert(codigoBiblioteca3D.includes('data-move="w"') && codigoBiblioteca3D.includes('data-move="d"'),
   "La Biblioteca 3D ofrece desplazamiento táctil en cuatro direcciones");
 
+assert(codigoBiblioteca3D.includes("addVaultArch") && codigoBiblioteca3D.includes("Galerías perimetrales superiores") &&
+  codigoBiblioteca3D.includes("Escalinatas monumentales laterales"),
+  "La Biblioteca principal incorpora bóvedas, galerías superiores y escalinatas arquitectónicas");
+assert(codigoBiblioteca3D.includes("Candelabros más elaborados") && codigoBiblioteca3D.includes("addRail") &&
+  codigoBiblioteca3D.includes("Balcón posterior"),
+  "La arquitectura renovada incluye balaustradas, balcón y luminarias ornamentales");
+
 // -----------------------------------------------------------------
 // 2. VALIDACIÓN DE DATOS NARRATIVOS (datos.js)
 // -----------------------------------------------------------------
