@@ -55,7 +55,7 @@
       <div class="portal-arquitectura-atmosfera" aria-hidden="true"></div>
       <span class="portal-luz portal-luz-uno"></span><span class="portal-luz portal-luz-dos"></span><span class="portal-polvo"></span>
     </div>
-    <header class="portal-cabecera"><a class="portal-marca" href="index.html" aria-label="The Librarians, inicio"><img src="imagenes/logo.svg" alt="" width="42" height="42"><span>THE LIBRARY</span></a><span class="portal-sello">ARCHIVO CENTRAL · ACCESO RESTRINGIDO</span><button id="btn-portal-sonido" class="portal-sonido" type="button" aria-pressed="true" aria-label="Silenciar música de la Biblioteca">♫ <span>MÚSICA</span></button></header>
+    <header class="portal-cabecera"><a class="portal-marca" href="index.html" aria-label="The Librarians, inicio"><img src="imagenes/logo.svg" alt="" width="42" height="42"><span>THE LIBRARY</span></a><span class="portal-sello">BIBLIOTECA · ESPACIO INTERDIMENSIONAL</span><button id="btn-portal-sonido" class="portal-sonido" type="button" aria-pressed="true" aria-label="Silenciar música de la Biblioteca">♫ <span>MÚSICA</span></button></header>
     <main class="portal-contenido">
       <p class="portal-kicker">UN LUGAR FUERA DEL TIEMPO</p>
       <h1 id="portal-titulo">La Biblioteca</h1>
@@ -63,7 +63,7 @@
       <div id="biblioteca-3d" class="biblioteca-3d" aria-label="Biblioteca tridimensional explorable">
         <canvas id="biblioteca-3d-canvas" aria-label="Escena 3D de la Biblioteca. Arrastra para mirar, usa la rueda para acercarte y selecciona libros o puertas."></canvas>
         <div class="biblioteca-3d-indicaciones" aria-live="polite">
-          <span class="biblioteca-3d-sello">ARCHIVO CENTRAL · PORTLAND</span>
+          <span class="biblioteca-3d-sello">THE LIBRARY · ESPACIO INTERDIMENSIONAL</span>
           <p>Arrastra para explorar · Acércate a los libros · Abre una puerta para entrar</p>
         </div>
         <button id="biblioteca-3d-restablecer" class="biblioteca-3d-restablecer" type="button">Restablecer vista</button>
@@ -74,18 +74,29 @@
           <p id="biblioteca-3d-ficha-texto"></p>
           <button id="biblioteca-3d-ficha-abrir" class="biblioteca-3d-ficha-abrir" type="button">Abrir la puerta correspondiente</button>
         </section>
+        <section id="biblioteca-3d-sala" class="biblioteca-3d-sala" hidden aria-live="polite">
+          <span class="biblioteca-3d-ficha-kicker">DEPENDENCIA DE LA BIBLIOTECA</span>
+          <h2 id="biblioteca-3d-sala-titulo"></h2>
+          <p id="biblioteca-3d-sala-texto"></p>
+          <div class="biblioteca-3d-sala-acciones">
+            <a id="biblioteca-3d-sala-archivo" href="enciclopedia.html?categoria=todos">Consultar registros de esta sala</a>
+            <button id="biblioteca-3d-sala-volver" type="button">Volver a la sala central</button>
+          </div>
+        </section>
         <p id="biblioteca-3d-estado" class="biblioteca-3d-estado" role="status">Preparando la sala de lectura…</p>
       </div>
-      <div class="portal-arquitectura" aria-label="Accesos alternativos a las salas de la Biblioteca">
-        <a class="portal-sala portal-sala-lectura" data-door-id="lectura" href="enciclopedia.html?categoria=todos"><span class="portal-sala-numero">I</span><span class="portal-sala-icono" aria-hidden="true">⌑</span><strong>Sala de Lectura</strong><small>El conocimiento que debe preservarse</small><span class="portal-sala-acceso">EXPLORAR ARCHIVO ↗</span></a>
-        <a class="portal-sala portal-sala-artefactos" data-door-id="artefactos" href="enciclopedia.html?categoria=artefacto"><span class="portal-sala-numero">II</span><span class="portal-sala-icono" aria-hidden="true">✧</span><strong>Cámara de Artefactos</strong><small>Reliquias, objetos y poderes catalogados</small><span class="portal-sala-acceso">CONSULTAR COLECCIÓN ↗</span></a>
-        <a class="portal-sala portal-sala-puertas" data-door-id="puertas" href="enciclopedia.html?categoria=biblioteca"><span class="portal-sala-numero">III</span><span class="portal-sala-icono" aria-hidden="true">⌑</span><strong>Corredor de las Puertas</strong><small>Otras bibliotecas, anexos y destinos</small><span class="portal-sala-acceso">VER BIBLIOTECAS Y ANEXOS ↗</span></a>
-        <a class="portal-sala portal-sala-ley" data-door-id="ley" href="enciclopedia.html?categoria=linea"><span class="portal-sala-numero">IV</span><span class="portal-sala-icono" aria-hidden="true">⌁</span><strong>Cartografía de líneas ley</strong><small>Corrientes y confluencias de energía mágica</small><span class="portal-sala-acceso">CONSULTAR CARTOGRAFÍA ↗</span></a>
-        <a class="portal-sala portal-sala-magia" data-door-id="magia" href="enciclopedia.html?categoria=magia"><span class="portal-sala-numero">V</span><span class="portal-sala-icono" aria-hidden="true">✧</span><strong>Laboratorio de magia</strong><small>Fenómenos, energía y manifestaciones arcanas</small><span class="portal-sala-acceso">ABRIR EXPEDIENTES ↗</span></a>
-        <a class="portal-sala portal-sala-restringida" data-door-id="restringida" href="enciclopedia.html?categoria=dependencia"><span class="portal-sala-numero">VI</span><span class="portal-sala-icono" aria-hidden="true">⌑</span><strong>Sección Restringida</strong><small>Salas selladas, catacumbas y objetos bajo custodia</small><span class="portal-sala-acceso">SOLICITAR ACCESO ↗</span></a>
-        <a class="portal-sala portal-sala-cronicas" data-door-id="cronicas" href="#cronicas" id="portal-ir-cronicas"><span class="portal-sala-numero">VII</span><span class="portal-sala-icono" aria-hidden="true">◈</span><strong>Crónicas del Anexo</strong><small>Misiones, expedientes y decisiones</small><span class="portal-sala-acceso">ENTRAR EN LAS CRÓNICAS ↗</span></a>
-      </div>
-      <div class="portal-pie-contenido"><span>PORTLAND · OREGON</span><span class="portal-estado"><i></i> LA BIBLIOTECA ESTÁ DESPIERTA</span><span>FUNDADA POR JUDSON</span></div>
+      <nav class="portal-arquitectura" aria-label="Índice de salas para navegación sin WebGL">
+        <a class="portal-sala" data-door-id="lectura" href="enciclopedia.html?categoria=todos"><strong>Sala de Lectura</strong><span>Libros y conocimiento</span></a>
+        <a class="portal-sala" data-door-id="antiguedades" href="enciclopedia.html?categoria=artefacto"><strong>Sala de Antigüedades</strong><span>Artefactos antiguos</span></a>
+        <a class="portal-sala" data-door-id="catalogo" href="enciclopedia.html?categoria=todos"><strong>Catálogo de Fichas</strong><span>Índice y registros</span></a>
+        <a class="portal-sala" data-door-id="corredor" href="enciclopedia.html?categoria=biblioteca"><strong>Corredor de las Puertas</strong><span>Portales y destinos</span></a>
+        <a class="portal-sala" data-door-id="moderna" href="enciclopedia.html?categoria=artefacto"><strong>Ala de Artefactos Modernos</strong><span>Colecciones recientes</span></a>
+        <a class="portal-sala" data-door-id="restringida" href="enciclopedia.html?categoria=dependencia"><strong>Sección Restringida</strong><span>Objetos bajo custodia</span></a>
+        <a class="portal-sala" data-door-id="recuerdos" href="enciclopedia.html?categoria=dependencia"><strong>Cámara de los Recuerdos</strong><span>La sala de las velas</span></a>
+        <a class="portal-sala" data-door-id="catacumbas" href="enciclopedia.html?categoria=dependencia"><strong>Catacumbas</strong><span>Los niveles inferiores</span></a>
+        <a class="portal-sala" data-door-id="mazmorra" href="enciclopedia.html?categoria=dependencia"><strong>Calabozo de la Biblioteca</strong><span>Dependencia de custodia</span></a>
+      </nav>
+      <div class="portal-pie-contenido"><span>DIMENSIÓN PROPIA</span><span class="portal-estado"><i></i> LA BIBLIOTECA ESTÁ DESPIERTA</span><span>BAJO CUSTODIA DE LOS BIBLIOTECARIOS</span></div>
     </main>
     <footer class="portal-footer"><span>EL ARCHIVO NO OLVIDA</span><a href="enciclopedia.html?categoria=todos">ÍNDICE DE CONOCIMIENTO <span aria-hidden="true">↗</span></a></footer>
   </section>
