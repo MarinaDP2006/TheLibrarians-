@@ -107,7 +107,8 @@ const DATOS_JUEGO = {
         "sigilo"
       ],
       "descripcion": "Intrépida, sarcástica y letal. La primera guardiana de Flynn que domina técnicas de combate cuerpo a cuerpo y supervivencia extrema.",
-      "imagen": "imagenes/personajes/nicole.jpg",
+      "imagen": "https://static.tvmaze.com/uploads/images/medium_portrait/138/346178.jpg",
+      "fuenteImagen": "https://www.tvmaze.com/shows/340/the-librarians/characters",
       "cita": "Menos discursos académicos y más correr si quieres conservar la cabeza."
     },
     "judson": {
@@ -121,7 +122,8 @@ const DATOS_JUEGO = {
         "magia"
       ],
       "descripcion": "Figura legendaria de la Biblioteca original. Su sabiduría sigue guiando a los elegidos a través de los espejos y recortes del destino.",
-      "imagen": "imagenes/personajes/judson.jpg",
+      "imagen": "https://static.tvmaze.com/uploads/images/medium_portrait/23/58334.jpg",
+      "fuenteImagen": "https://www.tvmaze.com/shows/340/the-librarians/characters",
       "cita": "La Biblioteca elige a quienes tienen el coraje de creer en lo imposible."
     },
     "charlene": {
@@ -135,7 +137,8 @@ const DATOS_JUEGO = {
         "tactica"
       ],
       "descripcion": "Guardián implacable del presupuesto y de los contratos milenarios. Firma con sangre y exige recibos firmados para cada artefacto.",
-      "imagen": "imagenes/personajes/charlene.jpg",
+      "imagen": "https://static.tvmaze.com/uploads/images/medium_portrait/5/14570.jpg",
+      "fuenteImagen": "https://www.tvmaze.com/shows/340/the-librarians/characters",
       "cita": "Salva el mundo, pero no te olvides de traer los justificantes de gastos."
     },
     "emily": {
