@@ -551,6 +551,22 @@ assert(registrosEnciclopedia.every(r => r.relaciones.every(id => idsEnciclopedia
   "Todas las relaciones de la enciclopedia apuntan a registros existentes");
 assert(registrosEnciclopedia.some(r => r.id === "lugar:pelicula-1:0"),
   "Los escenarios cinematográficos se incorporan como registros de lugar");
+const lugaresTemporada = DATOS.lugaresTemporada || [];
+const episodiosPorId = new Map((DATOS.episodiosSerie || []).map(ep => [ep.id, ep]));
+assert(lugaresTemporada.length >= 24 && [1, 2, 3, 4].every(temporada =>
+  lugaresTemporada.some(lugar => lugar.temporada === temporada)),
+  "La enciclopedia incorpora al menos 24 escenarios repartidos entre las cuatro temporadas");
+assert(lugaresTemporada.every(lugar => {
+  const mision = DATOS.misiones.find(m => m.id === lugar.misionId);
+  return lugar.id && lugar.nombre && lugar.descripcion && lugar.temporada >= 1 && lugar.temporada <= 4 &&
+    lugar.misionId === lugar.temporada + 3 && mision && mision.escenas[lugar.escenaId] &&
+    Array.isArray(lugar.episodiosRelacionados) && lugar.episodiosRelacionados.length > 0 &&
+    lugar.episodiosRelacionados.every(id => episodiosPorId.has(id) && episodiosPorId.get(id).temporada === lugar.temporada);
+}), "Cada lugar enlaza con una escena y con episodios de su temporada");
+assert(lugaresTemporada.every(lugar => idsEnciclopedia.has("lugar:" + lugar.id)),
+  "Todos los escenarios de temporada aparecen como registros de la enciclopedia");
+assert(contenidoJuego.includes("Lugares relacionados") && contenidoJuego.includes("episodiosRelacionados"),
+  "Las fichas de episodio muestran sus escenarios indexados");
 
 const estadoEnciclopediaOriginal = EstadoJuego.estado;
 const guardarEnciclopediaOriginal = EstadoJuego.guardarPartida;
@@ -562,6 +578,7 @@ EstadoJuego.estado = {
   equipoSeleccionado: ["eve"],
   misionesCompletadas: [1],
   artefactosObtenidos: [],
+  escenasVisitadas: ["m4_cassandra_hospital"],
   descubrimientosBiblioteca: []
 };
 EstadoJuego.oc = () => EstadoJuego.estado.perfil.oc;
@@ -573,6 +590,8 @@ assert(descubrimientosPrueba.includes("antagonista:edward-wilde") &&
   descubrimientosPrueba.includes("artefacto:lanza-del-destino") &&
   descubrimientosPrueba.includes("lugar:pelicula-1:0"),
   "Completar una campaña descubre sus amenazas, reliquias y escenarios relacionados");
+assert(descubrimientosPrueba.includes("lugar:hospital-cassandra"),
+  "Visitar una escena de temporada descubre su lugar sin tener que completar toda la campaña");
 assert(guardadoDescubrimientos && EstadoJuego.estado.descubrimientosBiblioteca.length === descubrimientosPrueba.length,
   "Los descubrimientos nuevos se guardan en la partida y no en datos globales");
 
