@@ -101,9 +101,9 @@
   function clasificarDepartamento(rol) {
     const texto=normalizarTexto(rol);
     const departamentos=[];
-    if(texto.includes("bibliotecario"))departamentos.push("BIBLIOTECARIO");
+    if(texto.includes("bibliotecari"))departamentos.push("BIBLIOTECARIO");
     if(texto.includes("guardian"))departamentos.push("GUARDIAN");
-    if(texto.includes("cuidador")||texto.includes("custodio"))departamentos.push("CUIDADOR · CUSTODIO");
+    if(texto.includes("cuidador")||texto.includes("custodi")||texto.includes("cuidadora"))departamentos.push("CUIDADOR · CUSTODIO");
     return departamentos;
   }
   function coincideFiltro(registro) {
