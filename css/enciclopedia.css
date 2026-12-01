@@ -28,3 +28,12 @@
 .enc-card-desc::selection{background:rgba(197,166,108,.35)}
 @media(max-width:390px){.enc-card-desc{grid-column:2;margin:0 10px 10px 12px;font-size:.82rem}}
 @media(prefers-reduced-motion:reduce){.enc-card-desc{scroll-behavior:auto}}
+
+/* Referencia canónica que sitúa cada lugar dentro de la película o episodio. */
+.enc-origen{margin-top:24px;padding-top:16px;border-top:1px solid rgba(197,166,108,.28)}
+.enc-origen h3{margin:0 0 12px;color:#c8ae7c;font:600 .72rem Cinzel,serif;letter-spacing:.1em}
+.enc-origen ul{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.enc-origen li{display:grid;gap:3px;padding:10px 12px;border-left:2px solid rgba(197,166,108,.55);background:rgba(8,19,24,.35)}
+.enc-origen li span{color:#b89b66;font:600 .52rem Cinzel,serif;letter-spacing:.14em}
+.enc-origen li strong{color:#e4dac7;font:600 .9rem Cinzel,serif}
+.enc-origen li small{color:#a99e8a;font:.9rem "EB Garamond",serif}
