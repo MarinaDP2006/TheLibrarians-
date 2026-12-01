@@ -410,3 +410,7 @@ html.biblioteca-webgl-activa .biblioteca-3d{display:block}
  .intro-sonido,.intro-saltar{padding:.58rem .55rem;font-size:.43rem}
 }
 @media(prefers-reduced-motion:reduce){.intro.cerrando{transition:none}.biblioteca-3d-sala{scroll-behavior:auto}}
+
+.portal-archivo{padding:.62rem .25rem;color:#e8d8b8;text-decoration:none;font:600 .5rem "Cinzel",serif;letter-spacing:.11em;border-bottom:1px solid rgba(202,170,113,.38)}
+.portal-archivo:hover,.portal-archivo:focus-visible{color:#f3d9a8}
+@media(max-width:700px){.portal-archivo{font-size:.4rem;padding:.5rem .1rem}}
