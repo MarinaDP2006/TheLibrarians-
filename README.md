@@ -80,3 +80,8 @@ node tests/validate-project.mjs
 ```
 
 Las pruebas automatizadas comprueban estructura, integridad de datos, relaciones narrativas, guardado, radio y reglas de juego. No sustituyen una prueba manual completa en navegador ni una revisión visual de todas las escenas.
+
+
+## Experiencia de entrada
+
+- El portal integra un vídeo ambiental en segundo plano, música MP3 con control visible y accesos directos a las categorías correctas de la enciclopedia.
