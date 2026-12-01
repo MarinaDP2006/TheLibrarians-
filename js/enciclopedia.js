@@ -35,6 +35,10 @@
       id:"antagonista:"+v.id, tipo:"antagonista", nombre:v.nombre, subtitulo:v.titulo || "Expediente de amenaza",
       descripcion:v.descripcion, imagen:v.imagen || "", clave:v.id
     }));
+    Object.values(D.dependenciasBiblioteca || []).forEach(d => add({
+      id:"dependencia:"+d.id, tipo:"dependencia", nombre:d.nombre, subtitulo:d.tipo,
+      descripcion:d.descripcion, imagen:d.imagen||"", clave:d.id, fuente:d.fuente||""
+    }));
     Object.values(D.bibliotecas || {}).forEach(b => add({
       id:"biblioteca:"+b.id, tipo:"biblioteca", nombre:b.nombre, subtitulo:b.tipo+" · "+b.ubicacion,
       descripcion:b.descripcion, imagen:b.imagen||"", clave:b.id, fuente:b.fuente||""
@@ -111,7 +115,7 @@
       if(principal&&D.personajes[principal])descubiertos.add("personaje:"+principal);
     } catch {}
   }
-  function tituloTipo(tipo){return ({personaje:"PERSONAL",artefacto:"ARTEFACTO",antagonista:"AMENAZA",lugar:"LUGAR",biblioteca:"BIBLIOTECA / ANEXO",linea:"LÍNEA LEY",magia:"MAGIA"})[tipo]||"REGISTRO";}
+  function tituloTipo(tipo){return ({personaje:"PERSONAL",artefacto:"ARTEFACTO",antagonista:"AMENAZA",lugar:"LUGAR",biblioteca:"BIBLIOTECA / ANEXO",dependencia:"DEPENDENCIA",linea:"LÍNEA LEY",magia:"MAGIA"})[tipo]||"REGISTRO";}
   function clasificarDepartamento(rol) {
     const texto=normalizarTexto(rol);
     const departamentos=[];
