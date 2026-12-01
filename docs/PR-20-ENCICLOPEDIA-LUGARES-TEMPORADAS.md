@@ -40,4 +40,4 @@ Las fichas de episodio muestran los lugares relacionados con ese episodio. Los r
 - La prueba de progreso comprueba que visitar una escena de temporada desbloquea su lugar sin exigir terminar la campaña.
 - Las fichas episódicas incorporan la sección de lugares relacionados.
 
-La CI del PR verificará sintaxis, integridad de datos, grafo y comportamiento de descubrimientos. La revisión visual en navegador queda pendiente.
+La CI del head `db4fe80` ha pasado: sintaxis JavaScript y validación de datos/rutas completadas correctamente. La revisión visual en navegador queda pendiente.
