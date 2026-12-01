@@ -67,7 +67,10 @@ const EstadoJuego = {
     this.sinGuardar = false;
     this.pilaAtras = [];
     this.vincularEventosGlobales();
-    this.mostrarIntro();
+    document.body.classList.add("en-biblioteca");
+    const introInicial = document.getElementById("pantalla-intro");
+    if (introInicial) introInicial.hidden = true;
+    this.actualizarAccesoPartida();
     // Ayuda automática: un único vigilante global durante toda la sesión.
     if (this.intervaloAtasco) clearInterval(this.intervaloAtasco);
     this.intervaloAtasco = setInterval(() => this.vigilarAtasco(), 5000);
@@ -393,7 +396,7 @@ const EstadoJuego = {
         this.cerrarIntro();
         this.irAlAnexo();
       });
-      q("#oc-cancelar").addEventListener("click", () => { capa.remove(); if (esNueva && !this.oc()) this.mostrarIntro(true); });
+      q("#oc-cancelar").addEventListener("click", () => { capa.remove(); if (esNueva && !this.oc()) { document.body.classList.add("en-biblioteca"); const menu = document.getElementById("menu-cronicas"); if (menu) menu.hidden = false; this.actualizarAccesoPartida(); } });
     };
     document.querySelectorAll("#creador-oc").forEach(n => n.remove());
     dibujar();
@@ -631,6 +634,79 @@ const EstadoJuego = {
   // ==========================================
   // INTRO, TRANSICIONES Y AYUDA AUTOMÁTICA
   // ==========================================
+  // Portal de la Biblioteca y acceso al juego.
+  hayPartidaLocal() {
+    try {
+      const clave = localStorage.getItem("TheLibrarians_PerfilActivo_v2");
+      const guardada = clave && localStorage.getItem("TheLibrarians_Perfil_v2:" + clave);
+      return Boolean(guardada && this.validarEstructuraPartida(JSON.parse(guardada)));
+    } catch { return false; }
+  },
+
+  actualizarAccesoPartida() {
+    const boton = document.getElementById("cronicas-continuar");
+    const estado = document.getElementById("cronicas-estado-guardado");
+    if (!boton) return;
+    const disponible = this.hayPartidaLocal();
+    boton.disabled = !disponible;
+    const detalle = boton.querySelector("small");
+    if (detalle) detalle.textContent = disponible ? "Retomar el perfil guardado en este dispositivo" : "Todavía no hay una crónica guardada en este dispositivo";
+    if (estado) estado.textContent = disponible ? "Se ha localizado una crónica en este dispositivo." : "Puedes crear una nueva crónica o importar un archivo guardado.";
+  },
+
+  mostrarMenuCronicas() {
+    const menu = document.getElementById("menu-cronicas");
+    if (!menu) return;
+    this.actualizarAccesoPartida();
+    menu.hidden = false;
+    this.sonido("puerta");
+    const volver = document.getElementById("cronicas-volver-biblioteca");
+    if (volver) volver.focus();
+  },
+
+  volverBiblioteca() {
+    const menu = document.getElementById("menu-cronicas");
+    if (menu) menu.hidden = true;
+    document.body.classList.add("en-biblioteca");
+    const portal = document.getElementById("portal-biblioteca");
+    if (portal) portal.hidden = false;
+  },
+
+  iniciarDesdePortal() {
+    const portal = document.getElementById("portal-biblioteca");
+    const menu = document.getElementById("menu-cronicas");
+    if (portal) portal.hidden = true;
+    if (menu) menu.hidden = true;
+    document.body.classList.remove("en-biblioteca");
+    this.estado = JSON.parse(JSON.stringify(this.datosPorDefecto));
+    this.estado.perfil.fechaCreacion = new Date().toISOString();
+    this.normalizarPartida();
+    this.sinGuardar = false;
+    this.mostrarCreadorOC(true);
+  },
+
+  continuarDesdePortal() {
+    if (!this.hayPartidaLocal()) return;
+    this.cargarPartida();
+    this.normalizarPartida();
+    const portal = document.getElementById("portal-biblioteca");
+    const menu = document.getElementById("menu-cronicas");
+    if (portal) portal.hidden = true;
+    if (menu) menu.hidden = true;
+    document.body.classList.remove("en-biblioteca");
+    this.irAlAnexo();
+  },
+
+  cargarDesdePortal(archivo) {
+    if (!archivo) return;
+    const portal = document.getElementById("portal-biblioteca");
+    const menu = document.getElementById("menu-cronicas");
+    if (portal) portal.hidden = true;
+    if (menu) menu.hidden = true;
+    document.body.classList.remove("en-biblioteca");
+    this.importarPartidaJSON(archivo);
+  },
+
   mostrarIntro(directo) {
     const intro = document.getElementById("pantalla-intro");
     if (!intro) return;
@@ -2743,8 +2819,16 @@ const EstadoJuego = {
     const arrancar = () => { if (this.estado.sonido) this.aplicarSonido(); document.removeEventListener("pointerdown", arrancar); };
     document.addEventListener("pointerdown", arrancar);
 
-    // Intro
+    // Portal de la Biblioteca y menú de crónicas.
     const on = (id, ev, fn) => { const el = document.getElementById(id); if (el) el.addEventListener(ev, fn); };
+    on("portal-ir-cronicas", "click", (e) => { e.preventDefault(); this.mostrarMenuCronicas(); });
+    on("cronicas-volver-biblioteca", "click", () => this.volverBiblioteca());
+    on("cronicas-seguir-biblioteca", "click", () => this.volverBiblioteca());
+    on("cronicas-nueva", "click", () => this.iniciarDesdePortal());
+    on("cronicas-continuar", "click", () => this.continuarDesdePortal());
+    on("cronicas-cargar", "change", (e) => { if (e.target.files.length) this.cargarDesdePortal(e.target.files[0]); e.target.value = ""; });
+
+    // Intro heredada, conservada para compatibilidad.
     on("btn-intro-entrar", "click", () => this.abrirPuertasIntro());
     on("btn-intro-saltar", "click", () => { this.aplicarSonido(); this.musica("intro"); this.mostrarIntro(true); });
     on("btn-intro-sonido", "click", () => {
