@@ -11,7 +11,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/estilo.css">\n  <link rel="stylesheet" href="css/biblioteca.css">
+  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/biblioteca.css">
   <link rel="stylesheet" href="css/experiencia.css">
 </head>
 <body>
@@ -50,21 +51,29 @@
     </defs>
   </svg>
   <section id="portal-biblioteca" class="portal-biblioteca" aria-labelledby="portal-titulo">
-    <div class="portal-atmosfera" aria-hidden="true"><span class="portal-luz portal-luz-uno"></span><span class="portal-luz portal-luz-dos"></span><span class="portal-polvo"></span></div>
-    <header class="portal-cabecera"><a class="portal-marca" href="index.html" aria-label="The Librarians, inicio"><img src="imagenes/logo.svg" alt="" width="42" height="42"><span>THE LIBRARY</span></a><span class="portal-sello">ARCHIVO CENTRAL · ACCESO RESTRINGIDO</span></header>
+    <div class="portal-atmosfera" aria-hidden="true">
+      <video class="portal-video" autoplay muted loop playsinline preload="metadata" poster="imagenes/escenarios/m1-biblioteca.jpg" aria-hidden="true">
+        <source src="intro.mp4" type="video/mp4">
+      </video>
+      <span class="portal-luz portal-luz-uno"></span><span class="portal-luz portal-luz-dos"></span><span class="portal-polvo"></span>
+    </div>
+    <header class="portal-cabecera"><a class="portal-marca" href="index.html" aria-label="The Librarians, inicio"><img src="imagenes/logo.svg" alt="" width="42" height="42"><span>THE LIBRARY</span></a><span class="portal-sello">ARCHIVO CENTRAL · ACCESO RESTRINGIDO</span><button id="btn-portal-sonido" class="portal-sonido" type="button" aria-pressed="true" aria-label="Silenciar música de la Biblioteca">♫ <span>MÚSICA</span></button></header>
     <main class="portal-contenido">
       <p class="portal-kicker">UN LUGAR FUERA DEL TIEMPO</p>
       <h1 id="portal-titulo">La Biblioteca</h1>
       <p class="portal-lema">No todos los caminos conducen a un libro. Algunos conducen a mundos enteros.</p>
       <div class="portal-arquitectura" aria-label="Accesos a las salas de la Biblioteca">
-        <a class="portal-sala portal-sala-lectura" href="enciclopedia.html"><span class="portal-sala-numero">I</span><span class="portal-sala-icono" aria-hidden="true">⌑</span><strong>Sala de Lectura</strong><small>El conocimiento que debe preservarse</small><span class="portal-sala-acceso">EXPLORAR ARCHIVO ↗</span></a>
-        <a class="portal-sala portal-sala-artefactos" href="enciclopedia.html"><span class="portal-sala-numero">II</span><span class="portal-sala-icono" aria-hidden="true">✧</span><strong>Cámara de Artefactos</strong><small>Reliquias, objetos y poderes catalogados</small><span class="portal-sala-acceso">CONSULTAR COLECCIÓN ↗</span></a>
-        <a class="portal-sala portal-sala-puertas" href="enciclopedia.html"><span class="portal-sala-numero">III</span><span class="portal-sala-icono" aria-hidden="true">⌑</span><strong>Corredor de las Puertas</strong><small>Otras bibliotecas, anexos y destinos</small><span class="portal-sala-acceso">VER CONEXIONES ↗</span></a>
+        <a class="portal-sala portal-sala-lectura" href="enciclopedia.html?categoria=dependencia"><span class="portal-sala-numero">I</span><span class="portal-sala-icono" aria-hidden="true">⌑</span><strong>Sala de Lectura</strong><small>El conocimiento que debe preservarse</small><span class="portal-sala-acceso">EXPLORAR ARCHIVO ↗</span></a>
+        <a class="portal-sala portal-sala-artefactos" href="enciclopedia.html?categoria=artefacto"><span class="portal-sala-numero">II</span><span class="portal-sala-icono" aria-hidden="true">✧</span><strong>Cámara de Artefactos</strong><small>Reliquias, objetos y poderes catalogados</small><span class="portal-sala-acceso">CONSULTAR COLECCIÓN ↗</span></a>
+        <a class="portal-sala portal-sala-puertas" href="enciclopedia.html?categoria=biblioteca"><span class="portal-sala-numero">III</span><span class="portal-sala-icono" aria-hidden="true">⌑</span><strong>Corredor de las Puertas</strong><small>Otras bibliotecas, anexos y destinos</small><span class="portal-sala-acceso">VER BIBLIOTECAS Y ANEXOS ↗</span></a>
+        <a class="portal-sala portal-sala-ley" href="enciclopedia.html?categoria=linea"><span class="portal-sala-numero">V</span><span class="portal-sala-icono" aria-hidden="true">⌁</span><strong>Cartografía de líneas ley</strong><small>Corrientes y confluencias de energía mágica</small><span class="portal-sala-acceso">CONSULTAR CARTOGRAFÍA ↗</span></a>
+        <a class="portal-sala portal-sala-magia" href="enciclopedia.html?categoria=magia"><span class="portal-sala-numero">VI</span><span class="portal-sala-icono" aria-hidden="true">✧</span><strong>Laboratorio de magia</strong><small>Fenómenos, energía y manifestaciones arcanas</small><span class="portal-sala-acceso">ABRIR EXPEDIENTES ↗</span></a>
+        <a class="portal-sala portal-sala-restringida" href="enciclopedia.html?categoria=dependencia"><span class="portal-sala-numero">VII</span><span class="portal-sala-icono" aria-hidden="true">⌑</span><strong>Sección Restringida</strong><small>Salas selladas, catacumbas y objetos bajo custodia</small><span class="portal-sala-acceso">SOLICITAR ACCESO ↗</span></a>
         <a class="portal-sala portal-sala-cronicas" href="#cronicas" id="portal-ir-cronicas"><span class="portal-sala-numero">IV</span><span class="portal-sala-icono" aria-hidden="true">◈</span><strong>Crónicas del Anexo</strong><small>Misiones, expedientes y decisiones</small><span class="portal-sala-acceso">ENTRAR EN LAS CRÓNICAS ↗</span></a>
       </div>
       <div class="portal-pie-contenido"><span>PORTLAND · OREGON</span><span class="portal-estado"><i></i> LA BIBLIOTECA ESTÁ DESPIERTA</span><span>FUNDADA POR JUDSON</span></div>
     </main>
-    <footer class="portal-footer"><span>EL ARCHIVO NO OLVIDA</span><a href="enciclopedia.html">ÍNDICE DE CONOCIMIENTO <span aria-hidden="true">↗</span></a></footer>
+    <footer class="portal-footer"><span>EL ARCHIVO NO OLVIDA</span><a href="enciclopedia.html?categoria=todos">ÍNDICE DE CONOCIMIENTO <span aria-hidden="true">↗</span></a></footer>
   </section>
   <section id="menu-cronicas" class="menu-cronicas" hidden aria-labelledby="cronicas-titulo">
     <div class="menu-cronicas-marco">
@@ -165,7 +174,7 @@
             <svg class="ico" aria-hidden="true"><use href="#i-serpiente"/></svg> Archivo de Amenazas
           </button>
           <a id="tab-enciclopedia" class="tab-btn enlace-enciclopedia" href="enciclopedia.html">
-            <svg class="ico" aria-hidden="true"><use href="#i-pergamino"/></svg> Enciclopedia independiente ↗
+            <svg class="ico" aria-hidden="true"><use href="#i-pergamino"/></svg> Archivo de la Biblioteca ↗
           </a>
           <button class="tab-btn" data-tab="tab-bitacora" role="tab" aria-selected="false" aria-controls="tab-bitacora">
             <svg class="ico" aria-hidden="true"><use href="#i-pergamino"/></svg> Bitácora del Destino

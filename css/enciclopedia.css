@@ -37,3 +37,17 @@
 .enc-origen li span{color:#b89b66;font:600 .52rem Cinzel,serif;letter-spacing:.14em}
 .enc-origen li strong{color:#e4dac7;font:600 .9rem Cinzel,serif}
 .enc-origen li small{color:#a99e8a;font:.9rem "EB Garamond",serif}
+
+
+/* Departamentos del personal: filtros compactos y etiquetas legibles. */
+.enc-filtros{align-items:center}
+.enc-filtro{min-height:36px}
+.enc-card-meta{min-height:1.4em}
+@media(max-width:700px){.enc-filtros{gap:7px}.enc-filtro{font-size:.57rem;padding:9px 10px}}
+
+
+/* Referencias externas de expedientes canónicos. */
+.enc-fuente{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem;margin:1.2rem 0;padding:.85rem 0;border-top:1px solid rgba(198,166,108,.22);border-bottom:1px solid rgba(198,166,108,.22)}
+.enc-fuente span{color:#a99065;font:600 .55rem Cinzel,serif;letter-spacing:.16em}
+.enc-fuente a{color:#d8c49b;font:.88rem "EB Garamond",serif;text-decoration:none}
+.enc-fuente a:hover{text-decoration:underline;text-underline-offset:3px}

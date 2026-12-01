@@ -69,3 +69,54 @@ body.en-biblioteca { overflow:hidden; }
 @media(max-width:850px) { .portal-arquitectura{grid-template-columns:repeat(2,minmax(0,1fr))}.portal-sala{min-height:210px}.portal-contenido{padding-top:2.5rem} }
 @media(max-width:520px) { .portal-cabecera,.portal-footer{padding:.9rem 1rem}.portal-sello{font-size:.48rem;letter-spacing:.1em}.portal-contenido{width:calc(100% - 1.25rem);padding:2rem 0 1.4rem}.portal-lema{margin:.8rem auto 1.5rem}.portal-arquitectura{grid-template-columns:1fr 1fr}.portal-sala{min-height:190px;padding:1.2rem .65rem}.portal-sala-icono{width:55px;height:55px;font-size:2rem}.portal-sala strong{font-size:.82rem}.portal-sala small{font-size:.72rem}.portal-sala-acceso{font-size:.48rem}.portal-pie-contenido{flex-wrap:wrap;justify-content:center}.menu-volver{position:static;display:block;margin:0 auto 1.2rem}.menu-cronicas-marco{padding:1.4rem 1rem}.menu-opcion{grid-template-columns:28px 1fr 18px;gap:.55rem;padding:.75rem}.menu-opcion small{font-size:.7rem} }
 @media(prefers-reduced-motion:reduce) { .portal-luz,.portal-polvo,.menu-cronicas-marco{animation:none!important}.portal-sala,.portal-sala-icono,.menu-opcion{transition:none!important}.portal-sala:hover,.menu-opcion:hover{transform:none} }
+
+
+/* Portal cinematográfico: vídeo ambiental, biblioteca visible y control de música. */
+.portal-biblioteca{background:#08090b}
+.portal-atmosfera{z-index:-1}
+.portal-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.34;filter:brightness(.58) saturate(.62) contrast(1.08);transform:scale(1.035)}
+.portal-biblioteca::before{z-index:0;background:linear-gradient(90deg,rgba(7,8,9,.9),rgba(8,9,10,.53) 48%,rgba(7,8,9,.88)),linear-gradient(180deg,rgba(5,6,7,.35),rgba(5,6,7,.76) 78%,#08090b)}
+.portal-atmosfera{z-index:0}
+.portal-cabecera,.portal-contenido,.portal-footer{position:relative;z-index:1}
+.portal-sonido{display:inline-flex;align-items:center;gap:.55rem;padding:.55rem .8rem;border:1px solid rgba(199,166,109,.32);color:#d8c49b;background:rgba(5,7,8,.55);font:600 .58rem var(--font-display,Georgia,serif);letter-spacing:.14em;cursor:pointer;transition:background .25s,border-color .25s}
+.portal-sonido:hover,.portal-sonido:focus-visible{background:rgba(199,166,109,.13);border-color:rgba(199,166,109,.7)}
+.portal-sonido[aria-pressed="false"]{color:#9e9587}
+.portal-sala{background-blend-mode:normal}
+.portal-sala-lectura{background-image:linear-gradient(180deg,rgba(14,13,12,.46),rgba(8,9,10,.96)),url("../imagenes/escenarios/m4-anexo.jpg");background-size:cover;background-position:center}
+.portal-sala-artefactos{background-image:linear-gradient(180deg,rgba(14,13,12,.55),rgba(8,9,10,.96)),url("../imagenes/escenarios/m4-museo.jpg");background-size:cover;background-position:center}
+@media(max-width:520px){.portal-sonido{padding:.48rem .58rem}.portal-sonido span{font-size:.48rem}.portal-video{opacity:.23}}
+@media(prefers-reduced-motion:reduce){.portal-video{display:none}}
+
+.portal-sala-ley{background-image:linear-gradient(180deg,rgba(8,15,16,.5),rgba(8,9,10,.96)),url("../imagenes/escenarios/m4-arbol.jpg");background-size:cover;background-position:center}
+.portal-sala-magia{background-image:linear-gradient(180deg,rgba(16,12,19,.52),rgba(8,9,10,.96)),url("../imagenes/artefactos/arbol-del-conocimiento.jpg");background-size:cover;background-position:center}
+@media(min-width:851px){.portal-arquitectura{grid-template-columns:repeat(3,minmax(0,1fr))}.portal-sala{min-height:220px}}
+
+.portal-sala-restringida{background-image:linear-gradient(180deg,rgba(18,9,8,.62),rgba(7,7,8,.98)),radial-gradient(ellipse at 50% 18%,rgba(113,64,43,.38),transparent 68%),#100d0d}
+.portal-sala-restringida .portal-sala-icono{border-color:rgba(151,104,75,.48);color:#c49a78}
+
+/* Capa audiovisual del portal y controles de escucha */
+.portal-video{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:center 42%;opacity:.25;filter:saturate(.58) contrast(1.12) brightness(.72);pointer-events:none}
+.portal-biblioteca::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(7,8,9,.88),rgba(8,9,10,.48) 50%,rgba(7,8,9,.86)),linear-gradient(180deg,rgba(7,8,9,.28),rgba(7,8,9,.38) 42%,rgba(7,8,9,.92))}
+.portal-cabecera,.portal-contenido,.portal-footer{position:relative;z-index:2}
+.portal-arquitectura{grid-template-columns:repeat(3,minmax(0,1fr))}
+.portal-sala-lectura{background-image:linear-gradient(180deg,rgba(12,13,14,.36),rgba(8,9,10,.94)),url("../imagenes/escenarios/m1-biblioteca.jpg");background-size:cover;background-position:center}
+.portal-sala-artefactos{background-image:linear-gradient(180deg,rgba(12,13,14,.38),rgba(8,9,10,.95)),url("../imagenes/escenarios/sala-antiguedades.svg");background-size:cover;background-position:center}
+.portal-sala-puertas{background-image:linear-gradient(180deg,rgba(12,13,14,.38),rgba(8,9,10,.95)),url("../imagenes/escenarios/corredor-puertas.svg");background-size:cover;background-position:center}
+.portal-sala-restringida{background-image:linear-gradient(180deg,rgba(12,9,9,.34),rgba(8,9,10,.96)),url("../imagenes/escenarios/seccion-restringida.svg");background-size:cover;background-position:center}
+.portal-sala-ley{background-image:linear-gradient(180deg,rgba(8,12,13,.34),rgba(8,9,10,.95)),url("../imagenes/escenarios/confluencias-magicas.svg");background-size:cover;background-position:center}
+.portal-sala-magia{background-image:linear-gradient(180deg,rgba(13,10,15,.34),rgba(8,9,10,.95)),url("../imagenes/escenarios/camara-recuerdos.svg");background-size:cover;background-position:center}
+.portal-sonido{display:inline-flex;align-items:center;gap:.45rem;padding:.65rem .85rem;border:1px solid rgba(199,166,109,.42);color:#e9dfca;background:rgba(9,10,11,.62);font:600 .58rem/1.3 var(--font-display,Georgia,serif);letter-spacing:.13em;cursor:pointer;transition:background .25s ease,border-color .25s ease}
+.portal-sonido:hover,.portal-sonido:focus-visible{border-color:rgba(221,189,132,.85);background:rgba(199,166,109,.14);outline:none}
+.portal-sonido[aria-pressed="true"]{color:#e8d2a5;border-color:rgba(199,166,109,.7);box-shadow:0 0 18px rgba(199,166,109,.12)}
+@media(max-width:850px){.portal-arquitectura{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.portal-cabecera{flex-wrap:wrap}.portal-sonido{font-size:.5rem;padding:.55rem .65rem}.portal-arquitectura{grid-template-columns:repeat(2,minmax(0,1fr))}.portal-sala{min-height:190px}}
+@media(prefers-reduced-motion:reduce){.portal-video{display:none}}
+
+.portal-sala-cronicas{grid-column:1/-1;min-height:132px;flex-direction:row;justify-content:space-around;align-items:center;gap:1.2rem;padding:1.25rem 2rem;text-align:left}
+.portal-sala-cronicas .portal-sala-numero{position:static}
+.portal-sala-cronicas .portal-sala-icono{flex:0 0 62px;width:62px;height:62px;margin:0}
+.portal-sala-cronicas strong{font-size:1.12rem}
+.portal-sala-cronicas small{min-height:0;max-width:22rem}
+.portal-sala-cronicas .portal-sala-acceso{white-space:nowrap}
+@media(max-width:850px){.portal-sala-cronicas{grid-column:1/-1}}
+@media(max-width:520px){.portal-sala-cronicas{min-height:150px;flex-wrap:wrap;justify-content:center;gap:.45rem;padding:1rem}.portal-sala-cronicas .portal-sala-icono{flex-basis:48px;width:48px;height:48px}.portal-sala-cronicas small{width:100%;text-align:center}.portal-sala-cronicas strong{font-size:.9rem}}

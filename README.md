@@ -11,17 +11,21 @@ El juego y la enciclopedia forman parte del mismo sitio estático y del mismo re
 
 ## Experiencia
 
-- Introducción audiovisual con jerarquía narrativa, capas atmosféricas y transiciones refinadas.
-- Enciclopedia integrada en el mismo sitio, disponible en `enciclopedia.html`, con consulta por categorías, búsqueda y fichas relacionadas.
+- Portal de Biblioteca con vídeo ambiental `intro.mp4`, imagen de respaldo de la sala principal y música en bucle `Intro-web.mp3` (la reproducción sonora comienza tras la primera interacción, según las políticas del navegador). La introducción audiovisual secundaria conserva controles propios.
+- Enciclopedia integrada en el mismo sitio, disponible en `enciclopedia.html`, con consulta por categorías, búsqueda y fichas relacionadas. Los accesos desde las salas abren directamente la colección seleccionada.
 - Creación de personaje original y selección de bibliotecarios del equipo.
 - Biblioteca organizada en tres películas y cuatro temporadas.
 - Sala de Biblioteca construida con CSS 3D: estanterías, volúmenes seleccionables, iluminación y controles de giro.
 - Archivo cinematográfico con fichas de las tres películas, personajes, antagonistas, artefactos y lugares relacionados.
 - Catálogo de los **42 episodios** de las cuatro temporadas (10 + 10 + 10 + 12), con título original, fecha de emisión y sinopsis en español. Las fichas episódicas son registros de catálogo; no son todavía 42 aventuras jugables independientes.
-- Archivo de personajes, artefactos, antagonistas y lugares integrado en la web. Incluye búsqueda contextual sin distinción de acentos, filtros, progreso por perfil, extractos, fichas conectadas y referencias a las películas o episodios de origen; los registros se descubren durante las crónicas.
+- Archivo de personajes, artefactos, antagonistas, lugares, bibliotecas y anexos, salas y dependencias, líneas ley y fenómenos mágicos integrado en la web. Incluye búsqueda contextual sin distinción de acentos, filtros por tipo de registro y por departamento del personal, progreso por perfil, extractos, fichas conectadas y referencias a películas o episodios de origen. Los expedientes canónicos incorporan enlaces a sus fuentes de consulta e ilustraciones propias para las salas y categorías mágicas.
 - Siete campañas narrativas con escenas, decisiones, acertijos, consecuencias y finales.
 - Radio del Anexo para conversar con el equipo, pedir orientación contextual, solicitar ánimo y consultar la confianza. La ayuda orienta sin revelar automáticamente las soluciones. Las llamadas entrantes son opcionales y no interrumpen la escena.
 - Música, ambientes y efectos sonoros, además de animaciones de interfaz y transiciones.
+
+## Fuentes del archivo
+
+La enciclopedia toma como referencia de consulta la [The Librarians Wiki](https://thelibrarians.fandom.com/wiki/The_Librarians_Wiki). Las fichas incluyen enlaces a las páginas concretas utilizadas. El contenido de la wiki comunitaria está sujeto a sus condiciones de atribución y licencia; las descripciones del proyecto se redactan y resumen de forma propia.
 
 ## Acertijos y dificultad
 
@@ -73,3 +77,8 @@ node --check js/juego.js
 node tests/validate-project.mjs
 ```
 Las pruebas automatizadas comprueban estructura, integridad de datos, relaciones narrativas, guardado, radio y reglas de juego. No sustituyen una prueba manual completa en navegador ni una revisión visual de todas las escenas.
+
+
+## Experiencia de entrada
+
+- El portal integra un vídeo ambiental en segundo plano, música MP3 con control visible y accesos directos a las categorías correctas de la enciclopedia.

@@ -122,7 +122,7 @@ const DATOS_JUEGO = {
       "id": "charlene",
       "epoca": "Películas y temporada 1",
       "nombre": "Charlene",
-      "rol": "Administradora de la Biblioteca",
+      "rol": "Primera Guardiana · Administradora de la Biblioteca",
       "habilidades": [
         "gestion",
         "recursos",
@@ -229,13 +229,15 @@ const DATOS_JUEGO = {
       "id": "uncle-jerry",
       "nombre": "Uncle Jerry",
       "titulo": "El traidor de las Minas de Salomón",
-      "descripcion": "Antiguo amigo de la familia Carsen que traiciona a Flynn para obtener el poder de la Llave de Salomón y alterar el tiempo."
+      "descripcion": "Antiguo amigo de la familia Carsen que traiciona a Flynn para obtener el poder de la Llave de Salomón y alterar el tiempo.",
+      "imagen": "imagenes/villanos/uncle-jerry.svg"
     },
     "sergei-kubichek": {
       "id": "sergei-kubichek",
       "nombre": "Sergei Kubichek",
       "titulo": "Cabecilla de la expedición del Cáliz",
-      "descripcion": "Exagente soviético que pretende resucitar a Vlad Drácula utilizando el Cáliz de Judas."
+      "descripcion": "Exagente soviético que pretende resucitar a Vlad Drácula utilizando el Cáliz de Judas.",
+      "imagen": "imagenes/villanos/sergei-kubichek.svg"
     }
   },
   "artefactos": {
@@ -307,12 +309,14 @@ const DATOS_JUEGO = {
       "nombre": "La Llave de Salomón",
       "origen": "Minas del rey Salomón",
       "poder": "Libro arcano que permite a quien lo lee controlar el tiempo y el espacio.",
+      "imagen": "imagenes/artefactos/llave-de-salomon.svg"
     },
     "piedra-filosofal": {
       "id": "piedra-filosofal",
       "nombre": "La Piedra Filosofal",
       "origen": "Tradición alquímica",
       "poder": "Sustancia legendaria capaz de transmutar aquello que toca en oro.",
+      "imagen": "imagenes/artefactos/piedra-filosofal.svg"
     }
   },
   "origenesOC": {
@@ -5210,6 +5214,7 @@ const DATOS_JUEGO = {
       "escenaId": "anexo_jenkins",
       "nombre": "Anexo de la Biblioteca",
       "descripcion": "La sede oculta bajo un puente colgante. Jenkins mantiene aquí el acceso a la información de la Biblioteca y consulta el Libro de los Recortes para seguir los despertares de la magia.",
+      "imagen": "imagenes/escenarios/m4-anexo.jpg",
       "episodiosRelacionados": [
         "s1e10"
       ]
@@ -5287,6 +5292,18 @@ const DATOS_JUEGO = {
       "escenaId": "inicio",
       "nombre": "Excavación de Egipto",
       "descripcion": "Un yacimiento bajo la arena donde los arqueólogos empiezan a enloquecer tras el despertar de Apep, la serpiente que amenaza el ciclo solar.",
+      "episodiosRelacionados": [
+        "s3e01"
+      ]
+    },
+    {
+      "id": "museo-cientifico-apep",
+      "temporada": 3,
+      "misionId": 6,
+      "escenaId": "inicio",
+      "nombre": "Museo científico",
+      "descripcion": "Museo donde los Bibliotecarios investigan las señales relacionadas con Apep y buscan advertencias ocultas entre las figuras y exposiciones. La referencia procede de la sinopsis del episodio «And the Rise of Chaos».",
+      "imagen": "imagenes/escenarios/m4-museo.jpg",
       "episodiosRelacionados": [
         "s3e01"
       ]
@@ -5433,6 +5450,149 @@ const DATOS_JUEGO = {
       "episodiosRelacionados": [
         "s4e10"
       ]
+    }
+  ],
+  "bibliotecas": [
+    {
+      "id": "biblioteca-principal",
+      "nombre": "La Biblioteca",
+      "tipo": "Sede extradimensional",
+      "ubicacion": "Dimensión alternativa; conectada al mundo físico mediante accesos y anclajes mágicos",
+      "descripcion": "Estructura mágica que alberga libros y artefactos míticos. Su espacio se expande para contener la colección y su propia inteligencia organiza y protege sus dependencias. La Biblioteca puede perder su conexión con el mundo físico si se rompe su anclaje.",
+      "imagen": "imagenes/escenarios/m7-biblioteca.jpg",
+      "fuente": "https://thelibrarians.fandom.com/wiki/The_Library"
+    },
+    {
+      "id": "anexo-portland",
+      "nombre": "Anexo de Portland",
+      "tipo": "Interfaz remota de la Biblioteca",
+      "ubicacion": "Base del puente St. Johns, Portland, Oregón",
+      "descripcion": "Sede mantenida originalmente por Jenkins. Su sala principal reproduce la disposición del Catálogo de Fichas y permite acceder a libros y documentos de la Biblioteca, aunque no sustituye el acceso directo a los artefactos de la sede principal.",
+      "imagen": "imagenes/escenarios/m4-anexo.jpg",
+      "fuente": "https://thelibrarians.fandom.com/wiki/Annex"
+    },
+    {
+      "id": "anexo-serbia",
+      "nombre": "Anexo de Serbia",
+      "tipo": "Anexo vinculado a un pozo de energía mágica",
+      "ubicacion": "Castillo de Vikram Chamberlain, Belgrado, Serbia",
+      "descripcion": "El castillo de Vikram Chamberlain alberga un Anexo conectado a un pozo de energía mágica. La liberación de esa energía puede reactivar líneas ley latentes y potenciar artefactos de la región.",
+      "imagen": "imagenes/escenarios/anexo-serbia.svg",
+      "fuente": "https://thelibrarians.fandom.com/wiki/Vikram_Chamberlain%27s_castle"
+    }
+  ],
+  "lineasLey": [
+    {
+      "id": "lineas-ley",
+      "nombre": "Líneas ley",
+      "tipo": "Red de energía mágica",
+      "descripcion": "Corrientes de energía mágica que recorren la Tierra y distribuyen la magia. Cuando su energía se debilitó, parte de ella quedó transferida a objetos que se convirtieron en artefactos. La restauración de la magia reactivó las líneas y las confluencias místicas.",
+      "referencias": ["s1e02", "s2e10"],
+      "imagen": "imagenes/escenarios/m4-arbol.jpg",
+      "fuente": "https://thelibrarians.fandom.com/wiki/Ley_lines"
+    },
+    {
+      "id": "confluencias-magicas",
+      "nombre": "Confluencias místicas",
+      "tipo": "Puntos de convergencia",
+      "descripcion": "Lugares donde la energía mágica de las líneas ley converge. Su actividad aumenta cuando las líneas recuperan fuerza; no todas las confluencias tienen una ubicación o descripción individual documentada en el catálogo actual.",
+      "referencias": ["s1e02", "s2e10"],
+      "imagen": "imagenes/escenarios/confluencias-magicas.svg",
+      "fuente": "https://thelibrarians.fandom.com/wiki/Ley_lines"
+    }
+  ],
+  "magia": [
+    {
+      "id": "magia-restaurada",
+      "nombre": "El retorno de la magia",
+      "tipo": "Fenómeno mágico global",
+      "descripcion": "La colocación de Excalibur en la piedra del rey Arturo libera de nuevo la magia en el mundo y restaura las líneas ley y las confluencias místicas. Más adelante, Próspero amplifica esa energía y provoca nuevas manifestaciones mágicas.",
+      "referencias": ["s1e02", "s2e10"],
+      "imagen": "imagenes/escenarios/m4-arbol.jpg",
+      "fuente": "https://thelibrarians.fandom.com/wiki/Ley_lines"
+    },
+    {
+      "id": "artefactos-y-magia",
+      "nombre": "Magia contenida en artefactos",
+      "tipo": "Manifestación mágica",
+      "descripcion": "Cuando las líneas ley se debilitaron, parte de la magia pasó a objetos que se convirtieron en artefactos. Al regresar la energía a las líneas, nuevos objetos también comenzaron a manifestar propiedades mágicas.",
+      "referencias": ["s1e02", "s2e10"],
+      "imagen": "imagenes/artefactos/arbol-del-conocimiento.jpg",
+      "fuente": "https://thelibrarians.fandom.com/wiki/Ley_lines"
+    }
+  ],
+  "dependenciasBiblioteca": [
+    {
+      "id": "sala-lectura",
+      "nombre": "Sala de Lectura",
+      "tipo": "Sala principal",
+      "descripcion": "La mayor colección de libros de la Biblioteca. Es una de las imágenes más reconocibles de la sede principal y forma parte del espacio dedicado al conocimiento escrito.",
+      "imagen": "imagenes/escenarios/m7-biblioteca.jpg",
+      "fuente": "https://thelibrarians.fandom.com/wiki/The_Library"
+    },
+    {
+      "id": "sala-antiguedades",
+      "nombre": "Cámara de Antigüedades",
+      "tipo": "Sala de colección",
+      "descripcion": "Una de las dependencias más antiguas de la Biblioteca. Conserva artefactos de las culturas grecorromanas.",
+      "imagen": "imagenes/escenarios/sala-antiguedades.svg",
+      "fuente": "https://thelibrarians.fandom.com/wiki/The_Library"
+    },
+    {
+      "id": "corredor-puertas",
+      "nombre": "Corredor de las Puertas",
+      "tipo": "Red de accesos",
+      "descripcion": "Pasillo cuyas puertas funcionan como portales hacia lugares dentro y fuera de la Biblioteca. Sus destinos conectan la sede con distintas ubicaciones.",
+      "imagen": "imagenes/escenarios/corredor-puertas.svg",
+      "fuente": "https://thelibrarians.fandom.com/wiki/The_Library"
+    },
+    {
+      "id": "catalogo-fichas",
+      "nombre": "Catálogo de Fichas",
+      "tipo": "Sala de consulta",
+      "descripcion": "Dependencia con la misma disposición que la sala principal del Anexo. Permite acceder a los libros y documentos de la Biblioteca.",
+      "imagen": "imagenes/escenarios/catalogo-fichas.svg",
+      "fuente": "https://thelibrarians.fandom.com/wiki/The_Library"
+    },
+    {
+      "id": "seccion-restringida",
+      "nombre": "Sección Restringida",
+      "tipo": "Área de acceso restringido",
+      "descripcion": "Zona donde se guardan artefactos especialmente peligrosos. Algunos objetos incorporan mecanismos de seguridad para impedir que sigan causando daños.",
+      "imagen": "imagenes/escenarios/seccion-restringida.svg",
+      "fuente": "https://thelibrarians.fandom.com/wiki/The_Library"
+    },
+    {
+      "id": "catacumbas",
+      "nombre": "Catacumbas",
+      "tipo": "Dependencia subterránea",
+      "descripcion": "Red subterránea de la Biblioteca. Su fractura puede abrir el camino para liberar el Mal Puro.",
+      "imagen": "imagenes/escenarios/catacumbas.svg",
+      "fuente": "https://thelibrarians.fandom.com/wiki/The_Library"
+    },
+    {
+      "id": "camara-recuerdos",
+      "nombre": "Cámara de los Recuerdos",
+      "tipo": "Sala vinculada a las almas",
+      "descripcion": "También conocida como la Sala de las Velas. Cada vela está vinculada al alma de alguien relacionado con la Biblioteca: si arde, la persona sigue viva; si se apaga, queda como recuerdo.",
+      "imagen": "imagenes/escenarios/camara-recuerdos.svg",
+      "fuente": "https://thelibrarians.fandom.com/wiki/The_Library"
+    },
+    {
+      "id": "mazmorra-biblioteca",
+      "nombre": "Mazmorra de la Biblioteca",
+      "tipo": "Área de custodia",
+      "descripcion": "Calabozo oculto bajo la entrada principal. Nicole Noone permaneció retenida allí durante un siglo.",
+      "imagen": "imagenes/escenarios/mazmorra-biblioteca.svg",
+      "fuente": "https://thelibrarians.fandom.com/wiki/The_Library"
+    },
+    {
+      "id": "ala-artefactos-modernos",
+      "nombre": "Ala de Artefactos Modernos",
+      "tipo": "Ala de colección",
+      "descripcion": "Ala más reciente de la Biblioteca, destinada a conservar artefactos creados en épocas modernas.",
+      "imagen": "imagenes/escenarios/ala-artefactos-modernos.svg",
+      "fuente": "https://thelibrarians.fandom.com/wiki/The_Library"
     }
   ],
   "protagonistas": [
