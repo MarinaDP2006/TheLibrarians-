@@ -199,11 +199,11 @@
     const artifactInfo=[
       {name:"Cáliz de Judas",description:"Reliquia vinculada a la historia de Simone Renoir y a la búsqueda de Flynn Carsen. Modelo tridimensional de recreación basado en el objeto documentado.",image:"imagenes/artefactos/caliz-de-judas.jpg",model:"chalice"},
       {name:"Excalibur",description:"La espada consciente asociada al ciclo artúrico y custodiada por la Biblioteca.",image:"imagenes/artefactos/excalibur.jpg",model:"sword"},
-      {name:"Ankh",description:"Símbolo egipcio asociado al portal del Mal Puro en los expedientes de la tercera temporada.",image:"imagenes/artefactos/llave-de-salomon.svg",model:"ankh"},
+      {name:"Llave de Salomón",description:"Objeto de la colección de artefactos de la Biblioteca. La recreación 3D se basa en la imagen de referencia del archivo.",image:"imagenes/artefactos/llave-de-salomon.svg",model:"key"},
       {name:"Caja de Pandora",description:"Recipiente mítico conservado como artefacto de alto riesgo.",image:"imagenes/artefactos/caja-de-pandora.jpg",model:"box"},
       {name:"Báculo de Próspero",description:"Objeto mágico asociado a Próspero y a los fenómenos de su obra.",image:"imagenes/artefactos/baculo-de-prospero.jpg",model:"staff"},
       {name:"Piedra Filosofal",description:"Objeto alquímico de la colección de la Biblioteca.",image:"imagenes/artefactos/piedra-filosofal.svg",model:"stone"},
-      {name:"Lanza del Destino",description:"Arma legendaria conservada entre los objetos de poder.",image:"imagenes/artefactos/lanza-del-destino.jpg",model:"spear"}
+      {name:"Lanza del Destino",description:"Arma legendaria conservada entre los objetos de poder.",image:"imagenes/artefactos/lanza-del-destino.jpg",model:"spear"},\n      {name:"Libro de Recortes",description:"Volumen que reúne noticias y recortes relacionados con artefactos y sucesos que requieren la atención de la Biblioteca.",image:"imagenes/artefactos/libro-de-recortes.jpg",model:"book"}
     ];
     const modelArtifact=(kind,parent)=>{
       const g=new THREE.Group();parent.add(g);
