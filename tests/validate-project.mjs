@@ -1018,7 +1018,7 @@ assert(portalJs.includes('this.transicionPuerta(() => this.mostrarMenuCronicas()
 const biblioteca3dJs = fs.readFileSync(path.join(baseDir, "js/biblioteca-3d.js"), "utf-8");
 assert(biblioteca3dJs.includes("three.module.js") && biblioteca3dJs.includes("WebGLRenderer"),
   "La Biblioteca incorpora un motor WebGL real con Three.js");
-assert(biblioteca3dJs.includes("Raycaster") && biblioteca3dJs.includes("kind: \"door\"") && biblioteca3dJs.includes("kind: \"book\""),
+assert(biblioteca3dJs.includes("Raycaster") && biblioteca3dJs.includes('userData.kind = "door"') && biblioteca3dJs.includes('kind:"book"'),
   "La escena 3D permite seleccionar puertas y libros mediante interacción espacial");
 assert(html.includes('id="biblioteca-3d-canvas"') && html.includes('id="biblioteca-3d-ficha"'),
   "El portal incluye el escenario WebGL y la ficha interactiva de los libros");
