@@ -58,9 +58,120 @@ const datosMod = await import(`file://${rutaDatos}`);
 const DATOS = datosMod.default || datosMod;
 
 assert(DATOS.misiones && DATOS.misiones.length === 7, `Existen exactamente 7 misiones (Encontradas: ${DATOS.misiones?.length})`);
+assert(DATOS.misiones.every(m => m.escenas && m.escenas.inicio),
+  "Cada campaña tiene una escena de inicio identificable");
+const referenciasEscenaRota = DATOS.misiones.flatMap(m => Object.values(m.escenas).flatMap(escena =>
+  (escena.opciones || []).filter(opcion => opcion.ir && !m.escenas[opcion.ir])
+    .map(opcion => `${m.slug}:${escena.id} → ${opcion.ir}`)));
+assert(referenciasEscenaRota.length === 0,
+  `Todas las opciones enlazan con escenas de su propia campaña (referencias rotas: ${referenciasEscenaRota.join(", ")})`);
+assert(DATOS.misiones.every(m => Object.entries(m.escenas).every(([clave, escena]) => escena.id === clave)),
+  "Las claves de escena coinciden con sus identificadores internos");
+const escenasInalcanzables = DATOS.misiones.flatMap(m => {
+  const visitadas = new Set();
+  const pendientes = ["inicio"];
+  while (pendientes.length) {
+    const id = pendientes.pop();
+    if (visitadas.has(id) || !m.escenas[id]) continue;
+    visitadas.add(id);
+    const escena = m.escenas[id];
+    (escena.opciones || []).forEach(opcion => { if (opcion.ir) pendientes.push(opcion.ir); });
+    if (escena.cuentaAtras && escena.cuentaAtras.ir) pendientes.push(escena.cuentaAtras.ir);
+    if (escena.escenaCaos) pendientes.push(escena.escenaCaos);
+  }
+  return Object.keys(m.escenas).filter(id => !visitadas.has(id)).map(id => `${m.slug}:${id}`);
+});
+assert(escenasInalcanzables.length === 0,
+  `Todas las escenas son alcanzables desde el inicio por opciones o transiciones especiales (inalcanzables: ${escenasInalcanzables.join(", ")})`);
+assert([16, 13, 12].every((total, index) => Object.keys(DATOS.misiones[index].escenas).length === total),
+  "Las tres campañas cinematográficas amplían sus rutas a 16, 13 y 12 escenas");
+const rutasCinematograficas = [
+  { mision: 0, enlaces: [
+    ["prueba_final_m1", "observatorio_himalaya_m1"],
+    ["observatorio_himalaya_m1", "cornisa_estelar_m1"],
+    ["observatorio_himalaya_m1", "puesto_vigilancia_m1"],
+    ["cornisa_estelar_m1", "umbral_hielo_m1"],
+    ["puesto_vigilancia_m1", "umbral_hielo_m1"],
+    ["umbral_hielo_m1", "enfrentamiento_final"]
+  ] },
+  { mision: 1, enlaces: [
+    ["prueba_final_m2", "registro_minero_m2"],
+    ["registro_minero_m2", "conducto_ventilacion_m2"],
+    ["registro_minero_m2", "galeria_agua_m2"],
+    ["conducto_ventilacion_m2", "camara_previa_m2"],
+    ["galeria_agua_m2", "camara_previa_m2"],
+    ["camara_previa_m2", "camara_salomon"]
+  ] },
+  { mision: 2, enlaces: [
+    ["prueba_final_m3", "salon_jazz_m3"],
+    ["salon_jazz_m3", "archivo_sangre_m3"],
+    ["salon_jazz_m3", "galeria_espejos_m3"],
+    ["archivo_sangre_m3", "antecámara_m3"],
+    ["galeria_espejos_m3", "antecámara_m3"],
+    ["antecámara_m3", "batalla_vlad"]
+  ] }
+];
+assert(rutasCinematograficas.every(({ mision, enlaces }) => {
+  const escenas = DATOS.misiones[mision].escenas;
+  return enlaces.every(([origen, destino]) =>
+    escenas[origen] && escenas[destino] &&
+    (escenas[origen].opciones || []).some(opcion => opcion.ir === destino));
+}), "Las tres películas incorporan rutas narrativas alternativas que convergen antes de sus clímax");
+
+assert([22, 21].every((total, index) => Object.keys(DATOS.misiones[index + 4].escenas).length === total),
+  "Los arcos de las temporadas dos y tres incluyen 22 y 21 escenas, respectivamente");
+const rutasTemporadas = [
+  { mision: 4, enlaces: [
+    ["salvacion", "bucle_m5"], ["bucle_m5", "nucleo_bucle_m5"],
+    ["nucleo_bucle_m5", "salida_bucle_m5"], ["salida_bucle_m5", "telón"],
+    ["moriarty_duda", "pueblo_ideal_m5"], ["pueblo_ideal_m5", "ariel_m5"],
+    ["ariel_m5", "puzle_epílogo"], ["prueba_final_m5", "shakespeare_1611_m5"],
+    ["shakespeare_1611_m5", "decision_prospero"]
+  ] },
+  { mision: 5, enlaces: [
+    ["charlene", "convencion_demonios_m6"], ["convencion_demonios_m6", "puzle_apep"],
+    ["profecia", "vision_baird_m6"], ["vision_baird_m6", "triangulo"],
+    ["pandora", "spa_vampiros_m6"], ["spa_vampiros_m6", "rescate"],
+    ["rescate", "shangrila_m6"], ["shangrila_m6", "puzle_caja"],
+    ["prueba_final_m6", "wrath_dosa_m6"], ["wrath_dosa_m6", "decision_apep"]
+  ] }
+];
+assert(rutasTemporadas.every(({ mision, enlaces }) => {
+  const escenas = DATOS.misiones[mision].escenas;
+  return enlaces.every(([origen, destino]) => escenas[origen] && escenas[destino] &&
+    (escenas[origen].opciones || []).some(opcion => opcion.ir === destino));
+}), "Las temporadas dos y tres incluyen rutas jugables para sus episodios y convergencias narrativas");
+
+assert([32, 37].every((total, index) => Object.keys(DATOS.misiones[index === 0 ? 3 : 6].escenas).length === total),
+  "Los arcos de las temporadas uno y cuatro incluyen 32 y 37 escenas, respectivamente");
+const rutasTemporadasUnoCuatro = [
+  { mision: 3, enlaces: [
+    ["anexo_jenkins", "trineo_m4"], ["trineo_m4", "laberinto"],
+    ["puzle_henge", "manzana_discordia_m4"], ["manzana_discordia_m4", "traicion_cassandra"],
+    ["puzle_laberinto", "regla_tres_m4"], ["regla_tres_m4", "casa_encantada"],
+    ["casa_encantada", "fabulas_m4"], ["fabulas_m4", "telar"],
+    ["telar", "ciudad_luz_m4"], ["ciudad_luz_m4", "guardar_puerta"]
+  ] },
+  { mision: 6, enlaces: [
+    ["puzle_alejandria", "robo_navidad_m7"], ["robo_navidad_m7", "fortuna"],
+    ["fortuna", "corona_sangrienta_m7"], ["corona_sangrienta_m7", "pantalla"],
+    ["tumbas", "artefacto_tumbas_m7"], ["artefacto_tumbas_m7", "bosque"],
+    ["puzle_bosque", "havenport_m7"], ["havenport_m7", "campanas"],
+    ["campanas", "pueblo_feud_m7"], ["pueblo_feud_m7", "jenkins_jeff_m7"],
+    ["jenkins_jeff_m7", "juicio_uno"]
+  ] }
+];
+assert(rutasTemporadasUnoCuatro.every(({ mision, enlaces }) => {
+  const escenas = DATOS.misiones[mision].escenas;
+  return enlaces.every(([origen, destino]) => escenas[origen] && escenas[destino] &&
+    (escenas[origen].opciones || []).some(opcion => opcion.ir === destino));
+}), "Las temporadas uno y cuatro conectan sus episodios seleccionados con rutas y convergencias válidas");
+
+
+
 const totalEscenasAmpliadas = DATOS.misiones.reduce((n, m) => n + Object.keys(m.escenas).length, 0);
 const totalPuzlesAmpliados = DATOS.misiones.reduce((n, m) => n + Object.values(m.escenas).filter(e => e.puzle).length, 0);
-assert(totalEscenasAmpliadas === 119, `Las siete campañas suman 119 escenas (Encontradas: ${totalEscenasAmpliadas})`);
+assert(totalEscenasAmpliadas === 153, `Las siete campañas suman 153 escenas (Encontradas: ${totalEscenasAmpliadas})`);
 assert(totalPuzlesAmpliados === 35, `Las siete campañas contienen 35 acertijos y pruebas (Encontrados: ${totalPuzlesAmpliados})`);
 assert(DATOS.misiones.every((m, i) => m.dificultad === [1, 2, 2, 3, 3, 4, 4][i]),
   "Las siete campañas siguen una progresión de cuatro niveles: fácil, medio, difícil y experto");
@@ -356,6 +467,17 @@ assert(DATOS.episodiosSerie.every(ep => typeof ep.sinopsis === "string" && ep.si
   "Los 42 episodios incluyen una sinopsis narrativa en español");
 assert(DATOS.episodiosSerie.every(ep => ep.estadoContenido === "catalogo"),
   "Las fichas distinguen el catálogo de las aventuras jugables");
+assert(DATOS.episodiosSerie.every(ep => ep.misionId === ep.temporada + 3),
+  "Cada episodio está vinculado al arco narrativo de su temporada: S1→M4, S2→M5, S3→M6 y S4→M7");
+assert(DATOS.episodiosSerie.every(ep => DATOS.misiones.some(m => m.id === ep.misionId)),
+  "Todos los vínculos episódicos apuntan a una campaña existente");
+assert(contenidoJuego.includes("campanaTemporada") && contenidoJuego.includes("ficha-episodio-campana"),
+  "La ficha episódica muestra el volumen narrativo de temporada al que pertenece");
+assert(contenidoJuego.includes("boton-episodio-campana") && contenidoJuego.includes('tomo.querySelector(".boton-tapa-libro")'),
+  "La ficha permite abrir la campaña de temporada desde el episodio y respeta el bloqueo de progresión");
+assert(contenidoJuego.includes("no es una aventura jugable individual"),
+  "La ficha deja claro que la relación con una campaña no inventa una misión individual");
+
 assert(DATOS.episodiosSerie.every(ep => Array.isArray(ep.personajesRelacionados) &&
   ep.personajesRelacionados.every(id => DATOS.personajes[id])),
   "Las relaciones de personajes de los episodios apuntan a fichas existentes");

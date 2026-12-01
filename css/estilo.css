@@ -1715,3 +1715,42 @@ body {
   .enciclopedia-registro { transition:none; }
   .enciclopedia-registro:hover { transform:none; }
 }
+
+
+/* Vínculo entre el índice episódico y el arco narrativo de temporada */
+.ficha-episodio-campana {
+  margin: 1.25rem 0;
+  padding: 1rem 1.15rem;
+  border: 1px solid rgba(190, 157, 94, .42);
+  border-left: 3px solid var(--dorado, #b99a61);
+  background: rgba(32, 27, 22, .58);
+  text-align: left;
+}
+.ficha-episodio-campana h4 {
+  margin: 0 0 .45rem;
+  color: var(--dorado-claro, #d6bd8b);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.ficha-episodio-campana p {
+  margin: 0 0 .45rem;
+  color: var(--pergamino, #eee0c2);
+  font-weight: 700;
+}
+.ficha-episodio-campana span {
+  display: block;
+  color: var(--texto-secundario, #c2b9a8);
+  font-size: .9rem;
+  line-height: 1.55;
+}
+
+.boton-episodio-campana {
+  display: inline-flex;
+  margin-top: .9rem;
+  align-items: center;
+  justify-content: center;
+}
+.boton-episodio-campana:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}

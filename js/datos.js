@@ -1076,10 +1076,71 @@ const DATOS_JUEGO = {
   ]
 },
           "opciones": [
+              {
+                "texto": "Continuar al interior del templo tras abrir el portal",
+                "ir": "observatorio_himalaya_m1",
+                "gana": 5
+              }
+          ]
+        },
+        "observatorio_himalaya_m1": {
+          "id": "observatorio_himalaya_m1",
+          "titulo": "El Observatorio bajo la Nieve",
+          "texto": "El segundo fragmento reacciona a las estrellas grabadas en el techo del templo. Flynn reconoce que Wilde no ha elegido el altar al azar: el hielo refleja una constelación que señala una entrada secundaria al santuario. El equipo debe decidir cómo acercarse antes de que los mercenarios cierren el paso.",
+          "imagen": "imagenes/escenarios/m1-himalaya.jpg",
+          "capitulo": "Relato de Flynn",
+          "opciones": [
             {
-              "texto": "Continuar al interior del templo tras abrir el portal",
+              "texto": "Seguir la alineación estelar por la cornisa oriental",
+              "ir": "cornisa_estelar_m1",
+              "gana": 4
+            },
+            {
+              "texto": "Aprovechar las huellas recientes para localizar el puesto de vigilancia",
+              "ir": "puesto_vigilancia_m1",
+              "gana": 4
+            }
+          ]
+        },
+        "cornisa_estelar_m1": {
+          "id": "cornisa_estelar_m1",
+          "titulo": "La Cornisa de los Tres Picos",
+          "texto": "La ruta astronómica conduce a una cornisa estrecha. Desde allí se ve el altar, pero también tres espejos de señalización instalados por la Hermandad. Si se orientan hacia el valle, podrían revelar la posición del equipo.",
+          "imagen": "imagenes/escenarios/m1-himalaya.jpg",
+          "capitulo": "Relato de Flynn",
+          "opciones": [
+            {
+              "texto": "Girar los espejos hacia la pared de hielo y avanzar al santuario",
+              "ir": "umbral_hielo_m1",
+              "gana": 4
+            }
+          ]
+        },
+        "puesto_vigilancia_m1": {
+          "id": "puesto_vigilancia_m1",
+          "titulo": "El Puesto de la Hermandad",
+          "texto": "El puesto está abandonado, pero conserva un mapa de patrulla y una radio encendida. La conversación interceptada confirma que Wilde espera completar la Lanza durante el siguiente cambio de guardia.",
+          "imagen": "imagenes/escenarios/m1-himalaya.jpg",
+          "capitulo": "Relato de Flynn",
+          "opciones": [
+            {
+              "texto": "Usar el cambio de guardia para alcanzar el santuario",
+              "ir": "umbral_hielo_m1",
+              "gana": 4
+            }
+          ]
+        },
+        "umbral_hielo_m1": {
+          "id": "umbral_hielo_m1",
+          "titulo": "El Umbral de Hielo",
+          "texto": "La entrada secundaria desemboca tras el altar. El fragmento de la Lanza vibra al otro lado de la cámara y la voz de Wilde resuena entre las columnas. Ya no hay una ruta discreta: toca entrar y detenerlo.",
+          "imagen": "imagenes/escenarios/m1-himalaya.jpg",
+          "capitulo": "Relato de Flynn",
+          "opciones": [
+            {
+              "texto": "Irrumpir en el santuario antes de que Wilde una los fragmentos",
               "ir": "enfrentamiento_final",
-              "gana": 5
+              "gana": 3
             }
           ]
         }
@@ -1352,10 +1413,71 @@ const DATOS_JUEGO = {
   ]
 },
           "opciones": [
+              {
+                "texto": "Adentrarse en las galerías de oro y lava",
+                "ir": "registro_minero_m2",
+                "gana": 5
+              }
+          ]
+        },
+        "registro_minero_m2": {
+          "id": "registro_minero_m2",
+          "titulo": "El Archivo de los Capataces",
+          "texto": "Antes de entrar en la cámara principal, Emily encuentra un registro de los capataces. Las anotaciones revelan que Samir ha cambiado los soportes de carga: la ruta más corta pasa ahora por una galería que se inunda con el agua termal.",
+          "imagen": "imagenes/escenarios/m2-minas.jpg",
+          "capitulo": "Relato de Flynn",
+          "opciones": [
             {
-              "texto": "Adentrarse en las galerías de oro y lava",
+              "texto": "Seguir el conducto de ventilación hasta el mecanismo de compuertas",
+              "ir": "conducto_ventilacion_m2",
+              "gana": 4
+            },
+            {
+              "texto": "Cruzar la galería de agua y comprobar los soportes desde abajo",
+              "ir": "galeria_agua_m2",
+              "gana": 4
+            }
+          ]
+        },
+        "conducto_ventilacion_m2": {
+          "id": "conducto_ventilacion_m2",
+          "titulo": "El Conducto de Ventilación",
+          "texto": "El conducto desemboca sobre una cámara de válvulas. El aire caliente transporta polvo de explosivo: Samir ha conectado los detonadores a la presión de la mina. Si se altera una compuerta sin descargar el vapor, la galería entera puede venirse abajo.",
+          "imagen": "imagenes/escenarios/m2-minas.jpg",
+          "capitulo": "Relato de Flynn",
+          "opciones": [
+            {
+              "texto": "Abrir la compuerta de descarga y reunirse con el equipo",
+              "ir": "camara_previa_m2",
+              "gana": 4
+            }
+          ]
+        },
+        "galeria_agua_m2": {
+          "id": "galeria_agua_m2",
+          "titulo": "La Galería Sumergida",
+          "texto": "El agua llega a la cintura y cubre las marcas de los explosivos. Emily localiza una inscripción de mantenimiento que señala qué pilares siguen soportando el techo. El mapa de Samir está incompleto: la mina es mucho más inestable de lo que parecía.",
+          "imagen": "imagenes/escenarios/m2-minas.jpg",
+          "capitulo": "Relato de Flynn",
+          "opciones": [
+            {
+              "texto": "Marcar los pilares seguros y alcanzar la cámara principal",
+              "ir": "camara_previa_m2",
+              "gana": 4
+            }
+          ]
+        },
+        "camara_previa_m2": {
+          "id": "camara_previa_m2",
+          "titulo": "El Corazón de la Mina",
+          "texto": "Las dos rutas convergen frente al mecanismo central. Los detonadores siguen activos, pero ahora conocéis el sistema de ventilación y los pilares que no deben tocarse. Samir aparece al fondo, junto al tesoro.",
+          "imagen": "imagenes/escenarios/m2-minas.jpg",
+          "capitulo": "Relato de Flynn",
+          "opciones": [
+            {
+              "texto": "Entrar en la cámara y detener a Samir",
               "ir": "camara_salomon",
-              "gana": 5
+              "gana": 3
             }
           ]
         }
@@ -1598,10 +1720,71 @@ const DATOS_JUEGO = {
   ]
 },
           "opciones": [
+              {
+                "texto": "Abrir la cámara de contención e intervenir",
+                "ir": "salon_jazz_m3",
+                "gana": 5
+              }
+          ]
+        },
+        "salon_jazz_m3": {
+          "id": "salon_jazz_m3",
+          "titulo": "La Última Sesión de Simone",
+          "texto": "La melodía de Simone cambia cuando el Cáliz responde desde la cámara. Ella reconoce un compás que tocaba en Nueva Orleans antes de conocer a Lazlo. La música no es una llave: es un recuerdo que puede revelar cómo preparó el vampiro su defensa.",
+          "imagen": "imagenes/escenarios/m3-profesor.jpg",
+          "capitulo": "Relato de Flynn",
+          "opciones": [
             {
-              "texto": "Abrir la cámara de contención e intervenir",
+              "texto": "Seguir la partitura anotada en el reverso del atril",
+              "ir": "archivo_sangre_m3",
+              "gana": 4
+            },
+            {
+              "texto": "Examinar los espejos de la sala para localizar el punto ciego",
+              "ir": "galeria_espejos_m3",
+              "gana": 4
+            }
+          ]
+        },
+        "archivo_sangre_m3": {
+          "id": "archivo_sangre_m3",
+          "titulo": "El Registro de las Treinta Monedas",
+          "texto": "La partitura conduce a un libro de cuentas oculto. Cada moneda aparece asociada a una fecha y a una víctima, pero la última página está arrancada. Simone confirma que Lazlo ha preparado una reserva de sangre para resistir la luz del amanecer.",
+          "imagen": "imagenes/escenarios/m3-cripta.jpg",
+          "capitulo": "Relato de Flynn",
+          "opciones": [
+            {
+              "texto": "Llevar el registro a la cámara y advertir al equipo",
+              "ir": "antecámara_m3",
+              "gana": 4
+            }
+          ]
+        },
+        "galeria_espejos_m3": {
+          "id": "galeria_espejos_m3",
+          "titulo": "La Galería de los Espejos Negros",
+          "texto": "Los espejos no reflejan a quienes llevan sangre humana. Uno de ellos muestra una silueta detrás de la pared: Lazlo ha abierto un pasadizo para escapar si el ritual falla. Eve bloquea la salida mientras Simone prepara el último acorde.",
+          "imagen": "imagenes/escenarios/m3-cripta.jpg",
+          "capitulo": "Relato de Flynn",
+          "opciones": [
+            {
+              "texto": "Cerrar el pasadizo y reunirse ante la cámara de contención",
+              "ir": "antecámara_m3",
+              "gana": 4
+            }
+          ]
+        },
+        "antecámara_m3": {
+          "id": "antecámara_m3",
+          "titulo": "La Antecámara del Alba",
+          "texto": "El equipo se reúne frente a la cámara. Conocéis el escondite de sangre de Lazlo y habéis cerrado su vía de escape. La primera luz comienza a filtrarse por las rendijas del mausoleo: el enfrentamiento ya no puede aplazarse.",
+          "imagen": "imagenes/escenarios/m3-cripta.jpg",
+          "capitulo": "Relato de Flynn",
+          "opciones": [
+            {
+              "texto": "Entrar en la cámara y enfrentarse al Señor de las Sombras",
               "ir": "batalla_vlad",
-              "gana": 5
+              "gana": 3
             }
           ]
         }
@@ -1894,20 +2077,11 @@ const DATOS_JUEGO = {
           "texto": "El círculo de piedras está girado respecto al plano. La brújula del suelo fue manipulada, pero una estrella fija permanece visible por la abertura central y permite recuperar la orientación real.",
           "imagen": "imagenes/escenarios/m4-circulo-piedras.jpg",
           "opciones": [
-            {
-              "texto": "Abrir el escondite de la piedra con la ayuda de Stone",
-              "ir": "traicion_cassandra",
-              "nec": "arquitectura",
-              "gana": 4,
-              "confianza": {
-                "stone": 5
+              {
+                "texto": "Recuperar la reliquia que ha desatado la discordia",
+                "ir": "manzana_discordia_m4",
+                "gana": 4
               }
-            },
-            {
-              "texto": "Abrirlo entre todos a pico y pala",
-              "ir": "traicion_cassandra",
-              "gana": 2
-            }
           ],
           "puzle": {
   "tipo": "secuencia",
@@ -2126,27 +2300,11 @@ const DATOS_JUEGO = {
           "texto": "Un coche se detiene. Un caballero de modales impecables os lleva hasta el Anexo, escondido en la base de un puente colgante. Es Jenkins. Tiene acceso a la información de la Biblioteca, no a sus artefactos, y un Libro de los Recortes que señala dónde despierta la magia.",
           "imagen": "imagenes/escenarios/m4-anexo.jpg",
           "opciones": [
-            {
-              "texto": "Abrir el Libro de los Recortes",
-              "ir": "laberinto",
-              "gana": 3
-            },
-            {
-              "texto": "Ofrecer ayuda a Jenkins con el té",
-              "ir": "laberinto",
-              "confianza": {
-                "jenkins": 8
+              {
+                "texto": "Comprobar el rastro de la puerta mágica y del trineo",
+                "ir": "trineo_m4",
+                "gana": 3
               }
-            },
-            {
-              "texto": "Preguntar a Jenkins quién es en realidad",
-              "ir": "laberinto",
-              "nec": "historia",
-              "gana": 3,
-              "confianza": {
-                "jenkins": 3
-              }
-            }
           ]
         },
         "laberinto": {
@@ -2179,14 +2337,11 @@ const DATOS_JUEGO = {
           "texto": "El relieve de Cnosos muestra un trazado continuo. Stone señala que no hay bifurcaciones ni callejones sin salida; el registro arqueológico pide clasificar el diseño por su estructura, no por la leyenda asociada a Teseo.",
           "imagen": "imagenes/escenarios/m4-laberinto.jpg",
           "opciones": [
-            {
-              "texto": "Llegar hasta Eve siguiendo el hilo",
-              "ir": "casa_encantada",
-              "gana": 5,
-              "confianza": {
-                "eve": 8
+              {
+                "texto": "Investigar el patrón de hechizos que se repite en el pueblo",
+                "ir": "regla_tres_m4",
+                "gana": 3
               }
-            }
           ],
           "puzle": {
   "tipo": "palabra",
@@ -2213,30 +2368,11 @@ const DATOS_JUEGO = {
           "texto": "El Libro de los Recortes señala una mansión: la Casa original, la que inspiró todas las leyendas de casas encantadas. Está viva, tiene hambre y separa a los que entran en ella. Una puerta se cierra detrás de ti.",
           "imagen": "imagenes/escenarios/m4-casa.jpg",
           "opciones": [
-            {
-              "texto": "Hablar en voz alta para que el equipo te oiga a través de las paredes",
-              "ir": "telar",
-              "confianza": {
-                "cassandra": 3,
-                "stone": 3,
-                "ezekiel": 3
-              },
-              "efectos": {
-                "vinculo": 1
+              {
+                "texto": "Seguir la pista hasta el pueblo donde las fábulas se han vuelto reales",
+                "ir": "fabulas_m4",
+                "gana": 4
               }
-            },
-            {
-              "texto": "Buscar el corazón de la Casa con conocimientos de ocultismo",
-              "ir": "telar",
-              "nec": "magia",
-              "gana": 4
-            },
-            {
-              "texto": "Romper la ventana más cercana y salir corriendo",
-              "ir": "telar",
-              "coste": 1,
-              "gana": 1
-            }
           ]
         },
         "telar": {
@@ -2246,24 +2382,16 @@ const DATOS_JUEGO = {
           "texto": "En una pirámide buscáis el sarcófago que, según Flynn, puede traer de vuelta la Biblioteca. Dulaque aparece con Lamia… y la apuñala por la espalda para abrir una puerta con su sangre. Cruza al Río del Tiempo. Flynn y Eve le siguen. Vosotros os quedáis guardando la puerta.",
           "imagen": "imagenes/escenarios/m6-egipto.jpg",
           "opciones": [
-            {
-              "texto": "Atender a Lamia, aunque sea tu enemiga",
-              "ir": "guardar_puerta",
-              "confianza": {
-                "cassandra": 4,
-                "eve": 3
+              {
+                "texto": "Atender a Lamia, aunque sea tu enemiga",
+                "ir": "guardar_puerta",
+                "gana": 3
               },
-              "efectos": {
-                "vinculo": 1
+              {
+                "texto": "Seguir la señal de las desapariciones en la ciudad",
+                "ir": "ciudad_luz_m4",
+                "gana": 4
               }
-            },
-            {
-              "texto": "Ignorarla y sellar la entrada",
-              "ir": "guardar_puerta",
-              "confianza": {
-                "ezekiel": 2
-              }
-            }
           ]
         },
         "guardar_puerta": {
@@ -2451,6 +2579,76 @@ const DATOS_JUEGO = {
               "texto": "Recibir a Flynn y Eve",
               "ir": "decision_arbol",
               "gana": 5
+            }
+          ]
+        },
+        "trineo_m4": {
+          "id": "trineo_m4",
+          "titulo": "El trineo en el Anexo",
+          "texto": "Santa ha dejado el trineo bajo custodia de la Biblioteca mientras sale de vacaciones con Flynn, Eve y Jenkins. La puerta mágica ha desaparecido y las cámaras registran a Lenore, la madre de Ezekiel. El rastro conduce al Banco de los Ladrones y a un adversario que quiere destruir el trineo para vengarse de su hermano.",
+          "imagen": "imagenes/escenarios/m4-anexo.jpg",
+          "capitulo": "Capítulo 6 · La carrera de medianoche",
+          "opciones": [
+            {
+              "texto": "Usar el trineo para seguir el rastro de la puerta",
+              "ir": "laberinto",
+              "gana": 4
+            }
+          ]
+        },
+        "manzana_discordia_m4": {
+          "id": "manzana_discordia_m4",
+          "titulo": "La manzana que enfrenta a los aliados",
+          "texto": "La reliquia robada ha llegado a una negociación entre facciones de dragones. Quien la toca empieza a interpretar cualquier desacuerdo como una ofensa y la disputa amenaza con despertar a criaturas bajo tierra. El equipo debe recuperar el objeto sin convertirse en otra facción enfrentada.",
+          "imagen": "imagenes/escenarios/m4-circulo-piedras.jpg",
+          "capitulo": "Capítulo 3 · La manzana de la discordia",
+          "opciones": [
+            {
+              "texto": "Separar a los representantes y recuperar la reliquia",
+              "ir": "traicion_cassandra",
+              "gana": 4
+            }
+          ]
+        },
+        "regla_tres_m4": {
+          "id": "regla_tres_m4",
+          "titulo": "La regla de tres",
+          "texto": "Tres estudiantes han convertido una rivalidad escolar en una competición de hechizos. Cada represalia multiplica la anterior y el patrón se repite con una precisión que no es casual. Stone reconoce una regla ritual: si el equipo responde con una cuarta agresión, solo alimentará la escalada.",
+          "imagen": "imagenes/escenarios/m4-laberinto.jpg",
+          "capitulo": "Capítulo 7 · La regla de tres",
+          "opciones": [
+            {
+              "texto": "Romper el ciclo sin devolver el hechizo",
+              "ir": "casa_encantada",
+              "gana": 4
+            }
+          ]
+        },
+        "fabulas_m4": {
+          "id": "fabulas_m4",
+          "titulo": "El pueblo escrito",
+          "texto": "En el pueblo, los relatos han dejado de ser relatos. Los personajes de los libros aparecen en las calles y fuerzan a los habitantes a repetir escenas que terminan en violencia. La salida no consiste en encontrar al protagonista, sino en averiguar qué historia está siendo reescrita y quién controla su desenlace.",
+          "imagen": "imagenes/escenarios/m4-casa.jpg",
+          "capitulo": "Capítulo 8 · Las fábulas de la perdición",
+          "opciones": [
+            {
+              "texto": "Comparar las versiones del cuento y localizar la alteración",
+              "ir": "telar",
+              "gana": 4
+            }
+          ]
+        },
+        "ciudad_luz_m4": {
+          "id": "ciudad_luz_m4",
+          "titulo": "La ciudad que desaparece",
+          "texto": "En una localidad aislada han desaparecido varias personas. Los testigos describen luces sobre los campos y creen que hay una incursión extraterrestre. Las lecturas del Anexo muestran una señal mágica bajo la ciudad: el fenómeno está ocultando a los desaparecidos, no llevándoselos al espacio.",
+          "imagen": "imagenes/escenarios/m6-egipto.jpg",
+          "capitulo": "Capítulo 9 · La ciudad de luz",
+          "opciones": [
+            {
+              "texto": "Seguir la señal hasta el punto donde se pliega el espacio",
+              "ir": "guardar_puerta",
+              "gana": 4
             }
           ]
         }
@@ -2715,34 +2913,11 @@ const DATOS_JUEGO = {
           "texto": "Ezekiel despierta dentro de una simulación: cada vez que alguien del equipo cae, todo vuelve a empezar. Solo él recuerda las partidas anteriores. Por primera vez, el mejor ladrón del mundo no sabe cómo salir.",
           "imagen": "imagenes/escenarios/m5-videojuego.jpg",
           "opciones": [
-            {
-              "texto": "Confiar en lo que Ezekiel recuerda y seguir su plan",
-              "ir": "telón",
-              "confianza": {
-                "ezekiel": 10
-              },
-              "efectos": {
-                "vinculo": 1
+              {
+                "texto": "Seguir la señal del artefacto hasta el centro de investigación",
+                "ir": "bucle_m5",
+                "gana": 3
               }
-            },
-            {
-              "texto": "Desmontar el código del juego",
-              "ir": "telón",
-              "nec": "tecnologia",
-              "gana": 4,
-              "confianza": {
-                "ezekiel": 5
-              }
-            },
-            {
-              "texto": "Hacerlo a tu manera, aunque falles",
-              "ir": "telón",
-              "coste": 1,
-              "gana": 1,
-              "confianza": {
-                "ezekiel": -4
-              }
-            }
           ]
         },
         "telón": {
@@ -2782,23 +2957,16 @@ const DATOS_JUEGO = {
           "texto": "Moriarty os intercepta. No ataca. 'Próspero quiere un mundo de personajes sin autor. Yo prefiero tener una historia que termine bien.' Ofrece ayudaros, a su manera.",
           "imagen": "imagenes/escenarios/m5-moriarty.jpg",
           "opciones": [
-            {
-              "texto": "Aceptar su ayuda, pero sin quitarle el ojo",
-              "ir": "puzle_epílogo",
-              "confianza": {
-                "eve": -2
+              {
+                "texto": "Aceptar su ayuda sin perderlo de vista",
+                "ir": "pueblo_ideal_m5",
+                "gana": 3
               },
-              "efectos": {
-                "vinculo": 1
+              {
+                "texto": "Rechazar el trato, pero seguir la pista que ha dejado",
+                "ir": "pueblo_ideal_m5",
+                "gana": 4
               }
-            },
-            {
-              "texto": "Rechazarle: no se negocia con Moriarty",
-              "ir": "puzle_epílogo",
-              "confianza": {
-                "eve": 3
-              }
-            }
           ]
         },
         "puzle_epílogo": {
@@ -2951,10 +3119,99 @@ const DATOS_JUEGO = {
   ]
 },
           "opciones": [
+              {
+                "texto": "Leer el epílogo y coordinar el viaje al pasado",
+                "ir": "shakespeare_1611_m5",
+                "gana": 4
+              }
+          ]
+        },
+        "bucle_m5": {
+          "id": "bucle_m5",
+          "titulo": "El mismo minuto",
+          "texto": "El centro de investigación repite los últimos minutos. Los científicos vuelven a entrar por la misma puerta, el ascensor marca idéntico piso y una alarma se reinicia antes de que podáis advertirles. El artefacto del laboratorio está atrapando el edificio en un bucle temporal.",
+          "imagen": "imagenes/escenarios/m5-videojuego.jpg",
+          "capitulo": "Capítulo 4 · El punto de salvación",
+          "opciones": [
             {
-              "texto": "Leer el epílogo en voz alta",
+              "texto": "Seguir la anomalía hasta el núcleo de energía",
+              "ir": "nucleo_bucle_m5",
+              "gana": 3
+            }
+          ]
+        },
+        "nucleo_bucle_m5": {
+          "id": "nucleo_bucle_m5",
+          "titulo": "El núcleo que reinicia el tiempo",
+          "texto": "El artefacto no está acelerando el tiempo: está restaurando una misma configuración cada vez que detecta una variación. El equipo debe separar la fuente de energía del circuito de memoria sin provocar otro reinicio.",
+          "imagen": "imagenes/escenarios/m5-videojuego.jpg",
+          "capitulo": "Capítulo 4 · El punto de salvación",
+          "opciones": [
+            {
+              "texto": "Desconectar el anclaje cuando el ciclo alcance el punto de reinicio",
+              "ir": "salida_bucle_m5",
+              "gana": 4
+            }
+          ]
+        },
+        "salida_bucle_m5": {
+          "id": "salida_bucle_m5",
+          "titulo": "El punto de salida",
+          "texto": "El ciclo se rompe. Los investigadores recuperan la consciencia y el equipo conserva el recuerdo de cada repetición. No habéis vencido al tiempo: habéis identificado el ancla que lo obligaba a repetirse.",
+          "imagen": "imagenes/escenarios/m5-videojuego.jpg",
+          "capitulo": "Capítulo 4 · El punto de salvación",
+          "opciones": [
+            {
+              "texto": "Reunirte con el equipo y seguir el rastro de Próspero",
+              "ir": "telón",
+              "gana": 3
+            }
+          ]
+        },
+        "pueblo_ideal_m5": {
+          "id": "pueblo_ideal_m5",
+          "titulo": "La vida que cada uno habría elegido",
+          "texto": "El pueblo parece perfecto, pero cada miembro del equipo vive una versión distinta de lo que más desea. Los detalles no encajan entre sí: la misma calle conduce a recuerdos incompatibles y nadie recuerda cómo llegó. La ilusión está diseñada para mantenerlos separados.",
+          "imagen": "imagenes/escenarios/m5-tormenta.jpg",
+          "capitulo": "Capítulo 5 · Los finales felices",
+          "opciones": [
+            {
+              "texto": "Buscar el detalle que delata la ilusión",
+              "ir": "ariel_m5",
+              "gana": 3
+            },
+            {
+              "texto": "Reunir al equipo antes de que el pueblo cambie otra vez",
+              "ir": "ariel_m5",
+              "gana": 4
+            }
+          ]
+        },
+        "ariel_m5": {
+          "id": "ariel_m5",
+          "titulo": "El mensajero de Próspero",
+          "texto": "Ariel aparece y confirma que la ilusión responde al poder recuperado por Próspero. Sigue ligado a su amo y no puede desobedecer una orden directa, pero deja claro que la magia del pueblo depende de una instrucción que puede ser interrumpida.",
+          "imagen": "imagenes/escenarios/m5-tormenta.jpg",
+          "capitulo": "Capítulo 5 · Los finales felices",
+          "opciones": [
+            {
+              "texto": "Aprovechar la grieta en la orden de Ariel y seguir hacia el epílogo",
+              "ir": "puzle_epílogo",
+              "gana": 4
+            }
+          ]
+        },
+        "shakespeare_1611_m5": {
+          "id": "shakespeare_1611_m5",
+          "titulo": "Londres, 1611",
+          "texto": "Flynn y Eve alcanzan el pasado y encuentran a Shakespeare en plena preparación de la obra. En el presente, el resto del equipo contiene a Próspero. La única oportunidad consiste en coordinar ambas épocas sin alterar el texto que debe llegar al escenario.",
+          "imagen": "imagenes/escenarios/m5-final.jpg",
+          "capitulo": "Capítulo 6 · El último telón",
+          "opciones": [
+            {
+              "texto": "Enviar a Shakespeare la advertencia y sincronizar el ataque del equipo",
               "ir": "decision_prospero",
-              "gana": 5
+              "gana": 4
             }
           ]
         }
@@ -3058,28 +3315,16 @@ const DATOS_JUEGO = {
           "texto": "En el Anexo solo queda una taza de café aún caliente y la agenda de Charlene abierta. Apep se la ha llevado. Flynn se queda inmóvil: Charlene lleva con él desde el primer día.",
           "imagen": "imagenes/escenarios/m6-anexo.jpg",
           "opciones": [
-            {
-              "texto": "Poner la mano en el hombro de Flynn",
-              "ir": "puzle_apep",
-              "confianza": {
-                "flynn": 10
+              {
+                "texto": "Investigar el artefacto adherido a Cassandra y la convención demoníaca",
+                "ir": "convencion_demonios_m6",
+                "gana": 3
+              },
+              {
+                "texto": "Seguir directamente el rastro de Charlene hacia el subsuelo",
+                "ir": "puzle_apep",
+                "gana": 4
               }
-            },
-            {
-              "texto": "Ponerte a buscar pistas sin perder un segundo",
-              "ir": "puzle_apep",
-              "nec": "arqueologia",
-              "gana": 3
-            },
-            {
-              "texto": "Revisar con Jenkins los archivos sobre Apep",
-              "ir": "puzle_apep",
-              "nec": "historia",
-              "gana": 3,
-              "confianza": {
-                "jenkins": 4
-              }
-            }
           ]
         },
         "puzle_apep": {
@@ -3185,36 +3430,11 @@ const DATOS_JUEGO = {
           "texto": "Una profecía circula entre los agentes de la D.O.S.A.: uno de los Bibliotecarios traicionará a los demás. Las miradas se cruzan. Apep se alimenta exactamente de esto.",
           "imagen": "imagenes/escenarios/m6-agencia.jpg",
           "opciones": [
-            {
-              "texto": "Decirlo en voz alta: 'No vamos a dejar que nos separe'",
-              "ir": "triangulo",
-              "efectos": {
-                "vinculo": 2
-              },
-              "confianza": {
-                "cassandra": 4,
-                "stone": 4,
-                "ezekiel": 4
+              {
+                "texto": "Escuchar la visión de Eve y analizar la profecía",
+                "ir": "vision_baird_m6",
+                "gana": 4
               }
-            },
-            {
-              "texto": "Vigilar en secreto a tus compañeros",
-              "ir": "triangulo",
-              "efectos": {
-                "caos": 1
-              },
-              "confianza": {
-                "cassandra": -5,
-                "stone": -5,
-                "ezekiel": -5
-              }
-            },
-            {
-              "texto": "Buscar el origen de la profecía",
-              "ir": "triangulo",
-              "nec": "intuicion",
-              "gana": 3
-            }
           ]
         },
         "triangulo": {
@@ -3288,33 +3508,11 @@ const DATOS_JUEGO = {
           "texto": "Apep por fin muestra lo que quería: la Caja de Pandora, donde duerme el Mal Puro. Tiene a Charlene a su lado, atada con cadenas de sombra. Rockwell y sus agentes llegan a la vez que vosotros. Por primera vez, la D.O.S.A. ve la magia de verdad.",
           "imagen": "imagenes/escenarios/m6-final.jpg",
           "opciones": [
-            {
-              "texto": "Pedir a Rockwell que trabaje con vosotros",
-              "ir": "rescate",
-              "nec": "liderazgo",
-              "gana": 4,
-              "efectos": {
-                "vinculo": 1
+              {
+                "texto": "Investigar el retiro donde los vampiros han vencido al sol",
+                "ir": "spa_vampiros_m6",
+                "gana": 3
               }
-            },
-            {
-              "texto": "Ir directo a liberar a Charlene",
-              "ir": "rescate",
-              "nec": "robo",
-              "gana": 4,
-              "confianza": {
-                "ezekiel": 5
-              }
-            },
-            {
-              "texto": "Lanzarte contra Apep sin plan",
-              "ir": "rescate",
-              "coste": 2,
-              "gana": 1,
-              "confianza": {
-                "eve": -5
-              }
-            }
           ]
         },
         "rescate": {
@@ -3324,11 +3522,11 @@ const DATOS_JUEGO = {
           "texto": "Charlene está libre y furiosa: 'Treinta años en la Biblioteca y es la primera vez que me secuestran. Que conste en acta'. Pero Apep ya tiene las manos sobre la tapa de la caja.",
           "imagen": "imagenes/escenarios/m6-final.jpg",
           "opciones": [
-            {
-              "texto": "Encerrarle con el conjuro del papiro",
-              "ir": "puzle_caja",
-              "gana": 3
-            }
+              {
+                "texto": "Seguir la pista del coleccionista hasta Shangri-La",
+                "ir": "shangrila_m6",
+                "gana": 4
+              }
           ]
         },
         "puzle_caja": {
@@ -3483,10 +3681,80 @@ const DATOS_JUEGO = {
   ]
 },
           "opciones": [
+              {
+                "texto": "Contener la ofensiva simultánea de D.O.S.A. y Apep",
+                "ir": "wrath_dosa_m6",
+                "gana": 4
+              }
+          ]
+        },
+        "convencion_demonios_m6": {
+          "id": "convencion_demonios_m6",
+          "titulo": "La convención bajo la ventisca",
+          "texto": "Un artefacto se ha adherido a Cassandra y reacciona a cada presencia sobrenatural. Stone y ella buscan refugio en un hotel aislado por la ventisca; dentro se celebra una convención de demonios que pretende hacerse con el objeto. Jenkins, Ezekiel y Eve buscan la forma de sacarlos sin entregar la reliquia.",
+          "imagen": "imagenes/escenarios/m6-anexo.jpg",
+          "capitulo": "Capítulo 1 · El ascenso del caos",
+          "opciones": [
             {
-              "texto": "Cerrar la caja con Apep dentro",
+              "texto": "Aislar el artefacto y sacar a Cassandra del hotel",
+              "ir": "puzle_apep",
+              "gana": 4
+            }
+          ]
+        },
+        "vision_baird_m6": {
+          "id": "vision_baird_m6",
+          "titulo": "La muerte que Eve ya ha visto",
+          "texto": "Eve describe una visión en la que un asesino sobrenatural la mata. Cada intento de evitarla parece acercar los acontecimientos a la misma escena. Jenkins advierte que una profecía puede convertirse en una trampa cuando todos actúan como si su desenlace fuera inevitable.",
+          "imagen": "imagenes/escenarios/m6-agencia.jpg",
+          "capitulo": "Capítulo 3 · La profecía",
+          "opciones": [
+            {
+              "texto": "Investigar qué condición mantiene activa la profecía",
+              "ir": "triangulo",
+              "gana": 4
+            }
+          ]
+        },
+        "spa_vampiros_m6": {
+          "id": "spa_vampiros_m6",
+          "titulo": "El retiro del sol",
+          "texto": "Los informes de combustión espontánea conducen a un retiro de bienestar dirigido por vampiros. Han encontrado un método para caminar bajo la luz del día y lo están probando con huéspedes que ignoran el precio. La cura aparente es otra forma de convertir a las personas en combustible.",
+          "imagen": "imagenes/escenarios/m3-cripta.jpg",
+          "capitulo": "Capítulo 5 · La cuestión eterna",
+          "opciones": [
+            {
+              "texto": "Seguir el rastro del tratamiento hasta el laboratorio del retiro",
+              "ir": "rescate",
+              "gana": 4
+            }
+          ]
+        },
+        "shangrila_m6": {
+          "id": "shangrila_m6",
+          "titulo": "La patria del Rey Mono",
+          "texto": "El rastro conduce a Shangri-La. La patria sagrada del Rey Mono ha sido ocupada por un coleccionista que busca artefactos capaces de alterar el equilibrio del universo. El equipo debe decidir qué reliquias evacuar primero y cómo evitar que el saqueo desestabilice el santuario.",
+          "imagen": "imagenes/escenarios/m6-final.jpg",
+          "capitulo": "Capítulo 6 · La separación fatal",
+          "opciones": [
+            {
+              "texto": "Proteger el santuario y recuperar el acceso a la cámara de la Caja",
+              "ir": "puzle_caja",
+              "gana": 4
+            }
+          ]
+        },
+        "wrath_dosa_m6": {
+          "id": "wrath_dosa_m6",
+          "titulo": "La Biblioteca bajo asedio",
+          "texto": "D.O.S.A. entra en la Biblioteca al mismo tiempo que Apep intenta liberar el caos. La agencia cree que puede contener la magia con protocolos y armamento; Apep aprovecha cada brecha de seguridad. El equipo debe impedir que ambos frentes conviertan el Anexo en el campo de batalla final.",
+          "imagen": "imagenes/escenarios/m6-final.jpg",
+          "capitulo": "Capítulo 7 · La ira del caos",
+          "opciones": [
+            {
+              "texto": "Cerrar el acceso de D.O.S.A. y sellar la cámara de Apep",
               "ir": "decision_apep",
-              "gana": 5
+              "gana": 4
             }
           ]
         }
@@ -3556,11 +3824,11 @@ const DATOS_JUEGO = {
           "texto": "El plano muestra una isla frente al puerto de Alejandría y una torre escalonada que guiaba a los barcos. El escriba ha tachado el nombre del monumento y pide recuperar el topónimo de la isla.",
           "imagen": "imagenes/escenarios/m7-biblioteca.jpg",
           "opciones": [
-            {
-              "texto": "Recuperar las piedras antes que nadie",
-              "ir": "fortuna",
-              "gana": 5
-            }
+              {
+                "texto": "Seguir el rastro del trineo y la puerta mágica",
+                "ir": "robo_navidad_m7",
+                "gana": 3
+              }
           ],
           "puzle": {
   "tipo": "palabra",
@@ -3588,27 +3856,11 @@ const DATOS_JUEGO = {
           "texto": "En un casino, la gente gana sin parar mientras en la calle todo el mundo sufre accidentes absurdos. El dueño tiene un artefacto que roba la suerte. Ezekiel se frota las manos: 'Por fin un caso a mi nivel'.",
           "imagen": "imagenes/escenarios/m7-casino.jpg",
           "opciones": [
-            {
-              "texto": "Que Ezekiel haga trampas a quien hace trampas",
-              "ir": "pantalla",
-              "nec": "robo",
-              "gana": 4,
-              "confianza": {
-                "ezekiel": 8
+              {
+                "texto": "Investigar la advertencia de un bibliotecario del pasado",
+                "ir": "corona_sangrienta_m7",
+                "gana": 4
               }
-            },
-            {
-              "texto": "Calcular las probabilidades imposibles",
-              "ir": "pantalla",
-              "nec": "calculo",
-              "gana": 4
-            },
-            {
-              "texto": "Apostar todo a una carta y rezar",
-              "ir": "pantalla",
-              "coste": 1,
-              "gana": 1
-            }
           ]
         },
         "pantalla": {
@@ -3673,26 +3925,11 @@ const DATOS_JUEGO = {
           "texto": "Eve va tras Nicole Noone, la primera Guardiana de Flynn. Nicole lleva cinco siglos viva y odia a la Biblioteca por haberla dejado atrás. Juntas recuperan un artefacto peligroso antes que unos ladrones de tumbas rusos. Eve vuelve preocupada: 'No está loca. Está herida'.",
           "imagen": "imagenes/escenarios/m7-recuerdos.jpg",
           "opciones": [
-            {
-              "texto": "Escuchar a Eve sin juzgar a Nicole",
-              "ir": "bosque",
-              "confianza": {
-                "eve": 8
-              },
-              "efectos": {
-                "compasion": true
+              {
+                "texto": "Ayudar a Nicole a recuperar el artefacto antes que los saqueadores",
+                "ir": "artefacto_tumbas_m7",
+                "gana": 4
               }
-            },
-            {
-              "texto": "Recordarle a Eve que Nicole es peligrosa",
-              "ir": "bosque",
-              "confianza": {
-                "eve": -3
-              },
-              "efectos": {
-                "firmeza": true
-              }
-            }
           ]
         },
         "bosque": {
@@ -3740,14 +3977,11 @@ const DATOS_JUEGO = {
           "texto": "El tronco conserva una inscripción griega junto a la palabra Lḗthē. El guardián no pide una confesión ni un secreto: busca el concepto filosófico que se opone a lo oculto y al olvido.",
           "imagen": "imagenes/escenarios/m4-arbol.jpg",
           "opciones": [
-            {
-              "texto": "Volver juntos al Anexo",
-              "ir": "campanas",
-              "gana": 5,
-              "efectos": {
-                "vinculo": 1
+              {
+                "texto": "Buscar a Cassandra en el pueblo que promete seguridad absoluta",
+                "ir": "havenport_m7",
+                "gana": 4
               }
-            }
           ],
           "puzle": {
   "tipo": "palabra",
@@ -3774,19 +4008,11 @@ const DATOS_JUEGO = {
           "texto": "Las campanas de la Biblioteca suenan sin parar: la ceremonia de anclaje debe hacerse ya, o la Biblioteca se soltará de la realidad. Solo una Guardiana y un Bibliotecario pueden unirse a ella. Para siempre.",
           "imagen": "imagenes/escenarios/m7-biblioteca.jpg",
           "opciones": [
-            {
-              "texto": "Leer con Cassandra el Ritual del Uno",
-              "ir": "juicio_uno",
-              "nec": "sinestesia",
-              "gana": 3
-            },
-            {
-              "texto": "Preguntar qué significa 'para siempre'",
-              "ir": "juicio_uno",
-              "confianza": {
-                "jenkins": 5
+              {
+                "texto": "Investigar los fantasmas de la recreación histórica",
+                "ir": "pueblo_feud_m7",
+                "gana": 4
               }
-            }
           ]
         },
         "juicio_uno": {
@@ -4211,601 +4437,727 @@ const DATOS_JUEGO = {
               "gana": 5
             }
           ]
+        },
+        "robo_navidad_m7": {
+          "id": "robo_navidad_m7",
+          "titulo": "El ladrón de Navidad",
+          "texto": "Santa deja el trineo en la Biblioteca mientras se toma un descanso. Lenore, la madre de Ezekiel, roba la puerta mágica y la usa para entrar en cámaras y bancos de ladrones. El Santo de los Ladrones quiere destruir el trineo para vengarse de Santa; recuperarlo exige seguir el rastro sin dejar a Lenore en sus manos.",
+          "imagen": "imagenes/escenarios/m7-biblioteca.jpg",
+          "capitulo": "Capítulo 2 · El ladrón de Navidad",
+          "opciones": [
+            {
+              "texto": "Recuperar la puerta y negociar la devolución del trineo",
+              "ir": "fortuna",
+              "gana": 4
+            }
+          ]
+        },
+        "corona_sangrienta_m7": {
+          "id": "corona_sangrienta_m7",
+          "titulo": "Darrington Dare",
+          "texto": "Un bibliotecario de otra época aparece para ayudar a detener a un enemigo antiguo. Flynn está fascinado con la posibilidad de trabajar junto a su héroe, pero Darrington deja una advertencia inquietante: la Biblioteca no puede sostener dos Bibliotecarios para siempre. La amenaza no es solo el enemigo que ha regresado, sino la idea de que el cargo deba pertenecer a una única persona.",
+          "imagen": "imagenes/escenarios/m7-casino.jpg",
+          "capitulo": "Capítulo 3 · La corona sangrienta",
+          "opciones": [
+            {
+              "texto": "Seguir la advertencia de Darrington y revisar la historia de la Biblioteca",
+              "ir": "pantalla",
+              "gana": 4
+            }
+          ]
+        },
+        "artefacto_tumbas_m7": {
+          "id": "artefacto_tumbas_m7",
+          "titulo": "El artefacto de las tumbas",
+          "texto": "Eve alcanza a Nicole antes de que un grupo de saqueadores rusos se lleve un artefacto peligroso. La recuperación exige colaborar con alguien que ya no confía en la Biblioteca. Nicole no discute solo la misión: cuestiona el precio de dedicar una vida entera a una institución que puede abandonarte.",
+          "imagen": "imagenes/escenarios/m7-recuerdos.jpg",
+          "capitulo": "Capítulo 4 · Las tumbas del tiempo",
+          "opciones": [
+            {
+              "texto": "Asegurar el artefacto y escuchar lo que Nicole tiene que decir",
+              "ir": "bosque",
+              "gana": 4
+            }
+          ]
+        },
+        "havenport_m7": {
+          "id": "havenport_m7",
+          "titulo": "Havenport, el lugar más seguro",
+          "texto": "Después de quedarse paralizada durante una misión, Cassandra se marcha a Havenport, una localidad que presume de ser la más segura del país. No hay accidentes, discusiones ni riesgos visibles. La tranquilidad parece perfecta hasta que el equipo descubre que la seguridad depende de que nadie pueda elegir salir del papel que el pueblo le ha asignado.",
+          "imagen": "imagenes/escenarios/m4-arbol.jpg",
+          "capitulo": "Capítulo 5 · El santuario oculto",
+          "opciones": [
+            {
+              "texto": "Encontrar el mecanismo que mantiene a Havenport inmóvil",
+              "ir": "campanas",
+              "gana": 4
+            }
+          ]
+        },
+        "pueblo_feud_m7": {
+          "id": "pueblo_feud_m7",
+          "titulo": "Un pueblo llamado Feud",
+          "texto": "Una recreación de la Guerra Civil está siendo interrumpida por apariciones. Los fantasmas no repiten una escena al azar: señalan contradicciones entre el relato turístico y lo que ocurrió realmente hace más de un siglo. El equipo debe separar la memoria histórica de la representación antes de que los vivos repitan la violencia.",
+          "imagen": "imagenes/escenarios/m7-biblioteca.jpg",
+          "capitulo": "Capítulo 6 · Un pueblo llamado Feud",
+          "opciones": [
+            {
+              "texto": "Reconstruir los hechos a partir de las pruebas materiales",
+              "ir": "jenkins_jeff_m7",
+              "gana": 4
+            }
+          ]
+        },
+        "jenkins_jeff_m7": {
+          "id": "jenkins_jeff_m7",
+          "titulo": "Jenkins, Jeff y la puerta trasera",
+          "texto": "Jenkins ha intercambiado el cuerpo con Jeff, un joven aficionado a los juegos de rol. El verdadero Jenkins está fuera de la Biblioteca y la puerta principal no lo reconoce. Para regresar debe ganarse la confianza del grupo de Dungeons & Dragons de Jeff y atravesar la entrada trasera antes de que el grimorio que provocó el intercambio libere al demonio que contiene.",
+          "imagen": "imagenes/escenarios/m7-recuerdos.jpg",
+          "capitulo": "Capítulo 7 · Un tal Jeff",
+          "opciones": [
+            {
+              "texto": "Confiar en el grupo de Jeff y reconstruir el acceso a la Biblioteca",
+              "ir": "juicio_uno",
+              "gana": 4
+            }
+          ]
         }
       }
     }
   ],
   "episodiosSerie": [
-    {
+      {
         "id": "s1e01",
         "temporada": 1,
         "episodio": 1,
+        "misionId": 4,
         "tituloOriginal": "And the Crown of King Arthur",
         "fechaEmision": "2014-12-07",
         "sinopsis": "Flynn y Eve deben proteger a los candidatos a Bibliotecario cuando una amenaza empieza a eliminarlos. La búsqueda conduce a la Corona de Arturo y a una conspiración que pone en peligro el futuro de la Biblioteca.",
         "personajesRelacionados": [
-            "flynn",
-            "eve",
-            "cassandra",
-            "stone",
-            "ezekiel"
+          "flynn",
+          "eve",
+          "cassandra",
+          "stone",
+          "ezekiel"
         ],
         "estadoContenido": "catalogo"
-    },
-    {
+      },
+      {
         "id": "s1e02",
         "temporada": 1,
         "episodio": 2,
+        "misionId": 4,
         "tituloOriginal": "And the Sword in the Stone",
         "fechaEmision": "2014-12-07",
         "sinopsis": "La Hermandad de la Serpiente intenta devolver la magia al mundo. Flynn, Eve y los nuevos Bibliotecarios deben impedir que sus planes culminen alrededor de la espada legendaria.",
         "personajesRelacionados": [
-            "flynn",
-            "eve",
-            "cassandra",
-            "stone",
-            "ezekiel"
+          "flynn",
+          "eve",
+          "cassandra",
+          "stone",
+          "ezekiel"
         ],
         "estadoContenido": "catalogo"
-    },
-    {
+      },
+      {
         "id": "s1e03",
         "temporada": 1,
         "episodio": 3,
+        "misionId": 4,
         "tituloOriginal": "And the Horns of a Dilemma",
         "fechaEmision": "2014-12-14",
         "sinopsis": "En su primera misión sin Flynn, el equipo queda atrapado en un laberinto sobrenatural oculto bajo un rascacielos. Eve debe encontrar la forma de reunirlos y guiarlos a salvo.",
         "personajesRelacionados": [
-            "eve",
-            "cassandra",
-            "stone",
-            "ezekiel"
+          "eve",
+          "cassandra",
+          "stone",
+          "ezekiel"
         ],
         "estadoContenido": "catalogo"
-    },
-    {
+      },
+      {
         "id": "s1e04",
         "temporada": 1,
         "episodio": 4,
+        "misionId": 4,
         "tituloOriginal": "And Santa's Midnight Run",
         "fechaEmision": "2014-12-21",
         "sinopsis": "La Hermandad de la Serpiente amenaza a Santa Claus. Los Bibliotecarios emprenden una carrera para rescatarlo y permitir que cumpla el verdadero propósito mágico de la Navidad.",
         "personajesRelacionados": [
-            "eve",
-            "cassandra",
-            "stone",
-            "ezekiel"
+          "eve",
+          "cassandra",
+          "stone",
+          "ezekiel"
         ],
         "estadoContenido": "catalogo"
-    },
-    {
+      },
+      {
         "id": "s1e05",
         "temporada": 1,
         "episodio": 5,
+        "misionId": 4,
         "tituloOriginal": "And the Apple of Discord",
         "fechaEmision": "2014-12-28",
         "sinopsis": "El despertar de dragones enterrados amenaza con provocar una catástrofe. Flynn regresa para ayudar al equipo a localizar el tesoro que puede estar relacionado con la antigua amenaza.",
         "personajesRelacionados": [
-            "flynn",
-            "cassandra",
-            "stone",
-            "ezekiel"
+          "flynn",
+          "cassandra",
+          "stone",
+          "ezekiel"
         ],
         "estadoContenido": "catalogo"
-    },
-    {
+      },
+      {
         "id": "s1e06",
         "temporada": 1,
         "episodio": 6,
+        "misionId": 4,
         "tituloOriginal": "And the Fables of Doom",
         "fechaEmision": "2015-01-04",
         "sinopsis": "En un pueblo, los cuentos de hadas dejan de ser relatos inofensivos y empiezan a cobrar vida. El equipo debe descubrir cómo detener las historias antes de que sus criaturas destruyan la localidad.",
         "personajesRelacionados": [],
         "estadoContenido": "catalogo"
-    },
-    {
+      },
+      {
         "id": "s1e07",
         "temporada": 1,
         "episodio": 7,
+        "misionId": 4,
         "tituloOriginal": "And the Rule of Three",
         "fechaEmision": "2015-01-11",
         "sinopsis": "Un grupo de estudiantes utiliza la brujería para sabotearse entre sí. Los Bibliotecarios investigan el origen de la rivalidad mágica antes de que la competición termine en desastre.",
         "personajesRelacionados": [],
         "estadoContenido": "catalogo"
-    },
-    {
+      },
+      {
         "id": "s1e08",
         "temporada": 1,
         "episodio": 8,
+        "misionId": 4,
         "tituloOriginal": "And the Heart of Darkness",
         "fechaEmision": "2015-01-11",
         "sinopsis": "El equipo se enfrenta a la casa que se encuentra detrás de las leyendas sobre casas encantadas. Para detener la amenaza, tendrá que descubrir la naturaleza de ese lugar y cómo destruirlo.",
         "personajesRelacionados": [],
         "estadoContenido": "catalogo"
-    },
-    {
+      },
+      {
         "id": "s1e09",
         "temporada": 1,
         "episodio": 9,
+        "misionId": 4,
         "tituloOriginal": "And the City of Light",
         "fechaEmision": "2015-01-18",
         "sinopsis": "Una investigación por desapariciones en una pequeña localidad rural conduce a una explicación que parece apuntar a una invasión extraterrestre. Los Bibliotecarios deben separar las apariencias de la verdadera amenaza.",
         "personajesRelacionados": [],
         "estadoContenido": "catalogo"
-    },
-    {
+      },
+      {
         "id": "s1e10",
         "temporada": 1,
         "episodio": 10,
+        "misionId": 4,
         "tituloOriginal": "And the Loom of Fate",
         "fechaEmision": "2015-01-18",
         "sinopsis": "Dulaque altera el curso del destino y Eve comienza a atravesar líneas temporales alternativas. Cada realidad muestra un futuro distinto para los Bibliotecarios y un peligro que parece aguardarla.",
         "personajesRelacionados": [
-            "eve",
-            "flynn"
+          "eve",
+          "flynn"
         ],
         "estadoContenido": "catalogo"
-    },
-    {
+      },
+      {
         "id": "s2e01",
         "temporada": 2,
         "episodio": 1,
+        "misionId": 5,
         "tituloOriginal": "And the Drowned Book",
         "fechaEmision": "2015-11-01",
         "sinopsis": "Tras el regreso de la Biblioteca del Vacío, Jenkins detecta que algo no funciona como debería. Una enorme tormenta sobre Manhattan reúne de nuevo al equipo para investigar la anomalía.",
         "personajesRelacionados": [
-            "jenkins",
-            "flynn",
-            "eve",
-            "cassandra",
-            "stone",
-            "ezekiel"
+          "jenkins",
+          "flynn",
+          "eve",
+          "cassandra",
+          "stone",
+          "ezekiel"
         ],
         "estadoContenido": "catalogo"
-    },
-    {
+      },
+      {
         "id": "s2e02",
         "temporada": 2,
         "episodio": 2,
+        "misionId": 5,
         "tituloOriginal": "And the Broken Staff",
         "fechaEmision": "2015-11-01",
         "sinopsis": "Próspero convoca personajes ficticios para recuperar las partes de su báculo. Los Bibliotecarios se enfrentan a criaturas literarias y a Moriarty mientras Flynn y Eve discrepan sobre cómo detenerlo.",
         "personajesRelacionados": [
-            "flynn",
-            "eve",
-            "jenkins",
-            "cassandra",
-            "stone",
-            "ezekiel"
+          "flynn",
+          "eve",
+          "jenkins",
+          "cassandra",
+          "stone",
+          "ezekiel"
         ],
         "estadoContenido": "catalogo"
-    },
-    {
+      },
+      {
         "id": "s2e03",
         "temporada": 2,
         "episodio": 3,
+        "misionId": 5,
         "tituloOriginal": "And What Lies Beneath the Stones",
         "fechaEmision": "2015-11-08",
         "sinopsis": "Stone, Cassandra y Ezekiel investigan un derrumbe en una explotación petrolífera que ha liberado a Hokolonote, una entidad que cambia de forma y se fortalece con cada mentira. Para vencerla deberán afrontar sus propios conflictos.",
         "personajesRelacionados": [
-            "cassandra",
-            "stone",
-            "ezekiel"
+          "cassandra",
+          "stone",
+          "ezekiel"
         ],
         "estadoContenido": "catalogo"
-    },
-    {
+      },
+      {
         "id": "s2e04",
         "temporada": 2,
         "episodio": 4,
+        "misionId": 5,
         "tituloOriginal": "And the Cost of Education",
         "fechaEmision": "2015-11-15",
         "sinopsis": "La desaparición de estudiantes en Wexler College lleva al equipo a una institución vinculada a las teorías de un historiador y arquitecto obsesionado con otras dimensiones. Cassandra recibe además una propuesta difícil de rechazar.",
         "personajesRelacionados": [
-            "cassandra"
+          "cassandra"
         ],
         "estadoContenido": "catalogo"
-    },
-    {
+      },
+      {
         "id": "s2e05",
         "temporada": 2,
         "episodio": 5,
+        "misionId": 5,
         "tituloOriginal": "And the Hollow Men",
         "fechaEmision": "2015-11-22",
         "sinopsis": "Mientras Flynn busca artefactos desaparecidos, un desconocido que sufre amnesia lo secuestra y aparece relacionado con las reliquias perdidas. La carrera por el Báculo de Zaratustra se complica con los planes de Próspero.",
         "personajesRelacionados": [],
         "estadoContenido": "catalogo"
-    },
-    {
+      },
+      {
         "id": "s2e06",
         "temporada": 2,
         "episodio": 6,
+        "misionId": 5,
         "tituloOriginal": "And the Infernal Contract",
         "fechaEmision": "2015-11-29",
         "sinopsis": "Un antiguo amigo de Eve, candidato a alcalde, queda envuelto en un escándalo relacionado con una persona desaparecida y un contrato literal con el Diablo. Eve acaba luchando por su alma y por las del equipo.",
         "personajesRelacionados": [
-            "eve"
+          "eve"
         ],
         "estadoContenido": "catalogo"
-    },
-    {
+      },
+      {
         "id": "s2e07",
         "temporada": 2,
         "episodio": 7,
+        "misionId": 5,
         "tituloOriginal": "And the Image of Image",
         "fechaEmision": "2015-12-06",
         "sinopsis": "Varias personas sufren las consecuencias de accidentes y actos que no cometieron. La investigación conduce a Dorian Gray y a una versión de su magia vinculada a los autorretratos digitales.",
         "personajesRelacionados": [],
         "estadoContenido": "catalogo"
-    },
-    {
+      },
+      {
         "id": "s2e08",
         "temporada": 2,
         "episodio": 8,
+        "misionId": 5,
         "tituloOriginal": "And the Point of Salvation",
         "fechaEmision": "2015-12-13",
         "sinopsis": "El Libro de Recortes envía al equipo a un centro de investigación cuyos trabajadores han sido transformados por una fuente de energía extraña. Al desconectarla, los Bibliotecarios quedan atrapados en un bucle temporal.",
         "personajesRelacionados": [],
         "estadoContenido": "catalogo"
-    },
-    {
+      },
+      {
         "id": "s2e09",
         "temporada": 2,
         "episodio": 9,
+        "misionId": 5,
         "tituloOriginal": "And the Happily Ever Afters",
         "fechaEmision": "2015-12-20",
         "sinopsis": "Los miembros del equipo aparecen viviendo versiones ideales de sus vidas y han olvidado quiénes son. Una nueva amenaza relacionada con Ariel los obliga a decidir si renuncian a sus finales perfectos para volver a estar juntos.",
         "personajesRelacionados": [
-            "flynn",
-            "eve",
-            "jenkins",
-            "cassandra",
-            "stone",
-            "ezekiel"
+          "flynn",
+          "eve",
+          "jenkins",
+          "cassandra",
+          "stone",
+          "ezekiel"
         ],
         "estadoContenido": "catalogo"
-    },
-    {
+      },
+      {
         "id": "s2e10",
         "temporada": 2,
         "episodio": 10,
+        "misionId": 5,
         "tituloOriginal": "And the Final Curtain",
         "fechaEmision": "2015-12-27",
         "sinopsis": "La magia renovada de Próspero altera la tecnología y transforma el mundo en una utopía forestal impuesta. Flynn y Eve viajan a 1611 mientras sus compañeros combaten en el presente; solo coordinándose podrán vencerlo.",
         "personajesRelacionados": [
-            "flynn",
-            "eve",
-            "jenkins",
-            "cassandra",
-            "stone",
-            "ezekiel"
+          "flynn",
+          "eve",
+          "jenkins",
+          "cassandra",
+          "stone",
+          "ezekiel"
         ],
         "estadoContenido": "catalogo"
-    },
-    {
+      },
+      {
         "id": "s3e01",
         "temporada": 3,
         "episodio": 1,
+        "misionId": 6,
         "tituloOriginal": "And the Rise of Chaos",
         "fechaEmision": "2016-11-20",
         "sinopsis": "Apep ocupa un cuerpo humano e intenta liberar el Mal Puro. Para detenerlo, los Bibliotecarios descifran pistas en un museo científico, donde incluso las figuras de exposición parecen tener advertencias que revelar.",
         "personajesRelacionados": [
-            "flynn",
-            "eve",
-            "jenkins",
-            "cassandra",
-            "stone",
-            "ezekiel"
+          "flynn",
+          "eve",
+          "jenkins",
+          "cassandra",
+          "stone",
+          "ezekiel"
         ],
         "estadoContenido": "catalogo"
-    },
-    {
+      },
+      {
         "id": "s3e02",
         "temporada": 3,
         "episodio": 2,
+        "misionId": 6,
         "tituloOriginal": "And the Fangs of Death",
         "fechaEmision": "2016-11-27",
         "sinopsis": "Flynn dirige una misión para rescatar a Charlene, pero el equipo cae en una trampa subterránea poblada por hombres lobo egipcios. Apep está detrás de la emboscada y pretende acabar con los Bibliotecarios.",
         "personajesRelacionados": [
-            "flynn",
-            "eve",
-            "jenkins",
-            "cassandra",
-            "stone",
-            "ezekiel"
+          "flynn",
+          "eve",
+          "jenkins",
+          "cassandra",
+          "stone",
+          "ezekiel"
         ],
         "estadoContenido": "catalogo"
-    },
-    {
+      },
+      {
         "id": "s3e03",
         "temporada": 3,
         "episodio": 3,
+        "misionId": 6,
         "tituloOriginal": "And the Reunion of Evil",
         "fechaEmision": "2016-12-04",
         "sinopsis": "Un artefacto se adhiere a Cassandra durante una recuperación rutinaria. Mientras tanto, Stone y ella buscan refugio de una tormenta en un hotel que celebra una convención de demonios interesados en la reliquia.",
         "personajesRelacionados": [
-            "cassandra",
-            "stone"
+          "cassandra",
+          "stone"
         ],
         "estadoContenido": "catalogo"
-    },
-    {
+      },
+      {
         "id": "s3e04",
         "temporada": 3,
         "episodio": 4,
+        "misionId": 6,
         "tituloOriginal": "And the Self-Fulfilling Prophecy",
         "fechaEmision": "2016-12-11",
         "sinopsis": "Una visión anuncia que un asesino sobrenatural matará a Eve. La Guardiana intenta cambiar el curso de la profecía, pero cada decisión puede acercarla al destino que quiere evitar.",
         "personajesRelacionados": [
-            "eve"
+          "eve"
         ],
         "estadoContenido": "catalogo"
-    },
-    {
+      },
+      {
         "id": "s3e05",
         "temporada": 3,
         "episodio": 5,
+        "misionId": 6,
         "tituloOriginal": "And the Tears of a Clown",
         "fechaEmision": "2016-12-18",
         "sinopsis": "La investigación de un carnaval ambulante revela a un mago cuyo uso de magia auténtica ha terminado corrompiéndolo. El equipo debe descubrir qué se oculta tras el espectáculo.",
         "personajesRelacionados": [],
         "estadoContenido": "catalogo"
-    },
-    {
+      },
+      {
         "id": "s3e06",
         "temporada": 3,
         "episodio": 6,
+        "misionId": 6,
         "tituloOriginal": "And the Trial of the Triangle",
         "fechaEmision": "2016-12-25",
         "sinopsis": "Para frenar la expansión del Mal Puro, los Bibliotecarios buscan el Ojo de Ra y estudian el misterio del Triángulo de las Bermudas. Flynn afronta una serie de pruebas que revelan aspectos de sí mismo.",
         "personajesRelacionados": [
-            "flynn"
+          "flynn"
         ],
         "estadoContenido": "catalogo"
-    },
-    {
+      },
+      {
         "id": "s3e07",
         "temporada": 3,
         "episodio": 7,
+        "misionId": 6,
         "tituloOriginal": "And the Curse of Cindy",
         "fechaEmision": "2017-01-01",
         "sinopsis": "Cindy Kroger se vuelve repentinamente popular gracias a una poción de amor. Los Bibliotecarios deben detenerla antes de que lance un hechizo capaz de convertir al mundo entero en sus admiradores.",
         "personajesRelacionados": [],
         "estadoContenido": "catalogo"
-    },
-    {
+      },
+      {
         "id": "s3e08",
         "temporada": 3,
         "episodio": 8,
+        "misionId": 6,
         "tituloOriginal": "And the Eternal Question",
         "fechaEmision": "2017-01-08",
         "sinopsis": "Una serie de combustiones espontáneas conduce al equipo a un centro de bienestar dirigido por vampiros. Allí se investiga el secreto que les permite caminar bajo la luz del sol.",
         "personajesRelacionados": [],
         "estadoContenido": "catalogo"
-    },
-    {
+      },
+      {
         "id": "s3e09",
         "temporada": 3,
         "episodio": 9,
+        "misionId": 6,
         "tituloOriginal": "And the Fatal Separation",
         "fechaEmision": "2017-01-15",
         "sinopsis": "Shangri-La, el hogar sagrado del Rey Mono, cae en manos de un despiadado coleccionista de artefactos mágicos. Los Bibliotecarios se reúnen para salvar el lugar, aunque el precio podría ser terrible.",
         "personajesRelacionados": [
-            "flynn",
-            "eve",
-            "jenkins",
-            "cassandra",
-            "stone",
-            "ezekiel"
+          "flynn",
+          "eve",
+          "jenkins",
+          "cassandra",
+          "stone",
+          "ezekiel"
         ],
         "estadoContenido": "catalogo"
-    },
-    {
+      },
+      {
         "id": "s3e10",
         "temporada": 3,
         "episodio": 10,
+        "misionId": 6,
         "tituloOriginal": "And the Wrath of Chaos",
         "fechaEmision": "2017-01-22",
         "sinopsis": "La batalla contra el Caos alcanza el Anexo: DOSA y Apep atacan al mismo tiempo. Flynn, Eve, Stone, Cassandra, Ezekiel y Jenkins deben dejar a un lado sus diferencias para salvar la Biblioteca y el mundo.",
         "personajesRelacionados": [
-            "flynn",
-            "eve",
-            "jenkins",
-            "cassandra",
-            "stone",
-            "ezekiel"
+          "flynn",
+          "eve",
+          "jenkins",
+          "cassandra",
+          "stone",
+          "ezekiel"
         ],
         "estadoContenido": "catalogo"
-    },
-    {
+      },
+      {
         "id": "s4e01",
         "temporada": 4,
         "episodio": 1,
+        "misionId": 7,
         "tituloOriginal": "And the Dark Secret",
         "fechaEmision": "2017-12-13",
         "sinopsis": "Una secta secreta vinculada al Vaticano descubre un mapa con la ubicación de las cuatro piedras angulares de la Biblioteca de Alejandría. Flynn y el equipo buscan impedir que se utilicen para destruir la Biblioteca.",
         "personajesRelacionados": [
-            "flynn",
-            "eve",
-            "jenkins",
-            "cassandra",
-            "stone",
-            "ezekiel"
+          "flynn",
+          "eve",
+          "jenkins",
+          "cassandra",
+          "stone",
+          "ezekiel"
         ],
         "estadoContenido": "catalogo"
-    },
-    {
+      },
+      {
         "id": "s4e02",
         "temporada": 4,
         "episodio": 2,
+        "misionId": 7,
         "tituloOriginal": "And the Steal of Fortune",
         "fechaEmision": "2017-12-13",
         "sinopsis": "Una oleada de accidentes provocados por la mala suerte conduce a los Bibliotecarios hasta un casino. Su propietario parece utilizar un artefacto capaz de robar la fortuna de otras personas.",
         "personajesRelacionados": [
-            "flynn",
-            "eve",
-            "jenkins",
-            "cassandra",
-            "stone",
-            "ezekiel"
+          "flynn",
+          "eve",
+          "jenkins",
+          "cassandra",
+          "stone",
+          "ezekiel"
         ],
         "estadoContenido": "catalogo"
-    },
-    {
+      },
+      {
         "id": "s4e03",
         "temporada": 4,
         "episodio": 3,
+        "misionId": 7,
         "tituloOriginal": "And the Christmas Thief",
         "fechaEmision": "2017-12-20",
         "sinopsis": "Santa se lleva a Flynn, Eve y Jenkins de vacaciones y deja su trineo al cuidado del equipo. Cuando la madre de Ezekiel roba la puerta mágica, los Bibliotecarios deben salvarla y proteger la Navidad del patrón de los ladrones.",
         "personajesRelacionados": [
-            "flynn",
-            "eve",
-            "jenkins",
-            "ezekiel"
+          "flynn",
+          "eve",
+          "jenkins",
+          "ezekiel"
         ],
         "estadoContenido": "catalogo"
-    },
-    {
+      },
+      {
         "id": "s4e04",
         "temporada": 4,
         "episodio": 4,
+        "misionId": 7,
         "tituloOriginal": "And the Silver Screen",
         "fechaEmision": "2017-12-20",
         "sinopsis": "Flynn y Eve quedan atrapados dentro de una película clásica de cine negro. El resto del equipo entra también en ese mundo cinematográfico y debe dominar sus reglas para encontrar la salida.",
         "personajesRelacionados": [
-            "flynn",
-            "eve",
-            "jenkins",
-            "cassandra",
-            "stone",
-            "ezekiel"
+          "flynn",
+          "eve",
+          "jenkins",
+          "cassandra",
+          "stone",
+          "ezekiel"
         ],
         "estadoContenido": "catalogo"
-    },
-    {
+      },
+      {
         "id": "s4e05",
         "temporada": 4,
         "episodio": 5,
+        "misionId": 7,
         "tituloOriginal": "And the Bleeding Crown",
         "fechaEmision": "2017-12-27",
         "sinopsis": "Un Bibliotecario de otra época se une al equipo para enfrentarse a un enemigo antiguo. Flynn conoce a su héroe, Darrington Dare, pero una advertencia sobre la existencia de un único Bibliotecario amenaza con dividirlos.",
         "personajesRelacionados": [
-            "flynn",
-            "eve",
-            "jenkins",
-            "cassandra",
-            "stone",
-            "ezekiel"
+          "flynn",
+          "eve",
+          "jenkins",
+          "cassandra",
+          "stone",
+          "ezekiel"
         ],
         "estadoContenido": "catalogo"
-    },
-    {
+      },
+      {
         "id": "s4e06",
         "temporada": 4,
         "episodio": 6,
+        "misionId": 7,
         "tituloOriginal": "And the Graves of Time",
         "fechaEmision": "2017-12-27",
         "sinopsis": "Eve intenta reparar la relación de Nicole Noone con la Biblioteca y termina acompañándola en la recuperación de un artefacto peligroso. La misión también obliga a ambas a enfrentarse a lo que significa ser Guardiana.",
         "personajesRelacionados": [
-            "eve",
-            "nicole"
+          "eve",
+          "nicole"
         ],
         "estadoContenido": "catalogo"
-    },
-    {
+      },
+      {
         "id": "s4e07",
         "temporada": 4,
         "episodio": 7,
+        "misionId": 7,
         "tituloOriginal": "And the Disenchanted Forest",
         "fechaEmision": "2018-01-03",
         "sinopsis": "Las tensiones internas llevan a Eve a organizar una actividad de equipo en un campamento junto a un bosque. Las desapariciones y una posible criatura oculta convierten la convivencia en una investigación sobrenatural.",
         "personajesRelacionados": [
-            "eve",
-            "flynn",
-            "jenkins",
-            "cassandra",
-            "stone",
-            "ezekiel"
+          "eve",
+          "flynn",
+          "jenkins",
+          "cassandra",
+          "stone",
+          "ezekiel"
         ],
         "estadoContenido": "catalogo"
-    },
-    {
+      },
+      {
         "id": "s4e08",
         "temporada": 4,
         "episodio": 8,
+        "misionId": 7,
         "tituloOriginal": "And the Hidden Sanctuary",
         "fechaEmision": "2018-01-10",
         "sinopsis": "Después de quedarse paralizada durante una misión, Cassandra busca descanso en Havenport, una localidad que presume de ser la más segura del país. Pronto descubre que esa tranquilidad puede esconder un precio.",
         "personajesRelacionados": [
-            "cassandra"
+          "cassandra"
         ],
         "estadoContenido": "catalogo"
-    },
-    {
+      },
+      {
         "id": "s4e09",
         "temporada": 4,
         "episodio": 9,
+        "misionId": 7,
         "tituloOriginal": "And a Town Called Feud",
         "fechaEmision": "2018-01-17",
         "sinopsis": "Una recreación de la Guerra Civil en el pueblo de Feud se ve perturbada por fantasmas. Los Bibliotecarios investigan qué ocurrió realmente allí más de un siglo atrás.",
         "personajesRelacionados": [
-            "flynn",
-            "eve",
-            "jenkins",
-            "cassandra",
-            "stone",
-            "ezekiel"
+          "flynn",
+          "eve",
+          "jenkins",
+          "cassandra",
+          "stone",
+          "ezekiel"
         ],
         "estadoContenido": "catalogo"
-    },
-    {
+      },
+      {
         "id": "s4e10",
         "temporada": 4,
         "episodio": 10,
+        "misionId": 7,
         "tituloOriginal": "And Some Dude Named Jeff",
         "fechaEmision": "2018-01-24",
         "sinopsis": "Jenkins intercambia cuerpos accidentalmente con Jeff, un joven de 28 años. Para regresar al Anexo y corregir el error, necesita la ayuda de los amigos aficionados a los juegos de rol de Jeff.",
         "personajesRelacionados": [
-            "jenkins"
+          "jenkins"
         ],
         "estadoContenido": "catalogo"
-    },
-    {
+      },
+      {
         "id": "s4e11",
         "temporada": 4,
         "episodio": 11,
+        "misionId": 7,
         "tituloOriginal": "And the Trial of the One",
         "fechaEmision": "2018-01-31",
         "sinopsis": "La Biblioteca decide quién debe quedar vinculado a Eve y somete al equipo a una prueba extrema. Los Bibliotecarios quedan atrapados en un paisaje formado por sus peores pesadillas.",
         "personajesRelacionados": [
-            "flynn",
-            "eve",
-            "jenkins",
-            "cassandra",
-            "stone",
-            "ezekiel"
+          "flynn",
+          "eve",
+          "jenkins",
+          "cassandra",
+          "stone",
+          "ezekiel"
         ],
         "estadoContenido": "catalogo"
-    },
-    {
+      },
+      {
         "id": "s4e12",
         "temporada": 4,
         "episodio": 12,
+        "misionId": 7,
         "tituloOriginal": "And the Echoes of Memory",
         "fechaEmision": "2018-02-07",
         "sinopsis": "El mundo se transforma en una realidad donde la Biblioteca nunca existió. Eve debe reunir de nuevo a los Bibliotecarios antes de que ese mundo sin conocimiento se convierta en permanente.",
         "personajesRelacionados": [
-            "eve",
-            "flynn",
-            "jenkins",
-            "cassandra",
-            "stone",
-            "ezekiel"
+          "eve",
+          "flynn",
+          "jenkins",
+          "cassandra",
+          "stone",
+          "ezekiel"
         ],
         "estadoContenido": "catalogo"
-    }
-],
+      }
+  ],
   "protagonistas": [
     "flynn",
     "eve",

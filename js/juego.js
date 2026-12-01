@@ -2193,6 +2193,7 @@ const EstadoJuego = {
     if (!episodio) return;
     this.sonido("pagina");
     const fecha = new Date(episodio.fechaEmision + "T12:00:00").toLocaleDateString("es-ES", {day:"numeric",month:"long",year:"numeric"});
+    const campanaTemporada = DATOS_JUEGO.misiones.find(m => m.id === episodio.misionId);
     let dialogo = document.getElementById("dialogo-ficha-episodio");
     if (!dialogo) {
       dialogo = document.createElement("dialog");
@@ -2212,13 +2213,31 @@ const EstadoJuego = {
           <h4>Personajes relacionados</h4>
           <div class="ficha-episodio-etiquetas">${(episodio.personajesRelacionados || []).map(id => DATOS_JUEGO.personajes[id]).filter(Boolean).map(personaje => `<span class="ficha-episodio-etiqueta">${escHTML(personaje.nombre)}</span>`).join("") || "<span class='ficha-episodio-sin-datos'>Sin personajes indexados en este registro.</span>"}</div>
         </section>
-        <p class="ficha-episodio-nota">Registro de catálogo de la temporada ${episodio.temporada}. Esta ficha describe el episodio de la serie; no es una aventura jugable individual. Para considerarlo jugable tendrá que contar con escenas, decisiones y acertijos propios.</p>
+        <section class="ficha-episodio-campana">
+          <h4>Volumen narrativo relacionado</h4>
+          <p>${campanaTemporada ? escHTML(campanaTemporada.titulo) : "Campaña de temporada pendiente de vincular"}</p>
+          <span>El episodio está indexado dentro del arco de su temporada. La campaña conserva su propio recorrido y no convierte esta ficha en una misión individual.</span>
+          <button class="boton-dorado boton-episodio-campana" type="button" ${campanaTemporada ? "" : "disabled"}>Abrir campaña de temporada</button>
+        </section>
+        <p class="ficha-episodio-nota">Registro de catálogo de la temporada ${episodio.temporada}. Esta ficha describe el episodio de la serie; no es una aventura jugable individual. La campaña vinculada representa el arco general de temporada.</p>
         <button class="boton-dorado cerrar-ficha-episodio-final" type="button">Volver a la estantería</button>
       </div>
     `;
     const cerrar = () => { if (dialogo.open) dialogo.close(); };
     dialogo.querySelector(".cerrar-ficha-episodio").addEventListener("click", cerrar);
     dialogo.querySelector(".cerrar-ficha-episodio-final").addEventListener("click", cerrar);
+    const botonCampana = dialogo.querySelector(".boton-episodio-campana");
+    if (botonCampana && campanaTemporada) {
+      botonCampana.addEventListener("click", () => {
+        cerrar();
+        const tomo = document.getElementById("tomo-mision-" + episodio.misionId);
+        if (!tomo) return;
+        tomo.scrollIntoView({behavior: "smooth", block: "center"});
+        const botonTomo = tomo.querySelector(".boton-tapa-libro");
+        if (botonTomo && !botonTomo.disabled) botonTomo.click();
+        else this.mostrarNotificacionGuardado("Este volumen sigue sellado. Completa primero las campañas anteriores.", 3500);
+      });
+    }
     dialogo.addEventListener("click", event => { if (event.target === dialogo) cerrar(); }, {once:true});
     if (!dialogo.open) dialogo.showModal();
   },
