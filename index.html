@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/estilo.css">\n  <link rel="stylesheet" href="css/biblioteca.css">
   <link rel="stylesheet" href="css/experiencia.css">
 </head>
 <body>
@@ -49,7 +49,40 @@
       <symbol id="i-sello" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7.5l1.4 2.9 3.1.4-2.3 2.2.6 3.1L12 14.6l-2.8 1.5.6-3.1-2.3-2.2 3.1-.4z"/></symbol>
     </defs>
   </svg>
-  <section id="pantalla-intro" class="intro" aria-label="Bienvenida a la Biblioteca">
+  <section id="portal-biblioteca" class="portal-biblioteca" aria-labelledby="portal-titulo">
+    <div class="portal-atmosfera" aria-hidden="true"><span class="portal-luz portal-luz-uno"></span><span class="portal-luz portal-luz-dos"></span><span class="portal-polvo"></span></div>
+    <header class="portal-cabecera"><a class="portal-marca" href="index.html" aria-label="The Librarians, inicio"><img src="imagenes/logo.svg" alt="" width="42" height="42"><span>THE LIBRARY</span></a><span class="portal-sello">ARCHIVO CENTRAL · ACCESO RESTRINGIDO</span></header>
+    <main class="portal-contenido">
+      <p class="portal-kicker">UN LUGAR FUERA DEL TIEMPO</p>
+      <h1 id="portal-titulo">La Biblioteca</h1>
+      <p class="portal-lema">No todos los caminos conducen a un libro. Algunos conducen a mundos enteros.</p>
+      <div class="portal-arquitectura" aria-label="Accesos a las salas de la Biblioteca">
+        <a class="portal-sala portal-sala-lectura" href="enciclopedia.html"><span class="portal-sala-numero">I</span><span class="portal-sala-icono" aria-hidden="true">⌑</span><strong>Sala de Lectura</strong><small>El conocimiento que debe preservarse</small><span class="portal-sala-acceso">EXPLORAR ARCHIVO ↗</span></a>
+        <a class="portal-sala portal-sala-artefactos" href="enciclopedia.html"><span class="portal-sala-numero">II</span><span class="portal-sala-icono" aria-hidden="true">✧</span><strong>Cámara de Artefactos</strong><small>Reliquias, objetos y poderes catalogados</small><span class="portal-sala-acceso">CONSULTAR COLECCIÓN ↗</span></a>
+        <a class="portal-sala portal-sala-puertas" href="enciclopedia.html"><span class="portal-sala-numero">III</span><span class="portal-sala-icono" aria-hidden="true">⌑</span><strong>Corredor de las Puertas</strong><small>Otras bibliotecas, anexos y destinos</small><span class="portal-sala-acceso">VER CONEXIONES ↗</span></a>
+        <a class="portal-sala portal-sala-cronicas" href="#cronicas" id="portal-ir-cronicas"><span class="portal-sala-numero">IV</span><span class="portal-sala-icono" aria-hidden="true">◈</span><strong>Crónicas del Anexo</strong><small>Misiones, expedientes y decisiones</small><span class="portal-sala-acceso">ENTRAR EN LAS CRÓNICAS ↗</span></a>
+      </div>
+      <div class="portal-pie-contenido"><span>PORTLAND · OREGON</span><span class="portal-estado"><i></i> LA BIBLIOTECA ESTÁ DESPIERTA</span><span>FUNDADA POR JUDSON</span></div>
+    </main>
+    <footer class="portal-footer"><span>EL ARCHIVO NO OLVIDA</span><a href="enciclopedia.html">ÍNDICE DE CONOCIMIENTO <span aria-hidden="true">↗</span></a></footer>
+  </section>
+  <section id="menu-cronicas" class="menu-cronicas" hidden aria-labelledby="cronicas-titulo">
+    <div class="menu-cronicas-marco">
+      <button id="cronicas-volver-biblioteca" class="menu-volver" type="button">← VOLVER A LA BIBLIOTECA</button>
+      <p class="portal-kicker">ANEXO DE PORTLAND · ARCHIVO DE CAMPAÑAS</p>
+      <h2 id="cronicas-titulo">Crónicas del Anexo</h2>
+      <p class="menu-cronicas-intro">Toda crónica comienza con una elección. La Biblioteca conservará lo que decidas.</p>
+      <div class="menu-opciones">
+        <button id="cronicas-continuar" class="menu-opcion menu-opcion-principal" type="button"><span class="menu-opcion-numero">01</span><span><strong>Continuar partida</strong><small>Retomar el perfil guardado en este dispositivo</small></span><b>↗</b></button>
+        <button id="cronicas-nueva" class="menu-opcion" type="button"><span class="menu-opcion-numero">02</span><span><strong>Nueva partida</strong><small>Crear tu personaje o asumir la identidad de alguien del equipo</small></span><b>↗</b></button>
+        <label class="menu-opcion" for="cronicas-cargar"><span class="menu-opcion-numero">03</span><span><strong>Cargar partida</strong><small>Importar un archivo de partida .json</small></span><b>↥</b></label>
+        <input id="cronicas-cargar" class="visualmente-oculto" type="file" accept=".json,application/json">
+        <button id="cronicas-seguir-biblioteca" class="menu-opcion menu-opcion-secundaria" type="button"><span class="menu-opcion-numero">04</span><span><strong>Seguir en la Biblioteca</strong><small>Consultar el archivo sin iniciar el juego</small></span><b>⌂</b></button>
+      </div>
+      <p id="cronicas-estado-guardado" class="menu-estado-guardado" aria-live="polite"></p>
+    </div>
+  </section>
+  <section id="pantalla-intro" class="intro" hidden aria-label="Bienvenida a la Biblioteca">
     <video id="intro-video" class="intro-video" autoplay muted playsinline preload="auto" aria-label="Introducción audiovisual de The Librarians">
       <source src="intro.mp4" type="video/mp4">
     </video>
