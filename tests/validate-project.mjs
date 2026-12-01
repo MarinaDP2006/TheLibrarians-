@@ -70,6 +70,8 @@ assert([1, 2, 3, 4].every(n => todosLosPuzles.some(p => p.dificultad === n)), "H
 assert(todosLosPuzles.filter(p => p.dificultad === 4).length >= 10,
   "El nivel experto contiene suficientes pruebas para sostener el tramo final de la campaña");
 assert(todosLosPuzles.every(p => p.tipo !== "secuencia" || (p.patron?.length >= 3 && p.opcionesDisponibles?.length > p.patron.length)), "Las secuencias tienen al menos tres pasos y señuelos");
+assert(todosLosPuzles.filter(p => p.tipo === "secuencia").every(p => p.pista && !p.ayuda),
+  "Las ayudas de secuencia están normalizadas para que la radio las pueda ofrecer sin revelar el orden");
 assert(todosLosPuzles.every(p => p.tipo !== "test" || (p.opciones?.length >= 4 && Number.isInteger(p.respuestaCorrecta) && p.opciones[p.respuestaCorrecta])), "Las pruebas de deducción tienen cuatro opciones plausibles y solución definida");
 assert(todosLosPuzles.every(p => p.tipo !== "cifrado" || (p.cifrado && p.solucion && Number.isInteger(p.desplazamiento))), "Los cifrados tienen texto, solución y desplazamiento definidos");
 assert(DATOS.misiones.every(m => Object.values(m.escenas).filter(e => e.puzle).length >= 3), "Cada campaña incluye al menos tres pruebas encadenadas");
