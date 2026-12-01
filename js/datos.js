@@ -5541,27 +5541,30 @@ const DATOS_JUEGO = {
     },
     {
       "id": "sala-antiguedades",
-      "nombre": "Cámara de Antigüedades",
+      "nombre": "Sala de Antigüedades",
       "tipo": "Sala de colección",
-      "descripcion": "Una de las dependencias más antiguas de la Biblioteca. Conserva artefactos de las culturas grecorromanas.",
-      "imagen": "imagenes/escenarios/sala-antiguedades.svg",
-      "fuente": "https://thelibrarians.fandom.com/wiki/The_Library"
+      "descripcion": "La sala más antigua de esta encarnación de la Biblioteca. Conserva artefactos poderosos, incluidos objetos de las culturas grecorromanas.",
+      "imagen": "https://vignette2.wikia.nocookie.net/thelibrarians/images/3/3d/Library_Antiquities_Room.jpeg/revision/latest/scale-to-width-down/1280?cb=20170121034523",
+      "fuente": "https://thelibrarians.fandom.com/wiki/The_Library",
+      "fuenteImagen": "https://thelibrarians.fandom.com/wiki/The_Library"
     },
     {
       "id": "corredor-puertas",
       "nombre": "Corredor de las Puertas",
       "tipo": "Red de accesos",
       "descripcion": "Pasillo cuyas puertas funcionan como portales hacia lugares dentro y fuera de la Biblioteca. Sus destinos conectan la sede con distintas ubicaciones.",
-      "imagen": "imagenes/escenarios/corredor-puertas.svg",
-      "fuente": "https://thelibrarians.fandom.com/wiki/The_Library"
+      "imagen": "https://vignette2.wikia.nocookie.net/thelibrarians/images/e/e6/Library_hallway.jpeg/revision/latest?cb=20170105053854",
+      "fuente": "https://thelibrarians.fandom.com/wiki/The_Library",
+      "fuenteImagen": "https://thelibrarians.fandom.com/wiki/The_Library"
     },
     {
       "id": "catalogo-fichas",
       "nombre": "Catálogo de Fichas",
       "tipo": "Sala de consulta",
-      "descripcion": "Dependencia con la misma disposición que la sala principal del Anexo. Permite acceder a los libros y documentos de la Biblioteca.",
-      "imagen": "imagenes/escenarios/catalogo-fichas.svg",
-      "fuente": "https://thelibrarians.fandom.com/wiki/The_Library"
+      "descripcion": "Despacho de los Bibliotecarios y sistema de consulta que permite localizar los libros de la Biblioteca. Su disposición es idéntica a la sala principal del Anexo de Portland.",
+      "imagen": "https://i0.wp.com/whatimwatchingblog.wordpress.com/wp-content/uploads/2015/10/librarians-library-annex.png?fit=1200%2C750&ssl=1",
+      "fuente": "https://thelibrarians.fandom.com/wiki/The_Library",
+      "fuenteImagen": "https://whatimwatchingblog.wordpress.com/2015/10/19/the-librarians/"
     },
     {
       "id": "seccion-restringida",
@@ -5600,8 +5603,9 @@ const DATOS_JUEGO = {
       "nombre": "Ala de Artefactos Modernos",
       "tipo": "Ala de colección",
       "descripcion": "Ala más reciente de la Biblioteca, destinada a conservar artefactos creados en épocas modernas.",
-      "imagen": "imagenes/escenarios/ala-artefactos-modernos.svg",
-      "fuente": "https://thelibrarians.fandom.com/wiki/The_Library"
+      "imagen": "https://vignette1.wikia.nocookie.net/thelibrarians/images/d/d1/Modern_Artifact_Wing.jpeg/revision/latest?cb=20161219081448",
+      "fuente": "https://thelibrarians.fandom.com/wiki/The_Library",
+      "fuenteImagen": "https://thelibrarians.fandom.com/wiki/The_Library"
     }
   ],
   "protagonistas": [
