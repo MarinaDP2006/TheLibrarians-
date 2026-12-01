@@ -1006,7 +1006,7 @@ const DATOS_JUEGO = {
         "archivo_oculto_m1": {
           "id": "archivo_oculto_m1",
           "titulo": "La Cámara de los Astrónomos",
-          "texto": "Tras la primera cerradura, el templo revela una cámara circular. Cuatro discos muestran fases de la Luna y constelaciones. La inscripción indica que el mecanismo sigue el orden en que un observador ve crecer la luz nocturna, no el orden en que aparecen los dibujos.",
+          "texto": "La cámara contiene cuatro discos con fases lunares y dos símbolos astronómicos que no pertenecen a ese ciclo. Una inscripción distingue el tramo en que la superficie iluminada aumenta del tramo en que disminuye. El mecanismo solo acepta las cuatro fases consecutivas del periodo creciente.",
           "imagen": "imagenes/escenarios/m1-amazonas.jpg",
           "capitulo": "Relato de Flynn",
           "puzle": {
@@ -1026,7 +1026,7 @@ const DATOS_JUEGO = {
               "luna llena",
               "cuarto menguante"
             ],
-            "ayuda": "La cámara describe el aumento de la parte iluminada: empieza sin disco visible, crece hasta la mitad, alcanza el disco completo y después decrece."
+            "pista": "Distingue una fase lunar de un fenómeno ocasional. Después sigue el cambio de iluminación, no la posición de las constelaciones."
           },
           "opciones": [
             {
@@ -1153,7 +1153,7 @@ const DATOS_JUEGO = {
         "puzle_secuencia": {
           "id": "puzle_secuencia",
           "titulo": "Secuencia del Pectoral de Aarón",
-          "texto": "La inscripción dice: 'Abrid en el orden de las tribus: primero Rubí (Judá), luego Topacio (Simeón), después Esmeralda (Leví) y por último Zafiro (Dan)'. Pulsa las gemas en ese orden.",
+          "texto": "El pectoral está dibujado como un rombo orientado al norte. La tabla conserva cuatro equivalencias: Rubí/Judá, Topacio/Simeón, Esmeralda/Leví y Zafiro/Dan. Una flecha señala el vértice norte y la inscripción ordena leer la placa en sentido horario. Dos gemas del inventario no pertenecen a las tribus representadas.",
           "imagen": "imagenes/escenarios/m2-puerta.jpg",
           "puzle": {
             "dificultad": 2,
@@ -1172,7 +1172,7 @@ const DATOS_JUEGO = {
               "esmeralda",
               "zafiro"
             ],
-            "ayuda": "El inventario marginal asigna las gemas a Judá, Simeón, Leví y Dan, en ese orden. No sigas el orden de valor ni de color."
+            "pista": "Primero relaciona cada tribu con su gema; después usa la orientación del rombo y el sentido de lectura. No sigas el orden en que aparecen los nombres en la tabla."
           },
           "opciones": [
             {
@@ -1259,7 +1259,7 @@ const DATOS_JUEGO = {
         "archivo_oculto_m2": {
           "id": "archivo_oculto_m2",
           "titulo": "El Registro de los Mineros",
-          "texto": "En la galería inferior aparecen seis sellos de minerales. El diario de Salomón describe la veta desde la roca más blanda hasta la más dura. Solo cuatro sellos pertenecen a la secuencia de extracción; los demás son señuelos colocados por los saqueadores.",
+          "texto": "En la galería inferior aparecen seis sellos minerales. El diario describe una veta cuya extracción avanzaba de la muestra más blanda a la más resistente al rayado. Solo cuatro minerales pertenecen a esa veta; los otros dos fueron añadidos por los saqueadores para falsear el registro.",
           "imagen": "imagenes/escenarios/m2-puerta.jpg",
           "capitulo": "Relato de Flynn",
           "puzle": {
@@ -1279,7 +1279,7 @@ const DATOS_JUEGO = {
               "cuarzo",
               "corindón"
             ],
-            "ayuda": "Usa la escala de Mohs: yeso 2, calcita 3, cuarzo 7 y corindón 9. Diamante sería 10, pero el registro dice que la veta se fracturó antes de llegar a él."
+            "pista": "Identifica la escala que compara la resistencia de los minerales al rayado. No ordenes por valor económico ni por brillo."
           },
           "opciones": [
             {
@@ -1488,7 +1488,7 @@ const DATOS_JUEGO = {
         "archivo_oculto_m3": {
           "id": "archivo_oculto_m3",
           "titulo": "El Coro de la Cripta",
-          "texto": "Las paredes contienen nombres de santos, fechas y notas musicales. El epitafio explica que el orden correcto no es cronológico: hay que seguir las cuatro estaciones del año, desde el primer deshielo hasta la noche más larga.",
+          "texto": "Las paredes contienen nombres de santos, fechas y notas musicales. Cuatro epitafios describen cambios del paisaje: el deshielo, la mayor duración de la luz, la caída de las hojas y la noche más extensa. Las fechas fueron alteradas deliberadamente; el mecanismo responde al ciclo natural, no al calendario escrito.",
           "imagen": "imagenes/escenarios/m3-cripta.jpg",
           "capitulo": "Relato de Flynn",
           "puzle": {
@@ -1508,7 +1508,7 @@ const DATOS_JUEGO = {
               "otoño",
               "invierno"
             ],
-            "ayuda": "El epitafio comienza con el deshielo y termina con la noche más larga. Ordena el ciclo anual, no las fechas de los nombres."
+            "pista": "Relaciona cada descripción con el ciclo anual y usa la duración de la luz y los cambios de temperatura. Ignora las fechas falsas."
           },
           "opciones": [
             {
@@ -1818,7 +1818,7 @@ const DATOS_JUEGO = {
           "id": "puzle_henge",
           "capitulo": "Capítulo 3 · La pista de Merlín",
           "titulo": "Las sombras de las piedras",
-          "texto": "Cassandra murmura colores mientras las sombras se mueven. 'Primero la piedra del norte, después la del este, luego la del sur y por último la del oeste. Como las agujas del reloj, como el sol.'",
+          "texto": "Cassandra descubre que el dibujo del techo está girado y que la brújula del suelo fue manipulada. Una estrella fija, visible por la abertura central, permite recuperar el norte verdadero. La cerradura pide recorrer los cuatro puntos cardinales en sentido horario desde esa referencia; la piedra central es un señuelo.",
           "imagen": "imagenes/escenarios/m4-circulo-piedras.jpg",
           "opciones": [
             {
@@ -1852,7 +1852,7 @@ const DATOS_JUEGO = {
               "sur",
               "oeste"
             ],
-            "ayuda": "La sombra del gnomon recorre los cuatro puntos cardinales en el orden horario indicado por la marca del amanecer. El centro es una trampa."
+            "pista": "No tomes la orientación del dibujo como fiable. Usa la estrella fija para localizar el norte real y después determina el sentido horario."
           }
         },
         "traicion_cassandra": {
@@ -2203,7 +2203,7 @@ const DATOS_JUEGO = {
           "id": "puzle_telar",
           "capitulo": "Capítulo 9 · El Telar del Destino",
           "titulo": "Volver a tejer",
-          "texto": "Flynn grita desde el otro lado: '¡No hay que coser el hilo, hay que trenzarlo como una cuerda!'. Para pasarle el ovillo del laberinto, tenéis que ordenar los hilos como él dice.",
+          "texto": "El diagrama del Telar muestra cuatro hebras útiles y una cortada. El patrón de trenzado alterna fibras de dos materiales; la hebra con el nudo doble intacto debe iniciar el recorrido. La tensión del tejido exige alternar los lados en cada cruce, no agrupar las hebras por letra.",
           "imagen": "imagenes/escenarios/m6-egipto.jpg",
           "opciones": [
             {
@@ -2228,7 +2228,7 @@ const DATOS_JUEGO = {
               "hebra B",
               "hebra D"
             ],
-            "ayuda": "El esquema marca el trenzado alterno: toma una hebra exterior, cruza la interior opuesta, intercambia lados y cierra con la hebra restante. La E está cortada y no soporta tensión."
+            "pista": "Identifica qué hebra puede iniciar el trenzado, descarta la cortada y alterna material y lado en cada cruce. No ordenes las letras alfabéticamente."
           }
         },
         "decision_arbol": {
@@ -2290,7 +2290,7 @@ const DATOS_JUEGO = {
         "archivo_oculto_m4": {
           "id": "archivo_oculto_m4",
           "titulo": "El Archivo de los Caballeros",
-          "texto": "En el scriptorium de Camelot hay seis escudos. La crónica de Gawain enumera las virtudes del juramento en un orden preciso: primero la palabra dada, después el valor, luego la lealtad y finalmente la justicia. Dos escudos pertenecen a casas enemigas.",
+          "texto": "En el scriptorium de Camelot hay seis escudos. Cuatro representan etapas de un mismo juramento: la virtud que permite actuar ante el peligro, la que gobierna el trato con los demás, la que mantiene una promesa y la que juzga la conducta cuando nadie observa. Los otros dos escudos pertenecen a casas enemigas.",
           "imagen": "imagenes/escenarios/m6-egipto.jpg",
           "capitulo": "Capítulo 9 · El Telar del Destino",
           "puzle": {
@@ -2310,7 +2310,7 @@ const DATOS_JUEGO = {
               "lealtad",
               "honor"
             ],
-            "ayuda": "La crónica enumera cuatro virtudes en ese orden exacto: la acción valiente, el trato noble, la fidelidad al juramento y la rectitud que las sostiene."
+            "pista": "Busca una progresión desde la acción individual hasta el principio que sostiene todo el juramento. Descarta los rasgos que contradicen el código caballeresco."
           },
           "opciones": [
             {
@@ -2762,7 +2762,7 @@ const DATOS_JUEGO = {
         "archivo_oculto_m5": {
           "id": "archivo_oculto_m5",
           "titulo": "El Camerino de Próspero",
-          "texto": "Los libros de escena están dispuestos en seis atriles. Una nota de dirección indica el orden de una representación: primero se alza el telón, después llega la tormenta, luego aparece el naufragio y finalmente se revela la isla. Los otros títulos son distracciones.",
+          "texto": "Los atriles conservan seis acotaciones de una representación. Cuatro pertenecen a la misma cadena de acontecimientos: el inicio de la función, la alteración del mar, la pérdida del barco y el lugar donde llegan los supervivientes. Los títulos de prólogo y epílogo son anotaciones de otra edición.",
           "imagen": "imagenes/escenarios/m5-final.jpg",
           "capitulo": "Capítulo 5 · El último telón",
           "puzle": {
@@ -2782,7 +2782,7 @@ const DATOS_JUEGO = {
               "naufragio",
               "isla"
             ],
-            "ayuda": "La acotación describe la puesta en escena, no el orden de lectura del libro: se abre el telón, estalla la tempestad, ocurre el naufragio y los supervivientes llegan a la isla."
+            "pista": "Reconstruye la secuencia de acontecimientos de la obra, no el orden alfabético ni el orden de los atriles. Separa el marco teatral de lo que sucede dentro de la historia."
           },
           "opciones": [
             {
@@ -3096,7 +3096,7 @@ const DATOS_JUEGO = {
           "id": "puzle_triangulo",
           "capitulo": "Capítulo 4 · El juicio del triángulo",
           "titulo": "Tres vértices",
-          "texto": "Cassandra dibuja en el aire tres puntos de luz. 'Si cerramos el triángulo en el orden correcto, la puerta se cierra. Miami, Bermudas, Puerto Rico. Igual que en los mapas.'",
+          "texto": "Cassandra proyecta un mapa del Atlántico occidental con coordenadas. El recorrido comienza en el punto más occidental y continúa por el perímetro del triángulo en sentido horario. Dos islas cercanas quedan fuera de la figura: no basta con reconocer los nombres, hay que comparar longitud y latitud.",
           "imagen": "imagenes/escenarios/m6-mar.jpg",
           "opciones": [
             {
@@ -3123,7 +3123,7 @@ const DATOS_JUEGO = {
               "Bermudas",
               "Puerto Rico"
             ],
-            "ayuda": "El mapa marca el vértice occidental en Florida, el septentrional en el archipiélago de las Bermudas y el oriental en Puerto Rico. Cuba y Bahamas no forman parte del triángulo señalado."
+            "pista": "Compara primero las longitudes para localizar el vértice occidental; usa después las latitudes para distinguir los dos puntos orientales y seguir el perímetro horario."
           }
         },
         "pandora": {
@@ -3260,7 +3260,7 @@ const DATOS_JUEGO = {
         "archivo_oculto_m6": {
           "id": "archivo_oculto_m6",
           "titulo": "La Balanza del Inframundo",
-          "texto": "Cuatro discos representan el viaje nocturno de Ra. El texto del templo describe el recorrido: ocaso, descenso, combate en la oscuridad y amanecer. Los discos de mediodía y eclipse no pertenecen a este ciclo.",
+          "texto": "Cuatro discos representan etapas del viaje nocturno de la barca solar. Uno muestra la última luz sobre el horizonte; otro, la entrada al mundo subterráneo; un tercero, el enfrentamiento con la serpiente; el último, el regreso del sol. Los discos de mediodía y eclipse pertenecen a otro ritual.",
           "imagen": "imagenes/escenarios/m6-final.jpg",
           "capitulo": "Capítulo 5 · La ira del caos",
           "puzle": {
@@ -3280,7 +3280,7 @@ const DATOS_JUEGO = {
               "combate",
               "amanecer"
             ],
-            "ayuda": "Reconstruye el viaje nocturno de la barca: desaparece el sol, entra en el inframundo, se enfrenta a la serpiente y emerge de nuevo al alba."
+            "pista": "Reconstruye el recorrido de la barca desde que desaparece la luz hasta que vuelve a salir. Distingue el combate dentro del inframundo del momento en que comienza el descenso."
           },
           "opciones": [
             {
@@ -3944,7 +3944,7 @@ const DATOS_JUEGO = {
         "archivo_oculto_m7": {
           "id": "archivo_oculto_m7",
           "titulo": "El Índice de las Vidas",
-          "texto": "El Telar proyecta seis recuerdos fuera de orden. Una anotación de Jenkins explica que no deben organizarse por fecha, sino por el vínculo que permite que una vida continúe: origen, elección, pérdida y memoria. Dos recuerdos son futuros que nunca llegaron a existir.",
+          "texto": "El Telar proyecta seis recuerdos fuera de orden. Jenkins encuentra tres relaciones: el origen precede a cualquier decisión; una pérdida solo puede ocurrir después de haber elegido; la memoria conserva aquello que ya ha sucedido. Dos recuerdos describen futuros posibles, no hechos vividos.",
           "imagen": "imagenes/escenarios/m7-recuerdos.jpg",
           "capitulo": "La última crónica",
           "puzle": {
@@ -3964,7 +3964,7 @@ const DATOS_JUEGO = {
               "pérdida",
               "memoria"
             ],
-            "ayuda": "La nota de Jenkins define una vida en cuatro etapas narrativas: de dónde vienes, qué decides, qué te cambia y qué permanece en el recuerdo. Olvido y destino son señuelos."
+            "pista": "Convierte las tres relaciones en restricciones de orden. Descarta los futuros hipotéticos y comprueba que cada etapa dependa de la anterior."
           },
           "opciones": [
             {
