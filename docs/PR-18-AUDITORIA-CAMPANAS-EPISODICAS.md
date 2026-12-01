@@ -57,7 +57,16 @@ La segunda entrega amplía dos arcos que antes comprimían demasiados episodios 
 
 Las rutas se integran en los puntos de la campaña donde tienen sentido y vuelven a converger con el arco principal. No se han creado once misiones independientes ni se han añadido acertijos para inflar el contador: se amplían las escenas, decisiones y consecuencias narrativas de los episodios.
 
-## Expansión de los arcos de temporada uno y cuatro\n\nLa tercera entrega incorpora once escenas nuevas que dan espacio a episodios que antes solo aparecían como referencias generales:\n\n- **Temporada 1 · La Corona del Rey Arturo:** cinco escenas para la carrera del trineo de Santa y la puerta mágica, la Manzana de la Discordia y el conflicto entre dragones, la escalada de hechizos de la Regla de Tres, las fábulas que cobran vida y la investigación de la Ciudad de Luz.\n- **Temporada 4 · El Vínculo:** seis escenas para el robo navideño y el Santo de los Ladrones, el regreso de Darrington Dare y la Corona Sangrienta, la misión de Eve y Nicole en las Tumbas del Tiempo, el refugio de Havenport, los fantasmas de Feud y el intercambio de cuerpos de Jenkins con Jeff.\n\nCada tramo se integra en una ruta que ya existe y converge antes de continuar el arco principal. La expansión no transforma los episodios en doce o cuarenta y dos campañas independientes: añade escenas jugables a los arcos que los agrupan.\n\n## Qué no se ha hecho todavía
+## Expansión de los arcos de temporada uno y cuatro
+
+La tercera entrega incorpora once escenas nuevas que dan espacio a episodios que antes solo aparecían como referencias generales:
+
+- **Temporada 1 · La Corona del Rey Arturo:** cinco escenas para la carrera del trineo de Santa y la puerta mágica, la Manzana de la Discordia y el conflicto entre dragones, la escalada de hechizos de la Regla de Tres, las fábulas que cobran vida y la investigación de la Ciudad de Luz.
+- **Temporada 4 · El Vínculo:** seis escenas para el robo navideño y el Santo de los Ladrones, el regreso de Darrington Dare y la Corona Sangrienta, la misión de Eve y Nicole en las Tumbas del Tiempo, el refugio de Havenport, los fantasmas de Feud y el intercambio de cuerpos de Jenkins con Jeff.
+
+Cada tramo se integra en una ruta que ya existe y converge antes de continuar el arco principal. La expansión no transforma los episodios en doce o cuarenta y dos campañas independientes: añade escenas jugables a los arcos que los agrupan.
+
+## Qué no se ha hecho todavía
 
 - No se han inventado 42 aventuras independientes.
 - No se ha dividido artificialmente cada arco de temporada en misiones sin diseño narrativo.
