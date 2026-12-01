@@ -58,6 +58,15 @@ const datosMod = await import(`file://${rutaDatos}`);
 const DATOS = datosMod.default || datosMod;
 
 assert(DATOS.misiones && DATOS.misiones.length === 7, `Existen exactamente 7 misiones (Encontradas: ${DATOS.misiones?.length})`);
+assert(DATOS.misiones.every(m => m.escenas && m.escenas.inicio),
+  "Cada campaña tiene una escena de inicio identificable");
+const referenciasEscenaRota = DATOS.misiones.flatMap(m => Object.values(m.escenas).flatMap(escena =>
+  (escena.opciones || []).filter(opcion => opcion.ir && !m.escenas[opcion.ir])
+    .map(opcion => `${m.slug}:${escena.id} → ${opcion.ir}`)));
+assert(referenciasEscenaRota.length === 0,
+  `Todas las opciones enlazan con escenas de su propia campaña (referencias rotas: ${referenciasEscenaRota.join(", ")})`);
+assert(DATOS.misiones.every(m => Object.entries(m.escenas).every(([clave, escena]) => escena.id === clave)),
+  "Las claves de escena coinciden con sus identificadores internos");
 const totalEscenasAmpliadas = DATOS.misiones.reduce((n, m) => n + Object.keys(m.escenas).length, 0);
 const totalPuzlesAmpliados = DATOS.misiones.reduce((n, m) => n + Object.values(m.escenas).filter(e => e.puzle).length, 0);
 assert(totalEscenasAmpliadas === 119, `Las siete campañas suman 119 escenas (Encontradas: ${totalEscenasAmpliadas})`);
