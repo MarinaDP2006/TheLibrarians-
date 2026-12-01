@@ -37,6 +37,8 @@ Las fichas de episodio muestran ahora el volumen narrativo al que pertenecen. Se
 
 ## Verificaciones
 
+La suite CI del repositorio debe ejecutarse sobre el commit final de esta rama antes de retirar el estado de borrador.
+
 - Se añaden pruebas para exigir que los 42 episodios tengan un `misionId` válido según su temporada.
 - Se comprueba que las fichas muestran el arco vinculado y siguen distinguiendo catálogo de aventura jugable.
 - La aprobación final depende de CI en el último commit y de pruebas manuales de navegación.
