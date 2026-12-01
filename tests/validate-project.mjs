@@ -752,6 +752,10 @@ assert(html.includes('href="enciclopedia.html"') && html.includes('id="tab-encic
   "El Anexo enlaza a la enciclopedia como página independiente");
 assert(htmlEnciclopedia.includes('id="enc-resultados"') && htmlEnciclopedia.includes('id="enc-buscar"'),
   "La enciclopedia independiente incorpora resultados y búsqueda");
+assert(htmlEnciclopedia.includes('href="index.html"') &&
+  htmlEnciclopedia.includes('href="css/estilo.css"') &&
+  htmlEnciclopedia.includes('src="js/datos.js"'),
+  "El juego y la enciclopedia son páginas del mismo sitio y comparten estilos y datos");
 assert(["personaje", "artefacto", "antagonista", "lugar"].every(tipo => jsEnciclopedia.includes('tipo:"' + tipo + '"')),
   "La enciclopedia independiente conserva las cuatro categorías de archivo");
 assert(jsEnciclopedia.includes("TheLibrarians_Perfil_v2:") &&
@@ -766,8 +770,9 @@ assert(cssEnciclopedia.includes("@media(prefers-reduced-motion:reduce)") &&
 const cssExperiencia = fs.readFileSync(path.join(baseDir, "css/experiencia.css"), "utf-8");
 assert(html.includes('href="css/experiencia.css"') && html.includes('class="intro-lema"'),
   "La introducción carga su capa visual y presenta una línea narrativa");
+const cssExperienciaNormalizado = cssExperiencia.replace(/\s+/g, "");
 assert(cssExperiencia.includes(".intro-video") && cssExperiencia.includes(".intro-lema") &&
-  cssExperiencia.includes("@media (prefers-reduced-motion: reduce)"),
+  cssExperienciaNormalizado.includes("@media(prefers-reduced-motion:reduce)"),
   "La introducción tiene tratamiento cinematográfico accesible y movimiento reducido");
 assert(cssExperiencia.includes(":focus-visible") && cssExperiencia.includes("@media (max-width: 700px)"),
   "La interfaz renovada incorpora foco visible y ajustes para pantallas pequeñas");
