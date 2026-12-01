@@ -229,13 +229,15 @@ const DATOS_JUEGO = {
       "id": "uncle-jerry",
       "nombre": "Uncle Jerry",
       "titulo": "El traidor de las Minas de Salomón",
-      "descripcion": "Antiguo amigo de la familia Carsen que traiciona a Flynn para obtener el poder de la Llave de Salomón y alterar el tiempo."
+      "descripcion": "Antiguo amigo de la familia Carsen que traiciona a Flynn para obtener el poder de la Llave de Salomón y alterar el tiempo.",
+      "imagen": "imagenes/villanos/uncle-jerry.svg"
     },
     "sergei-kubichek": {
       "id": "sergei-kubichek",
       "nombre": "Sergei Kubichek",
       "titulo": "Cabecilla de la expedición del Cáliz",
-      "descripcion": "Exagente soviético que pretende resucitar a Vlad Drácula utilizando el Cáliz de Judas."
+      "descripcion": "Exagente soviético que pretende resucitar a Vlad Drácula utilizando el Cáliz de Judas.",
+      "imagen": "imagenes/villanos/sergei-kubichek.svg"
     }
   },
   "artefactos": {
@@ -307,12 +309,14 @@ const DATOS_JUEGO = {
       "nombre": "La Llave de Salomón",
       "origen": "Minas del rey Salomón",
       "poder": "Libro arcano que permite a quien lo lee controlar el tiempo y el espacio.",
+      "imagen": "imagenes/artefactos/llave-de-salomon.svg"
     },
     "piedra-filosofal": {
       "id": "piedra-filosofal",
       "nombre": "La Piedra Filosofal",
       "origen": "Tradición alquímica",
       "poder": "Sustancia legendaria capaz de transmutar aquello que toca en oro.",
+      "imagen": "imagenes/artefactos/piedra-filosofal.svg"
     }
   },
   "origenesOC": {
