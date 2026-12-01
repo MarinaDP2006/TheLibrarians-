@@ -1504,6 +1504,27 @@ const EstadoJuego = {
     const elContenedorOpciones = document.getElementById("escena-opciones");
     elContenedorOpciones.style.display = "flex";
     this.renderizarOpciones(this.opcionesDeEscena(escena), mision, escena);
+
+    // La continuación no puede quedar escondida bajo el pliegue en móvil.
+    // Si solo existe una salida válida, el botón la ejecuta directamente.
+    const tarjeta = document.querySelector("#escena-puzle .tarjeta-puzle");
+    if (!tarjeta) return;
+    tarjeta.querySelector(".puzle-continuar")?.remove();
+    const disponibles = [...elContenedorOpciones.querySelectorAll("button.boton-opcion:not(:disabled)")];
+    if (!disponibles.length) return;
+    const continuar = document.createElement("button");
+    continuar.type = "button";
+    continuar.className = "boton-dorado puzle-continuar";
+    continuar.textContent = disponibles.length === 1 ? "Continuar" : "Ver opciones";
+    continuar.setAttribute("aria-label", disponibles.length === 1 ? "Continuar a la siguiente escena" : "Mostrar las opciones para continuar");
+    continuar.addEventListener("click", () => {
+      if (disponibles.length === 1) disponibles[0].click();
+      else {
+        elContenedorOpciones.scrollIntoView({ behavior: "smooth", block: "center" });
+        disponibles[0].focus({ preventScroll: true });
+      }
+    });
+    tarjeta.appendChild(continuar);
   },
 
   // La única prisa del juego: siempre avisada en pantalla
