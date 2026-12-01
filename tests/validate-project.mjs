@@ -227,6 +227,20 @@ assert(DATOS.misiones.every(m => Object.values(m.escenas).filter(e => e.puzle).l
 assert(Object.keys(DATOS.personajes).length === 11, `Existen exactamente 11 personajes (Encontrados: ${Object.keys(DATOS.personajes).length})`);
 assert(Object.keys(DATOS.villanos).length === 11, `Existen exactamente 11 villanos (Encontrados: ${Object.keys(DATOS.villanos).length})`);
 assert(Object.keys(DATOS.artefactos).length === 11, `Existen exactamente 11 artefactos (Encontrados: ${Object.keys(DATOS.artefactos).length})`);
+
+// Integridad de identificadores: las claves del catálogo y los IDs públicos deben ser únicos.
+const catalogosConId = [
+  ["personajes", Object.entries(DATOS.personajes || {})],
+  ["antagonistas", Object.entries(DATOS.villanos || {})],
+  ["artefactos", Object.entries(DATOS.artefactos || {})],
+  ["episodios", (DATOS.episodiosSerie || []).map(registro => [registro.id, registro])],
+  ["lugares", (DATOS.lugaresTemporada || []).map(registro => [registro.id, registro])],
+  ["películas", (DATOS.archivoPeliculas || []).map(registro => [registro.id, registro])]
+];
+assert(catalogosConId.every(([, entradas]) =>
+  entradas.every(([clave, registro]) => Boolean(clave) && registro.id === clave) &&
+  new Set(entradas.map(([clave]) => clave)).size === entradas.length
+), "Todos los catálogos mantienen IDs no vacíos, coherentes con sus claves y sin duplicados");
 assert(Object.values(DATOS.artefactos).every(a => !a.imagen || fs.existsSync(path.join(baseDir, a.imagen))),
   "Los artefactos solo referencian imágenes existentes o usan el recurso alternativo");
 assert(Object.values(DATOS.villanos).every(v => !v.imagen || fs.existsSync(path.join(baseDir, v.imagen))),
@@ -570,6 +584,8 @@ assert(html.includes('id="tab-enciclopedia"') && html.includes('id="enciclopedia
   "La enciclopedia tiene una pestaña y un panel propios en el Anexo");
 const registrosEnciclopedia = EstadoJuego.obtenerRegistrosEnciclopedia();
 const idsEnciclopedia = new Set(registrosEnciclopedia.map(r => r.id));
+assert(idsEnciclopedia.size === registrosEnciclopedia.length,
+  "La enciclopedia no genera identificadores duplicados entre sus registros");
 assert(["personaje", "artefacto", "antagonista", "lugar"].every(tipo => registrosEnciclopedia.some(r => r.tipo === tipo)),
   "La enciclopedia contiene personajes, artefactos, antagonistas y lugares");
 assert(registrosEnciclopedia.every(r => r.relaciones.every(id => idsEnciclopedia.has(id))),
