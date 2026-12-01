@@ -208,6 +208,7 @@ console.log("\n4. Validación de lógica del motor y seguridad de guardado:");
 const rutaJuego = path.join(baseDir, 'js/juego.js');
 const contenidoJuego = fs.readFileSync(rutaJuego, 'utf-8');
 const contenidoInmersion = fs.readFileSync(path.join(baseDir, 'js/inmersion.js'), 'utf-8');
+const contenidoDialogos = fs.readFileSync(path.join(baseDir, 'js/dialogos.js'), 'utf-8');
 const contenidoHTML = fs.readFileSync(path.join(baseDir, 'index.html'), 'utf-8');
 assert(/Math\.min\(4, Math\.max\(1, puzle\.dificultad/.test(contenidoJuego), "La interfaz muestra cuatro niveles de dificultad por acertijo");
 assert(!contenidoJuego.includes("btn-mostrar-pista") && !contenidoJuego.includes("palabra-pista") &&
@@ -227,6 +228,15 @@ assert(codigoAyudaRadio.includes("this.texto(puzle.pista)") &&
   "La radio orienta sin revelar respuestas, marcar opciones ni colocar letras");
 assert(contenidoHTML.includes('data-accion="pista">Ayúdame con esto</button>'),
   "La radio conserva la acción explícita para pedir ayuda");
+assert(contenidoHTML.includes('id="radio-llamada"') &&
+  contenidoHTML.includes('id="btn-radio-responder"') &&
+  contenidoHTML.includes('id="btn-radio-rechazar"'),
+  "Las llamadas entrantes permiten responder o rechazarlas sin interrumpir la misión");
+assert(contenidoInmersion.includes("if (this.llamadaPendiente || Date.now() - this.inicioEscena < 120000)") &&
+  !contenidoInmersion.includes("this.abrirRadio(true);\n    this.vozRadio = id;"),
+  "Las llamadas no abren la radio automáticamente ni fuerzan la conversación");
+assert(contenidoDialogos.includes("judson: {") && contenidoDialogos.includes("charlene: {"),
+  "Judson y Charlene tienen diálogos propios en la radio");
 assert(!contenidoInmersion.includes("mostrarDialogoEscena") &&
   !contenidoInmersion.includes("oradorEscena"),
   "Se elimina el comentario automático redundante en pantalla; las conversaciones quedan en la radio");
