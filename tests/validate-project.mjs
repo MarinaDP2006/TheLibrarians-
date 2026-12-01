@@ -1014,6 +1014,12 @@ assert(contenidoDatos.includes("ovationtv.com/app/uploads/2019/05/Noah_Wyle_as_F
   contenidoDatos.includes('"fuenteImagen": "https://ovationtv.com/librarians/"'),
   "Los retratos principales usan fotografías reales con fuente oficial identificada");
 
+assert(contenidoDatos.includes("m.media-amazon.com/images/M/MV5BMTg1MDkyMjQ3MF5BMl5BanBnXkFtZTYwNTY0MDg3") &&
+  contenidoDatos.includes("m.media-amazon.com/images/M/MV5BNDA4NjU1NjcxNV5BMl5BanBnXkFtZTcwNzUwOTkwMg") &&
+  contenidoDatos.includes("Arqueóloga británica con veinticinco titulaciones") &&
+  contenidoDatos.includes("Cantante francesa de Nueva Orleans nacida en 1603"),
+  "Emily y Simone usan fotogramas verificados y descripciones ajustadas al canon");
+
 // -----------------------------------------------------------------
 // RESULTADOS FINALES
 // -----------------------------------------------------------------
