@@ -1,71 +1,67 @@
 # THE LIBRARIANS: CRÓNICAS DEL ANEXO
+Fan game web inmersivo inspirado en *The Librarians*
 
-Fan game web inmersivo inspirado en *The Librarians*.
+> Render: https://dashboard.render.com/static/srv-dc4v1eei0phs73bon7jg
+> Juego: https://the-librarians.onrender.com/
 
-- **Juego:** https://the-librarians.onrender.com/
-- **Repositorio:** https://github.com/MarinaDP2006/TheLibrarians-
+## Cómo es el juego
+- **Intro:** el vídeo ocupa toda la pantalla, con tratamiento de imagen, marco dorado, identidad tipográfica propia y controles para activar el sonido o saltar la introducción.
+- **Crea tu personaje** con foto, nombre, edad, chico o chica, y uno de los orígenes.
+- O **juega como alguien del equipo**: Flynn, Eve, Jenkins, Cassandra, Stone o Ezekiel.
 
-## Experiencia
+- **Cada personaje te conoce según tu historia.** Los tuyos te tratan como familia desde el principio; si eres aspirante, nadie te conoce y tendrás que ganarte su confianza.
+- **Fiel al canon, sin viajes en el tiempo.** Las tres películas son *Los Relatos de Flynn*: él te los cuenta en el Anexo y los juegas como él. Desde la serie juegas tú.
+- **Misiones largas** basadas en los casos de cada temporada:
+  - T1: la Corona del rey Arturo, Excalibur, el Anexo, el Minotauro, la Casa y el Telar del Destino.
+  - T2: Próspero y Moriarty.
+  - T3: Apep, la D.O.S.A. y la Caja de Pandora.
+  - T4: las piedras de Alejandría, el juicio del uno y Nicole Noone.
+  - 
+- **Confianza:** cada personaje tiene un medidor de confianza en ti que sube o baja según lo que hagas en cada misión. Al terminar ves cuánto ha cambiado.
+- **Consecuencias y 6 finales.** El Vínculo y el Caos acumulan tus decisiones. En uno de los finales muere Flynn y eliges sucesor; en otro eres tú quien no lo logra; en otro la Biblioteca pide una despedida; en otro todo acaba bien. Además están el de Nicole y el del Caos.
+- **Radio del Anexo:** pide ayuda a cualquier Bibliotecario cuando quieras. Si pasas 2 minutos en la misma escena, alguien de tu equipo te llama y te va guiando hasta que salgas. No hay límite de tiempo, salvo una única cuenta atrás que el juego te avisa en pantalla.
+- **Botón Atrás** en cada misión: vuelves a la escena anterior y se deshace lo que pasó después.
+- **Música y sonidos:** ambientes y efectos generados mediante WebAudio; la introducción audiovisual utiliza además el archivo local `intro.mp4` (reproducción automática silenciada por las restricciones habituales del navegador, con activación manual del sonido).
+- **Animaciones 2D y 3D:** libros 3D en la estantería, artefactos girando, paso de página, transición de la Puerta Trasera y fondos desenfocados para que las imágenes se vean enteras.
 
-- Introducción audiovisual y acceso al Anexo.
-- Creación de personaje original y selección de bibliotecarios del equipo.
-- Biblioteca organizada en tres películas y cuatro temporadas.
-- Sala de Biblioteca construida con CSS 3D: estanterías, volúmenes seleccionables, iluminación y controles de giro.
-- Archivo cinematográfico con fichas de las tres películas, personajes, antagonistas, artefactos y lugares relacionados.
-- Catálogo de los **42 episodios** de las cuatro temporadas (10 + 10 + 10 + 12), con título original, fecha de emisión y sinopsis en español. Las fichas episódicas son registros de catálogo; no son todavía 42 aventuras jugables independientes.
-- Enciclopedia interconectada de personajes, artefactos, antagonistas y lugares. Los registros se descubren según el progreso de cada partida.
-- Siete campañas narrativas con escenas, decisiones, acertijos, consecuencias y finales.
-- Radio del Anexo para conversar con el equipo, pedir orientación contextual, solicitar ánimo y consultar la confianza. La ayuda orienta sin revelar automáticamente las soluciones. Las llamadas entrantes son opcionales y no interrumpen la escena.
-- Música, ambientes y efectos sonoros, además de animaciones de interfaz y transiciones.
+## Guardar y cargar partida (.json)
+El juego **no guarda nada solo**, ni en el navegador ni en ningún dispositivo.
+1. Para guardar, pulsa el icono de descarga de la barra superior o ve a *Archivo y Guardado → Descargar*. Se descarga un archivo `TheLibrarians_TuNombre_fecha.json` que incluye tu foto.
+2. Para seguir otro día, en la pantalla de inicio pulsa **Cargar partida (.json)** y elige ese archivo. Funciona en cualquier móvil u ordenador.
+3. Un punto rojo en el icono de descarga avisa de que tienes cambios sin exportar. Si cierras la pestaña con cambios, el navegador te avisa.
 
-## Partidas y perfiles
+## Instalación y publicación
+**Para jugar en local:**
+1. Descarga el repositorio: *Code → Download ZIP* y descomprímelo.
+2. Abre `index.html` con Chrome, Edge, Firefox o Safari.
+   - Si las imágenes no cargan al abrirlo directamente, abre una terminal en la carpeta y ejecuta `python3 -m http.server 8000`.
+   - Después entra en `http://localhost:8000`.
 
-- El juego guarda automáticamente el progreso en el almacenamiento local del navegador, separado por perfil de bibliotecario o personaje original.
-- El progreso también puede exportarse e importarse mediante archivos JSON para trasladarlo manualmente a otro dispositivo.
-- El guardado local no sincroniza automáticamente entre dispositivos ni utiliza una cuenta remota.
-
-## Desarrollo local
-
-1. Descarga o clona el repositorio.
-2. Abre una terminal en la carpeta del proyecto.
-3. Ejecuta:
-
-```bash
-python3 -m http.server 8000
-```
-
-4. Abre http://localhost:8000 en el navegador.
-
-También puedes abrir `index.html` directamente, aunque un servidor local evita algunas restricciones del navegador al cargar recursos.
-
-## Estructura principal
-
+## Estructura
 ```text
 TheLibrarians/
 ├── index.html
+├── intro.mp4
+├── Intro-web.mp3
 ├── css/
+│   ├── tokens.css
+│   ├── base.css
+│   └── estilo.css
 ├── js/
 │   ├── datos.js
-│   ├── dialogos.js
-│   ├── inmersion.js
 │   └── juego.js
-├── audio/
 ├── imagenes/
-├── docs/
-└── tests/
-    └── validate-project.mjs
+│   ├── personajes/
+│   ├── villanos/
+│   ├── artefactos/
+│   └── escenarios/
+├── tests/
+│   └── validate-project.mjs
+└── README.md
 ```
 
-## Pruebas automatizadas
-
-Con Node.js instalado:
-
+## Pruebas
 ```bash
-node --check js/datos.js
-node --check js/dialogos.js
-node --check js/inmersion.js
-node --check js/juego.js
 node tests/validate-project.mjs
 ```
-
-Las pruebas automatizadas comprueban estructura, integridad de datos, relaciones narrativas, guardado, radio y reglas de juego. No sustituyen una prueba manual completa en navegador ni una revisión visual de todas las escenas.
+Comprueba que todas las escenas enlazan bien, que cada habilidad la tiene alguien de esa parte de la historia, la estructura del guardado y los elementos de la página. Las 7 misiones y los 6 finales se han jugado de principio a fin con un bot, también jugando como Eve.
