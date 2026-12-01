@@ -460,6 +460,12 @@ button:disabled { cursor: not-allowed; }
 
 /* Sin animaciones si la persona lo prefiere: todo queda visible y quieto */
 @media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
   .lomo-libro, .tomo-mision:hover .lomo-libro, .tomo-mision:focus-within .lomo-libro { transform: rotateY(-14deg); }
   .tarjeta-artefacto.obtenido .marco-artefacto img { animation: none; }
   .pantalla.activa .pergamino-escena, .modal-pergamino, .seccion-anexo.activa, .sello-victoria { animation: none; }
