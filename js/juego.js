@@ -1175,7 +1175,7 @@ const EstadoJuego = {
       `;
     } else if (puzle.tipo === "secuencia") {
       contenidoHTML += `
-        <p class="puzle-enunciado">Selecciona los elementos en el orden ritual correcto:</p>
+        <p class="puzle-enunciado">${this.texto(puzle.enunciado || "Selecciona los elementos en el orden indicado por las evidencias:")}</p>
         <div class="secuencia-display" id="secuencia-display">Secuencia ingresada: [ ]</div>
         <div class="secuencia-botones" id="secuencia-botones">
           ${puzle.opcionesDisponibles.map(op => `<button class="btn-secuencia boton-dorado-sm" data-val="${op}" ${yaResuelto ? 'disabled' : ''}>${op.toUpperCase()}</button>`).join(" ")}
