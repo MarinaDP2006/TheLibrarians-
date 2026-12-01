@@ -1094,6 +1094,9 @@ assert(cssExperiencia.includes('#pantalla-mision.activa{grid-template-columns:mi
   cssExperiencia.includes('#pantalla-mision .panel-confianza{position:static'),
   "La interfaz de misión adapta el panel de confianza y mantiene visible la acción de continuar en móvil");
 
+assert(!htmlEnciclopedia.includes("<footer") && !html.includes("<footer"),
+  "El juego y la enciclopedia no muestran footer");
+
 // RESULTADOS FINALES
 // -----------------------------------------------------------------
 console.log("\n=================================================");
