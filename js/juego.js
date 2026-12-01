@@ -144,16 +144,17 @@ const EstadoJuego = {
     return this.estado && this.estado.misionActual !== null ? DATOS_JUEGO.misiones.find(m => m.id === this.estado.misionActual) : null;
   },
 
-  // Quién juegas ahora: en los Relatos de Flynn, Flynn; en la serie, tu personaje
+  // El personaje elegido es el avatar jugable también en los relatos cinematográficos.
+  // Flynn conserva su papel en la historia, pero deja de ser un bloqueo de selección.
   protagonista() {
+    const oc = this.oc();
+    if (oc) return { nombre: oc.nombre, genero: oc.genero || "chica", canon: oc.tipo === "canon" ? oc.canonId : null };
     const m = this.misionEnCurso();
     if (m && m.protagonistaFijo) {
       const p = DATOS_JUEGO.personajes[m.protagonistaFijo];
       return { nombre: p.nombre.split(" ")[0], genero: "chico", canon: m.protagonistaFijo };
     }
-    const oc = this.oc();
-    if (!oc) return { nombre: "Bibliotecaria", genero: "chica" };
-    return { nombre: oc.nombre, genero: oc.genero, canon: oc.tipo === "canon" ? oc.canonId : null };
+    return { nombre: "Bibliotecaria", genero: "chica" };
   },
 
   // Cambia [masculino|femenino] y {nombre} en los textos
@@ -193,7 +194,9 @@ const EstadoJuego = {
 
   miembrosActivos() {
     const m = this.misionEnCurso();
-    const lista = m && m.protagonistaFijo ? [m.protagonistaFijo] : (this.oc() ? ["oc"] : []);
+    const oc = this.oc();
+    const principal = oc ? (oc.tipo === "canon" ? oc.canonId : "oc") : (m && m.protagonistaFijo);
+    const lista = principal ? [principal] : [];
     return lista.concat(this.estado ? this.estado.equipoSeleccionado.filter(id => !lista.includes(id)) : []);
   },
 
@@ -226,7 +229,7 @@ const EstadoJuego = {
     const base = (escena && escena.opciones) || [];
     const m = this.misionEnCurso();
     const oc = this.oc();
-    if (!escena || !escena.decisionMoral || !oc || oc.tipo === "canon" || (m && m.protagonistaFijo) || !base.length) return base;
+    if (!escena || !escena.decisionMoral || !oc || oc.tipo === "canon" || !base.length) return base;
     const o = DATOS_JUEGO.origenesOC[oc.origen];
     if (!o || !o.opcionDecision) return base;
     const cerc = (o.cercanos || []).filter(id => !m || (m.disponibles || []).includes(id));
@@ -242,7 +245,6 @@ const EstadoJuego = {
     const c = this.estado.confianza;
     if (c[id] === undefined) return;
     const m = this.misionEnCurso();
-    if (m && m.protagonistaFijo) return; // en los relatos juegas como Flynn: no cuenta para ti
     c[id] = Math.max(0, Math.min(100, c[id] + delta));
     if (m) {
       const cm = this.estado.confianzaMision[m.id] = this.estado.confianzaMision[m.id] || {};
@@ -260,10 +262,6 @@ const EstadoJuego = {
     if (!panel) return;
     const m = this.misionEnCurso();
     if (!m) { panel.innerHTML = ""; return; }
-    if (m.protagonistaFijo) {
-      panel.innerHTML = `<h4 class="confianza-titulo">${icono("libro")} Relato de Flynn</h4><p class="confianza-nota">Flynn te cuenta esta historia en el Anexo. Aquí juegas como él; la confianza en ti empieza con la serie.</p>`;
-      return;
-    }
     const ids = this.estado.equipoSeleccionado.concat(["eve", "flynn", "jenkins"]).filter((x, i, a) => a.indexOf(x) === i && this.estado.confianza[x] !== undefined && (m.disponibles || []).includes(x));
     const cm = this.estado.confianzaMision[m.id] || {};
     panel.innerHTML = `<h4 class="confianza-titulo">${icono("corazon")} Confianza en ti</h4>` + ids.map(id => {
@@ -431,10 +429,11 @@ const EstadoJuego = {
   // PREPARAR LA EXPEDICIÓN (compañeros por misión, máx. 3)
   // ==========================================
   mostrarPreparacion(mision) {
-    const prota = mision.protagonistaFijo ? DATOS_JUEGO.personajes[mision.protagonistaFijo] : this.personajeOC();
-    const excluir = mision.protagonistaFijo || (this.oc() && this.oc().canonId);
+    const prota = this.personajeOC() || (mision.protagonistaFijo ? DATOS_JUEGO.personajes[mision.protagonistaFijo] : null);
+    if (!prota) return;
+    const excluir = this.oc() && this.oc().tipo === "canon" ? this.oc().canonId : null;
     const disponibles = (mision.disponibles || Object.keys(DATOS_JUEGO.personajes)).filter(id => id !== excluir);
-    const fijos = mision.protagonistaFijo ? [] : this.cercanos().filter(id => disponibles.includes(id));
+    const fijos = this.cercanos().filter(id => disponibles.includes(id));
     let sel = (mision.equipoPorDefecto || []).filter(id => disponibles.includes(id) && !fijos.includes(id)).slice(0, 3);
     const capa = document.createElement("div");
     capa.className = "capa-modal";
@@ -447,13 +446,13 @@ const EstadoJuego = {
           <p class="prep-dificultad">Dificultad de los enigmas: ${"★".repeat(Math.min(4, mision.dificultad || 1))}${"☆".repeat(Math.max(0, 4 - (mision.dificultad || 1)))} · ${Object.keys(mision.escenas).length} escenas</p>
           <h3 class="prep-sub">Elige hasta 3 compañeros <span>(${sel.length}/3)</span></h3>
           <div class="prep-equipo">
-            <div class="prep-pj fijo">${this.retratoHTML(prota)}<b>${escHTML(prota.nombre)}</b><small>${mision.protagonistaFijo ? "Juegas como Flynn" : "Tú"} · ${prota.habilidades.join(", ")}</small></div>
+            <div class="prep-pj fijo">${this.retratoHTML(prota)}<b>${escHTML(prota.nombre)}</b><small>Tú · ${prota.habilidades.join(", ")}</small></div>
             ${fijos.map(id => { const p = DATOS_JUEGO.personajes[id]; return `<div class="prep-pj fijo activo">${this.retratoHTML(p)}<b>${escHTML(p.nombre)}</b><small>Siempre a tu lado · no cuenta en los 3</small></div>`; }).join("")}
             ${disponibles.filter(id => !fijos.includes(id)).map(id => {
               const p = DATOS_JUEGO.personajes[id];
               const on = sel.includes(id);
               const c = this.estado.confianza[id];
-              const conf = !mision.protagonistaFijo && c !== undefined ? `<span class="prep-confianza" title="${escHTML(this.nivelConfianza(c))}"><span style="width:${c}%"></span></span>` : "";
+              const conf = c !== undefined ? `<span class="prep-confianza" title="${escHTML(this.nivelConfianza(c))}"><span style="width:${c}%"></span></span>` : "";
               return `<button class="prep-pj ${on ? "activo" : ""}" data-id="${id}">
                 ${this.retratoHTML(p)}<b>${escHTML(p.nombre)}</b><small>${p.habilidades.join(", ")}</small>${conf}</button>`;
             }).join("")}
@@ -529,7 +528,9 @@ const EstadoJuego = {
   cargarPartida(claveSolicitada) {
     const prefijo = "TheLibrarians_Perfil_v2:";
     if (typeof localStorage === "undefined") { this.estado = JSON.parse(JSON.stringify(this.datosPorDefecto)); this.estado.perfil.fechaCreacion = new Date().toISOString(); return false; }
-    const clave = claveSolicitada || localStorage.getItem("TheLibrarians_PerfilActivo_v2");
+    let clave = claveSolicitada;
+    try { clave = clave || localStorage.getItem("TheLibrarians_PerfilActivo_v2"); }
+    catch (error) { console.warn("No se pudo consultar el perfil local.", error); }
     if (clave) {
       try {
         const guardada = localStorage.getItem(prefijo + clave);
@@ -845,9 +846,8 @@ const EstadoJuego = {
     this.guardarPartida();
     this.actualizarBarraSuperior();
 
-    // Los tres relatos iniciales pertenecen a Flynn. El resto del equipo
-    // comienza en la primera crónica de la Biblioteca que admite a este protagonista.
-    const rango = idPersonaje === "flynn" ? [1, 2, 3, 4, 5, 6, 7] : [4, 5, 6, 7];
+    // Todos los protagonistas pueden recorrer las películas y las cuatro temporadas.
+    const rango = [1, 2, 3, 4, 5, 6, 7];
     const siguiente = rango.map(id => DATOS_JUEGO.misiones.find(m => m.id === id)).find(m => m && !this.estado.misionesCompletadas.includes(m.id))
       || DATOS_JUEGO.misiones.find(m => m.id === rango[0]);
     this.renderizarEstanteriaMisiones();
@@ -863,11 +863,6 @@ const EstadoJuego = {
   iniciarMision(idMision) {
     const mision = DATOS_JUEGO.misiones.find(m => m.id === idMision);
     if (!mision) return;
-    const canonSeleccionado = this.oc() && this.oc().tipo === "canon" ? this.oc().canonId : null;
-    if (canonSeleccionado && canonSeleccionado !== "flynn" && idMision < 4) {
-      this.mostrarNotificacionGuardado("Los tres Relatos de Flynn solo pueden jugarse como Flynn.", 3500);
-      return;
-    }
     const primeraRuta = canonSeleccionado && canonSeleccionado !== "flynn" ? 4 : 1;
     if (idMision > primeraRuta && !this.estado.misionesCompletadas.includes(idMision - 1)) {
       this.mostrarNotificacionGuardado("Este tomo sigue sellado. Completa primero el anterior.", 3000);
@@ -983,7 +978,7 @@ const EstadoJuego = {
       aviso.innerHTML = `<span class="historia-oc-titulo">${icono("pergamino")} Decisión con consecuencias</span><p>Lo que elijas aquí cambia el Vínculo o el Caos, y la última crónica lo recordará. No hay prisa.</p>`;
       elContenedorOpciones.parentNode.insertBefore(aviso, elContenedorOpciones);
       const oc = this.oc();
-      const orig = oc && oc.tipo !== "canon" && !mision.protagonistaFijo ? DATOS_JUEGO.origenesOC[oc.origen] : null;
+      const orig = oc && oc.tipo !== "canon" ? DATOS_JUEGO.origenesOC[oc.origen] : null;
       if (orig && orig.pensamiento) {
         const piensa = document.createElement("aside");
         piensa.className = "historia-oc";
@@ -2143,7 +2138,7 @@ const EstadoJuego = {
     }
     if (elConocimiento) elConocimiento.innerHTML = `${icono("libro")} <span class="num">${this.estado.conocimiento}</span>`;
     if (elEquipo) {
-      const nombresEquipo = (this.oc() ? [this.misionEnCurso() && this.misionEnCurso().protagonistaFijo ? "Flynn" : "Tú"] : []).concat(this.estado.equipoSeleccionado
+      const nombresEquipo = (this.oc() ? [this.protagonista().nombre] : []).concat(this.estado.equipoSeleccionado
         .map(id => DATOS_JUEGO.personajes[id] ? DATOS_JUEGO.personajes[id].nombre.split(" ")[0] : id))
         .join(", ");
       elEquipo.innerHTML = `${icono("equipo")} ${escHTML(nombresEquipo)}`;

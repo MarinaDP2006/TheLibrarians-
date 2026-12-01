@@ -231,10 +231,10 @@ assert(["flynn", "eve", "jenkins", "cassandra", "stone", "ezekiel"].every(id => 
   "El selector permite jugar como los seis protagonistas establecidos");
 assert(bloqueSeleccion.includes("this.mostrarPreparacion(siguiente)"),
   "Elegir un protagonista abre la preparación de su primera misión disponible");
-assert(contenidoJuego.includes('const rutaSoloTemporadas = Boolean(canonSeleccionado && canonSeleccionado !== "flynn")'),
-  "Los protagonistas distintos de Flynn no pueden acceder a sus tres relatos");
-assert(contenidoJuego.includes("idMision < 4"),
-  "El motor bloquea por código las tres misiones exclusivas de Flynn");
+assert(!contenidoJuego.includes("rutaSoloTemporadas"),
+  "La Biblioteca no restringe las películas según el protagonista elegido");
+assert(!contenidoJuego.includes("idMision < 4"),
+  "El motor no bloquea las tres campañas cinematográficas para otros protagonistas");
 assert(contenidoJuego.includes("Date.now() - this.inicioEscena < 120000"),
   "La radio automática espera dos minutos en la misma escena");
 assert(contenidoJuego.includes("this.pedirAyuda(id, true)"),
@@ -290,8 +290,10 @@ const misionSiete = DATOS.misiones.find(m => m.id === 7);
 assert(Object.keys(misionSiete.escenas).length >= 20, "La misión 7 conserva una estructura extensa y ramificada");
 assert(Object.values(misionSiete.escenas).some(e => e.cuentaAtras && e.cuentaAtras.segundos === 120 && e.cuentaAtras.aviso),
   "El clímax del Telar conserva su cuenta atrás de 120 segundos con aviso");
-assert(!contenidoJuego.includes("localStorage") && !contenidoJuego.includes("sessionStorage"),
-  "El motor no guarda automáticamente ni sincroniza mediante almacenamiento del navegador");
+assert(contenidoJuego.includes("TheLibrarians_Perfil_v2:") && contenidoJuego.includes("TheLibrarians_Perfiles_v2"),
+  "Las partidas se guardan automáticamente en el navegador con perfiles separados");
+assert(contenidoJuego.includes("exportarPartidaJSON") && contenidoJuego.includes("importarPartidaJSON"),
+  "La exportación e importación JSON siguen disponibles como copia portátil");
 
 // Prueba funcional aislada de la selección de protagonista: Eve debe abrir la misión 4.
 const estadoOriginal = EstadoJuego.estado;
@@ -316,7 +318,7 @@ EstadoJuego.sonido = () => {};
 EstadoJuego.mostrarPreparacion = m => { misionPreparada = m.id; };
 EstadoJuego.seleccionarPersonajeActivo("eve");
 assert(EstadoJuego.estado.perfil.oc.canonId === "eve", "La selección de Eve fija su identidad canónica");
-assert(misionPreparada === 4, "Eve entra por la misión 4 y no por los relatos de Flynn");
+assert(misionPreparada === 1, "Eve puede comenzar también por la primera película");
 EstadoJuego.estado = estadoOriginal;
 Object.entries(metodosOriginales).forEach(([k, v]) => { EstadoJuego[k] = v; });
 
