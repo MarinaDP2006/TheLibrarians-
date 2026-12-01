@@ -907,19 +907,27 @@ const DATOS_JUEGO = {
         "puzle_puerta": {
           "id": "puzle_puerta",
           "titulo": "Enigma de la Puerta Sagrada",
-          "texto": "En el dintel está escrito: 'No tengo voz y hablo; no tengo oídos y escucho. No tengo cuerpo, pero el viento me da vida. ¿Qué soy?'",
+          "texto": "El globo del Anexo proyecta sobre el mapa una red de trazos que atraviesa continentes. Las líneas se concentran en antiguos santuarios y en zonas con anomalías magnéticas. Flynn pide comparar la distribución con los registros de minerales antes de activar la puerta.",
           "imagen": "imagenes/escenarios/m1-amazonas.jpg",
           "puzle": {
-            "tipo": "palabra",
-            "pregunta": "La puerta no pregunta por un objeto, sino por un fenómeno. En el corredor hay tres señales: una pared lisa, una campana apagada y un pozo profundo. La inscripción añade: «Nace cuando el sonido encuentra un límite y muere cuando el espacio lo absorbe». ¿Qué fenómeno activa la cerradura?",
-            "solucion": "ECO",
-            "respuestasPosibles": [
-              "eco",
-              "el eco"
-            ],
-            "pista": "No es el sonido original: es su repetición causada por una superficie que lo refleja.",
-            "dificultad": 1
-          },
+  "tipo": "palabra",
+  "dificultad": 1,
+  "disciplina": "magia y geografía",
+  "solucion": "LINEASLEY",
+  "respuestasPosibles": [
+    "lineasley",
+    "lineas ley",
+    "ley lines",
+    "leylineas"
+  ],
+  "pregunta": "El globo del Anexo superpone tres capas: antiguos santuarios, anomalías magnéticas y vetas de minerales poco comunes. Las rutas no siguen fronteras ni caminos romanos; convergen en puntos donde la energía parece concentrarse. ¿Cómo llama la Biblioteca a esa red terrestre de poder?",
+  "pista": "No busques una ruta construida por personas. Flynn la describió como una red natural que atraviesa el planeta y puede concentrar la magia.",
+  "explicacion": "La Biblioteca denomina líneas ley a la red de líneas de fuerza que recorre el mundo y conecta lugares de concentración mágica.",
+  "evidencias": [
+    "Las rutas atraviesan accidentes geográficos sin seguir caminos humanos.",
+    "Los puntos de convergencia coinciden con lugares de poder y minerales conductores."
+  ]
+},
           "opciones": [
             {
               "texto": "La cámara revela un segundo nivel de seguridad. Examinar las inscripciones antes de continuar.",
@@ -1006,28 +1014,35 @@ const DATOS_JUEGO = {
         "archivo_oculto_m1": {
           "id": "archivo_oculto_m1",
           "titulo": "La Cámara de los Astrónomos",
-          "texto": "Tras la primera cerradura, el templo revela una cámara circular. Cuatro discos muestran fases de la Luna y constelaciones. La inscripción indica que el mecanismo sigue el orden en que un observador ve crecer la luz nocturna, no el orden en que aparecen los dibujos.",
+          "texto": "La cámara contiene seis discos astronómicos. Cuatro representan fases lunares y dos son fenómenos de otro tipo. Una inscripción describe cómo cambia la fracción iluminada durante un ciclo completo.",
           "imagen": "imagenes/escenarios/m1-amazonas.jpg",
           "capitulo": "Relato de Flynn",
           "puzle": {
-            "dificultad": 1,
-            "tipo": "secuencia",
-            "opcionesDisponibles": [
-              "luna llena",
-              "eclipse",
-              "cuarto menguante",
-              "luna nueva",
-              "cuarto creciente",
-              "solsticio"
-            ],
-            "patron": [
-              "luna nueva",
-              "cuarto creciente",
-              "luna llena",
-              "cuarto menguante"
-            ],
-            "ayuda": "La cámara describe el aumento de la parte iluminada: empieza sin disco visible, crece hasta la mitad, alcanza el disco completo y después decrece."
-          },
+  "tipo": "secuencia",
+  "dificultad": 2,
+  "disciplina": "astronomía",
+  "enunciado": "Alinea las cuatro fases en el orden de un ciclo lunar, desde la primera noche sin disco visible hasta la fase menguante.",
+  "opcionesDisponibles": [
+    "luna llena",
+    "eclipse",
+    "cuarto menguante",
+    "luna nueva",
+    "cuarto creciente",
+    "solsticio"
+  ],
+  "patron": [
+    "luna nueva",
+    "cuarto creciente",
+    "luna llena",
+    "cuarto menguante"
+  ],
+  "pista": "El eclipse y el solsticio no son fases. Sigue el crecimiento de la parte iluminada y después su disminución.",
+  "explicacion": "El ciclo empieza en luna nueva, crece hasta cuarto creciente y luna llena, y después mengua hasta cuarto menguante.",
+  "evidencias": [
+    "La inscripción habla de una transición completa de iluminación, no de un acontecimiento excepcional.",
+    "La secuencia pasa de ausencia de luz visible a máximo y luego a disminución."
+  ]
+},
           "opciones": [
             {
               "texto": "Alinear los discos según el ciclo lunar y abrir el compartimento interior",
@@ -1039,19 +1054,27 @@ const DATOS_JUEGO = {
         "prueba_final_m1": {
           "id": "prueba_final_m1",
           "titulo": "El Juramento de la Lanza",
-          "texto": "En el pedestal hay tres inscripciones: «La guerra la reclama», «La paz la oculta» y «La ambición la despierta». Una última línea pregunta qué debe permanecer intacto para que la Lanza no domine a quien la empuña.",
+          "texto": "En el pedestal hay un fragmento de inventario romano, una representación de una ejecución y una lanza conservada bajo sello. El texto pide identificar al hombre asociado a la reliquia, no el nombre moderno del arma.",
           "imagen": "imagenes/escenarios/m1-amazonas.jpg",
           "capitulo": "Relato de Flynn",
           "puzle": {
-            "tipo": "palabra",
-            "pregunta": "El juramento de la Lanza se resume en una palabra: lo que un Bibliotecario nunca vende ni pierde.",
-            "solucion": "HONOR",
-            "respuestasPosibles": [
-              "honor"
-            ],
-            "pista": "Piensa en la última frase de la escena: la respuesta aparece en ella con otras palabras.",
-            "dificultad": 1
-          },
+  "tipo": "palabra",
+  "dificultad": 2,
+  "disciplina": "historia antigua y reliquias",
+  "solucion": "LONGINO",
+  "respuestasPosibles": [
+    "longino",
+    "longinus",
+    "lanza de longino"
+  ],
+  "pregunta": "El inventario romano no registra el arma por el nombre de su dueño, sino por el soldado asociado a su último acto. El expediente menciona a un centurión que atravesó el costado de un condenado durante una ejecución y cuya lanza terminó convertida en reliquia. ¿Qué nombre identifica la tradición a ese soldado?",
+  "pista": "Separa el nombre del arma del nombre del hombre. Busca la tradición cristiana vinculada al centurión que realizó la herida.",
+  "explicacion": "La Lanza del Destino también se conoce como Lanza de Longino, por la tradición que atribuye la herida a un centurión llamado Longino.",
+  "evidencias": [
+    "El registro sitúa el episodio en una crucifixión romana.",
+    "La reliquia se identifica por el nombre tradicional del centurión, no por una unidad militar."
+  ]
+},
           "opciones": [
             {
               "texto": "Continuar al interior del templo tras abrir el portal",
@@ -1071,7 +1094,7 @@ const DATOS_JUEGO = {
       "subtitulo": "El secreto del Libro de la Ley y el Valle de las Sombras",
       "villano": "general-samir",
       "artefacto": "mapa-minas-salomon",
-      "dificultad": 1,
+      "dificultad": 2,
       "disponibles": [
         "emily",
         "judson",
@@ -1153,27 +1176,34 @@ const DATOS_JUEGO = {
         "puzle_secuencia": {
           "id": "puzle_secuencia",
           "titulo": "Secuencia del Pectoral de Aarón",
-          "texto": "La inscripción dice: 'Abrid en el orden de las tribus: primero Rubí (Judá), luego Topacio (Simeón), después Esmeralda (Leví) y por último Zafiro (Dan)'. Pulsa las gemas en ese orden.",
+          "texto": "El pectoral está dibujado como un rombo orientado al norte. La tabla conserva cuatro equivalencias entre tribus y gemas; una segunda nota indica el sentido de lectura de la cerradura. Dos piedras del inventario son añadidos posteriores.",
           "imagen": "imagenes/escenarios/m2-puerta.jpg",
           "puzle": {
-            "dificultad": 1,
-            "tipo": "secuencia",
-            "opcionesDisponibles": [
-              "zafiro",
-              "rubí",
-              "amatista",
-              "topacio",
-              "esmeralda",
-              "diamante"
-            ],
-            "patron": [
-              "rubí",
-              "topacio",
-              "esmeralda",
-              "zafiro"
-            ],
-            "ayuda": "El inventario marginal asigna las gemas a Judá, Simeón, Leví y Dan, en ese orden. No sigas el orden de valor ni de color."
-          },
+  "tipo": "secuencia",
+  "dificultad": 2,
+  "disciplina": "arqueología bíblica y orientación",
+  "enunciado": "Reconstruye la lectura del pectoral: empieza en el vértice norte y avanza en sentido horario. Selecciona solo las cuatro gemas asociadas a las tribus registradas.",
+  "opcionesDisponibles": [
+    "zafiro",
+    "rubí",
+    "amatista",
+    "topacio",
+    "esmeralda",
+    "diamante"
+  ],
+  "patron": [
+    "rubí",
+    "topacio",
+    "esmeralda",
+    "zafiro"
+  ],
+  "pista": "Cruza la tabla de equivalencias con la orientación del rombo. Dos gemas no aparecen asociadas a ninguna de las cuatro tribus del expediente.",
+  "explicacion": "Judá ocupa el norte y corresponde al rubí; Simeón, al este y al topacio; Leví, al sur y a la esmeralda; Dan, al oeste y al zafiro.",
+  "evidencias": [
+    "La tabla asocia Judá/rubí, Simeón/topacio, Leví/esmeralda y Dan/zafiro.",
+    "La marca norte fija el inicio y la cerradura lee en sentido horario."
+  ]
+},
           "opciones": [
             {
               "texto": "La cámara revela un segundo nivel de seguridad. Examinar las inscripciones antes de continuar.",
@@ -1259,28 +1289,35 @@ const DATOS_JUEGO = {
         "archivo_oculto_m2": {
           "id": "archivo_oculto_m2",
           "titulo": "El Registro de los Mineros",
-          "texto": "En la galería inferior aparecen seis sellos de minerales. El diario de Salomón describe la veta desde la roca más blanda hasta la más dura. Solo cuatro sellos pertenecen a la secuencia de extracción; los demás son señuelos colocados por los saqueadores.",
+          "texto": "En la galería inferior aparecen seis muestras minerales. El diario describe una prueba de rayado realizada en el orden en que se excavó la veta. Dos muestras fueron introducidas por los saqueadores para falsear la lectura.",
           "imagen": "imagenes/escenarios/m2-puerta.jpg",
           "capitulo": "Relato de Flynn",
           "puzle": {
-            "dificultad": 1,
-            "tipo": "secuencia",
-            "opcionesDisponibles": [
-              "cuarzo",
-              "diamante",
-              "yeso",
-              "pirita",
-              "corindón",
-              "calcita"
-            ],
-            "patron": [
-              "yeso",
-              "calcita",
-              "cuarzo",
-              "corindón"
-            ],
-            "ayuda": "Usa la escala de Mohs: yeso 2, calcita 3, cuarzo 7 y corindón 9. Diamante sería 10, pero el registro dice que la veta se fracturó antes de llegar a él."
-          },
+  "tipo": "secuencia",
+  "dificultad": 2,
+  "disciplina": "mineralogía",
+  "enunciado": "Ordena las cuatro muestras de menor a mayor resistencia al rayado. No uses el precio, el brillo ni la rareza como criterio.",
+  "opcionesDisponibles": [
+    "cuarzo",
+    "diamante",
+    "yeso",
+    "pirita",
+    "corindón",
+    "calcita"
+  ],
+  "patron": [
+    "yeso",
+    "calcita",
+    "cuarzo",
+    "corindón"
+  ],
+  "pista": "El diario describe una prueba de rayado. Identifica la escala mineralógica adecuada y descarta las muestras que no pertenecen a la serie descrita.",
+  "explicacion": "En la escala de Mohs, yeso (2) es más blando que calcita (3), cuarzo (7) y corindón (9). Pirita y diamante son señuelos.",
+  "evidencias": [
+    "El yeso se raya con facilidad y corresponde al valor 2 de Mohs.",
+    "Calcita, cuarzo y corindón tienen durezas 3, 7 y 9."
+  ]
+},
           "opciones": [
             {
               "texto": "Ordenar los sellos por dureza y liberar el torno antiguo",
@@ -1292,23 +1329,28 @@ const DATOS_JUEGO = {
         "prueba_final_m2": {
           "id": "prueba_final_m2",
           "titulo": "La Cámara del Rey",
-          "texto": "La última puerta no responde a una llave. Cuatro frases están grabadas en la piedra: «No se compra», «No se hereda», «Se demuestra cuando nadie observa» y «Un rey sin ella solo lleva una corona».",
+          "texto": "Dos planos reclaman ser el original de la mina. Ambos contienen símbolos auténticos, pero solo uno respeta las relaciones entre las capas, las vetas y las fallas geológicas observadas en la cámara.",
           "imagen": "imagenes/escenarios/m2-puerta.jpg",
           "capitulo": "Relato de Flynn",
           "puzle": {
-            "dificultad": 1,
-            "tipo": "test",
-            "pregunta": "El mecanismo ofrece cuatro traducciones del juramento real. Solo una coincide con las pistas del diario: no se hereda, no se compra, se demuestra cuando nadie observa y obliga a renunciar a una ventaja injusta. ¿Qué virtud exige?",
-            "opciones": [
-              "Lealtad: obedecer siempre al soberano.",
-              "Integridad: actuar correctamente incluso sin testigos.",
-              "Valentía: no sentir miedo ante el peligro.",
-              "Prudencia: evitar cualquier decisión arriesgada."
-            ],
-            "respuestaCorrecta": 1,
-            "pista": "La clave no es obedecer a una persona, sino mantener el mismo criterio cuando nadie puede premiarte o castigarte.",
-            "explicacion": "La integridad es la coherencia entre principios y conducta, también cuando no hay vigilancia."
-          },
+  "tipo": "test",
+  "dificultad": 2,
+  "disciplina": "geología y razonamiento forense",
+  "pregunta": "Dos mapas reclaman ser el plano original de la mina. El primero se apoya en una leyenda real, pero coloca la veta de oro antes de la roca que la atraviesa. El segundo muestra una falla que desplaza la veta y una intrusión que corta una capa anterior. ¿Qué criterio permite establecer el orden geológico con mayor fiabilidad?",
+  "opciones": [
+    "La tinta más antigua del mapa, aunque contradiga las capas observadas.",
+    "El símbolo de la corona, porque identifica una orden real.",
+    "Las relaciones de corte: una falla o intrusión que atraviesa otra estructura es posterior a ella.",
+    "La ruta más corta entre la entrada y el filón."
+  ],
+  "respuestaCorrecta": 2,
+  "pista": "No decidas por el aspecto del documento. En geología, una estructura que corta otra no puede ser anterior a aquello que atraviesa.",
+  "explicacion": "El principio de relaciones de corte permite ordenar acontecimientos geológicos: la falla o intrusión que corta una estructura es posterior a ella.",
+  "evidencias": [
+    "El mapa contiene una falla que desplaza la veta.",
+    "Una intrusión atraviesa una capa anterior; ambas relaciones establecen cronología relativa."
+  ]
+},
           "opciones": [
             {
               "texto": "Adentrarse en las galerías de oro y lava",
@@ -1328,7 +1370,7 @@ const DATOS_JUEGO = {
       "subtitulo": "Sombras en el Barrio Francés y el Cáliz de las Treinta Monedas",
       "villano": "profesor-lazlo",
       "artefacto": "caliz-de-judas",
-      "dificultad": 1,
+      "dificultad": 2,
       "disponibles": [
         "simone",
         "judson",
@@ -1389,18 +1431,27 @@ const DATOS_JUEGO = {
         "puzle_cifrado": {
           "id": "puzle_cifrado",
           "titulo": "La Placa del Inquisidor",
-          "texto": "Sobre la caja de contención hay una placa de plomo con una palabra medio borrada por el tiempo. Es el nombre de lo que guarda dentro: la copa forjada con las treinta monedas de plata.",
+          "texto": "Sobre la caja de contención hay una placa de plomo con cinco caracteres. El borde conserva tres muescas y una anotación del inquisidor advierte que el copista sustituyó cada letra siguiendo una regla constante.",
           "imagen": "imagenes/escenarios/m3-cripta.jpg",
           "puzle": {
-            "tipo": "palabra",
-            "pregunta": "Completa la palabra escondida.",
-            "solucion": "CALIZ",
-            "respuestasPosibles": [
-              "caliz"
-            ],
-            "pista": "Piensa en la última frase de la escena: la respuesta aparece en ella con otras palabras.",
-            "dificultad": 1
-          },
+  "tipo": "cifrado",
+  "dificultad": 2,
+  "disciplina": "criptografía clásica",
+  "cifrado": "FDOLC",
+  "desplazamiento": 3,
+  "solucion": "CALIZ",
+  "respuestasPosibles": [
+    "caliz",
+    "cáliz"
+  ],
+  "pregunta": "La placa de plomo conserva cinco letras. En el borde hay tres muescas iguales y la nota del inquisidor indica que el copista desplazó el alfabeto siempre en la misma dirección. Recupera el nombre del recipiente descrito en el inventario de la reliquia.",
+  "pista": "Las muescas fijan el desplazamiento. No alteres el orden de los caracteres: deshaz el mismo movimiento en cada letra.",
+  "explicacion": "Al retroceder tres posiciones en el alfabeto, FDOLC se convierte en CALIZ. La placa nombra el recipiente asociado a Judas.",
+  "evidencias": [
+    "El borde conserva tres muescas idénticas.",
+    "La inscripción declara un desplazamiento uniforme y el inventario describe un recipiente."
+  ]
+},
           "opciones": [
             {
               "texto": "La cámara revela un segundo nivel de seguridad. Examinar las inscripciones antes de continuar.",
@@ -1486,28 +1537,35 @@ const DATOS_JUEGO = {
         "archivo_oculto_m3": {
           "id": "archivo_oculto_m3",
           "titulo": "El Coro de la Cripta",
-          "texto": "Las paredes contienen nombres de santos, fechas y notas musicales. El epitafio explica que el orden correcto no es cronológico: hay que seguir las cuatro estaciones del año, desde el primer deshielo hasta la noche más larga.",
+          "texto": "Las paredes contienen epitafios y observaciones del paisaje. Cuatro describen cambios estacionales; otros dos mencionan fenómenos astronómicos que no forman parte de la secuencia pedida. Las fechas fueron alteradas deliberadamente.",
           "imagen": "imagenes/escenarios/m3-cripta.jpg",
           "capitulo": "Relato de Flynn",
           "puzle": {
-            "dificultad": 1,
-            "tipo": "secuencia",
-            "opcionesDisponibles": [
-              "invierno",
-              "otoño",
-              "eclipse",
-              "primavera",
-              "equinoccio",
-              "verano"
-            ],
-            "patron": [
-              "primavera",
-              "verano",
-              "otoño",
-              "invierno"
-            ],
-            "ayuda": "El epitafio comienza con el deshielo y termina con la noche más larga. Ordena el ciclo anual, no las fechas de los nombres."
-          },
+  "tipo": "secuencia",
+  "dificultad": 2,
+  "disciplina": "astronomía y cronología natural",
+  "enunciado": "Ordena las estaciones según el ciclo anual del hemisferio norte. Los epitafios describen fenómenos naturales, no fechas del calendario.",
+  "opcionesDisponibles": [
+    "invierno",
+    "otoño",
+    "eclipse",
+    "primavera",
+    "equinoccio",
+    "verano"
+  ],
+  "patron": [
+    "primavera",
+    "verano",
+    "otoño",
+    "invierno"
+  ],
+  "pista": "Usa el deshielo y el crecimiento, después el máximo de luz, luego la caída de las hojas y finalmente el periodo de noches más largas. Eclipse y equinoccio no son estaciones.",
+  "explicacion": "El ciclo anual pasa de primavera a verano, otoño e invierno; los otros dos términos describen fenómenos o hitos astronómicos, no estaciones.",
+  "evidencias": [
+    "El deshielo y el crecimiento corresponden al comienzo del ciclo templado.",
+    "La mayor duración de la luz precede a la caída de las hojas y a la noche más extensa."
+  ]
+},
           "opciones": [
             {
               "texto": "Reproducir el ciclo de las estaciones en el mecanismo coral",
@@ -1519,20 +1577,26 @@ const DATOS_JUEGO = {
         "prueba_final_m3": {
           "id": "prueba_final_m3",
           "titulo": "La Copa y la Sombra",
-          "texto": "Una copa vacía proyecta dos sombras bajo una lámpara. El texto advierte: «Lo que buscas no está dentro del cáliz, sino en aquello que la luz no permite ver». La cripta espera una respuesta que no puede beberse.",
+          "texto": "Una copa vacía proyecta dos regiones de sombra bajo una lámpara. El mecanismo cambia la distancia entre la fuente y el objeto, y la inscripción pide el término óptico preciso para la zona donde no llega luz directa.",
           "imagen": "imagenes/escenarios/m3-cripta.jpg",
           "capitulo": "Relato de Flynn",
           "puzle": {
-            "tipo": "palabra",
-            "pregunta": "La lámpara está fija y la copa no se mueve. Al girar el disco de la pared, la silueta cambia de tamaño, pero permanece unida al objeto que bloquea la luz. La inscripción dice: «No soy el objeto ni la luz; soy la ausencia que adopta su contorno». ¿Qué debes nombrar?",
-            "solucion": "SOMBRA",
-            "respuestasPosibles": [
-              "sombra",
-              "la sombra"
-            ],
-            "pista": "Piensa en lo que aparece en una pared cuando un cuerpo interrumpe un haz de luz.",
-            "dificultad": 1
-          },
+  "tipo": "palabra",
+  "dificultad": 3,
+  "disciplina": "óptica",
+  "solucion": "UMBRA",
+  "respuestasPosibles": [
+    "umbra",
+    "sombra central"
+  ],
+  "pregunta": "La copa interrumpe el haz de una lámpara y proyecta dos regiones: una exterior, donde solo parte de la fuente queda oculta, y otra interior, donde la fuente desaparece por completo. La inscripción no pide el objeto que bloquea la luz, sino el nombre técnico de la región más oscura.",
+  "pista": "En óptica de sombras hay una zona parcial y otra de ocultación total. Busca el término latino usado para esta última.",
+  "explicacion": "La umbra es la región central de una sombra donde la fuente luminosa queda completamente oculta; la penumbra recibe luz de una parte de la fuente.",
+  "evidencias": [
+    "La lámpara tiene una fuente extensa, por lo que aparecen dos regiones de sombra.",
+    "La región interior no recibe luz directa de ninguna parte de la fuente."
+  ]
+},
           "opciones": [
             {
               "texto": "Abrir la cámara de contención e intervenir",
@@ -1552,7 +1616,7 @@ const DATOS_JUEGO = {
       "subtitulo": "Los últimos candidatos, la Hermandad de la Serpiente y el Telar del Destino",
       "villano": "dulaque",
       "artefacto": "excalibur",
-      "dificultad": 2,
+      "dificultad": 3,
       "disponibles": [
         "flynn",
         "eve",
@@ -1749,7 +1813,7 @@ const DATOS_JUEGO = {
           "id": "puzle_pigmento",
           "capitulo": "Capítulo 3 · La pista de Merlín",
           "titulo": "El rojo imposible",
-          "texto": "Stone te mira como un profesor que ya sabe la respuesta: '¿Qué rojo no existía en Europa en tiempos del rey Arturo?'",
+          "texto": "Stone compara dos micromuestras del retrato atribuido a Camelot. El análisis químico identifica dos pigmentos de procedencia distinta; la firma y el marco parecen medievales, pero la estratigrafía de la pintura plantea una duda.",
           "imagen": "imagenes/escenarios/m1-biblioteca.jpg",
           "opciones": [
             {
@@ -1759,25 +1823,30 @@ const DATOS_JUEGO = {
             }
           ],
           "puzle": {
-            "dificultad": 1,
-            "tipo": "test",
-            "pregunta": "Stone compara dos muestras del retrato. El análisis detecta ácido carmínico y restos de cochinilla americana. ¿Qué conclusión cronológica es válida?",
-            "opciones": [
-              "El pigmento demuestra que el retrato es posterior al contacto europeo con América.",
-              "El retrato es necesariamente romano porque el rojo era sagrado.",
-              "La cochinilla se utilizaba en la Europa artúrica desde el siglo V.",
-              "El pigmento prueba que el cuadro fue pintado en Egipto."
-            ],
-            "respuestaCorrecta": 0,
-            "pista": "La pista no es el color rojo, sino el origen geográfico del insecto del que se obtiene el pigmento.",
-            "explicacion": "La cochinilla americana llegó a Europa después de 1492; el pigmento constituye un anacronismo para un retrato medieval."
-          }
+  "tipo": "test",
+  "dificultad": 2,
+  "disciplina": "historia del arte y química de pigmentos",
+  "pregunta": "Stone compara dos micromuestras del retrato atribuido a Camelot. La primera contiene óxido de hierro; la segunda presenta ácido carmínico compatible con cochinilla americana. El marco y la firma parecen medievales. ¿Qué conclusión soporta la evidencia sin ir más allá de ella?",
+  "opciones": [
+    "La capa con cochinilla no puede ser medieval en Europa occidental y obliga a revisar la datación o una restauración posterior.",
+    "Todo el retrato es falso y fue pintado necesariamente en el siglo XX.",
+    "El óxido de hierro demuestra que la obra es anterior al Imperio romano.",
+    "La presencia de cochinilla prueba que el artista viajó personalmente a América."
+  ],
+  "respuestaCorrecta": 0,
+  "pista": "Distingue la fecha del pigmento de la fecha del soporte. Una muestra puede proceder de una restauración posterior y no fechar por sí sola toda la obra.",
+  "explicacion": "La cochinilla americana se difundió en Europa tras el contacto transatlántico. Su presencia contradice una capa medieval original, pero puede explicarse por una intervención posterior.",
+  "evidencias": [
+    "El ácido carmínico es compatible con cochinilla americana.",
+    "Una muestra superficial puede pertenecer a una restauración y no a la capa original."
+  ]
+}
         },
         "puzle_binario": {
           "id": "puzle_binario",
           "capitulo": "Capítulo 3 · La pista de Merlín",
           "titulo": "El alfabeto desplazado",
-          "texto": "Cassandra pasa los dedos por el marco. Seis grupos de letras están grabados con la misma separación entre caracteres. En el borde, Stone encuentra una nota: «El ladrón adelantó cada letra tres lugares; el Bibliotecario debe desandar el camino». No son coordenadas, sino un cifrado César.",
+          "texto": "Cassandra descubre seis grupos de letras en el marco. Una marca de serpiente se repite en el borde y Stone confirma que el patrón es una sustitución alfabética uniforme, no una secuencia binaria.",
           "imagen": "imagenes/escenarios/m1-biblioteca-secreta.jpg",
           "opciones": [
             {
@@ -1787,15 +1856,23 @@ const DATOS_JUEGO = {
             }
           ],
           "puzle": {
-            "tipo": "palabra",
-            "pregunta": "Completa la palabra escondida.",
-            "solucion": "CORONA",
-            "respuestasPosibles": [
-              "corona"
-            ],
-            "pista": "Piensa en la última frase de la escena: la respuesta aparece en ella con otras palabras.",
-            "dificultad": 1
-          }
+  "tipo": "cifrado",
+  "dificultad": 3,
+  "disciplina": "criptografía clásica y simbología artúrica",
+  "cifrado": "FRURQD",
+  "desplazamiento": 3,
+  "solucion": "CORONA",
+  "respuestasPosibles": [
+    "corona"
+  ],
+  "pregunta": "Cassandra descubre seis grupos de letras en el marco. Una marca de serpiente se repite tres veces y Stone confirma que el patrón es una sustitución alfabética uniforme, no una secuencia binaria. Revierte el desplazamiento para identificar el objeto que busca la Hermandad.",
+  "pista": "La marca repetida es la clave numérica. Conserva el orden y aplica el desplazamiento inverso a cada carácter.",
+  "explicacion": "Al retroceder tres letras, FRURQD se convierte en CORONA, el objeto central del episodio artúrico.",
+  "evidencias": [
+    "La marca de serpiente aparece tres veces.",
+    "Todos los caracteres han sufrido la misma sustitución alfabética."
+  ]
+}
         },
         "henge_selva": {
           "id": "henge_selva",
@@ -1814,7 +1891,7 @@ const DATOS_JUEGO = {
           "id": "puzle_henge",
           "capitulo": "Capítulo 3 · La pista de Merlín",
           "titulo": "Las sombras de las piedras",
-          "texto": "Cassandra murmura colores mientras las sombras se mueven. 'Primero la piedra del norte, después la del este, luego la del sur y por último la del oeste. Como las agujas del reloj, como el sol.'",
+          "texto": "El círculo de piedras está girado respecto al plano. La brújula del suelo fue manipulada, pero una estrella fija permanece visible por la abertura central y permite recuperar la orientación real.",
           "imagen": "imagenes/escenarios/m4-circulo-piedras.jpg",
           "opciones": [
             {
@@ -1833,23 +1910,30 @@ const DATOS_JUEGO = {
             }
           ],
           "puzle": {
-            "dificultad": 2,
-            "tipo": "secuencia",
-            "opcionesDisponibles": [
-              "oeste",
-              "norte",
-              "centro",
-              "sur",
-              "este"
-            ],
-            "patron": [
-              "norte",
-              "este",
-              "sur",
-              "oeste"
-            ],
-            "ayuda": "La sombra del gnomon recorre los cuatro puntos cardinales en el orden horario indicado por la marca del amanecer. El centro es una trampa."
-          }
+  "tipo": "secuencia",
+  "dificultad": 3,
+  "disciplina": "astronomía de horizonte y orientación",
+  "enunciado": "La brújula del suelo está manipulada. Usa la estrella fija para recuperar el norte y recorre los cuatro puntos cardinales en sentido horario, sin incluir el centro del círculo.",
+  "opcionesDisponibles": [
+    "oeste",
+    "norte",
+    "centro",
+    "sur",
+    "este"
+  ],
+  "patron": [
+    "norte",
+    "este",
+    "sur",
+    "oeste"
+  ],
+  "pista": "La estrella fija corrige el dibujo girado. Una vez localizado el norte, sigue el movimiento horario y descarta el punto central.",
+  "explicacion": "El recorrido horario desde el norte es este, sur y oeste; la secuencia completa queda norte, este, sur, oeste.",
+  "evidencias": [
+    "La estrella fija proporciona una referencia celeste independiente del dibujo.",
+    "El centro no es un punto cardinal y la cerradura exige sentido horario."
+  ]
+}
         },
         "traicion_cassandra": {
           "id": "traicion_cassandra",
@@ -1961,7 +2045,7 @@ const DATOS_JUEGO = {
           "id": "puzle_magnetita",
           "capitulo": "Capítulo 5 · La espada en la piedra",
           "titulo": "La esmeralda que señala",
-          "texto": "Cassandra convierte la esmeralda en una piedra imán. La aguja tiembla y apunta bajo el palacio de Buckingham, donde la familia real lleva siglos guardando algo. 'Es una línea ley', dice Flynn. '¿Cómo se llama a una piedra que atrae el hierro?'",
+          "texto": "Cassandra acerca una brújula a una veta bajo el palacio. La aguja se desvía incluso cuando se retiran los objetos metálicos del equipo; el análisis de la muestra debe distinguir el mineral responsable de una simple pieza de hierro.",
           "imagen": "imagenes/escenarios/m4-torre-londres.jpg",
           "opciones": [
             {
@@ -1971,15 +2055,21 @@ const DATOS_JUEGO = {
             }
           ],
           "puzle": {
-            "tipo": "palabra",
-            "pregunta": "La aguja no apunta al palacio: apunta a una veta bajo sus cimientos. El registro geológico dice que la piedra contiene hierro en estado naturalmente magnetizado y puede orientar una brújula. No es cualquier mineral de hierro. ¿Qué mineral es?",
-            "solucion": "MAGNETITA",
-            "respuestasPosibles": [
-              "magnetita"
-            ],
-            "pista": "Su nombre está emparentado con el fenómeno que hace que dos polos se atraigan o se repelan.",
-            "dificultad": 1
-          }
+  "tipo": "palabra",
+  "dificultad": 3,
+  "disciplina": "geología y geomagnetismo",
+  "solucion": "MAGNETITA",
+  "respuestasPosibles": [
+    "magnetita"
+  ],
+  "pregunta": "La aguja se desvía al acercarse a una veta oscura. El análisis detecta un mineral de hierro capaz de conservar magnetización natural; además, fragmentos de la veta atraen limaduras sin recibir corriente eléctrica. ¿Qué mineral explica ambas observaciones?",
+  "pista": "No respondas simplemente «hierro». Busca el óxido de hierro conocido por su magnetismo natural y utilizado históricamente como piedra imán.",
+  "explicacion": "La magnetita (Fe3O4) puede presentar magnetización natural y atraer materiales ferromagnéticos.",
+  "evidencias": [
+    "La muestra atrae limaduras sin una corriente externa.",
+    "El análisis identifica un óxido de hierro con magnetización natural."
+  ]
+}
         },
         "bajo_buckingham": {
           "id": "bajo_buckingham",
@@ -2086,7 +2176,7 @@ const DATOS_JUEGO = {
           "id": "puzle_laberinto",
           "capitulo": "Capítulo 7 · El dilema de los cuernos",
           "titulo": "El hilo de Ariadna",
-          "texto": "En la pared hay un relieve de una princesa con un ovillo. Stone sonríe: 'Teseo no salió solo. Alguien le dio la forma de volver'.",
+          "texto": "El relieve de Cnosos muestra un trazado continuo. Stone señala que no hay bifurcaciones ni callejones sin salida; el registro arqueológico pide clasificar el diseño por su estructura, no por la leyenda asociada a Teseo.",
           "imagen": "imagenes/escenarios/m4-laberinto.jpg",
           "opciones": [
             {
@@ -2099,18 +2189,22 @@ const DATOS_JUEGO = {
             }
           ],
           "puzle": {
-            "tipo": "palabra",
-            "pregunta": "En el mosaico, Teseo aparece en el centro y la entrada está marcada con una nave. Tres rutas salen del centro: una termina en un muro, otra vuelve al centro y la tercera llega a la nave. La nota de Ariadna dice: «No te doy el camino; te doy aquello que te permite desandar cada giro». ¿Qué objeto mítico representa?",
-            "solucion": "HILO",
-            "respuestasPosibles": [
-              "hilo",
-              "el hilo",
-              "ovillo",
-              "hilo de ariadna"
-            ],
-            "pista": "No es un mapa ni una llave. Se desenrolla al avanzar y permite seguir el trayecto de vuelta.",
-            "dificultad": 1
-          }
+  "tipo": "palabra",
+  "dificultad": 3,
+  "disciplina": "arqueología clásica y geometría",
+  "solucion": "UNICURSAL",
+  "respuestasPosibles": [
+    "unicursal",
+    "unicursalidad"
+  ],
+  "pregunta": "El relieve de Cnosos muestra un recorrido continuo que pasa por todos los sectores y llega al centro sin bifurcarse ni ofrecer callejones sin salida. No es un laberinto de decisiones múltiples. ¿Qué término describe un trazado con un solo camino continuo?",
+  "pista": "Contrástalo con un diseño multicursal, que obliga a elegir entre rutas y puede contener callejones sin salida.",
+  "explicacion": "Un recorrido unicursal tiene un único camino continuo; un diseño multicursal presenta bifurcaciones y elecciones de ruta.",
+  "evidencias": [
+    "El trazado no contiene bifurcaciones ni caminos alternativos.",
+    "El recorrido atraviesa todos los sectores en una sola trayectoria."
+  ]
+}
         },
         "casa_encantada": {
           "id": "casa_encantada",
@@ -2199,7 +2293,7 @@ const DATOS_JUEGO = {
           "id": "puzle_telar",
           "capitulo": "Capítulo 9 · El Telar del Destino",
           "titulo": "Volver a tejer",
-          "texto": "Flynn grita desde el otro lado: '¡No hay que coser el hilo, hay que trenzarlo como una cuerda!'. Para pasarle el ovillo del laberinto, tenéis que ordenar los hilos como él dice.",
+          "texto": "El diagrama del Telar muestra los hilos longitudinales tensados, una herramienta móvil y un peine de madera. Una hebra está cortada y no puede formar parte del ciclo de tejido.",
           "imagen": "imagenes/escenarios/m6-egipto.jpg",
           "opciones": [
             {
@@ -2209,23 +2303,30 @@ const DATOS_JUEGO = {
             }
           ],
           "puzle": {
-            "dificultad": 2,
-            "tipo": "secuencia",
-            "opcionesDisponibles": [
-              "hebra A",
-              "hebra B",
-              "hebra C",
-              "hebra D",
-              "hebra E"
-            ],
-            "patron": [
-              "hebra A",
-              "hebra C",
-              "hebra B",
-              "hebra D"
-            ],
-            "ayuda": "El esquema marca el trenzado alterno: toma una hebra exterior, cruza la interior opuesta, intercambia lados y cierra con la hebra restante. La E está cortada y no soporta tensión."
-          }
+  "tipo": "secuencia",
+  "dificultad": 4,
+  "disciplina": "tecnología textil y lógica mecánica",
+  "enunciado": "El esquema del telar mezcla materiales, herramientas y resultados del tejido. Identifica qué elementos intervienen realmente en la operación y reconstruye sus dependencias funcionales; una pieza pertenece a otro oficio.",
+  "opcionesDisponibles": [
+    "peine",
+    "urdimbre",
+    "tijera",
+    "trama",
+    "lanzadera"
+  ],
+  "patron": [
+    "urdimbre",
+    "lanzadera",
+    "trama",
+    "peine"
+  ],
+  "pista": "Clasifica cada elemento por su función y determina qué operación depende de que otra ya se haya realizado. No confundas el material trabajado con la herramienta que lo manipula.",
+  "explicacion": "La urdimbre se prepara primero; la lanzadera lleva el hilo de trama; la trama queda insertada y el peine la bate para compactarla.",
+  "evidencias": [
+    "La urdimbre está formada por los hilos longitudinales tensados en el telar.",
+    "La lanzadera solo puede introducir la trama cuando la urdimbre está tensada; el peine compacta la pasada después de su inserción."
+  ]
+}
         },
         "decision_arbol": {
           "id": "decision_arbol",
@@ -2286,28 +2387,35 @@ const DATOS_JUEGO = {
         "archivo_oculto_m4": {
           "id": "archivo_oculto_m4",
           "titulo": "El Archivo de los Caballeros",
-          "texto": "En el scriptorium de Camelot hay seis escudos. La crónica de Gawain enumera las virtudes del juramento en un orden preciso: primero la palabra dada, después el valor, luego la lealtad y finalmente la justicia. Dos escudos pertenecen a casas enemigas.",
+          "texto": "En el scriptorium de Camelot hay seis miniaturas de una ceremonia feudal. Cuatro ilustran momentos consecutivos del homenaje; las otras dos pertenecen a una coronación y a un torneo.",
           "imagen": "imagenes/escenarios/m6-egipto.jpg",
           "capitulo": "Capítulo 9 · El Telar del Destino",
           "puzle": {
-            "dificultad": 2,
-            "tipo": "secuencia",
-            "opcionesDisponibles": [
-              "valor",
-              "cortesía",
-              "lealtad",
-              "honor",
-              "traición",
-              "cobardía"
-            ],
-            "patron": [
-              "valor",
-              "cortesía",
-              "lealtad",
-              "honor"
-            ],
-            "ayuda": "La crónica enumera cuatro virtudes en ese orden exacto: la acción valiente, el trato noble, la fidelidad al juramento y la rectitud que las sostiene."
-          },
+  "tipo": "secuencia",
+  "dificultad": 4,
+  "disciplina": "historia medieval y protocolo feudal",
+  "enunciado": "Cuatro miniaturas pertenecen a un mismo homenaje feudal. Reconstruye la ceremonia a partir de los gestos y de la diferencia entre promesa, reconocimiento y concesión; descarta las imágenes de otros ritos.",
+  "opcionesDisponibles": [
+    "investidura",
+    "coronación",
+    "juramento de fidelidad",
+    "arrodillarse",
+    "torneo",
+    "manos entre las del señor"
+  ],
+  "patron": [
+    "arrodillarse",
+    "manos entre las del señor",
+    "juramento de fidelidad",
+    "investidura"
+  ],
+  "pista": "Compara quién actúa en cada miniatura y qué compromiso representa. Distingue el reconocimiento mutuo de la concesión efectiva de autoridad, sin confundirlos con ceremonias de sucesión.",
+  "explicacion": "El homenaje comienza con el vasallo arrodillado, continúa con las manos entre las del señor, sigue con el juramento y concluye con la investidura.",
+  "evidencias": [
+    "Las miniaturas muestran primero una postura de subordinación y después el gesto de las manos.",
+    "La entrega simbólica de autoridad ocurre tras el juramento."
+  ]
+},
           "opciones": [
             {
               "texto": "Colocar los escudos del juramento y abrir el pasadizo",
@@ -2319,22 +2427,25 @@ const DATOS_JUEGO = {
         "prueba_final_m4": {
           "id": "prueba_final_m4",
           "titulo": "La Piedra que Recuerda",
-          "texto": "Bajo el círculo de piedra, una inscripción habla de un guardián que no es rey, no lleva corona y sostiene el reino cuando el monarca cae. La respuesta debe nombrar su función, no a una persona.",
+          "texto": "Bajo el círculo de piedra, una inscripción enumera gobernantes sucesivos y deja una cara vacía. El juramento debe seguir teniendo sentido aunque el trono cambie de ocupante o quede vacante.",
           "imagen": "imagenes/escenarios/m6-egipto.jpg",
           "capitulo": "Capítulo 9 · El Telar del Destino",
           "puzle": {
-            "tipo": "palabra",
-            "pregunta": "La piedra tiene cuatro caras: una conserva el nombre del rey, otra el de quienes lo desafiaron, otra el de quienes lo sucedieron y la última está vacía. La inscripción dice: «No soy corona ni trono. Sobrevivo al gobernante y doy refugio a quienes vendrán. Si me divides, el reino deja de ser reino». ¿Qué institución simboliza?",
-            "solucion": "REINO",
-            "respuestasPosibles": [
-              "reino",
-              "el reino",
-              "comunidad",
-              "el reino unido"
-            ],
-            "pista": "No es una persona ni un edificio. Es la comunidad política que permanece aunque cambien sus gobernantes.",
-            "dificultad": 1
-          },
+  "tipo": "palabra",
+  "dificultad": 4,
+  "disciplina": "filosofía política e historia artúrica",
+  "solucion": "LEGITIMIDAD",
+  "respuestasPosibles": [
+    "legitimidad"
+  ],
+  "pregunta": "La piedra enumera tres reyes sucesivos y una cuarta cara sin nombre. El trono cambia de ocupante, pero el juramento debe seguir siendo válido incluso durante un interregno. La inscripción pregunta por el principio que justifica el derecho a gobernar, no por el gobernante ni por el territorio. ¿Qué concepto busca?",
+  "pista": "No es soberanía ejercida por la fuerza ni la continuidad de una dinastía. Es la justificación reconocida del derecho a ejercer el poder.",
+  "explicacion": "La legitimidad es el fundamento que hace reconocible y justificable la autoridad, más allá de la identidad del monarca que ocupa el trono.",
+  "evidencias": [
+    "La inscripción separa al gobernante del principio que sostiene su autoridad.",
+    "El juramento debe seguir teniendo sentido aunque el trono esté vacante."
+  ]
+},
           "opciones": [
             {
               "texto": "Recibir a Flynn y Eve",
@@ -2352,7 +2463,7 @@ const DATOS_JUEGO = {
       "subtitulo": "Personajes que escapan de los libros, el Libro Ahogado y el último telón",
       "villano": "prospero",
       "artefacto": "baculo-de-prospero",
-      "dificultad": 2,
+      "dificultad": 3,
       "disponibles": [
         "flynn",
         "eve",
@@ -2432,7 +2543,7 @@ const DATOS_JUEGO = {
           "id": "puzle_tempestad",
           "capitulo": "Capítulo 1 · El libro ahogado",
           "titulo": "La obra del mago",
-          "texto": "Moriarty os deja una adivinanza antes de desaparecer: 'Mi señor es el duque de Milán y vive en una isla. ¿En qué obra?'",
+          "texto": "El manuscrito de Próspero contiene tres biografías incompletas: un duque exiliado, un espíritu liberado de un encierro y el hijo de la antigua habitante de la isla. El margen pregunta qué relación de poder une sus destinos.",
           "imagen": "imagenes/escenarios/m5-moriarty.jpg",
           "opciones": [
             {
@@ -2442,19 +2553,24 @@ const DATOS_JUEGO = {
             }
           ],
           "puzle": {
-            "dificultad": 1,
-            "tipo": "test",
-            "pregunta": "El libro de Próspero tiene una página arrancada. En el margen se lee: «duque de Milán, isla, Ariel, Calibán». ¿A qué obra pertenecen conjuntamente estos personajes?",
-            "opciones": [
-              "Hamlet",
-              "La tempestad",
-              "Macbeth",
-              "Sueño de una noche de verano"
-            ],
-            "respuestaCorrecta": 1,
-            "pista": "La isla y el mago que controla la tormenta forman el centro de la obra.",
-            "explicacion": "Próspero, Ariel y Calibán son personajes de La tempestad, de William Shakespeare."
-          }
+  "tipo": "test",
+  "dificultad": 3,
+  "disciplina": "literatura y análisis de personajes",
+  "pregunta": "El manuscrito identifica a Próspero como duque de Milán exiliado, a Ariel como espíritu liberado de un encierro y obligado a servir, y a Calibán como hijo de Sycorax y habitante de la isla. ¿Qué lectura conecta mejor los tres datos?",
+  "opciones": [
+    "La isla es un espacio de poder disputado: Próspero gobierna mediante conocimiento y magia, mientras Ariel y Calibán representan formas distintas de sometimiento.",
+    "Ariel es el heredero legítimo de Milán y Calibán dirige el barco naufragado.",
+    "Próspero llega a la isla como marinero sin relación con sus habitantes.",
+    "Calibán es un espíritu creado por Próspero y Ariel es el duque legítimo."
+  ],
+  "respuestaCorrecta": 0,
+  "pista": "No busques una equivalencia simple entre héroe y villano. Relaciona el exilio de Próspero con la autoridad que ejerce sobre quienes ya habitaban la isla.",
+  "explicacion": "La obra articula el poder, el exilio y el control sobre la isla; Ariel y Calibán mantienen relaciones diferentes, pero ambas están condicionadas por la autoridad de Próspero.",
+  "evidencias": [
+    "Próspero fue duque de Milán antes de su exilio.",
+    "Ariel y Calibán tienen vínculos anteriores con la isla y quedan bajo el poder de Próspero."
+  ]
+}
         },
         "piedras": {
           "id": "piedras",
@@ -2508,7 +2624,7 @@ const DATOS_JUEGO = {
           "id": "puzle_cambiaformas",
           "capitulo": "Capítulo 2 · Lo que hay bajo las piedras",
           "titulo": "La respuesta del verdadero",
-          "texto": "El Stone de la derecha contesta al instante: 'Florencia, sin cimbra, ladrillo en espiga'. El otro titubea y se le deforma la sonrisa. ¿Qué es lo único que el monstruo no puede copiar?",
+          "texto": "El falso Stone repite datos de un plano de Florencia. El expediente contiene el dibujo de una cúpula, el sistema de doble cascarón y el patrón de ladrillo; falta identificar al arquitecto que ideó la solución.",
           "imagen": "imagenes/escenarios/m5-cueva.jpg",
           "opciones": [
             {
@@ -2518,18 +2634,22 @@ const DATOS_JUEGO = {
             }
           ],
           "puzle": {
-            "tipo": "palabra",
-            "pregunta": "El impostor reproduce el rostro, la voz, los gestos y hasta el recuerdo de una conversación. Pero el equipo detecta una contradicción: ante la misma elección, siempre repite la respuesta que oyó, aunque las circunstancias hayan cambiado. ¿Qué rasgo humano no ha conseguido reproducir?",
-            "solucion": "CRITERIO",
-            "respuestasPosibles": [
-              "criterio",
-              "el criterio",
-              "juicio",
-              "juicio propio"
-            ],
-            "pista": "No es un recuerdo ni una emoción concreta. Es la capacidad de valorar una situación nueva y decidir por cuenta propia.",
-            "dificultad": 1
-          }
+  "tipo": "palabra",
+  "dificultad": 3,
+  "disciplina": "historia de la arquitectura",
+  "solucion": "BRUNELLESCHI",
+  "respuestasPosibles": [
+    "brunelleschi",
+    "filippo brunelleschi"
+  ],
+  "pregunta": "El expediente contiene un dibujo de la cúpula de Santa Maria del Fiore: doble cascarón, aparejo de ladrillo en espina de pez y construcción sin una cimbra tradicional que sostuviera toda la estructura. El impostor repite los datos, pero no identifica al autor. ¿Qué arquitecto renacentista diseñó la cúpula?",
+  "pista": "No confundas la ciudad con el arquitecto. El método de construcción es la pista para llegar al nombre propio.",
+  "explicacion": "Filippo Brunelleschi diseñó la cúpula de la catedral de Florencia y desarrolló un método de construcción innovador con doble cascarón y aparejo en espina de pez.",
+  "evidencias": [
+    "El expediente sitúa la obra en la catedral de Florencia.",
+    "El doble cascarón y el aparejo en espina de pez son rasgos asociados al método de Brunelleschi."
+  ]
+}
         },
         "infierno": {
           "id": "infierno",
@@ -2559,7 +2679,7 @@ const DATOS_JUEGO = {
           "id": "puzle_contrato",
           "capitulo": "Capítulo 3 · El contrato infernal",
           "titulo": "La cláusula",
-          "texto": "Cassandra encuentra la trampa: el contrato solo vale si quien lo firma lo hace por voluntad propia. ¿Cómo se llama esa palabra que lo anula todo?",
+          "texto": "Cassandra encuentra una firma auténtica en el contrato de Próspero. Un testigo aporta una declaración sobre las condiciones en las que se obtuvo; el mecanismo exige valorar la voluntad del firmante, no la apariencia del documento.",
           "imagen": "imagenes/escenarios/m5-contrato.jpg",
           "opciones": [
             {
@@ -2569,19 +2689,24 @@ const DATOS_JUEGO = {
             }
           ],
           "puzle": {
-            "dificultad": 2,
-            "tipo": "test",
-            "pregunta": "El contrato de Próspero contiene una firma auténtica, pero el testigo declara que la persona firmó bajo amenaza de muerte. ¿Qué elemento jurídico esencial está viciado?",
-            "opciones": [
-              "La capacidad de leer el documento.",
-              "El consentimiento libre.",
-              "La tinta empleada.",
-              "La fecha del calendario."
-            ],
-            "respuestaCorrecta": 1,
-            "pista": "Una firma no basta si la voluntad fue obtenida mediante coacción.",
-            "explicacion": "La amenaza grave puede viciar el consentimiento; una firma material no convierte la coacción en acuerdo libre."
-          }
+  "tipo": "test",
+  "dificultad": 3,
+  "disciplina": "lógica jurídica y consentimiento",
+  "pregunta": "El contrato de Próspero contiene una firma auténtica y una contraprestación descrita con precisión. Sin embargo, el testigo aporta una amenaza verificable: quien firmó podía elegir entre aceptar el pacto o sufrir un daño inmediato. ¿Qué defecto afecta a la validez del acuerdo?",
+  "opciones": [
+    "Un error de soporte: el pergamino no tiene el grosor reglamentario.",
+    "La ausencia de consentimiento libre por coacción, aunque la firma sea auténtica.",
+    "Un defecto de traducción, porque todos los contratos mágicos deben estar en latín.",
+    "La falta de testigos, que siempre invalida cualquier pacto."
+  ],
+  "respuestaCorrecta": 1,
+  "pista": "Separa la autenticidad material de la firma de la libertad de quien la estampó. El problema no es el documento, sino las condiciones de la decisión.",
+  "explicacion": "Una firma auténtica no demuestra voluntad libre si fue obtenida mediante una amenaza grave; la coacción vicia el consentimiento.",
+  "evidencias": [
+    "La firma pertenece realmente a la persona que aparece en el contrato.",
+    "El testigo acredita una amenaza inmediata que condicionó la decisión."
+  ]
+}
         },
         "salvacion": {
           "id": "salvacion",
@@ -2680,7 +2805,7 @@ const DATOS_JUEGO = {
           "id": "puzle_epílogo",
           "capitulo": "Capítulo 5 · El último telón",
           "titulo": "El epílogo de Próspero",
-          "texto": "Stone recuerda que la obra termina con Próspero pidiendo al público que le libere con sus aplausos. Si completáis su epílogo, el personaje tendrá que volver al papel. Falta la última palabra.",
+          "texto": "La última línea del epílogo está cifrada. El regidor dejó cinco marcas junto al texto y una nota sobre el desplazamiento uniforme del alfabeto. La palabra resultante debe encajar con la petición final del personaje al público.",
           "imagen": "imagenes/escenarios/m5-final.jpg",
           "opciones": [
             {
@@ -2690,17 +2815,23 @@ const DATOS_JUEGO = {
             }
           ],
           "puzle": {
-            "tipo": "palabra",
-            "pregunta": "En el epílogo, Próspero no pide que el público lo admire ni que tema su magia. Pide una acción que permita al actor abandonar el escenario y al personaje dejar de controlar la historia. ¿Qué solicita?",
-            "solucion": "APLAUSO",
-            "respuestasPosibles": [
-              "aplauso",
-              "los aplausos",
-              "aplausos"
-            ],
-            "pista": "Es la respuesta del público al terminar una representación.",
-            "dificultad": 1
-          }
+  "tipo": "cifrado",
+  "dificultad": 4,
+  "disciplina": "criptografía clásica y teatro",
+  "cifrado": "FUQFZXT",
+  "desplazamiento": 5,
+  "solucion": "APLAUSO",
+  "respuestasPosibles": [
+    "aplauso"
+  ],
+  "pregunta": "La última línea del epílogo está cifrada. El regidor dejó cinco marcas en el margen, y el análisis confirma que el copista adelantó cada letra ese número de posiciones. Descifra la palabra que, en el cierre de la obra, puede liberar al personaje de su papel.",
+  "pista": "El número de marcas indica el desplazamiento. Deshazlo y después interpreta la palabra en el contexto de una representación teatral.",
+  "explicacion": "Al retroceder cinco posiciones, FUQFZXT se convierte en APLAUSO, la respuesta que el epílogo de Próspero solicita al público.",
+  "evidencias": [
+    "Hay cinco marcas de regidor junto al texto.",
+    "El epílogo rompe la ficción y se dirige al público para pedir su liberación."
+  ]
+}
         },
         "decision_prospero": {
           "id": "decision_prospero",
@@ -2758,28 +2889,35 @@ const DATOS_JUEGO = {
         "archivo_oculto_m5": {
           "id": "archivo_oculto_m5",
           "titulo": "El Camerino de Próspero",
-          "texto": "Los libros de escena están dispuestos en seis atriles. Una nota de dirección indica el orden de una representación: primero se alza el telón, después llega la tormenta, luego aparece el naufragio y finalmente se revela la isla. Los otros títulos son distracciones.",
+          "texto": "Los atriles conservan seis escenas de la obra fuera de orden. Cuatro pertenecen a una cadena causal que comienza con una intervención sobre el mar y termina con la resolución del conflicto en la isla.",
           "imagen": "imagenes/escenarios/m5-final.jpg",
           "capitulo": "Capítulo 5 · El último telón",
           "puzle": {
-            "dificultad": 2,
-            "tipo": "secuencia",
-            "opcionesDisponibles": [
-              "isla",
-              "prólogo",
-              "tormenta",
-              "epílogo",
-              "naufragio",
-              "telón"
-            ],
-            "patron": [
-              "telón",
-              "tormenta",
-              "naufragio",
-              "isla"
-            ],
-            "ayuda": "La acotación describe la puesta en escena, no el orden de lectura del libro: se abre el telón, estalla la tempestad, ocurre el naufragio y los supervivientes llegan a la isla."
-          },
+  "tipo": "secuencia",
+  "dificultad": 4,
+  "disciplina": "dramaturgia y cronología",
+  "enunciado": "Los atriles mezclan escenas de distintos momentos de la obra. Selecciona las cuatro que pertenecen al mismo episodio y ordénalas según las relaciones causales que puedan demostrarse en el texto.",
+  "opcionesDisponibles": [
+    "reconciliación",
+    "tormenta",
+    "coronación",
+    "desembarco",
+    "naufragio",
+    "destierro"
+  ],
+  "patron": [
+    "tormenta",
+    "naufragio",
+    "desembarco",
+    "reconciliación"
+  ],
+  "pista": "Traza qué acontecimiento provoca otro y cuáles son consecuencias necesarias. Separa la intervención deliberada de Próspero de los hechos que ocurren después, y reserva la resolución para cuando ya no queden consecuencias pendientes.",
+  "explicacion": "La tormenta provoca el naufragio; los supervivientes desembarcan en la isla y los acontecimientos conducen a la reconciliación.",
+  "evidencias": [
+    "La tormenta es una acción deliberada de Próspero.",
+    "El naufragio precede al desembarco y la reconciliación ocurre al final."
+  ]
+},
           "opciones": [
             {
               "texto": "Recomponer la secuencia teatral y detener la ilusión",
@@ -2791,21 +2929,27 @@ const DATOS_JUEGO = {
         "prueba_final_m5": {
           "id": "prueba_final_m5",
           "titulo": "La Última Acotación",
-          "texto": "Próspero dejó una frase incompleta: «La magia más peligrosa no es la que cambia el mundo, sino la que impide aceptar que el acto ha terminado». El mecanismo pide aquello que debe hacer el mago para liberar a los demás.",
+          "texto": "Próspero ha dejado una acotación incompleta. No pide destruir el báculo ni transferirlo: el texto habla de una renuncia solemne y el margen contiene cinco marcas de cifrado.",
           "imagen": "imagenes/escenarios/m5-final.jpg",
           "capitulo": "Capítulo 5 · El último telón",
           "puzle": {
-            "tipo": "palabra",
-            "pregunta": "Próspero puede conservar el báculo y seguir imponiendo su voluntad, o romper el ciclo que lo mantiene como dueño de todos. La última acotación dice: «El poder solo deja de ser una prisión cuando su dueño acepta no volver a usarlo para gobernar». ¿Qué acción resume el acto que libera a los demás?",
-            "solucion": "RENUNCIAR",
-            "respuestasPosibles": [
-              "renunciar",
-              "abandonarlo",
-              "renunciar al poder"
-            ],
-            "pista": "No consiste en esconder el báculo ni delegar su uso. Consiste en dejar de reclamar ese poder.",
-            "dificultad": 1
-          },
+  "tipo": "cifrado",
+  "dificultad": 4,
+  "disciplina": "criptografía y literatura",
+  "cifrado": "FGOZWFW",
+  "desplazamiento": 5,
+  "solucion": "ABJURAR",
+  "respuestasPosibles": [
+    "abjurar"
+  ],
+  "pregunta": "La acotación final no pide destruir el báculo ni entregárselo a otro. El manuscrito usa un cifrado de desplazamiento; cinco marcas del margen revelan la clave. Descifra el verbo que describe renunciar solemnemente a una práctica o poder.",
+  "pista": "Aplica el desplazamiento inverso y comprueba que el resultado sea un verbo formal, no el nombre de un objeto.",
+  "explicacion": "Al retroceder cinco posiciones, FGOZWFW se convierte en ABJURAR: renunciar o repudiar solemnemente una práctica, en este caso la magia de Próspero.",
+  "evidencias": [
+    "El copista usó un desplazamiento uniforme de cinco letras.",
+    "La escena final trata de la renuncia de Próspero a su poder mágico."
+  ]
+},
           "opciones": [
             {
               "texto": "Leer el epílogo en voz alta",
@@ -2823,7 +2967,7 @@ const DATOS_JUEGO = {
       "subtitulo": "Apep, la D.O.S.A., Charlene en peligro y la Caja de Pandora",
       "villano": "apep",
       "artefacto": "caja-de-pandora",
-      "dificultad": 2,
+      "dificultad": 4,
       "disponibles": [
         "flynn",
         "eve",
@@ -2942,7 +3086,7 @@ const DATOS_JUEGO = {
           "id": "puzle_apep",
           "capitulo": "Capítulo 1 · El ascenso del caos",
           "titulo": "La serpiente de la noche",
-          "texto": "Jenkins abre un papiro: 'Cada noche, el dios del sol cruzaba el inframundo en su barca y Apep intentaba devorarlo. ¿Qué dios lo derrotaba una y otra vez?'",
+          "texto": "Jenkins abre un papiro donde Apep intenta interrumpir el viaje nocturno de la barca solar. Las anotaciones distinguen el lugar del viaje, las fuerzas del alma y el principio que mantiene el equilibrio del cosmos.",
           "imagen": "imagenes/escenarios/m6-egipto.jpg",
           "opciones": [
             {
@@ -2952,19 +3096,24 @@ const DATOS_JUEGO = {
             }
           ],
           "puzle": {
-            "dificultad": 1,
-            "tipo": "test",
-            "pregunta": "El papiro muestra a Apep atacando la barca solar durante el viaje nocturno. ¿Qué dios conduce la barca y representa al sol?",
-            "opciones": [
-              "Ra",
-              "Anubis",
-              "Osiris",
-              "Thot"
-            ],
-            "respuestaCorrecta": 0,
-            "pista": "Su nombre se asocia al disco solar y aparece representado con frecuencia con cabeza de halcón.",
-            "explicacion": "Ra atraviesa el inframundo en la barca solar y se enfrenta a Apep."
-          }
+  "tipo": "test",
+  "dificultad": 3,
+  "disciplina": "egiptología y cosmología",
+  "pregunta": "El papiro representa a Apep intentando interrumpir el viaje nocturno de la barca solar. El escriba no pregunta quién golpea a la serpiente, sino qué principio cósmico debe mantenerse para que el ciclo de Ra continúe y el caos no venza.",
+  "opciones": [
+    "Duat: el inframundo como región del viaje nocturno.",
+    "Ka: la fuerza vital individual.",
+    "Maat: el orden, la verdad y el equilibrio cósmico frente al caos.",
+    "Ba: la manifestación móvil de una persona."
+  ],
+  "respuestaCorrecta": 2,
+  "pista": "Distingue el lugar del viaje y los componentes del ser humano del principio que mantiene el equilibrio del cosmos.",
+  "explicacion": "Maat representa el orden y equilibrio cósmicos; Apep encarna las fuerzas del caos que amenazan el recorrido solar.",
+  "evidencias": [
+    "Apep aparece como adversario del ciclo solar, no como gobernante del inframundo.",
+    "La pregunta se refiere a un principio de equilibrio, no a un lugar ni a una parte del alma."
+  ]
+}
         },
         "colmillos": {
           "id": "colmillos",
@@ -3002,7 +3151,7 @@ const DATOS_JUEGO = {
           "id": "puzle_vampiro",
           "capitulo": "Capítulo 2 · Los colmillos de la muerte",
           "titulo": "Lo que temen",
-          "texto": "Drácula se detiene en el umbral de la cripta. No puede pasar. Flynn sonríe con cansancio: '¿Qué necesitan los vampiros para entrar en una casa?'",
+          "texto": "Tres informes describen intentos de entrada en una casa protegida. Dos contienen violencia o acceso físico; el tercero incluye una frase pronunciada por la residente antes de que el visitante cruce el umbral.",
           "imagen": "imagenes/escenarios/m3-nueva-orleans.jpg",
           "opciones": [
             {
@@ -3012,19 +3161,22 @@ const DATOS_JUEGO = {
             }
           ],
           "puzle": {
-            "tipo": "palabra",
-            "pregunta": "El registro de la casa tiene tres entradas: una puerta abierta por su dueño, una ventana rota desde fuera y un umbral cruzado después de que la habitante pronunciara una invitación. Según la regla folclórica que protege el hogar, ¿qué condición permite al vampiro entrar sin romper el umbral?",
-            "solucion": "INVITACION",
-            "respuestasPosibles": [
-              "invitacion",
-              "invitación",
-              "una invitacion",
-              "una invitación",
-              "permiso"
-            ],
-            "pista": "No es una llave física: debe concederla voluntariamente alguien que tenga derecho a recibirlo en la casa.",
-            "dificultad": 1
-          }
+  "tipo": "palabra",
+  "dificultad": 3,
+  "disciplina": "folclore comparado y lógica",
+  "solucion": "INVITACION",
+  "respuestasPosibles": [
+    "invitacion",
+    "invitación"
+  ],
+  "pregunta": "Tres informes describen entradas en una misma casa: una puerta abierta por su propietario, una ventana forzada desde fuera y un visitante que cruza el umbral después de que la residente lo autorice verbalmente. Solo el tercer caso permite entrar al vampiro sin quebrar la protección del hogar. ¿Qué acto lo permite?",
+  "pista": "No es un objeto ni una contraseña. La protección depende de una autorización explícita de quien tiene derecho a admitir al visitante.",
+  "explicacion": "En la tradición vampírica popular, la invitación del ocupante legítimo permite al vampiro cruzar el umbral protegido.",
+  "evidencias": [
+    "La ventana forzada no equivale a permiso y deja señales de entrada violenta.",
+    "En el tercer informe la residente concede autorización verbal antes de cruzar el umbral."
+  ]
+}
         },
         "profecia": {
           "id": "profecia",
@@ -3092,7 +3244,7 @@ const DATOS_JUEGO = {
           "id": "puzle_triangulo",
           "capitulo": "Capítulo 4 · El juicio del triángulo",
           "titulo": "Tres vértices",
-          "texto": "Cassandra dibuja en el aire tres puntos de luz. 'Si cerramos el triángulo en el orden correcto, la puerta se cierra. Miami, Bermudas, Puerto Rico. Igual que en los mapas.'",
+          "texto": "Cassandra proyecta un mapa del Atlántico occidental con coordenadas. Cinco topónimos aparecen en el margen, pero solo tres forman el perímetro solicitado. El recorrido debe trazarse en sentido horario.",
           "imagen": "imagenes/escenarios/m6-mar.jpg",
           "opciones": [
             {
@@ -3105,22 +3257,29 @@ const DATOS_JUEGO = {
             }
           ],
           "puzle": {
-            "dificultad": 2,
-            "tipo": "secuencia",
-            "opcionesDisponibles": [
-              "Cuba",
-              "Puerto Rico",
-              "Bermudas",
-              "Miami",
-              "Bahamas"
-            ],
-            "patron": [
-              "Miami",
-              "Bermudas",
-              "Puerto Rico"
-            ],
-            "ayuda": "El mapa marca el vértice occidental en Florida, el septentrional en el archipiélago de las Bermudas y el oriental en Puerto Rico. Cuba y Bahamas no forman parte del triángulo señalado."
-          }
+  "tipo": "secuencia",
+  "dificultad": 4,
+  "disciplina": "cartografía y navegación",
+  "enunciado": "Reconstruye el perímetro del Triángulo de las Bermudas en sentido horario. Empieza por el vértice más occidental y utiliza las coordenadas del mapa, no el tamaño de los rótulos.",
+  "opcionesDisponibles": [
+    "Cuba",
+    "Puerto Rico",
+    "Bermudas",
+    "Miami",
+    "Bahamas"
+  ],
+  "patron": [
+    "Miami",
+    "Bermudas",
+    "Puerto Rico"
+  ],
+  "pista": "Compara primero las longitudes: el punto más occidental es Miami. Después usa la latitud para ordenar los dos vértices orientales de norte a sur.",
+  "explicacion": "Miami es el vértice occidental; Bermudas queda al norte y Puerto Rico al sur, formando el recorrido horario solicitado.",
+  "evidencias": [
+    "Miami tiene la longitud más occidental de los tres vértices usados.",
+    "Bermudas se encuentra al norte de Puerto Rico."
+  ]
+}
         },
         "pandora": {
           "id": "pandora",
@@ -3176,7 +3335,7 @@ const DATOS_JUEGO = {
           "id": "puzle_caja",
           "capitulo": "Capítulo 5 · La ira del caos",
           "titulo": "Lo que queda en la caja",
-          "texto": "Flynn recuerda el mito: cuando Pandora abrió la caja, todos los males escaparon, pero quedó una cosa dentro. Esa cosa es la que puede encerrar a Apep.",
+          "texto": "El mecanismo representa el relato de Pandora. El inventario cita una fuente griega antigua y distingue el nombre original del elemento que permanece dentro de la vasija de su traducción moderna.",
           "imagen": "imagenes/escenarios/m6-final.jpg",
           "opciones": [
             {
@@ -3186,16 +3345,22 @@ const DATOS_JUEGO = {
             }
           ],
           "puzle": {
-            "tipo": "palabra",
-            "pregunta": "El mecanismo representa el relato de Pandora, pero pregunta por una distinción: los males abandonan el recipiente; una fuerza permanece dentro para impedir que el mundo quede condenado únicamente a ellos. ¿Qué fuerza es?",
-            "solucion": "ESPERANZA",
-            "respuestasPosibles": [
-              "esperanza",
-              "la esperanza"
-            ],
-            "pista": "No es un mal ni un objeto: es la expectativa de que todavía puede ocurrir algo mejor.",
-            "dificultad": 1
-          }
+  "tipo": "palabra",
+  "dificultad": 4,
+  "disciplina": "mitología griega y filología",
+  "solucion": "ELPIS",
+  "respuestasPosibles": [
+    "elpis",
+    "esperanza"
+  ],
+  "pregunta": "El inventario no usa la traducción moderna del mito de Pandora. El escriba cita la versión griega de Hesíodo y advierte que el último elemento no salió del recipiente junto con los males. ¿Qué nombre griego recibe esa fuerza que permaneció dentro?",
+  "pista": "No respondas con la traducción española. Busca el sustantivo griego que suele traducirse como esperanza.",
+  "explicacion": "Elpis es el término griego traducido habitualmente como esperanza, el elemento que permanece en el recipiente en el relato de Hesíodo.",
+  "evidencias": [
+    "El documento remite explícitamente a la versión de Hesíodo.",
+    "La pregunta exige el término griego original, no su traducción."
+  ]
+}
         },
         "decision_apep": {
           "id": "decision_apep",
@@ -3256,28 +3421,35 @@ const DATOS_JUEGO = {
         "archivo_oculto_m6": {
           "id": "archivo_oculto_m6",
           "titulo": "La Balanza del Inframundo",
-          "texto": "Cuatro discos representan el viaje nocturno de Ra. El texto del templo describe el recorrido: ocaso, descenso, combate en la oscuridad y amanecer. Los discos de mediodía y eclipse no pertenecen a este ciclo.",
+          "texto": "Cuatro discos representan etapas del viaje nocturno de la barca solar. Dos símbolos adicionales pertenecen a otro ritual y deben descartarse antes de reconstruir el ciclo.",
           "imagen": "imagenes/escenarios/m6-final.jpg",
           "capitulo": "Capítulo 5 · La ira del caos",
           "puzle": {
-            "dificultad": 2,
-            "tipo": "secuencia",
-            "opcionesDisponibles": [
-              "amanecer",
-              "combate",
-              "mediodía",
-              "ocaso",
-              "eclipse",
-              "descenso"
-            ],
-            "patron": [
-              "ocaso",
-              "descenso",
-              "combate",
-              "amanecer"
-            ],
-            "ayuda": "Reconstruye el viaje nocturno de la barca: desaparece el sol, entra en el inframundo, se enfrenta a la serpiente y emerge de nuevo al alba."
-          },
+  "tipo": "secuencia",
+  "dificultad": 4,
+  "disciplina": "egiptología y ciclo solar",
+  "enunciado": "Los discos mezclan etapas de un ciclo solar con símbolos de otra ceremonia. Identifica cuáles describen el viaje nocturno y ordénalos atendiendo a los cambios que experimentan la barca y la luz.",
+  "opcionesDisponibles": [
+    "amanecer",
+    "combate",
+    "mediodía",
+    "ocaso",
+    "eclipse",
+    "descenso"
+  ],
+  "patron": [
+    "ocaso",
+    "descenso",
+    "combate",
+    "amanecer"
+  ],
+  "pista": "Separa las etapas del recorrido de los acontecimientos que suceden dentro de una de ellas. Comprueba qué símbolo marca el tránsito entre mundos y cuál solo puede corresponder al cierre del ciclo.",
+  "explicacion": "El recorrido comienza con el ocaso, continúa con el descenso al inframundo, incluye el combate contra Apep y concluye con el amanecer.",
+  "evidencias": [
+    "El viaje nocturno comienza cuando el sol desaparece en el horizonte.",
+    "El combate sucede durante el trayecto subterráneo y precede al regreso de la luz."
+  ]
+},
           "opciones": [
             {
               "texto": "Ajustar el ciclo solar y sellar la cámara",
@@ -3289,19 +3461,27 @@ const DATOS_JUEGO = {
         "prueba_final_m6": {
           "id": "prueba_final_m6",
           "titulo": "El Nombre que Apep No Puede Devorar",
-          "texto": "En la cámara final, el muro muestra una serpiente rodeando un disco solar. La inscripción dice: «No vence quien destruye la oscuridad, sino quien consigue que la luz vuelva a levantarse».",
+          "texto": "En la cámara final, el disco solar está rodeado por ocho caracteres sustituidos. Cuatro pilares idénticos aparecen en el marco y una nota indica que fijan la clave del cifrado.",
           "imagen": "imagenes/escenarios/m6-final.jpg",
           "capitulo": "Capítulo 5 · La ira del caos",
           "puzle": {
-            "tipo": "palabra",
-            "pregunta": "¿Qué llega cada mañana cuando Ra vence a Apep y la barca del sol sale del inframundo?",
-            "solucion": "AMANECER",
-            "respuestasPosibles": [
-              "amanecer"
-            ],
-            "pista": "Piensa en la última frase de la escena: la respuesta aparece en ella con otras palabras.",
-            "dificultad": 1
-          },
+  "tipo": "cifrado",
+  "dificultad": 4,
+  "disciplina": "criptografía y cosmología egipcia",
+  "cifrado": "EQERIGIV",
+  "desplazamiento": 4,
+  "solucion": "AMANECER",
+  "respuestasPosibles": [
+    "amanecer"
+  ],
+  "pregunta": "El disco solar contiene ocho letras sustituidas. Cuatro pilares idénticos aparecen en el marco y el escriba confirma que cada carácter fue adelantado ese número de posiciones. Descifra el fenómeno que demuestra que el ciclo de Ra ha sobrevivido a la noche.",
+  "pista": "Usa los pilares como clave numérica. Una vez descifrada la palabra, relaciónala con el instante en que el disco vuelve a aparecer sobre el horizonte.",
+  "explicacion": "Al retroceder cuatro posiciones, EQERIGIV se convierte en AMANECER, el retorno de la luz tras el viaje nocturno de Ra.",
+  "evidencias": [
+    "El marco contiene cuatro pilares que fijan el desplazamiento.",
+    "La inscripción sitúa la respuesta después del viaje nocturno de Ra."
+  ]
+},
           "opciones": [
             {
               "texto": "Cerrar la caja con Apep dentro",
@@ -3319,7 +3499,7 @@ const DATOS_JUEGO = {
       "subtitulo": "Las piedras de Alejandría, el juicio del uno y Nicole Noone",
       "villano": "nicole-inmortal",
       "artefacto": "vinculo",
-      "dificultad": 2,
+      "dificultad": 4,
       "disponibles": [
         "flynn",
         "eve",
@@ -3373,7 +3553,7 @@ const DATOS_JUEGO = {
           "id": "puzle_alejandria",
           "capitulo": "Capítulo 1 · El oscuro secreto",
           "titulo": "El faro",
-          "texto": "Las piedras forman un dibujo que Stone reconoce: 'Es la silueta de una de las siete maravillas, la que guiaba los barcos hasta Alejandría'.",
+          "texto": "El plano muestra una isla frente al puerto de Alejandría y una torre escalonada que guiaba a los barcos. El escriba ha tachado el nombre del monumento y pide recuperar el topónimo de la isla.",
           "imagen": "imagenes/escenarios/m7-biblioteca.jpg",
           "opciones": [
             {
@@ -3383,17 +3563,23 @@ const DATOS_JUEGO = {
             }
           ],
           "puzle": {
-            "tipo": "palabra",
-            "pregunta": "La silueta tiene una torre cuadrada, una torre octogonal y una linterna circular. Su fuego no guiaba a los viajeros por tierra, sino a los barcos que buscaban el puerto de la ciudad fundada por Alejandro. ¿Qué monumento es?",
-            "solucion": "FARO",
-            "respuestasPosibles": [
-              "faro",
-              "faro de alejandria",
-              "el faro de alejandria"
-            ],
-            "pista": "Es la gran estructura luminosa levantada en la isla de Faros.",
-            "dificultad": 1
-          }
+  "tipo": "palabra",
+  "dificultad": 3,
+  "disciplina": "historia antigua y etimología",
+  "solucion": "FAROS",
+  "respuestasPosibles": [
+    "faros",
+    "pharos",
+    "isla de faros"
+  ],
+  "pregunta": "El plano muestra la isla frente al puerto de Alejandría y una torre escalonada que guiaba a los barcos. El escriba no pide el nombre moderno del monumento, sino el de la isla cuyo topónimo pasó a designar las torres luminosas en varias lenguas. ¿Cuál es?",
+  "pista": "La respuesta es un topónimo griego, no el nombre de la ciudad ni la función del edificio.",
+  "explicacion": "El Faro se levantaba en la isla de Faros (Pharos), cuyo nombre está en el origen de términos relacionados con los faros.",
+  "evidencias": [
+    "El monumento se alzaba en una isla frente a Alejandría.",
+    "La pregunta distingue el topónimo de la ciudad y de la función del edificio."
+  ]
+}
         },
         "fortuna": {
           "id": "fortuna",
@@ -3449,7 +3635,7 @@ const DATOS_JUEGO = {
           "id": "puzle_noir",
           "capitulo": "Capítulo 3 · La pantalla de plata",
           "titulo": "El final de la película",
-          "texto": "La película solo terminará si llega a su última palabra. En el cine clásico, siempre aparece en grande al acabar.",
+          "texto": "El último fotograma conserva siete letras sustituidas. La claqueta muestra tres marcas y el montador dejó una nota sobre el desplazamiento alfabético. El expediente trata de recuerdos fragmentados.",
           "imagen": "imagenes/escenarios/m7-cine.jpg",
           "opciones": [
             {
@@ -3462,15 +3648,23 @@ const DATOS_JUEGO = {
             }
           ],
           "puzle": {
-            "tipo": "palabra",
-            "pregunta": "Completa la palabra escondida.",
-            "solucion": "END",
-            "respuestasPosibles": [
-              "end"
-            ],
-            "pista": "Piensa en la última frase de la escena: la respuesta aparece en ella con otras palabras.",
-            "dificultad": 1
-          }
+  "tipo": "cifrado",
+  "dificultad": 3,
+  "disciplina": "criptografía y memoria",
+  "cifrado": "PHPRULD",
+  "desplazamiento": 3,
+  "solucion": "MEMORIA",
+  "respuestasPosibles": [
+    "memoria"
+  ],
+  "pregunta": "El último fotograma conserva siete letras desplazadas. La claqueta muestra tres marcas y la nota del montador confirma una sustitución uniforme. Descifra el concepto que permite reconstruir una vida a partir de fragmentos, incluso cuando el recuerdo ha sido alterado.",
+  "pista": "Deshaz el desplazamiento de tres posiciones. Después comprueba que la palabra encaje con el tema de los recuerdos que atraviesa este archivo.",
+  "explicacion": "Al retroceder tres posiciones, PHPRULD se convierte en MEMORIA, el hilo que permite conservar y reconstruir experiencias.",
+  "evidencias": [
+    "La claqueta fija un desplazamiento de tres letras.",
+    "La escena trata de recuerdos fragmentados y de su reconstrucción."
+  ]
+}
         },
         "tumbas": {
           "id": "tumbas",
@@ -3543,7 +3737,7 @@ const DATOS_JUEGO = {
           "id": "puzle_bosque",
           "capitulo": "Capítulo 5 · El bosque desencantado",
           "titulo": "Lo que el bosque no soporta",
-          "texto": "En un claro, un tronco tiene grabada una pregunta: '¿Qué es lo que más pesa y menos ocupa?'",
+          "texto": "El tronco conserva una inscripción griega junto a la palabra Lḗthē. El guardián no pide una confesión ni un secreto: busca el concepto filosófico que se opone a lo oculto y al olvido.",
           "imagen": "imagenes/escenarios/m4-arbol.jpg",
           "opciones": [
             {
@@ -3556,17 +3750,22 @@ const DATOS_JUEGO = {
             }
           ],
           "puzle": {
-            "tipo": "palabra",
-            "pregunta": "El tronco tiene cuatro marcas: una boca cerrada, un oído, una llave y una balanza. El texto dice: «Puedo destruir una alianza si me revelas, pero mientras me guardas no peso nada en tus manos. Cuanto más me compartes, menos soy». ¿Qué concepto representa?",
-            "solucion": "SECRETO",
-            "respuestasPosibles": [
-              "secreto",
-              "un secreto",
-              "los secretos"
-            ],
-            "pista": "Es una información que se mantiene fuera del conocimiento de los demás.",
-            "dificultad": 1
-          }
+  "tipo": "palabra",
+  "dificultad": 3,
+  "disciplina": "filosofía griega y memoria",
+  "solucion": "ALETHEIA",
+  "respuestasPosibles": [
+    "aletheia",
+    "alétheia"
+  ],
+  "pregunta": "El tronco conserva una inscripción griega enfrentada a la palabra Lḗthē, el olvido. La traducción literal no es simplemente «decir la verdad»: alude a aquello que deja de estar oculto y vuelve a mostrarse. ¿Qué término busca el guardián?",
+  "pista": "La raíz aparece en la tradición filosófica griega como lo no oculto. No confundas el concepto con una confesión o un secreto revelado.",
+  "explicacion": "Alétheia se traduce como verdad o desocultamiento y se contrapone etimológicamente a Lḗthē, el olvido.",
+  "evidencias": [
+    "La inscripción contrapone el término a Lḗthē, asociado al olvido.",
+    "La definición habla de lo que deja de permanecer oculto."
+  ]
+}
         },
         "campanas": {
           "id": "campanas",
@@ -3685,22 +3884,27 @@ const DATOS_JUEGO = {
         "puzle_juicio": {
           "id": "puzle_juicio",
           "titulo": "El Juramento de la Biblioteca",
-          "texto": "Nicole alza la mano y los hilos del Telar se detienen. 'Demostradme que sabéis lo que sois. ¿Para qué existe la Biblioteca?'",
+          "texto": "Nicole detiene el Telar y presenta un caso: un artefacto amenaza a civiles, pero una criatura inocente está vinculada a él. Dos autoridades proponen soluciones extremas; el equipo debe aplicar el juramento de la Biblioteca.",
           "imagen": "imagenes/escenarios/m7-recuerdos.jpg",
           "puzle": {
-            "dificultad": 2,
-            "tipo": "test",
-            "pregunta": "El Telar proyecta cuatro posibles juramentos. El correcto debe proteger a las personas del daño de la magia, pero también impedir que el miedo humano destruya todo lo mágico. ¿Cuál expresa el equilibrio de la Biblioteca?",
-            "opciones": [
-              "Proteger al mundo de la magia y proteger a la magia del mundo.",
-              "Eliminar toda magia para evitar cualquier riesgo.",
-              "Guardar todos los artefactos para que nadie pueda usarlos.",
-              "Permitir que cada Bibliotecario decida qué mundo merece sobrevivir."
-            ],
-            "respuestaCorrecta": 0,
-            "pista": "La frase tiene dos mitades simétricas: mundo frente a magia, y magia frente al mundo.",
-            "explicacion": "La misión de la Biblioteca es proteger al mundo de la magia y proteger a la magia del mundo."
-          },
+  "tipo": "test",
+  "dificultad": 4,
+  "disciplina": "ética de la Biblioteca y toma de decisiones",
+  "pregunta": "Un artefacto ha abierto una brecha mágica que amenaza a civiles. La D.O.S.A. propone destruirlo todo, incluida una criatura inocente vinculada al objeto; el custodio propone ocultar el incidente y dejar la brecha abierta. ¿Qué decisión respeta el juramento de la Biblioteca?",
+  "opciones": [
+    "Proteger a las personas y contener la brecha sin destruir a la criatura ni abandonar el artefacto a su suerte.",
+    "Destruir toda magia, aunque la medida mate a quien no ha causado el daño.",
+    "Ocultar la brecha para preservar el secreto de la Biblioteca.",
+    "Entregar el artefacto a la autoridad que lo solicite primero."
+  ],
+  "respuestaCorrecta": 0,
+  "pista": "El juramento tiene dos obligaciones simultáneas. Una respuesta que sacrifica por completo a uno de los dos lados no mantiene el equilibrio.",
+  "explicacion": "La Biblioteca existe para proteger al mundo de la magia y a la magia del mundo; la solución debe contener el peligro sin convertir a un inocente en daño colateral.",
+  "evidencias": [
+    "La brecha supone un peligro real para las personas.",
+    "La criatura vinculada al artefacto no ha causado el daño y no debe ser sacrificada automáticamente."
+  ]
+},
           "opciones": [
             {
               "texto": "La cámara revela un segundo nivel de seguridad. Examinar las inscripciones antes de continuar.",
@@ -3938,28 +4142,35 @@ const DATOS_JUEGO = {
         "archivo_oculto_m7": {
           "id": "archivo_oculto_m7",
           "titulo": "El Índice de las Vidas",
-          "texto": "El Telar proyecta seis recuerdos fuera de orden. Una anotación de Jenkins explica que no deben organizarse por fecha, sino por el vínculo que permite que una vida continúe: origen, elección, pérdida y memoria. Dos recuerdos son futuros que nunca llegaron a existir.",
+          "texto": "El Telar proyecta seis recuerdos fuera de orden. Las notas marginales describen relaciones de causa y efecto y distinguen hechos vividos de futuros hipotéticos.",
           "imagen": "imagenes/escenarios/m7-recuerdos.jpg",
           "capitulo": "La última crónica",
           "puzle": {
-            "dificultad": 2,
-            "tipo": "secuencia",
-            "opcionesDisponibles": [
-              "memoria",
-              "olvido",
-              "origen",
-              "destino",
-              "elección",
-              "pérdida"
-            ],
-            "patron": [
-              "origen",
-              "elección",
-              "pérdida",
-              "memoria"
-            ],
-            "ayuda": "La nota de Jenkins define una vida en cuatro etapas narrativas: de dónde vienes, qué decides, qué te cambia y qué permanece en el recuerdo. Olvido y destino son señuelos."
-          },
+  "tipo": "secuencia",
+  "dificultad": 4,
+  "disciplina": "lógica temporal y memoria",
+  "enunciado": "El Índice mezcla recuerdos, hipótesis y símbolos. Separa los hechos que pertenecen a una misma biografía y ordénalos según las relaciones temporales que puedan demostrarse en el expediente.",
+  "opcionesDisponibles": [
+    "memoria",
+    "olvido",
+    "origen",
+    "destino",
+    "elección",
+    "pérdida"
+  ],
+  "patron": [
+    "origen",
+    "elección",
+    "pérdida",
+    "memoria"
+  ],
+  "pista": "Representa cada afirmación como una dependencia temporal. Elimina las fichas que describen posibilidades no vividas y comprueba que ningún efecto aparezca antes de su causa.",
+  "explicacion": "El orden causal es origen, elección, pérdida y memoria: primero existe la situación, después se decide, la decisión produce una pérdida y finalmente queda el recuerdo.",
+  "evidencias": [
+    "El origen es condición previa a cualquier decisión.",
+    "La pérdida requiere una elección anterior y la memoria conserva un hecho ya sucedido."
+  ]
+},
           "opciones": [
             {
               "texto": "Ordenar los recuerdos verdaderos y estabilizar el Telar",
@@ -3971,20 +4182,28 @@ const DATOS_JUEGO = {
         "prueba_final_m7": {
           "id": "prueba_final_m7",
           "titulo": "La Pregunta del Telar",
-          "texto": "La última página no contiene una profecía. Contiene una pregunta escrita con la letra de cada miembro del equipo: «Si el destino pudiera escribirse de nuevo, ¿qué impediría que todo volviera a repetirse?»",
+          "texto": "La última página muestra tres futuros posibles. Cada hebra contiene condiciones distintas sobre el conocimiento del coste, la posibilidad de negarse y la capacidad de cambiar de decisión.",
           "imagen": "imagenes/escenarios/m7-recuerdos.jpg",
           "capitulo": "La última crónica",
           "puzle": {
-            "tipo": "palabra",
-            "pregunta": "El Telar ofrece tres futuros idénticos salvo por una variable: en uno, la decisión está impuesta; en otro, se elige sin conocer sus consecuencias; en el tercero, la persona puede aceptar o rechazar el camino incluso después de conocer el precio. La inscripción pregunta qué hace posible que el futuro no sea una repetición escrita por otro. ¿Qué principio es?",
-            "solucion": "LIBERTAD",
-            "respuestasPosibles": [
-              "libertad",
-              "la libertad"
-            ],
-            "pista": "No es ausencia de consecuencias. Es poder elegir de forma consciente, incluso cuando la elección cuesta algo.",
-            "dificultad": 1
-          },
+  "tipo": "test",
+  "dificultad": 4,
+  "disciplina": "lógica modal y libre albedrío",
+  "pregunta": "El Telar muestra tres futuros. En el primero, una hebra está cerrada y no puede alterarse. En el segundo, la persona elige, pero desconoce el coste y no puede retirar su decisión. En el tercero, conoce las consecuencias y conserva la capacidad de aceptar o rechazar el camino. ¿Cuál demuestra una elección libre y no una repetición del destino?",
+  "opciones": [
+    "El primer futuro: la certeza de que algo ocurrirá demuestra libertad.",
+    "El segundo futuro: cualquier elección es libre aunque se oculte su coste.",
+    "El tercer futuro: la decisión sigue siendo revocable después de conocer sus consecuencias.",
+    "Ninguno: la libertad consiste en imponer el resultado que uno desea."
+  ],
+  "respuestaCorrecta": 2,
+  "pista": "No confundas que exista una elección formal con que haya libertad real. Comprueba si la persona conoce el coste y puede negarse.",
+  "explicacion": "La libertad exige una alternativa real y una decisión informada; la posibilidad de rechazar el camino incluso después de conocer su coste distingue la elección de una imposición.",
+  "evidencias": [
+    "El primer futuro no admite modificación.",
+    "El segundo oculta el coste y bloquea la retirada; el tercero conserva una negativa informada."
+  ]
+},
           "opciones": [
             {
               "texto": "Bajar al corazón del Telar",

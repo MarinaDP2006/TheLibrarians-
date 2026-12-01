@@ -17,6 +17,12 @@ Fan game web inmersivo inspirado en *The Librarians*.
 - Radio del Anexo para conversar con el equipo, pedir orientación contextual, solicitar ánimo y consultar la confianza. La ayuda orienta sin revelar automáticamente las soluciones. Las llamadas entrantes son opcionales y no interrumpen la escena.
 - Música, ambientes y efectos sonoros, además de animaciones de interfaz y transiciones.
 
+## Acertijos y dificultad
+
+El catálogo contiene **35 pruebas** distribuidas entre las siete campañas. El rediseño incorpora cuatro niveles de dificultad, retos de palabra, secuencias, deducción y seis cifrados César. Cada prueba incluye disciplina, evidencias y explicación de la solución. La radio es el canal de ayuda contextual: orienta por etapas, pero no completa letras, secuencias ni revela la respuesta.
+
+La progresión general de las campañas es 1 → 2 → 2 → 3 → 3 → 4 → 4. La dificultad real y el equilibrio de los distractores siguen sujetos a pruebas manuales de juego.
+
 ## Partidas y perfiles
 - El juego guarda automáticamente el progreso en el almacenamiento local del navegador, separado por perfil de bibliotecario o personaje original.
 - El progreso también puede exportarse e importarse mediante archivos JSON para trasladarlo manualmente a otro dispositivo.
