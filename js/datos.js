@@ -2077,20 +2077,11 @@ const DATOS_JUEGO = {
           "texto": "El círculo de piedras está girado respecto al plano. La brújula del suelo fue manipulada, pero una estrella fija permanece visible por la abertura central y permite recuperar la orientación real.",
           "imagen": "imagenes/escenarios/m4-circulo-piedras.jpg",
           "opciones": [
-            {
-              "texto": "Abrir el escondite de la piedra con la ayuda de Stone",
-              "ir": "traicion_cassandra",
-              "nec": "arquitectura",
-              "gana": 4,
-              "confianza": {
-                "stone": 5
+              {
+                "texto": "Recuperar la reliquia que ha desatado la discordia",
+                "ir": "manzana_discordia_m4",
+                "gana": 4
               }
-            },
-            {
-              "texto": "Abrirlo entre todos a pico y pala",
-              "ir": "traicion_cassandra",
-              "gana": 2
-            }
           ],
           "puzle": {
   "tipo": "secuencia",
@@ -2309,27 +2300,11 @@ const DATOS_JUEGO = {
           "texto": "Un coche se detiene. Un caballero de modales impecables os lleva hasta el Anexo, escondido en la base de un puente colgante. Es Jenkins. Tiene acceso a la información de la Biblioteca, no a sus artefactos, y un Libro de los Recortes que señala dónde despierta la magia.",
           "imagen": "imagenes/escenarios/m4-anexo.jpg",
           "opciones": [
-            {
-              "texto": "Abrir el Libro de los Recortes",
-              "ir": "laberinto",
-              "gana": 3
-            },
-            {
-              "texto": "Ofrecer ayuda a Jenkins con el té",
-              "ir": "laberinto",
-              "confianza": {
-                "jenkins": 8
+              {
+                "texto": "Comprobar el rastro de la puerta mágica y del trineo",
+                "ir": "trineo_m4",
+                "gana": 3
               }
-            },
-            {
-              "texto": "Preguntar a Jenkins quién es en realidad",
-              "ir": "laberinto",
-              "nec": "historia",
-              "gana": 3,
-              "confianza": {
-                "jenkins": 3
-              }
-            }
           ]
         },
         "laberinto": {
@@ -2362,14 +2337,11 @@ const DATOS_JUEGO = {
           "texto": "El relieve de Cnosos muestra un trazado continuo. Stone señala que no hay bifurcaciones ni callejones sin salida; el registro arqueológico pide clasificar el diseño por su estructura, no por la leyenda asociada a Teseo.",
           "imagen": "imagenes/escenarios/m4-laberinto.jpg",
           "opciones": [
-            {
-              "texto": "Llegar hasta Eve siguiendo el hilo",
-              "ir": "casa_encantada",
-              "gana": 5,
-              "confianza": {
-                "eve": 8
+              {
+                "texto": "Investigar el patrón de hechizos que se repite en el pueblo",
+                "ir": "regla_tres_m4",
+                "gana": 3
               }
-            }
           ],
           "puzle": {
   "tipo": "palabra",
@@ -2396,30 +2368,11 @@ const DATOS_JUEGO = {
           "texto": "El Libro de los Recortes señala una mansión: la Casa original, la que inspiró todas las leyendas de casas encantadas. Está viva, tiene hambre y separa a los que entran en ella. Una puerta se cierra detrás de ti.",
           "imagen": "imagenes/escenarios/m4-casa.jpg",
           "opciones": [
-            {
-              "texto": "Hablar en voz alta para que el equipo te oiga a través de las paredes",
-              "ir": "telar",
-              "confianza": {
-                "cassandra": 3,
-                "stone": 3,
-                "ezekiel": 3
-              },
-              "efectos": {
-                "vinculo": 1
+              {
+                "texto": "Seguir la pista hasta el pueblo donde las fábulas se han vuelto reales",
+                "ir": "fabulas_m4",
+                "gana": 4
               }
-            },
-            {
-              "texto": "Buscar el corazón de la Casa con conocimientos de ocultismo",
-              "ir": "telar",
-              "nec": "magia",
-              "gana": 4
-            },
-            {
-              "texto": "Romper la ventana más cercana y salir corriendo",
-              "ir": "telar",
-              "coste": 1,
-              "gana": 1
-            }
           ]
         },
         "telar": {
@@ -2429,24 +2382,16 @@ const DATOS_JUEGO = {
           "texto": "En una pirámide buscáis el sarcófago que, según Flynn, puede traer de vuelta la Biblioteca. Dulaque aparece con Lamia… y la apuñala por la espalda para abrir una puerta con su sangre. Cruza al Río del Tiempo. Flynn y Eve le siguen. Vosotros os quedáis guardando la puerta.",
           "imagen": "imagenes/escenarios/m6-egipto.jpg",
           "opciones": [
-            {
-              "texto": "Atender a Lamia, aunque sea tu enemiga",
-              "ir": "guardar_puerta",
-              "confianza": {
-                "cassandra": 4,
-                "eve": 3
+              {
+                "texto": "Atender a Lamia, aunque sea tu enemiga",
+                "ir": "guardar_puerta",
+                "gana": 3
               },
-              "efectos": {
-                "vinculo": 1
+              {
+                "texto": "Seguir la señal de las desapariciones en la ciudad",
+                "ir": "ciudad_luz_m4",
+                "gana": 4
               }
-            },
-            {
-              "texto": "Ignorarla y sellar la entrada",
-              "ir": "guardar_puerta",
-              "confianza": {
-                "ezekiel": 2
-              }
-            }
           ]
         },
         "guardar_puerta": {
@@ -2634,6 +2579,76 @@ const DATOS_JUEGO = {
               "texto": "Recibir a Flynn y Eve",
               "ir": "decision_arbol",
               "gana": 5
+            }
+          ]
+        },
+        "trineo_m4": {
+          "id": "trineo_m4",
+          "titulo": "El trineo en el Anexo",
+          "texto": "Santa ha dejado el trineo bajo custodia de la Biblioteca mientras sale de vacaciones con Flynn, Eve y Jenkins. La puerta mágica ha desaparecido y las cámaras registran a Lenore, la madre de Ezekiel. El rastro conduce al Banco de los Ladrones y a un adversario que quiere destruir el trineo para vengarse de su hermano.",
+          "imagen": "imagenes/escenarios/m4-anexo.jpg",
+          "capitulo": "Capítulo 6 · La carrera de medianoche",
+          "opciones": [
+            {
+              "texto": "Usar el trineo para seguir el rastro de la puerta",
+              "ir": "laberinto",
+              "gana": 4
+            }
+          ]
+        },
+        "manzana_discordia_m4": {
+          "id": "manzana_discordia_m4",
+          "titulo": "La manzana que enfrenta a los aliados",
+          "texto": "La reliquia robada ha llegado a una negociación entre facciones de dragones. Quien la toca empieza a interpretar cualquier desacuerdo como una ofensa y la disputa amenaza con despertar a criaturas bajo tierra. El equipo debe recuperar el objeto sin convertirse en otra facción enfrentada.",
+          "imagen": "imagenes/escenarios/m4-circulo-piedras.jpg",
+          "capitulo": "Capítulo 3 · La manzana de la discordia",
+          "opciones": [
+            {
+              "texto": "Separar a los representantes y recuperar la reliquia",
+              "ir": "traicion_cassandra",
+              "gana": 4
+            }
+          ]
+        },
+        "regla_tres_m4": {
+          "id": "regla_tres_m4",
+          "titulo": "La regla de tres",
+          "texto": "Tres estudiantes han convertido una rivalidad escolar en una competición de hechizos. Cada represalia multiplica la anterior y el patrón se repite con una precisión que no es casual. Stone reconoce una regla ritual: si el equipo responde con una cuarta agresión, solo alimentará la escalada.",
+          "imagen": "imagenes/escenarios/m4-laberinto.jpg",
+          "capitulo": "Capítulo 7 · La regla de tres",
+          "opciones": [
+            {
+              "texto": "Romper el ciclo sin devolver el hechizo",
+              "ir": "casa_encantada",
+              "gana": 4
+            }
+          ]
+        },
+        "fabulas_m4": {
+          "id": "fabulas_m4",
+          "titulo": "El pueblo escrito",
+          "texto": "En el pueblo, los relatos han dejado de ser relatos. Los personajes de los libros aparecen en las calles y fuerzan a los habitantes a repetir escenas que terminan en violencia. La salida no consiste en encontrar al protagonista, sino en averiguar qué historia está siendo reescrita y quién controla su desenlace.",
+          "imagen": "imagenes/escenarios/m4-casa.jpg",
+          "capitulo": "Capítulo 8 · Las fábulas de la perdición",
+          "opciones": [
+            {
+              "texto": "Comparar las versiones del cuento y localizar la alteración",
+              "ir": "telar",
+              "gana": 4
+            }
+          ]
+        },
+        "ciudad_luz_m4": {
+          "id": "ciudad_luz_m4",
+          "titulo": "La ciudad que desaparece",
+          "texto": "En una localidad aislada han desaparecido varias personas. Los testigos describen luces sobre los campos y creen que hay una incursión extraterrestre. Las lecturas del Anexo muestran una señal mágica bajo la ciudad: el fenómeno está ocultando a los desaparecidos, no llevándoselos al espacio.",
+          "imagen": "imagenes/escenarios/m6-egipto.jpg",
+          "capitulo": "Capítulo 9 · La ciudad de luz",
+          "opciones": [
+            {
+              "texto": "Seguir la señal hasta el punto donde se pliega el espacio",
+              "ir": "guardar_puerta",
+              "gana": 4
             }
           ]
         }
@@ -3809,11 +3824,11 @@ const DATOS_JUEGO = {
           "texto": "El plano muestra una isla frente al puerto de Alejandría y una torre escalonada que guiaba a los barcos. El escriba ha tachado el nombre del monumento y pide recuperar el topónimo de la isla.",
           "imagen": "imagenes/escenarios/m7-biblioteca.jpg",
           "opciones": [
-            {
-              "texto": "Recuperar las piedras antes que nadie",
-              "ir": "fortuna",
-              "gana": 5
-            }
+              {
+                "texto": "Seguir el rastro del trineo y la puerta mágica",
+                "ir": "robo_navidad_m7",
+                "gana": 3
+              }
           ],
           "puzle": {
   "tipo": "palabra",
@@ -3841,27 +3856,11 @@ const DATOS_JUEGO = {
           "texto": "En un casino, la gente gana sin parar mientras en la calle todo el mundo sufre accidentes absurdos. El dueño tiene un artefacto que roba la suerte. Ezekiel se frota las manos: 'Por fin un caso a mi nivel'.",
           "imagen": "imagenes/escenarios/m7-casino.jpg",
           "opciones": [
-            {
-              "texto": "Que Ezekiel haga trampas a quien hace trampas",
-              "ir": "pantalla",
-              "nec": "robo",
-              "gana": 4,
-              "confianza": {
-                "ezekiel": 8
+              {
+                "texto": "Investigar la advertencia de un bibliotecario del pasado",
+                "ir": "corona_sangrienta_m7",
+                "gana": 4
               }
-            },
-            {
-              "texto": "Calcular las probabilidades imposibles",
-              "ir": "pantalla",
-              "nec": "calculo",
-              "gana": 4
-            },
-            {
-              "texto": "Apostar todo a una carta y rezar",
-              "ir": "pantalla",
-              "coste": 1,
-              "gana": 1
-            }
           ]
         },
         "pantalla": {
@@ -3926,26 +3925,11 @@ const DATOS_JUEGO = {
           "texto": "Eve va tras Nicole Noone, la primera Guardiana de Flynn. Nicole lleva cinco siglos viva y odia a la Biblioteca por haberla dejado atrás. Juntas recuperan un artefacto peligroso antes que unos ladrones de tumbas rusos. Eve vuelve preocupada: 'No está loca. Está herida'.",
           "imagen": "imagenes/escenarios/m7-recuerdos.jpg",
           "opciones": [
-            {
-              "texto": "Escuchar a Eve sin juzgar a Nicole",
-              "ir": "bosque",
-              "confianza": {
-                "eve": 8
-              },
-              "efectos": {
-                "compasion": true
+              {
+                "texto": "Ayudar a Nicole a recuperar el artefacto antes que los saqueadores",
+                "ir": "artefacto_tumbas_m7",
+                "gana": 4
               }
-            },
-            {
-              "texto": "Recordarle a Eve que Nicole es peligrosa",
-              "ir": "bosque",
-              "confianza": {
-                "eve": -3
-              },
-              "efectos": {
-                "firmeza": true
-              }
-            }
           ]
         },
         "bosque": {
@@ -3993,14 +3977,11 @@ const DATOS_JUEGO = {
           "texto": "El tronco conserva una inscripción griega junto a la palabra Lḗthē. El guardián no pide una confesión ni un secreto: busca el concepto filosófico que se opone a lo oculto y al olvido.",
           "imagen": "imagenes/escenarios/m4-arbol.jpg",
           "opciones": [
-            {
-              "texto": "Volver juntos al Anexo",
-              "ir": "campanas",
-              "gana": 5,
-              "efectos": {
-                "vinculo": 1
+              {
+                "texto": "Buscar a Cassandra en el pueblo que promete seguridad absoluta",
+                "ir": "havenport_m7",
+                "gana": 4
               }
-            }
           ],
           "puzle": {
   "tipo": "palabra",
@@ -4027,19 +4008,11 @@ const DATOS_JUEGO = {
           "texto": "Las campanas de la Biblioteca suenan sin parar: la ceremonia de anclaje debe hacerse ya, o la Biblioteca se soltará de la realidad. Solo una Guardiana y un Bibliotecario pueden unirse a ella. Para siempre.",
           "imagen": "imagenes/escenarios/m7-biblioteca.jpg",
           "opciones": [
-            {
-              "texto": "Leer con Cassandra el Ritual del Uno",
-              "ir": "juicio_uno",
-              "nec": "sinestesia",
-              "gana": 3
-            },
-            {
-              "texto": "Preguntar qué significa 'para siempre'",
-              "ir": "juicio_uno",
-              "confianza": {
-                "jenkins": 5
+              {
+                "texto": "Investigar los fantasmas de la recreación histórica",
+                "ir": "pueblo_feud_m7",
+                "gana": 4
               }
-            }
           ]
         },
         "juicio_uno": {
@@ -4462,6 +4435,90 @@ const DATOS_JUEGO = {
               "texto": "Bajar al corazón del Telar",
               "ir": "ceremonia_vinculo",
               "gana": 5
+            }
+          ]
+        },
+        "robo_navidad_m7": {
+          "id": "robo_navidad_m7",
+          "titulo": "El ladrón de Navidad",
+          "texto": "Santa deja el trineo en la Biblioteca mientras se toma un descanso. Lenore, la madre de Ezekiel, roba la puerta mágica y la usa para entrar en cámaras y bancos de ladrones. El Santo de los Ladrones quiere destruir el trineo para vengarse de Santa; recuperarlo exige seguir el rastro sin dejar a Lenore en sus manos.",
+          "imagen": "imagenes/escenarios/m7-biblioteca.jpg",
+          "capitulo": "Capítulo 2 · El ladrón de Navidad",
+          "opciones": [
+            {
+              "texto": "Recuperar la puerta y negociar la devolución del trineo",
+              "ir": "fortuna",
+              "gana": 4
+            }
+          ]
+        },
+        "corona_sangrienta_m7": {
+          "id": "corona_sangrienta_m7",
+          "titulo": "Darrington Dare",
+          "texto": "Un bibliotecario de otra época aparece para ayudar a detener a un enemigo antiguo. Flynn está fascinado con la posibilidad de trabajar junto a su héroe, pero Darrington deja una advertencia inquietante: la Biblioteca no puede sostener dos Bibliotecarios para siempre. La amenaza no es solo el enemigo que ha regresado, sino la idea de que el cargo deba pertenecer a una única persona.",
+          "imagen": "imagenes/escenarios/m7-casino.jpg",
+          "capitulo": "Capítulo 3 · La corona sangrienta",
+          "opciones": [
+            {
+              "texto": "Seguir la advertencia de Darrington y revisar la historia de la Biblioteca",
+              "ir": "pantalla",
+              "gana": 4
+            }
+          ]
+        },
+        "artefacto_tumbas_m7": {
+          "id": "artefacto_tumbas_m7",
+          "titulo": "El artefacto de las tumbas",
+          "texto": "Eve alcanza a Nicole antes de que un grupo de saqueadores rusos se lleve un artefacto peligroso. La recuperación exige colaborar con alguien que ya no confía en la Biblioteca. Nicole no discute solo la misión: cuestiona el precio de dedicar una vida entera a una institución que puede abandonarte.",
+          "imagen": "imagenes/escenarios/m7-recuerdos.jpg",
+          "capitulo": "Capítulo 4 · Las tumbas del tiempo",
+          "opciones": [
+            {
+              "texto": "Asegurar el artefacto y escuchar lo que Nicole tiene que decir",
+              "ir": "bosque",
+              "gana": 4
+            }
+          ]
+        },
+        "havenport_m7": {
+          "id": "havenport_m7",
+          "titulo": "Havenport, el lugar más seguro",
+          "texto": "Después de quedarse paralizada durante una misión, Cassandra se marcha a Havenport, una localidad que presume de ser la más segura del país. No hay accidentes, discusiones ni riesgos visibles. La tranquilidad parece perfecta hasta que el equipo descubre que la seguridad depende de que nadie pueda elegir salir del papel que el pueblo le ha asignado.",
+          "imagen": "imagenes/escenarios/m4-arbol.jpg",
+          "capitulo": "Capítulo 5 · El santuario oculto",
+          "opciones": [
+            {
+              "texto": "Encontrar el mecanismo que mantiene a Havenport inmóvil",
+              "ir": "campanas",
+              "gana": 4
+            }
+          ]
+        },
+        "pueblo_feud_m7": {
+          "id": "pueblo_feud_m7",
+          "titulo": "Un pueblo llamado Feud",
+          "texto": "Una recreación de la Guerra Civil está siendo interrumpida por apariciones. Los fantasmas no repiten una escena al azar: señalan contradicciones entre el relato turístico y lo que ocurrió realmente hace más de un siglo. El equipo debe separar la memoria histórica de la representación antes de que los vivos repitan la violencia.",
+          "imagen": "imagenes/escenarios/m7-biblioteca.jpg",
+          "capitulo": "Capítulo 6 · Un pueblo llamado Feud",
+          "opciones": [
+            {
+              "texto": "Reconstruir los hechos a partir de las pruebas materiales",
+              "ir": "jenkins_jeff_m7",
+              "gana": 4
+            }
+          ]
+        },
+        "jenkins_jeff_m7": {
+          "id": "jenkins_jeff_m7",
+          "titulo": "Jenkins, Jeff y la puerta trasera",
+          "texto": "Jenkins ha intercambiado el cuerpo con Jeff, un joven aficionado a los juegos de rol. El verdadero Jenkins está fuera de la Biblioteca y la puerta principal no lo reconoce. Para regresar debe ganarse la confianza del grupo de Dungeons & Dragons de Jeff y atravesar la entrada trasera antes de que el grimorio que provocó el intercambio libere al demonio que contiene.",
+          "imagen": "imagenes/escenarios/m7-recuerdos.jpg",
+          "capitulo": "Capítulo 7 · Un tal Jeff",
+          "opciones": [
+            {
+              "texto": "Confiar en el grupo de Jeff y reconstruir el acceso a la Biblioteca",
+              "ir": "juicio_uno",
+              "gana": 4
             }
           ]
         }
