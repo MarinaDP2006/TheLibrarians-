@@ -232,6 +232,31 @@ assert(Object.values(DATOS.artefactos).every(a => !a.imagen || fs.existsSync(pat
 assert(Object.values(DATOS.villanos).every(v => !v.imagen || fs.existsSync(path.join(baseDir, v.imagen))),
   "Los antagonistas solo referencian imágenes existentes o usan el recurso alternativo");
 
+// Integridad del inventario visual: personajes, fondos y escenas también deben existir.
+const referenciasImagenes = [
+  ...Object.values(DATOS.personajes || {}).map(p => p.imagen),
+  ...Object.values(DATOS.artefactos || {}).map(a => a.imagen),
+  ...Object.values(DATOS.villanos || {}).map(v => v.imagen),
+  ...(DATOS.misiones || []).flatMap(m => [
+    m.imagenFondo,
+    ...Object.values(m.escenas || {}).map(escena => escena.imagen)
+  ])
+].filter(Boolean);
+const imagenesFaltantes = [...new Set(referenciasImagenes)]
+  .filter(ruta => !fs.existsSync(path.join(baseDir, ruta)));
+assert(imagenesFaltantes.length === 0,
+  `Todas las referencias visuales de personajes, artefactos, amenazas y escenas existen (faltan: ${imagenesFaltantes.join(", ")})`);
+
+const carpetasVisuales = ["personajes", "artefactos", "villanos", "escenarios"];
+const imagenesDisponibles = carpetasVisuales.flatMap(carpeta =>
+  fs.readdirSync(path.join(baseDir, "imagenes", carpeta))
+    .filter(nombre => /\\.(png|jpe?g|webp|gif)$/i.test(nombre))
+    .map(nombre => `imagenes/${carpeta}/${nombre}`)
+);
+const referenciasUnicas = new Set(referenciasImagenes);
+const imagenesSinReferencia = imagenesDisponibles.filter(ruta => !referenciasUnicas.has(ruta));
+console.log(`  [INFO] Recursos visuales sin referencia en datos: ${imagenesSinReferencia.length ? imagenesSinReferencia.join(", ") : "ninguno"}`);
+
 
 ["decision_lanza", "decision_salomon", "decision_caliz"].forEach(id => {
   const coincidencias = [...contenidoDatos.matchAll(new RegExp(`["']?${id}["']?\\s*:`, "g"))];
