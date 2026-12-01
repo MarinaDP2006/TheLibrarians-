@@ -483,22 +483,69 @@ const EstadoJuego = {
   },
 
   // ==========================================
-  // SISTEMA DE GUARDADO, IMPORTACIÓN Y EXPORTACIÓN
+  // SISTEMA DE GUARDADO POR PERFIL + JSON
   // ==========================================
-  // Nada se guarda solo: el estado vive en memoria hasta que lo exportas a .json
+  // Cada bibliotecario u OC tiene una clave independiente en este navegador.
+  clavePerfilActual() {
+    const perfil = (this.estado && this.estado.perfil) || {};
+    const oc = perfil.oc;
+    if (oc && oc.tipo === "canon" && oc.canonId) return "canon-" + oc.canonId;
+    if (oc && oc.id) return "oc-" + oc.id;
+    if (oc && oc.nombre) return "oc-" + oc.nombre.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+    return "canon-" + ((this.estado && this.estado.personajeActivo) || "sin-seleccionar");
+  },
+
   guardarPartida() {
     if (!this.estado) return;
     if (this.estado.conocimiento > this.estado.recordConocimiento) {
       this.estado.recordConocimiento = this.estado.conocimiento;
     }
-    this.sinGuardar = true;
-    const aviso = document.getElementById("aviso-sin-guardar");
-    if (aviso) aviso.hidden = false;
+    try {
+      const clave = this.clavePerfilActual();
+      const prefijo = "TheLibrarians_Perfil_v2:";
+      localStorage.setItem(prefijo + clave, JSON.stringify(this.estado));
+      const indice = JSON.parse(localStorage.getItem("TheLibrarians_Perfiles_v2") || "{}");
+      indice[clave] = {
+        clave,
+        nombre: this.estado.perfil.nombre || "Bibliotecario",
+        tipo: this.estado.perfil.oc && this.estado.perfil.oc.tipo === "canon" ? "canon" : (this.estado.perfil.oc ? "oc" : "pendiente"),
+        canonId: this.estado.perfil.oc && this.estado.perfil.oc.canonId || this.estado.personajeActivo || null,
+        actualizado: new Date().toISOString()
+      };
+      localStorage.setItem("TheLibrarians_Perfiles_v2", JSON.stringify(indice));
+      localStorage.setItem("TheLibrarians_PerfilActivo_v2", clave);
+      this.sinGuardar = false;
+      const aviso = document.getElementById("aviso-sin-guardar");
+      if (aviso) aviso.hidden = true;
+    } catch (error) {
+      this.sinGuardar = true;
+      const aviso = document.getElementById("aviso-sin-guardar");
+      if (aviso) aviso.hidden = false;
+      console.warn("No se pudo guardar la partida en este navegador.", error);
+    }
   },
 
-  cargarPartida() {
+  cargarPartida(claveSolicitada) {
+    const prefijo = "TheLibrarians_Perfil_v2:";
+    const clave = claveSolicitada || localStorage.getItem("TheLibrarians_PerfilActivo_v2");
+    if (clave) {
+      try {
+        const guardada = localStorage.getItem(prefijo + clave);
+        if (guardada) {
+          const datos = JSON.parse(guardada);
+          if (this.validarEstructuraPartida(datos)) {
+            this.estado = datos;
+            this.sinGuardar = false;
+            return true;
+          }
+        }
+      } catch (error) {
+        console.warn("La partida local no se pudo recuperar.", error);
+      }
+    }
     this.estado = JSON.parse(JSON.stringify(this.datosPorDefecto));
     this.estado.perfil.fechaCreacion = new Date().toISOString();
+    this.sinGuardar = false;
     return false;
   },
 
@@ -547,6 +594,7 @@ const EstadoJuego = {
         this.detenerTemporizadores();
         this.estado = contenido;
         this.normalizarPartida();
+        this.guardarPartida();
         this.pilaAtras = [];
         this.sinGuardar = false;
         const aviso = document.getElementById("aviso-sin-guardar");
