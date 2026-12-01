@@ -163,6 +163,9 @@
       document.querySelectorAll("[data-filtro]").forEach(x=>{const activo=x===b;x.classList.toggle("activo",activo);x.setAttribute("aria-pressed",String(activo));});
       renderizar();
     }));
+    const categoriaInicial=new URLSearchParams(window.location.search).get("categoria");
+    const botonInicial=[...document.querySelectorAll("[data-filtro]")].find(b=>b.dataset.filtro===categoriaInicial);
+    if(botonInicial)botonInicial.click();
     $("#enc-perfil-select").addEventListener("change",e=>{perfilClave=e.target.value;cargarDescubrimientos();renderizar();});
     window.addEventListener("storage",e=>{if(e.key===ACTIVE_KEY||e.key===INDEX_KEY||(perfilClave&&e.key===STORAGE_PREFIX+perfilClave)){perfilClave=localStorage.getItem(ACTIVE_KEY)||perfilClave;cargarPerfiles();cargarDescubrimientos();renderizar();}});
   }
