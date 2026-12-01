@@ -457,6 +457,11 @@ assert(contenidoJuego.includes("this.temporizadoresPendientes.forEach(id => clea
 assert(contenidoJuego.includes("if (token !== this.tokenEscena) return;"),
   "Los callbacks antiguos quedan invalidados aunque ya estén encolados");
 
+assert(contenidoJuego.includes('this.mostrarNotificacionGuardado("Tu equipo necesita al menos un miembro de expedición.", 3200)') &&
+  contenidoJuego.includes('this.mostrarNotificacionGuardado("El equipo de expedición admite un máximo de tres miembros.", 3200)') &&
+  !contenidoJuego.includes("alert("),
+  "Los límites del equipo se comunican con avisos accesibles integrados, sin diálogos nativos del navegador");
+
 const inicioSeleccion = contenidoJuego.indexOf("  seleccionarPersonajeActivo(idPersonaje) {");
 const finSeleccion = contenidoJuego.indexOf("  // ==========================================\n  // FLUJO DE MISIONES", inicioSeleccion);
 const bloqueSeleccion = contenidoJuego.slice(inicioSeleccion, finSeleccion);
