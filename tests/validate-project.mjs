@@ -788,7 +788,7 @@ assert(css.includes("@media (prefers-reduced-motion: reduce)") &&
   "Todas las animaciones y transiciones respetan la preferencia de movimiento reducido");
 const inmersion = fs.readFileSync(path.join(baseDir, "js/inmersion.js"), "utf-8");
 assert(html.includes('data-escena-3d="true"') && css.includes('.escena-marco-visual[data-escena-3d="true"]') &&
-  css.includes("perspective:1450px") && css.includes("translateZ(28px)") &&
+  css.includes("perspective:1450px") && css.includes("translate3d(var(--escena-x,0px),var(--escena-y,0px),28px)") &&
   css.includes("@media(prefers-reduced-motion:reduce)"),
   "Las escenas de misión tienen profundidad 3D y respetan movimiento reducido");
 assert(inmersion.includes('marcoEscena3D.addEventListener("pointermove"') &&
