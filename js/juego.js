@@ -1152,7 +1152,7 @@ const EstadoJuego = {
       contenidoHTML += `
         <p class="puzle-enunciado">${this.texto(puzle.pregunta)}</p>
         <div id="palabra-zona">${yaResuelto ? `<div class="fichas"><span class="palabra-grupo">${[...puzle.solucion].map(c => `<span class="ficha fija">${c}</span>`).join("")}</span></div>` : this.htmlPalabra()}</div>
-        ${puzle.pista ? `<p class="puzle-pista oculta" id="pista-palabra">${icono("vela")} Pista: <em>${puzle.pista}</em></p>` : ""}
+
       `;
     } else if (puzle.tipo === "acertijo") {
       contenidoHTML += `
@@ -1161,7 +1161,7 @@ const EstadoJuego = {
           <input type="text" id="input-puzle-acertijo" class="input-pergamino" placeholder="Escribe tu respuesta..." ${yaResuelto ? 'disabled value="' + puzle.solucion + '"' : ''}>
           <button id="btn-resolver-acertijo" class="boton-dorado" ${yaResuelto ? 'disabled' : ''}>Comprobar</button>
         </div>
-        ${puzle.pista ? `<button type="button" class="boton-secundario-sm btn-mostrar-pista" data-pista="pista-acertijo">Consultar pista</button><p class="puzle-pista oculta" id="pista-acertijo">${icono("vela")} Pista del Libro: <em>${puzle.pista}</em></p>` : ''}
+
       `;
     } else if (puzle.tipo === "cifrado") {
       contenidoHTML += `
@@ -1170,7 +1170,7 @@ const EstadoJuego = {
           <input type="text" id="input-puzle-cifrado" class="input-pergamino" placeholder="Palabra descifrada..." ${yaResuelto ? 'disabled value="' + puzle.solucion + '"' : ''}>
           <button id="btn-resolver-cifrado" class="boton-dorado" ${yaResuelto ? 'disabled' : ''}>Descifrar</button>
         </div>
-        ${puzle.pista ? `<button type="button" class="boton-secundario-sm btn-mostrar-pista" data-pista="pista-cifrado">Consultar pista de Jenkins</button><p class="puzle-pista oculta" id="pista-cifrado">${icono("vela")} Pista de Jenkins: <em>${puzle.pista}</em></p>` : ''}
+
       `;
     } else if (puzle.tipo === "secuencia") {
       contenidoHTML += `
@@ -1183,7 +1183,7 @@ const EstadoJuego = {
           <button id="btn-limpiar-secuencia" class="boton-secundario-sm" ${yaResuelto ? 'disabled' : ''}>Borrar Secuencia</button>
           <button id="btn-comprobar-secuencia" class="boton-dorado-sm" ${yaResuelto ? 'disabled' : ''}>Verificar Secuencia</button>
         </div>
-        ${puzle.ayuda ? `<p class="puzle-pista ${puzle.ayudaSiempre || dif <= 1 ? "" : "oculta"}" id="ayuda-secuencia">${icono("vela")} Ayuda: <em>${puzle.ayuda}</em></p>` : ''}
+
       `;
     } else if (puzle.tipo === "test") {
       contenidoHTML += `
@@ -1201,10 +1201,6 @@ const EstadoJuego = {
     contenidoHTML += `<div id="puzle-feedback" class="puzle-feedback"></div>`;
     tarjeta.innerHTML = contenidoHTML;
     contenedor.appendChild(tarjeta);
-    tarjeta.querySelectorAll(".btn-mostrar-pista").forEach(btn => btn.addEventListener("click", () => {
-      const pista = document.getElementById(btn.dataset.pista);
-      if (pista) { pista.classList.remove("oculta"); btn.disabled = true; btn.textContent = "Pista consultada"; }
-    }));
 
     if (yaResuelto) {
       const fb = document.getElementById("puzle-feedback");
@@ -1357,7 +1353,7 @@ const EstadoJuego = {
     const larga = Math.max(...grupos.map(g => g.length));
     return `<div class="fichas" style="--n:${larga}">${grupos.map(g => `<span class="palabra-grupo">${g.join("")}</span>`).join("")}</div>
       <div class="letras">${P.letras.map((l, i) => `<button class="letra ${l.usada ? "usada" : ""}" data-letra="${i}" ${l.usada ? "disabled" : ""}>${l.c}</button>`).join("")}</div>
-      <div class="palabra-acciones"><button class="boton-secundario-sm" id="palabra-borrar">Borrar</button><button class="boton-secundario-sm" id="palabra-pista">${icono("vela")} Pista</button></div>`;
+      <div class="palabra-acciones"><button class="boton-secundario-sm" id="palabra-borrar">Borrar</button></div>`;
   },
 
   vincularPalabra(puzle, mision, escena) {
@@ -1386,7 +1382,6 @@ const EstadoJuego = {
       fb.className = "puzle-feedback error";
       fb.textContent = "Alguna letra no encaja. ¡Sin perder corazones, prueba otra vez!";
       this.fallosPuzle = (this.fallosPuzle || 0) + 1;
-      if (this.fallosPuzle >= 1) { const p = document.getElementById("pista-palabra"); if (p) p.classList.remove("oculta"); }
       this.programarTemporizadorEscena(() => { mal.forEach(h => { P.letras[h.de].usada = false; h.v = ""; h.mal = false; }); refrescar(); }, 900);
     };
     const enlazar = () => {
@@ -1404,8 +1399,6 @@ const EstadoJuego = {
       }));
       const borrar = zona.querySelector("#palabra-borrar");
       if (borrar) borrar.addEventListener("click", () => { P.huecos.forEach(h => { if (h.ok) h.v = ""; }); P.letras.forEach(l => (l.usada = false)); refrescar(); });
-      const pista = zona.querySelector("#palabra-pista");
-      if (pista) pista.addEventListener("click", () => { const p = document.getElementById("pista-palabra"); if (p) p.classList.remove("oculta"); });
     };
     enlazar();
   },
@@ -1666,57 +1659,37 @@ const EstadoJuego = {
       this.mensajeRadio(id, `${v.saludo} Aquí ya está todo hecho. Vuelve al Anexo cuando quieras.`);
       return;
     }
-    let mejor = opciones.findIndex(o => o.req && !this.motivoReq(o.req));
-    if (mejor < 0) mejor = opciones.findIndex(o => o.nec && this.equipoTieneHabilidad(o.nec));
-    if (mejor < 0) mejor = opciones.findIndex(o => !o.coste && !this.motivoReq(o.req) && !o.nec);
-    if (mejor < 0) mejor = opciones.findIndex(o => !this.motivoReq(o.req) && (!o.nec || this.equipoTieneHabilidad(o.nec)));
-    botones.forEach(b => b.classList.remove("radio-marca"));
-    if (mejor >= 0 && botones[mejor]) {
-      botones[mejor].classList.add("radio-marca");
-      const o = opciones[mejor];
-      const por = o.nec ? ` Usa ${o.nec.toLowerCase()}: trabajar en equipo os une.` : o.coste ? " Cuesta corazones y suma Caos, pero no queda otra." : "";
-      this.mensajeRadio(id, `${estilo} yo iría por "${this.texto(o.texto)}".${por} Te la he marcado.`);
+    const disponibles = opciones.filter(o => !this.motivoReq(o.req) && (!o.nec || this.equipoTieneHabilidad(o.nec)));
+    const sinCoste = disponibles.filter(o => !o.coste);
+    if (sinCoste.length) {
+      this.mensajeRadio(id, `${estilo} revisa qué opción aprovecha mejor las habilidades de tu equipo y qué consecuencias puede tener más adelante. No te precipites: las decisiones también cuentan.`);
+    } else if (disponibles.length) {
+      this.mensajeRadio(id, `${estilo} todas las salidas disponibles tienen un coste. Comprueba tus recursos y las consecuencias antes de decidir.`);
     } else {
-      this.mensajeRadio(id, `${estilo} ahora mismo no veo salida con este equipo. Vuelve al Anexo y elige otros compañeros.`);
+      this.mensajeRadio(id, `${estilo} no parece que este equipo tenga ahora la habilidad necesaria. Quizá convenga volver al Anexo y reorganizarlo.`);
     }
   },
 
   pistaPuzle(P) {
     const { puzle } = P;
-    P.pistas++;
+    P.pistas = (P.pistas || 0) + 1;
+    // La radio orienta sin marcar opciones, introducir letras ni revelar la solución.
+    if (P.pistas === 1 && puzle.pista) return this.texto(puzle.pista);
     if (puzle.tipo === "palabra") {
-      if (P.pistas === 1 && puzle.pista) return `${this.texto(puzle.pista)} Si sigues sin verlo, vuelve a llamar y te pongo una letra.`;
-      return this.ayudaPalabra && this.ayudaPalabra() ? "Te he puesto la siguiente letra en su sitio. Llama otra vez si quieres más." : "La palabra ya está completa: compruébala.";
+      return "Lee otra vez el enunciado y observa los huecos y las letras disponibles. Busca primero la palabra que encaje con el contexto; no hace falta colocar letras al azar.";
     }
     if (puzle.tipo === "secuencia") {
-      const hecho = this.secuenciaJugador || [];
-      const bien = hecho.every((x, i) => x === puzle.patron[i]);
-      document.querySelectorAll(".btn-secuencia").forEach(b => b.classList.remove("radio-marca"));
-      if (!bien) return "Algo de lo que has marcado no va ahí. Pulsa «Borrar Secuencia» y vuelve a llamarme.";
-      if (hecho.length >= puzle.patron.length) return "¡Ya la tienes! Pulsa «Verificar Secuencia».";
-      const sig = puzle.patron[hecho.length];
-      const b = document.querySelector(`.btn-secuencia[data-val="${CSS.escape(sig)}"]`);
-      if (b) b.classList.add("radio-marca");
-      return `el paso ${hecho.length + 1} es ${sig.toUpperCase()}. Te lo he iluminado.`;
+      return "Compara los elementos y busca qué regla determina el orden. Revisa si hay una relación histórica, simbólica o lógica entre ellos antes de introducir el siguiente.";
     }
     if (puzle.tipo === "test") {
-      const malos = [...document.querySelectorAll(".boton-opcion-test")].filter(b => +b.dataset.idx !== puzle.respuestaCorrecta && !b.classList.contains("descartada"));
-      if (malos.length > 1) {
-        malos[0].classList.add("descartada"); malos[0].disabled = true;
-        return `"${malos[0].textContent.trim()}" seguro que no es. Lo he tachado.`;
-      }
-      const buena = document.querySelector(`.boton-opcion-test[data-idx="${puzle.respuestaCorrecta}"]`);
-      if (buena) buena.classList.add("radio-marca");
-      return puzle.pista ? `${puzle.pista} Es la que te he marcado.` : "Es la que te he marcado.";
+      return "Vuelve a leer exactamente qué pregunta el expediente. Contrasta cada opción con los datos que ya has encontrado y descarta las que contradigan las pruebas.";
     }
-    // Acertijo o cifrado: primero se ofrece una pista conceptual; solo después se revela la solución gradualmente.
-    if (P.pistas === 1 && puzle.pista) return puzle.pista;
-    const sol = String(puzle.solucion);
-    const n = Math.min(sol.length, P.pistas - 1);
-    const input = document.getElementById(puzle.tipo === "cifrado" ? "input-puzle-cifrado" : "input-puzle-acertijo");
-    if (input && n > 0) input.value = sol.slice(0, n);
-    return n >= sol.length ? `la respuesta es ${sol.toUpperCase()}. Pulsa comprobar.` : n > 0 ? `la respuesta empieza por "${sol.slice(0, n).toUpperCase()}".` : "Revisa la inscripción y relaciona las pistas antes de responder.";
+    if (puzle.tipo === "cifrado") {
+      return "No confundas el texto cifrado con la clave. Comprueba qué transformación se ha aplicado y trabaja letra por letra antes de escribir el resultado.";
+    }
+    return "Separa los datos del enunciado, identifica qué relación tienen y comprueba qué interpretación encaja con todas las pruebas. No te quedes con la primera asociación.";
   },
+
 
   // ==========================================
   // MÚSICA Y SONIDO (WebAudio, compuesto en tiempo real, sin archivos)
