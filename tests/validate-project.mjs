@@ -86,7 +86,7 @@ assert(todosLosPuzles.filter(p => p.tipo === "secuencia").every(p =>
 
 const secuenciasExpertas = todosLosPuzles.filter(p => p.tipo === "secuencia" && p.dificultad === 4);
 const revelaPatronCompleto = p => {
-  const normalizar = texto => String(texto).toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g, "");
+  const normalizar = texto => String(texto).toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "");
   const orientacion = normalizar(`${p.enunciado || ""} ${p.pista || ""}`);
   let cursor = -1;
   for (const elemento of p.patron) {
