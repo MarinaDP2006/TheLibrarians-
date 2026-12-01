@@ -35,6 +35,20 @@
       id:"antagonista:"+v.id, tipo:"antagonista", nombre:v.nombre, subtitulo:v.titulo || "Expediente de amenaza",
       descripcion:v.descripcion, imagen:v.imagen || "", clave:v.id
     }));
+    Object.values(D.bibliotecas || {}).forEach(b => add({
+      id:"biblioteca:"+b.id, tipo:"biblioteca", nombre:b.nombre, subtitulo:b.tipo+" · "+b.ubicacion,
+      descripcion:b.descripcion, imagen:b.imagen||"", clave:b.id, fuente:b.fuente||""
+    }));
+    Object.values(D.lineasLey || []).forEach(l => add({
+      id:"linea:"+l.id, tipo:"linea", nombre:l.nombre, subtitulo:l.tipo,
+      descripcion:l.descripcion, imagen:l.imagen||"", clave:l.id, fuente:l.fuente||"",
+      referencias:(l.referencias||[]).map(eid=>{const ep=(D.episodiosSerie||[]).find(x=>x.id===eid);return ep?{tipo:"EPISODIO",titulo:ep.tituloOriginal,detalle:"Temporada "+ep.temporada+" · Episodio "+ep.episodio+" · "+ep.fechaEmision}:null;}).filter(Boolean)
+    }));
+    Object.values(D.magia || []).forEach(m => add({
+      id:"magia:"+m.id, tipo:"magia", nombre:m.nombre, subtitulo:m.tipo,
+      descripcion:m.descripcion, imagen:m.imagen||"", clave:m.id, fuente:m.fuente||"",
+      referencias:(m.referencias||[]).map(eid=>{const ep=(D.episodiosSerie||[]).find(x=>x.id===eid);return ep?{tipo:"EPISODIO",titulo:ep.tituloOriginal,detalle:"Temporada "+ep.temporada+" · Episodio "+ep.episodio+" · "+ep.fechaEmision}:null;}).filter(Boolean)
+    }));
     const enlazar = (a,b) => {
       const x=porId.get(a), y=porId.get(b);
       if(!x||!y||a===b)return;
@@ -97,7 +111,7 @@
       if(principal&&D.personajes[principal])descubiertos.add("personaje:"+principal);
     } catch {}
   }
-  function tituloTipo(tipo){return ({personaje:"PERSONAJE",artefacto:"ARTEFACTO",antagonista:"AMENAZA",lugar:"LUGAR"})[tipo]||"REGISTRO";}
+  function tituloTipo(tipo){return ({personaje:"PERSONAL",artefacto:"ARTEFACTO",antagonista:"AMENAZA",lugar:"LUGAR",biblioteca:"BIBLIOTECA / ANEXO",linea:"LÍNEA LEY",magia:"MAGIA"})[tipo]||"REGISTRO";}
   function clasificarDepartamento(rol) {
     const texto=normalizarTexto(rol);
     const departamentos=[];
@@ -143,12 +157,16 @@
     if(!referencias.length)return "";
     return '<section class="enc-origen"><h3>Crónicas de origen</h3><ul>'+referencias.map(ref=>'<li><span>'+esc(ref.tipo)+'</span><strong>'+esc(ref.titulo)+'</strong><small>'+esc(ref.detalle||"")+'</small></li>').join("")+'</ul></section>';
   }
+  function renderizarFuente(r) {
+    if(!r.fuente)return "";
+    return '<p class="enc-fuente"><span>FUENTE DE CONSULTA</span><a href="'+esc(r.fuente)+'" target="_blank" rel="noopener noreferrer">Consultar referencia del archivo ↗</a></p>';
+  }
   function abrirFicha(id) {
     const r=mapa.get(id); if(!r)return;
     const abierto=descubiertos.has(id);
     const relacionados=abierto?r.relaciones.map(ref=>mapa.get(ref)).filter(x=>x&&descubiertos.has(x.id)):[];
     const dialogo=$("#enc-dialogo");
-    dialogo.innerHTML='<article class="enc-ficha"><button class="enc-cerrar" type="button" aria-label="Cerrar">×</button><span class="enc-label">EXPEDIENTE · '+tituloTipo(r.tipo)+'</span><h2>'+(abierto?esc(r.nombre):"Registro sellado")+'</h2>'+(abierto?'<p class="enc-ficha-sub">'+esc(r.subtitulo||"")+'</p>'+(r.imagen?'<img class="enc-ficha-img" src="'+esc(r.imagen)+'" alt="'+esc(r.nombre)+'" onerror="this.hidden=true">':'')+'<p class="enc-ficha-desc">'+esc(r.descripcion||"No hay más datos en este registro.")+'</p>'+renderizarReferencias(r)+'<section class="enc-relaciones"><h3>Registros relacionados</h3>'+(relacionados.length?relacionados.map(x=>'<button type="button" data-rel="'+esc(x.id)+'"><span>'+tituloTipo(x.tipo)+'</span>'+esc(x.nombre)+'</button>').join(""):'<p>Aún no hay conexiones descubiertas.</p>')+'</section>':'<p class="enc-ficha-desc">Este expediente todavía no forma parte del conocimiento de esta partida. Continúa explorando las crónicas para desbloquearlo.</p>')+'<button class="enc-cerrar-sec" type="button">Cerrar expediente</button></article>';
+    dialogo.innerHTML='<article class="enc-ficha"><button class="enc-cerrar" type="button" aria-label="Cerrar">×</button><span class="enc-label">EXPEDIENTE · '+tituloTipo(r.tipo)+'</span><h2>'+(abierto?esc(r.nombre):"Registro sellado")+'</h2>'+(abierto?'<p class="enc-ficha-sub">'+esc(r.subtitulo||"")+'</p>'+(r.imagen?'<img class="enc-ficha-img" src="'+esc(r.imagen)+'" alt="'+esc(r.nombre)+'" onerror="this.hidden=true">':'')+'<p class="enc-ficha-desc">'+esc(r.descripcion||"No hay más datos en este registro.")+'</p>'+renderizarReferencias(r)+renderizarFuente(r)+'<section class="enc-relaciones"><h3>Registros relacionados</h3>'+(relacionados.length?relacionados.map(x=>'<button type="button" data-rel="'+esc(x.id)+'"><span>'+tituloTipo(x.tipo)+'</span>'+esc(x.nombre)+'</button>').join(""):'<p>Aún no hay conexiones descubiertas.</p>')+'</section>':'<p class="enc-ficha-desc">Este expediente todavía no forma parte del conocimiento de esta partida. Continúa explorando las crónicas para desbloquearlo.</p>')+'<button class="enc-cerrar-sec" type="button">Cerrar expediente</button></article>';
     const cerrar=()=>dialogo.close();
     dialogo.querySelectorAll(".enc-cerrar,.enc-cerrar-sec").forEach(b=>b.addEventListener("click",cerrar));
     dialogo.querySelectorAll("[data-rel]").forEach(b=>b.addEventListener("click",()=>abrirFicha(b.dataset.rel)));
