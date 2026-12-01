@@ -272,6 +272,10 @@ assert(DATOS.episodiosSerie.every(ep => ep.id && ep.tituloOriginal && ep.fechaEm
   "Todos los episodios tienen identificador, título original y fecha de emisión");
 assert(contenidoJuego.includes("mostrarFichaEpisodio") && contenidoJuego.includes("episodiosSerie"),
   "La Biblioteca representa los episodios como libros consultables");
+assert(contenidoJuego.includes("renderizarSalaBiblioteca3D") && contenidoJuego.includes("sala-3d-escena"),
+  "La Biblioteca incorpora una sala tridimensional con controles de perspectiva");
+assert(css.includes("transform-style:preserve-3d") && css.includes(".sala-3d-libro:hover"),
+  "La sala y los libros tienen profundidad y animación CSS 3D");
 
 // Probar validador con objeto correcto
 const partidaValida = {

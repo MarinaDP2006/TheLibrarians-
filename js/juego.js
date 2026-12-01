@@ -1922,10 +1922,112 @@ const EstadoJuego = {
   // ==========================================
   // RENDERIZADO DEL ANEXO
   // ==========================================
+  renderizarSalaBiblioteca3D() {
+    const contenedor = document.getElementById("estanteria-misiones");
+    if (!contenedor) return;
+    const sala = document.createElement("section");
+    sala.className = "biblioteca-sala-3d";
+    sala.setAttribute("aria-label", "Vista tridimensional de la Biblioteca");
+    sala.innerHTML = `
+      <div class="sala-3d-cabecera">
+        <div>
+          <span class="estanteria-kicker">EL ANEXO · SALA DE COLECCIONES</span>
+          <h4>La Biblioteca</h4>
+          <p>Explora los lomos de las crónicas y abre el volumen que buscas.</p>
+        </div>
+        <div class="sala-3d-controles" aria-label="Controles de perspectiva">
+          <button type="button" data-giro="-1" aria-label="Girar la sala a la izquierda">‹</button>
+          <button type="button" data-restablecer aria-label="Restablecer perspectiva">Vista frontal</button>
+          <button type="button" data-giro="1" aria-label="Girar la sala a la derecha">›</button>
+        </div>
+      </div>
+      <div class="sala-3d-ventana">
+        <div class="sala-3d-escena">
+          <div class="sala-3d-pared sala-3d-pared-fondo"></div>
+          <div class="sala-3d-pared sala-3d-pared-izquierda"></div>
+          <div class="sala-3d-pared sala-3d-pared-derecha"></div>
+          <div class="sala-3d-techo"></div>
+          <div class="sala-3d-suelo"></div>
+          <div class="sala-3d-arco sala-3d-arco-izquierdo"></div>
+          <div class="sala-3d-arco sala-3d-arco-derecho"></div>
+          <div class="sala-3d-lampara" aria-hidden="true"><span></span></div>
+          <div class="sala-3d-estanteria sala-3d-estanteria-superior">
+            <div class="sala-3d-letrero">ARCHIVO CINEMATOGRÁFICO</div>
+            <div class="sala-3d-libros" data-coleccion="peliculas"></div>
+          </div>
+          <div class="sala-3d-estanteria sala-3d-estanteria-inferior">
+            <div class="sala-3d-letrero">CRÓNICAS DE LAS CUATRO TEMPORADAS</div>
+            <div class="sala-3d-libros" data-coleccion="temporadas"></div>
+          </div>
+        </div>
+      </div>
+      <p class="sala-3d-ayuda">Usa las flechas para girar la perspectiva. Selecciona un libro para abrir su ficha o campaña.</p>
+    `;
+    const ventana = sala.querySelector(".sala-3d-ventana");
+    const escena = sala.querySelector(".sala-3d-escena");
+    let giro = 0;
+    const aplicarGiro = () => { escena.style.setProperty("--sala-giro", giro + "deg"); };
+    sala.querySelectorAll("[data-giro]").forEach(boton => boton.addEventListener("click", () => {
+      giro = Math.max(-14, Math.min(14, giro + Number(boton.dataset.giro) * 7));
+      aplicarGiro();
+    }));
+    sala.querySelector("[data-restablecer]").addEventListener("click", () => { giro = 0; aplicarGiro(); });
+
+    const colecciones = [
+      { tipo:"peliculas", ids:[1,2,3], etiqueta:"Película" },
+      { tipo:"temporadas", ids:[4,5,6,7], etiqueta:"Temporada" }
+    ];
+    colecciones.forEach(coleccion => {
+      const estante = sala.querySelector('[data-coleccion="' + coleccion.tipo + '"]');
+      coleccion.ids.forEach((id,index) => {
+        const mision = DATOS_JUEGO.misiones.find(m => m.id === id);
+        if (!mision) return;
+        const desbloqueada = id === 1 || this.estado.misionesCompletadas.includes(id - 1) || this.estado.misionesCompletadas.includes(id);
+        const boton = document.createElement("button");
+        boton.type = "button";
+        boton.className = "sala-3d-libro " + (desbloqueada ? "" : "sellado");
+        boton.disabled = !desbloqueada;
+        boton.dataset.mision = String(id);
+        boton.style.setProperty("--libro-orden", String(index));
+        boton.innerHTML = `
+          <span class="sala-3d-libro-banda">${coleccion.etiqueta} ${index + 1}</span>
+          <span class="sala-3d-libro-titulo">${escHTML(mision.titulo.replace(/^(Relato \\d+:|Misión \\d+:)\\s*/, ""))}</span>
+          <span class="sala-3d-libro-sello" aria-hidden="true">${desbloqueada ? "✦" : "✧"}</span>
+        `;
+        boton.setAttribute("aria-label", (desbloqueada ? "Abrir " : "Bloqueado: ") + coleccion.etiqueta + " " + (index + 1) + ", " + mision.titulo);
+        boton.addEventListener("click", () => {
+          const destino = document.querySelector("#tomo-mision-" + id + " .boton-tapa-libro");
+          if (destino && !destino.disabled) {
+            destino.scrollIntoView({behavior:"smooth",block:"center"});
+            destino.click();
+          }
+        });
+        estante.appendChild(boton);
+      });
+    });
+
+    // Arrastre suave de la perspectiva: solo se inicia desde el fondo de la sala.
+    let inicioX = null;
+    ventana.addEventListener("pointerdown", event => {
+      if (event.target.closest("button")) return;
+      inicioX = event.clientX;
+      ventana.setPointerCapture(event.pointerId);
+    });
+    ventana.addEventListener("pointerup", event => {
+      if (inicioX === null) return;
+      const delta = event.clientX - inicioX;
+      inicioX = null;
+      giro = Math.max(-14, Math.min(14, giro + delta * .045));
+      aplicarGiro();
+    });
+    contenedor.appendChild(sala);
+  },
+
   renderizarEstanteriaMisiones() {
     const contenedor = document.getElementById("estanteria-misiones");
     if (!contenedor) return;
     contenedor.innerHTML = "";
+    this.renderizarSalaBiblioteca3D();
 
     // La Biblioteca separa la colección cinematográfica de las cuatro temporadas.
     // Cada tomo conserva su campaña y sus escenas jugables existentes.
@@ -1954,6 +2056,7 @@ const EstadoJuego = {
         const anteriorCompletada = mision.id === 1 || this.estado.misionesCompletadas.includes(mision.id - 1);
         const estaDesbloqueada = anteriorCompletada || estaCompletada;
         const libro = document.createElement("article");
+        libro.id = "tomo-mision-" + mision.id;
         libro.className = `tomo-mision ${estaCompletada ? "completada" : ""} ${!estaDesbloqueada ? "bloqueada" : ""}`;
         libro.setAttribute("role", "listitem");
         const numero = coleccion.id === "peliculas" ? index + 1 : index + 1;

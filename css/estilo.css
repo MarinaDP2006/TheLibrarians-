@@ -1201,3 +1201,215 @@ body {
   .estanteria-fila-episodios { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.55rem; padding:.6rem .4rem 1rem; }
   .libro-episodio { min-height:175px; padding:.8rem .65rem .85rem .8rem; }
 }
+
+
+/* ---------- Sala principal de la Biblioteca en CSS 3D ---------- */
+.biblioteca-sala-3d {
+  position:relative;
+  margin:0 0 clamp(2rem,4vw,3.5rem);
+  padding:clamp(1rem,2.4vw,1.8rem);
+  overflow:hidden;
+  border:1px solid rgba(194,151,82,.4);
+  border-radius:7px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(201,157,91,.18), transparent 56%),
+    linear-gradient(180deg,#17110d,#0c0907 88%);
+  box-shadow:inset 0 1px rgba(255,230,177,.08),0 25px 65px rgba(0,0,0,.4);
+}
+.sala-3d-cabecera {
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:1rem;
+  margin-bottom:1rem;
+}
+.sala-3d-cabecera h4 {
+  margin:.25rem 0;
+  color:#ead9b7;
+  font:600 clamp(1.35rem,3vw,2rem)/1.15 var(--font-display);
+}
+.sala-3d-cabecera p { margin:.3rem 0 0; color:#b6a58b; font:italic 1rem/1.4 var(--font-body); }
+.sala-3d-controles { display:flex; align-items:center; gap:.45rem; }
+.sala-3d-controles button {
+  min-width:2.5rem;
+  min-height:2.35rem;
+  padding:.35rem .7rem;
+  border:1px solid rgba(194,151,82,.45);
+  border-radius:3px;
+  color:#dfc89f;
+  background:rgba(70,48,29,.65);
+  font:600 .85rem/1 var(--font-display);
+}
+.sala-3d-controles button:hover { background:rgba(145,104,53,.4); }
+.sala-3d-controles button[data-restablecer] { font-size:.7rem; }
+.sala-3d-ventana {
+  position:relative;
+  height:clamp(340px,48vw,560px);
+  overflow:hidden;
+  perspective:1250px;
+  perspective-origin:50% 42%;
+  border:1px solid rgba(198,158,99,.25);
+  background:
+    radial-gradient(ellipse at 50% 45%,rgba(230,178,99,.14),transparent 42%),
+    linear-gradient(180deg,#18120e 0%,#2d1d12 65%,#0d0907 100%);
+  touch-action:pan-y;
+}
+.sala-3d-escena {
+  --sala-giro:0deg;
+  position:absolute;
+  inset:0;
+  transform-style:preserve-3d;
+  transform:rotateX(5deg) rotateY(var(--sala-giro));
+  transition:transform .65s cubic-bezier(.2,.7,.2,1);
+}
+.sala-3d-pared {
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  backface-visibility:hidden;
+}
+.sala-3d-pared-fondo {
+  transform:translateZ(-170px);
+  background:
+    radial-gradient(ellipse at 50% 12%,rgba(236,190,117,.24),transparent 32%),
+    repeating-linear-gradient(90deg,rgba(170,123,65,.045) 0 2px,transparent 2px 75px),
+    linear-gradient(180deg,#34251a,#20150e 68%,#130d09);
+  box-shadow:inset 0 0 100px rgba(0,0,0,.72);
+}
+.sala-3d-pared-izquierda {
+  width:340px;
+  left:0; right:auto;
+  transform-origin:left center;
+  transform:rotateY(90deg) translateZ(-170px);
+  background:linear-gradient(90deg,#140d08,#49321e 50%,#1b120c);
+}
+.sala-3d-pared-derecha {
+  width:340px;
+  left:auto; right:0;
+  transform-origin:right center;
+  transform:rotateY(-90deg) translateZ(-170px);
+  background:linear-gradient(90deg,#1b120c,#49321e 50%,#140d08);
+}
+.sala-3d-techo {
+  position:absolute; left:0; right:0; top:-170px; height:340px;
+  transform-origin:center bottom; transform:rotateX(-90deg) translateZ(-170px);
+  background:linear-gradient(180deg,#100b08,#2b1d13);
+  box-shadow:inset 0 -35px 60px rgba(0,0,0,.55);
+}
+.sala-3d-suelo {
+  position:absolute; left:0; right:0; bottom:-170px; height:340px;
+  transform-origin:center top; transform:rotateX(90deg) translateZ(-170px);
+  background:
+    repeating-linear-gradient(90deg,transparent 0 95px,rgba(191,143,77,.12) 96px 98px),
+    repeating-linear-gradient(0deg,#24180f 0 65px,#392719 66px 68px);
+  box-shadow:inset 0 30px 60px rgba(0,0,0,.5);
+}
+.sala-3d-estanteria {
+  position:absolute;
+  left:8%; right:8%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:.65rem;
+  padding:1rem 1.2rem 1.2rem;
+  transform:translateZ(45px);
+  border:1px solid rgba(194,151,82,.32);
+  background:linear-gradient(180deg,rgba(70,47,29,.94),rgba(30,19,12,.98));
+  box-shadow:0 15px 25px rgba(0,0,0,.5),inset 0 1px rgba(255,225,172,.14);
+}
+.sala-3d-estanteria-superior { top:13%; height:33%; }
+.sala-3d-estanteria-inferior { top:53%; height:34%; }
+.sala-3d-estanteria::before,.sala-3d-estanteria::after {
+  content:""; position:absolute; left:-1.2%; right:-1.2%; height:12px;
+  background:linear-gradient(180deg,#795331,#3c2717 65%,#1c120b);
+  border:1px solid rgba(194,151,82,.36);
+  box-shadow:0 8px 10px rgba(0,0,0,.35);
+}
+.sala-3d-estanteria::before { top:-7px; }
+.sala-3d-estanteria::after { bottom:-8px; }
+.sala-3d-letrero {
+  color:#c7a875;
+  font:600 clamp(.5rem,1vw,.68rem)/1.2 var(--font-display);
+  letter-spacing:.2em;
+  text-align:center;
+}
+.sala-3d-libros {
+  display:flex;
+  align-items:stretch;
+  justify-content:center;
+  gap:clamp(.45rem,1.7vw,1.4rem);
+  width:100%;
+  height:100%;
+  min-height:0;
+  padding:.2rem .6rem .5rem;
+  transform-style:preserve-3d;
+}
+.sala-3d-libro {
+  position:relative;
+  display:flex;
+  flex:0 1 125px;
+  flex-direction:column;
+  justify-content:space-between;
+  min-width:0;
+  max-width:145px;
+  padding:.7rem .55rem;
+  overflow:hidden;
+  border:1px solid rgba(237,205,147,.42);
+  border-left:5px solid rgba(21,13,8,.75);
+  border-radius:3px 6px 6px 3px;
+  color:#f0dfbf;
+  text-align:center;
+  cursor:pointer;
+  background:
+    linear-gradient(90deg,rgba(255,255,255,.13),transparent 12%),
+    linear-gradient(145deg,#704b2d,#3d2617 65%,#24160d);
+  box-shadow:inset 3px 0 5px rgba(0,0,0,.32),5px 7px 10px rgba(0,0,0,.45);
+  transform:translateZ(calc(12px + var(--libro-orden)*2px)) rotateY(-7deg);
+  transform-origin:left center;
+  transition:transform .35s ease,filter .35s ease,box-shadow .35s ease;
+}
+.sala-3d-libro:nth-child(2n) { background:linear-gradient(90deg,rgba(255,255,255,.12),transparent 12%),linear-gradient(145deg,#4c4936,#29281d 70%,#17160f); }
+.sala-3d-libro:nth-child(3n) { background:linear-gradient(90deg,rgba(255,255,255,.12),transparent 12%),linear-gradient(145deg,#6a3029,#3a1c19 70%,#1e100f); }
+.sala-3d-libro:hover:not(:disabled) {
+  transform:translateY(-13px) translateZ(42px) rotateY(-2deg) scale(1.04);
+  filter:brightness(1.2);
+  box-shadow:inset 3px 0 5px rgba(0,0,0,.32),8px 18px 22px rgba(0,0,0,.58);
+}
+.sala-3d-libro:disabled { filter:grayscale(.85) brightness(.48); cursor:not-allowed; }
+.sala-3d-libro-banda { color:#e4c28b; font:600 .55rem/1.2 var(--font-display); letter-spacing:.1em; }
+.sala-3d-libro-titulo { font:600 clamp(.58rem,.9vw,.8rem)/1.3 var(--font-display); overflow-wrap:anywhere; }
+.sala-3d-libro-sello { color:#d5b77f; font-size:.85rem; }
+.sala-3d-arco {
+  position:absolute; top:8%; bottom:10%; width:10%;
+  border:5px solid rgba(148,106,58,.28);
+  border-bottom:0; border-radius:70% 70% 0 0;
+  transform:translateZ(25px);
+  box-shadow:inset 0 0 20px rgba(0,0,0,.35),0 0 18px rgba(206,161,92,.08);
+}
+.sala-3d-arco-izquierdo { left:1%; }
+.sala-3d-arco-derecho { right:1%; }
+.sala-3d-lampara {
+  position:absolute; top:1%; left:50%; width:2px; height:13%;
+  background:#8d6a3d; transform:translateX(-50%) translateZ(35px);
+}
+.sala-3d-lampara span {
+  position:absolute; bottom:-18px; left:50%; width:95px; height:38px;
+  transform:translateX(-50%);
+  border-radius:50% 50% 15% 15%;
+  background:radial-gradient(ellipse at 50% 0%,#f0d39a,#9b6c36 45%,#3b2514 75%);
+  box-shadow:0 18px 45px rgba(236,177,91,.28);
+}
+.sala-3d-ayuda { margin:.75rem 0 0; color:#a9977d; font:.78rem/1.4 var(--font-body); text-align:center; }
+@media (max-width:650px) {
+  .sala-3d-ventana { height:380px; perspective:950px; }
+  .sala-3d-estanteria { left:4%; right:4%; padding:.7rem .45rem .8rem; }
+  .sala-3d-libros { gap:.3rem; padding-inline:.1rem; }
+  .sala-3d-libro { flex-basis:24%; padding:.55rem .28rem; border-left-width:3px; }
+  .sala-3d-libro-banda { font-size:.45rem; }
+  .sala-3d-libro-titulo { font-size:.56rem; }
+  .sala-3d-lampara span { width:65px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sala-3d-escena,.sala-3d-libro,.sala-3d-indice { transition:none; animation:none; }
+}
