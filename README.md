@@ -13,7 +13,7 @@ Fan game web inmersivo inspirado en *The Librarians*.
 - Sala de Biblioteca construida con CSS 3D: estanterías, volúmenes seleccionables, iluminación y controles de giro.
 - Archivo cinematográfico con fichas de las tres películas, personajes, antagonistas, artefactos y lugares relacionados.
 - Catálogo de los **42 episodios** de las cuatro temporadas (10 + 10 + 10 + 12), con título original, fecha de emisión y sinopsis en español. Las fichas episódicas son registros de catálogo; no son todavía 42 aventuras jugables independientes.
-- Enciclopedia interconectada de personajes, artefactos, antagonistas y lugares. Los registros se descubren según el progreso de cada partida.
+- Enciclopedia interconectada de personajes, artefactos, antagonistas y lugares. Incluye 25 escenarios de las cuatro temporadas, vinculados a episodios y campañas; los lugares se descubren al visitar sus escenas y el progreso se guarda por partida.
 - Siete campañas narrativas con escenas, decisiones, acertijos, consecuencias y finales.
 - Radio del Anexo para conversar con el equipo, pedir orientación contextual, solicitar ánimo y consultar la confianza. La ayuda orienta sin revelar automáticamente las soluciones. Las llamadas entrantes son opcionales y no interrumpen la escena.
 - Música, ambientes y efectos sonoros, además de animaciones de interfaz y transiciones.
