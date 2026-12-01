@@ -926,7 +926,7 @@ assert(["imagenes/escenarios/anexo-serbia.svg", "imagenes/escenarios/sala-antigu
   .every(ruta => fs.existsSync(path.join(baseDir, ruta))),
   "Las ilustraciones SVG de salas, Anexo y confluencias están presentes en el repositorio");
 
-assert(!html.includes('\\\\n  <link rel="stylesheet"') &&
+assert(!html.includes('\\n  <link rel="stylesheet"') &&
   html.includes('enciclopedia.html?categoria=linea') &&
   html.includes('enciclopedia.html?categoria=magia') &&
   html.includes("Cartografía de Líneas Ley") &&
