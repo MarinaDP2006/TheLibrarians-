@@ -94,7 +94,7 @@
   }
   function tituloTipo(tipo){return ({personaje:"PERSONAJE",artefacto:"ARTEFACTO",antagonista:"AMENAZA",lugar:"LUGAR"})[tipo]||"REGISTRO";}
   function normalizarTexto(valor) {
-    return String(valor ?? "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLocaleLowerCase("es");
+    return String(valor ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("es");
   }
   function renderizar() {
     const filtrados=registros.filter(r=>(filtro==="todos"||r.tipo===filtro)&&
