@@ -296,9 +296,21 @@ assert([
   'clic: "audio/efectos/clic.wav"'
 ].every(ref => contenidoJuego.includes(ref)),
   "Los eventos principales usan efectos WAV específicos en vez de reutilizar sonidos genéricos");
-assert(["m3-nueva-orleans", "m4-circulo-piedras", "m5-tormenta", "m6-mar", "m7-cine"]
-  .every(ref => contenidoJuego.includes(ref)),
-  "Los ambientes se seleccionan por el escenario representado, no solo por el número de misión");
+assert([
+  'radio: "radio-conectar"',
+  '"radio-alerta": "radio-estatica"',
+  'exito: "exito"',
+  'victoria: "victoria"',
+  'fallo: "fallo"',
+  'puerta: "puerta-madera"',
+  'magia: "magia"'
+].every(ref => contenidoInmersion.includes(ref)) &&
+  contenidoInmersion.includes('this.sonido("radio-alerta")'),
+  "La capa de inmersión separa la conexión de radio de las alertas entrantes y usa efectos propios");
+assert(contenidoInmersion.includes("const AMBIENTES_POR_IMAGEN") &&
+  ["m3-nueva-orleans", "m4-circulo-piedras", "m5-tormenta", "m6-mar", "m7-cine"]
+    .every(ref => contenidoInmersion.includes(ref)),
+  "La capa de inmersión asigna ambientes según la imagen y el lugar de cada escena");
 
 for (const archivo of [
   'audio/efectos/clic.wav','audio/efectos/exito.wav','audio/efectos/fallo.wav',
