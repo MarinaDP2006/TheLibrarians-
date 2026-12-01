@@ -20,6 +20,21 @@ Esta revisión clasifica referencias visuales existentes antes de sustituir arch
 - [Travel Oregon – Oregon Film Tour: The Librarians](https://traveloregon.com/things-to-do/outdoor-recreation/oregon-film-tour-the-librarians/). Documenta el exterior del Anexo bajo el puente St. Johns.
 - [Apple TV – And the Final Curtain (S2E10)](https://tv.apple.com/us/episode/and-the-final-curtain/umc.cmc.34v8cfzdkmnsqs0vvmul491ps?showId=umc.cmc.7furvirxgjjl6d57o3ggihtlo). Fuente de referencia para identificar el episodio de Próspero y Shakespeare; la imagen promocional localizada no es una fotografía limpia del escenario que necesita `m5-libros.jpg`.
 
+
+## Candidatas de la galería de localizaciones
+
+La siguiente lista aporta referencias concretas de archivos publicados en la galería de la serie. Son **candidatas para inspección**, no imágenes ya descargadas ni aprobadas para el juego. La URL directa puede requerir que Fandom permita el acceso desde el navegador.
+
+| Localización de la serie | Archivo de referencia | Uso posible en el proyecto | Estado |
+|---|---|---|---|
+| Reading Room | [Reading_Room.jpeg](https://vignette3.wikia.nocookie.net/thelibrarians/images/d/dc/Reading_Room.jpeg/revision/latest?cb=20170121023916) | Sala principal / estanterías de la Biblioteca. Candidata para reemplazar `m5-libros.jpg` solo si el encuadre coincide con la sala descrita. | Pendiente de inspección visual y descarga. |
+| Reading room bookshelf | Galería de [The Library](https://thelibrarians.fandom.com/wiki/The_Library) | Detalle de estanterías, mejor candidato conceptual para «Estanterías vacías» que una vista del Anexo. | Pendiente de identificar el archivo directo. |
+| Library hallway | [Library_hallway.jpeg](https://vignette2.wikia.nocookie.net/thelibrarians/images/e/e6/Library_hallway.jpeg/revision/latest?cb=20170105053854) | Pasillos interiores de la Biblioteca, no el Anexo. | Pendiente de inspección visual y descarga. |
+| Antiquities Room | [Library_Antiquities_Room.jpeg](https://vignette2.wikia.nocookie.net/thelibrarians/images/3/3d/Library_Antiquities_Room.jpeg/revision/latest/scale-to-width-down/1280?cb=20170121034523) | Sala de antigüedades para escenas de artefactos, si la descripción narrativa corresponde. | Pendiente de inspección visual y descarga. |
+| Large Collections Annex | [Large_Collections_Annex_1.jpeg](https://vignette1.wikia.nocookie.net/thelibrarians/images/0/02/Large_Collections_Annex_1.jpeg/revision/latest?cb=20161219065154) | Anexo de grandes colecciones; no confundir con el Anexo principal bajo el puente. | Pendiente de inspección visual y descarga. |
+
+La relación de nombres y archivos procede de la galería de [The Library en The Librarians Wiki](https://thelibrarians.fandom.com/wiki/The_Library) y de la lista de imágenes recopilada en [DIY Customized The Librarians Clue Game](https://www.pdf-archive.com/2017/06/04/librarian-clue-game-diy/librarian-clue-game-diy.pdf#page=14). La lista secundaria sirve para localizar nombres de archivo, no para establecer por sí sola derechos de reutilización.
+
 ## Criterios para las siguientes sustituciones
 
 1. Priorizar imágenes del decorado o lugar, sin personajes en primer plano cuando el campo representa un escenario.
