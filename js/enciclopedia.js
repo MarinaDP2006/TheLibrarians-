@@ -24,7 +24,7 @@
     const add = r => { agregar(lista, r); porId.set(r.id, r); };
     Object.values(D.personajes || {}).forEach(p => add({
       id:"personaje:"+p.id, tipo:"personaje", nombre:p.nombre, subtitulo:p.rol,
-      descripcion:p.descripcion, imagen:p.imagen || "", clave:p.id,
+      descripcion:p.descripcion, imagen:p.imagen || "", fuenteImagen:p.fuenteImagen || "", clave:p.id,
       departamentos:clasificarDepartamento(p.rol)
     }));
     Object.values(D.artefactos || {}).forEach(a => add({
@@ -141,7 +141,7 @@
     $("#enc-perfil").textContent=perfilClave?($("#enc-perfil-select").selectedOptions[0]?.textContent||"Perfil activo"):"Sin partida local";
     $("#enc-progreso-num").textContent=totalDesc+" / "+total;
     $("#enc-barra-progreso").style.width=(total?totalDesc/total*100:0)+"%";
-    const grupos=[["personaje","Personajes"],["artefacto","Artefactos"],["antagonista","Amenazas"],["lugar","Lugares y escenarios"]];
+    const grupos=[["personaje","Personal de la Biblioteca"],["artefacto","Cámara de Artefactos"],["antagonista","Expedientes de Amenazas"],["lugar","Lugares y Escenarios"],["biblioteca","Bibliotecas y Anexos"],["dependencia","Salas y Dependencias"],["linea","Cartografía de Líneas Ley"],["magia","Fenómenos y Prácticas Mágicas"]];
     $("#enc-resultados").innerHTML=grupos.map(([tipo,titulo])=>{
       const items=filtrados.filter(r=>r.tipo===tipo);
       if(!items.length)return "";
@@ -153,8 +153,20 @@
   }
   function tarjeta(r) {
     const abierto=descubiertos.has(r.id);
-    const imagen=abierto&&r.imagen?'<img src="'+esc(r.imagen)+'" alt="" loading="lazy" onerror="this.parentElement.classList.add(\'sin-imagen\');this.remove()">':'';
-    return '<button class="enc-card '+(abierto?"descubierto":"sellado")+'" type="button" data-registro="'+esc(r.id)+'"><span class="enc-card-imagen '+(!imagen?"sin-imagen":"")+'">'+imagen+'<span class="enc-card-sello">'+(abierto?"✦":"✧")+'</span></span><span class="enc-card-meta">'+esc((r.departamentos||[]).join(" · ")||tituloTipo(r.tipo))+'</span><strong>'+(abierto?esc(r.nombre):"Registro sellado")+'</strong><span class="enc-card-sub">'+(abierto?esc(r.subtitulo||""):"Descúbrelo durante una crónica")+'</span>'+(abierto&&r.descripcion?'<span class="enc-card-desc">'+esc(r.descripcion)+'</span>':'')+'</button>';
+    const imagen=abierto&&r.imagen?'<img src="'+esc(r.imagen)+'" alt="'+esc(r.nombre)+'" loading="lazy" onerror="this.parentElement.classList.add("sin-retrato");this.remove()">':'';
+    const titulo=abierto?esc(r.nombre):"Registro sellado";
+    const tipo=esc((r.departamentos||[]).join(" · ")||tituloTipo(r.tipo));
+    return '<button class="enc-card enc-libro '+(abierto?"descubierto":"sellado")+'" type="button" data-registro="'+esc(r.id)+'" aria-label="'+(abierto?"Abrir volumen: "+titulo:"Abrir registro sellado")+'">'+
+      '<span class="enc-libro-cubierta">'+
+        '<span class="enc-libro-banda"></span>'+
+        '<span class="enc-libro-clasificacion">'+tipo+'</span>'+
+        '<span class="enc-libro-retrato '+(!imagen?"sin-retrato":"")+'">'+(imagen||'<span aria-hidden="true">✦</span>')+'</span>'+
+        '<strong class="enc-libro-titulo">'+titulo+'</strong>'+
+        '<span class="enc-libro-subtitulo">'+(abierto?esc(r.subtitulo||""):"El sello aún no permite consultar este volumen")+'</span>'+
+        (abierto&&r.descripcion?'<span class="enc-card-desc">'+esc(r.descripcion)+'</span>':'')+
+        '<span class="enc-libro-folio">'+(abierto?"REGISTRO ABIERTO":"ARCHIVO SELLADO")+'</span>'+
+        '<span class="enc-card-sello">'+(abierto?"✦":"✧")+'</span>'+
+      '</span></button>';
   }
   function renderizarReferencias(r) {
     const referencias=r.referencias||[];
@@ -162,15 +174,40 @@
     return '<section class="enc-origen"><h3>Crónicas de origen</h3><ul>'+referencias.map(ref=>'<li><span>'+esc(ref.tipo)+'</span><strong>'+esc(ref.titulo)+'</strong><small>'+esc(ref.detalle||"")+'</small></li>').join("")+'</ul></section>';
   }
   function renderizarFuente(r) {
-    if(!r.fuente)return "";
-    return '<p class="enc-fuente"><span>FUENTE DE CONSULTA</span><a href="'+esc(r.fuente)+'" target="_blank" rel="noopener noreferrer">Consultar referencia del archivo ↗</a></p>';
+    const enlaces=[];
+    if(r.fuente) enlaces.push('<a href="'+esc(r.fuente)+'" target="_blank" rel="noopener noreferrer">Referencia del registro ↗</a>');
+    if(r.fuenteImagen) enlaces.push('<a href="'+esc(r.fuenteImagen)+'" target="_blank" rel="noopener noreferrer">Procedencia del retrato ↗</a>');
+    if(!enlaces.length)return "";
+    return '<p class="enc-fuente"><span>PROCEDENCIA Y REFERENCIAS</span>'+enlaces.join('<span class="enc-fuente-separador"> · </span>')+'</p>';
   }
   function abrirFicha(id) {
     const r=mapa.get(id); if(!r)return;
     const abierto=descubiertos.has(id);
     const relacionados=abierto?r.relaciones.map(ref=>mapa.get(ref)).filter(x=>x&&descubiertos.has(x.id)):[];
     const dialogo=$("#enc-dialogo");
-    dialogo.innerHTML='<article class="enc-ficha"><button class="enc-cerrar" type="button" aria-label="Cerrar">×</button><span class="enc-label">EXPEDIENTE · '+tituloTipo(r.tipo)+'</span><h2>'+(abierto?esc(r.nombre):"Registro sellado")+'</h2>'+(abierto?'<p class="enc-ficha-sub">'+esc(r.subtitulo||"")+'</p>'+(r.imagen?'<img class="enc-ficha-img" src="'+esc(r.imagen)+'" alt="'+esc(r.nombre)+'" onerror="this.hidden=true">':'')+'<p class="enc-ficha-desc">'+esc(r.descripcion||"No hay más datos en este registro.")+'</p>'+renderizarReferencias(r)+renderizarFuente(r)+'<section class="enc-relaciones"><h3>Registros relacionados</h3>'+(relacionados.length?relacionados.map(x=>'<button type="button" data-rel="'+esc(x.id)+'"><span>'+tituloTipo(x.tipo)+'</span>'+esc(x.nombre)+'</button>').join(""):'<p>Aún no hay conexiones descubiertas.</p>')+'</section>':'<p class="enc-ficha-desc">Este expediente todavía no forma parte del conocimiento de esta partida. Continúa explorando las crónicas para desbloquearlo.</p>')+'<button class="enc-cerrar-sec" type="button">Cerrar expediente</button></article>';
+    const retrato=abierto&&r.imagen?'<figure class="enc-retrato"><img class="enc-ficha-img" src="'+esc(r.imagen)+'" alt="'+esc(r.nombre)+'" onerror="this.closest(\'figure\').hidden=true"><figcaption>Retrato de archivo · '+esc(r.nombre)+'</figcaption></figure>':'<div class="enc-retrato enc-retrato-vacio"><span>✦</span><small>IMAGEN NO CATALOGADA</small></div>';
+    const contenido=abierto?
+      '<p class="enc-ficha-desc">'+esc(r.descripcion||"No hay más datos en este registro.")+'</p>'+
+      renderizarReferencias(r)+renderizarFuente(r)+
+      '<section class="enc-relaciones"><h3>Registros relacionados</h3>'+(relacionados.length?relacionados.map(x=>'<button type="button" data-rel="'+esc(x.id)+'"><span>'+tituloTipo(x.tipo)+'</span>'+esc(x.nombre)+'</button>').join(""):'<p>Aún no hay conexiones descubiertas.</p>')+'</section>':
+      '<p class="enc-ficha-desc enc-sellado-texto">Este volumen permanece sellado. Sus detalles se revelarán cuando la partida descubra este registro durante una crónica.</p>';
+    dialogo.innerHTML=
+      '<article class="enc-libro-abierto">'+
+        '<section class="enc-pagina enc-pagina-izq">'+
+          '<button class="enc-cerrar" type="button" aria-label="Cerrar volumen">×</button>'+
+          '<span class="enc-pagina-cabecera">ARCHIVO DE LA BIBLIOTECA · '+tituloTipo(r.tipo)+'</span>'+
+          retrato+
+          '<p class="enc-pagina-nota">'+(abierto?"FICHA DE CUSTODIA":"REGISTRO BAJO SELLO")+'</p>'+
+          '<span class="enc-pagina-folio">FOLIO · '+esc(r.id.split(":").pop().toUpperCase())+'</span>'+
+        '</section>'+
+        '<section class="enc-pagina enc-pagina-der">'+
+          '<span class="enc-label">REGISTRO · '+tituloTipo(r.tipo)+'</span>'+
+          '<h2>'+(abierto?esc(r.nombre):"Registro sellado")+'</h2>'+
+          (abierto?'<p class="enc-ficha-sub">'+esc(r.subtitulo||"")+'</p>':'')+
+          contenido+
+          '<button class="enc-cerrar-sec" type="button">Cerrar volumen</button>'+
+        '</section>'+
+      '</article>';
     const cerrar=()=>dialogo.close();
     dialogo.querySelectorAll(".enc-cerrar,.enc-cerrar-sec").forEach(b=>b.addEventListener("click",cerrar));
     dialogo.querySelectorAll("[data-rel]").forEach(b=>b.addEventListener("click",()=>abrirFicha(b.dataset.rel)));
