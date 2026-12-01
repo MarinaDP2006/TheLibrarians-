@@ -50,21 +50,26 @@
     </defs>
   </svg>
   <section id="portal-biblioteca" class="portal-biblioteca" aria-labelledby="portal-titulo">
-    <div class="portal-atmosfera" aria-hidden="true"><span class="portal-luz portal-luz-uno"></span><span class="portal-luz portal-luz-dos"></span><span class="portal-polvo"></span></div>
-    <header class="portal-cabecera"><a class="portal-marca" href="index.html" aria-label="The Librarians, inicio"><img src="imagenes/logo.svg" alt="" width="42" height="42"><span>THE LIBRARY</span></a><span class="portal-sello">ARCHIVO CENTRAL · ACCESO RESTRINGIDO</span></header>
+    <div class="portal-atmosfera" aria-hidden="true">
+      <video class="portal-video" autoplay muted loop playsinline preload="metadata" poster="imagenes/escenarios/m4-anexo.jpg" aria-hidden="true">
+        <source src="intro.mp4" type="video/mp4">
+      </video>
+      <span class="portal-luz portal-luz-uno"></span><span class="portal-luz portal-luz-dos"></span><span class="portal-polvo"></span>
+    </div>
+    <header class="portal-cabecera"><a class="portal-marca" href="index.html" aria-label="The Librarians, inicio"><img src="imagenes/logo.svg" alt="" width="42" height="42"><span>THE LIBRARY</span></a><span class="portal-sello">ARCHIVO CENTRAL · ACCESO RESTRINGIDO</span><button id="btn-portal-sonido" class="portal-sonido" type="button" aria-pressed="true" aria-label="Silenciar música de la Biblioteca">♫ <span>MÚSICA</span></button></header>
     <main class="portal-contenido">
       <p class="portal-kicker">UN LUGAR FUERA DEL TIEMPO</p>
       <h1 id="portal-titulo">La Biblioteca</h1>
       <p class="portal-lema">No todos los caminos conducen a un libro. Algunos conducen a mundos enteros.</p>
       <div class="portal-arquitectura" aria-label="Accesos a las salas de la Biblioteca">
-        <a class="portal-sala portal-sala-lectura" href="enciclopedia.html"><span class="portal-sala-numero">I</span><span class="portal-sala-icono" aria-hidden="true">⌑</span><strong>Sala de Lectura</strong><small>El conocimiento que debe preservarse</small><span class="portal-sala-acceso">EXPLORAR ARCHIVO ↗</span></a>
-        <a class="portal-sala portal-sala-artefactos" href="enciclopedia.html"><span class="portal-sala-numero">II</span><span class="portal-sala-icono" aria-hidden="true">✧</span><strong>Cámara de Artefactos</strong><small>Reliquias, objetos y poderes catalogados</small><span class="portal-sala-acceso">CONSULTAR COLECCIÓN ↗</span></a>
-        <a class="portal-sala portal-sala-puertas" href="enciclopedia.html"><span class="portal-sala-numero">III</span><span class="portal-sala-icono" aria-hidden="true">⌑</span><strong>Corredor de las Puertas</strong><small>Otras bibliotecas, anexos y destinos</small><span class="portal-sala-acceso">VER CONEXIONES ↗</span></a>
+        <a class="portal-sala portal-sala-lectura" href="enciclopedia.html?categoria=todos"><span class="portal-sala-numero">I</span><span class="portal-sala-icono" aria-hidden="true">⌑</span><strong>Sala de Lectura</strong><small>El conocimiento que debe preservarse</small><span class="portal-sala-acceso">EXPLORAR ARCHIVO ↗</span></a>
+        <a class="portal-sala portal-sala-artefactos" href="enciclopedia.html?categoria=artefacto"><span class="portal-sala-numero">II</span><span class="portal-sala-icono" aria-hidden="true">✧</span><strong>Cámara de Artefactos</strong><small>Reliquias, objetos y poderes catalogados</small><span class="portal-sala-acceso">CONSULTAR COLECCIÓN ↗</span></a>
+        <a class="portal-sala portal-sala-puertas" href="enciclopedia.html?categoria=lugar"><span class="portal-sala-numero">III</span><span class="portal-sala-icono" aria-hidden="true">⌑</span><strong>Corredor de las Puertas</strong><small>Otras bibliotecas, anexos y destinos</small><span class="portal-sala-acceso">VER CONEXIONES ↗</span></a>
         <a class="portal-sala portal-sala-cronicas" href="#cronicas" id="portal-ir-cronicas"><span class="portal-sala-numero">IV</span><span class="portal-sala-icono" aria-hidden="true">◈</span><strong>Crónicas del Anexo</strong><small>Misiones, expedientes y decisiones</small><span class="portal-sala-acceso">ENTRAR EN LAS CRÓNICAS ↗</span></a>
       </div>
       <div class="portal-pie-contenido"><span>PORTLAND · OREGON</span><span class="portal-estado"><i></i> LA BIBLIOTECA ESTÁ DESPIERTA</span><span>FUNDADA POR JUDSON</span></div>
     </main>
-    <footer class="portal-footer"><span>EL ARCHIVO NO OLVIDA</span><a href="enciclopedia.html">ÍNDICE DE CONOCIMIENTO <span aria-hidden="true">↗</span></a></footer>
+    <footer class="portal-footer"><span>EL ARCHIVO NO OLVIDA</span><a href="enciclopedia.html?categoria=todos">ÍNDICE DE CONOCIMIENTO <span aria-hidden="true">↗</span></a></footer>
   </section>
   <section id="menu-cronicas" class="menu-cronicas" hidden aria-labelledby="cronicas-titulo">
     <div class="menu-cronicas-marco">
