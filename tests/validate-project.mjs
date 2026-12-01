@@ -257,10 +257,14 @@ const referenciasImagenes = [
     ...Object.values(m.escenas || {}).map(escena => escena.imagen)
   ])
 ].filter(Boolean);
-const imagenesFaltantes = [...new Set(referenciasImagenes)]
+const referenciasLocales = referenciasImagenes.filter(ruta => !String(ruta).startsWith("https://"));
+const imagenesFaltantes = [...new Set(referenciasLocales)]
   .filter(ruta => !fs.existsSync(path.join(baseDir, ruta)));
-assert(imagenesFaltantes.length === 0,
-  `Todas las referencias visuales de personajes, artefactos, amenazas y escenas existen (faltan: ${imagenesFaltantes.join(", ")})`);
+const retratosExternosSinFuente = Object.values(DATOS.personajes || {}).filter(p =>
+  String(p.imagen || "").startsWith("https://") &&
+  !["https://ovationtv.com/","https://www.tvmaze.com/","https://www.imdb.com/"].some(host => String(p.fuenteImagen || "").startsWith(host)));
+assert(imagenesFaltantes.length === 0 && retratosExternosSinFuente.length === 0,
+  `Las referencias locales existen y las imágenes externas tienen una fuente identificada (faltan: ${imagenesFaltantes.join(", ")}; sin fuente: ${retratosExternosSinFuente.map(p => p.nombre).join(", ")})`);
 
 const carpetasVisuales = ["personajes", "artefactos", "villanos", "escenarios"];
 const imagenesDisponibles = carpetasVisuales.flatMap(carpeta =>
@@ -979,23 +983,6 @@ assert(cssExperiencia.includes(":focus-visible") && cssExperienciaNormalizado.in
   "La interfaz renovada incorpora foco visible y ajustes para pantallas pequeñas");
 
 // -----------------------------------------------------------------
-// RESULTADOS FINALES
-// -----------------------------------------------------------------
-console.log("\n=================================================");
-console.log(`RESUMEN: ${pruebasExitosas} de ${totalPruebas} pruebas superadas.`);
-if (errores.length === 0) {
-  console.log("¡TODAS LAS PRUEBAS AUTOMATIZADAS HAN PASADO CON ÉXITO! (100% OK)");
-  console.log("=================================================\n");
-  process.exit(0);
-} else {
-  console.error(`SE ENCONTRARON ${errores.length} ERRORES:`);
-  errores.forEach(e => console.error(` - ${e}`));
-  console.log("=================================================\n");
-  process.exit(1);
-}
-
-
-// -----------------------------------------------------------------
 // 10. ENTRADA CINEMATOGRÁFICA Y TRANSICIONES DE PUERTA
 // -----------------------------------------------------------------
 const portalJs = fs.readFileSync(path.join(baseDir, "js/juego.js"), "utf-8");
@@ -1010,3 +997,41 @@ assert(portalJs.includes('intro.classList.add("puertas-abiertas")') && portalCss
   "La secuencia de entrada abre las dos hojas de la puerta antes del vídeo");
 assert(portalJs.includes('this.transicionPuerta(() => this.mostrarMenuCronicas())') && portalJs.includes('window.location.href = destino'),
   "Los accesos de sala atraviesan una transición de puerta antes de navegar");
+
+
+// -----------------------------------------------------------------
+// 11. BIBLIOTECA WEBGL, IMÁGENES REALES Y ACCESOS FÍSICOS
+// -----------------------------------------------------------------
+const biblioteca3dJs = fs.readFileSync(path.join(baseDir, "js/biblioteca-3d.js"), "utf-8");
+assert(biblioteca3dJs.includes("three.module.js") && biblioteca3dJs.includes("WebGLRenderer"),
+  "La Biblioteca incorpora un motor WebGL real con Three.js");
+assert(biblioteca3dJs.includes("Raycaster") && biblioteca3dJs.includes('userData.kind = "door"') && biblioteca3dJs.includes('kind:"book"'),
+  "La escena 3D permite seleccionar puertas y libros mediante interacción espacial");
+assert(html.includes('id="biblioteca-3d-canvas"') && html.includes('id="biblioteca-3d-ficha"'),
+  "El portal incluye el escenario WebGL y la ficha interactiva de los libros");
+assert(contenidoDatos.includes("ovationtv.com/app/uploads/2019/05/Noah_Wyle_as_Flynn_Carsen") &&
+  contenidoDatos.includes("ovationtv.com/app/uploads/2019/05/Rebecca_Romijn_as_Eve_Baird") &&
+  contenidoDatos.includes('"fuenteImagen": "https://ovationtv.com/librarians/"'),
+  "Los retratos principales usan fotografías reales con fuente oficial identificada");
+
+assert(contenidoDatos.includes("m.media-amazon.com/images/M/MV5BMTg1MDkyMjQ3MF5BMl5BanBnXkFtZTYwNTY0MDg3") &&
+  contenidoDatos.includes("m.media-amazon.com/images/M/MV5BNDA4NjU1NjcxNV5BMl5BanBnXkFtZTcwNzUwOTkwMg") &&
+  contenidoDatos.includes("Arqueóloga británica con veinticinco titulaciones") &&
+  contenidoDatos.includes("Cantante francesa de Nueva Orleans nacida en 1603"),
+  "Emily y Simone usan fotogramas verificados y descripciones ajustadas al canon");
+
+// -----------------------------------------------------------------
+// RESULTADOS FINALES
+// -----------------------------------------------------------------
+console.log("\n=================================================");
+console.log(`RESUMEN: ${pruebasExitosas} de ${totalPruebas} pruebas superadas.`);
+if (errores.length === 0) {
+  console.log("¡TODAS LAS PRUEBAS AUTOMATIZADAS HAN PASADO CON ÉXITO! (100% OK)");
+  console.log("=================================================\n");
+  process.exit(0);
+} else {
+  console.error(`SE ENCONTRARON ${errores.length} ERRORES:`);
+  errores.forEach(e => console.error(` - ${e}`));
+  console.log("=================================================\n");
+  process.exit(1);
+}

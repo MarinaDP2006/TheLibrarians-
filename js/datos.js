@@ -17,7 +17,8 @@ const DATOS_JUEGO = {
         "idiomas"
       ],
       "descripcion": "Titular de 22 doctorados. Impulsivo, brillante y capaz de descifrar lenguas muertas en segundos bajo fuego enemigo.",
-      "imagen": "imagenes/personajes/flynn.jpg",
+      "imagen": "https://ovationtv.com/app/uploads/2019/05/Noah_Wyle_as_Flynn_Carsen_Librarians_thumb-255x260-c-default.jpg",
+      "fuenteImagen": "https://ovationtv.com/librarians/",
       "cita": "¡Es magia, no una ciencia exacta... bueno, en realidad es ambas cosas!"
     },
     "eve": {
@@ -31,7 +32,8 @@ const DATOS_JUEGO = {
         "liderazgo"
       ],
       "descripcion": "Excomandante antiterrorista de la OTAN. Protege a los bibliotecarios con disciplina táctica y letal eficacia física.",
-      "imagen": "imagenes/personajes/eve.jpg",
+      "imagen": "https://ovationtv.com/app/uploads/2019/05/Rebecca_Romijn_as_Eve_Baird_Librarians_thumb-255x260-c-default.jpg",
+      "fuenteImagen": "https://ovationtv.com/librarians/",
       "cita": "Mi trabajo es mantenerte con vida hasta que salves el mundo."
     },
     "jenkins": {
@@ -45,7 +47,8 @@ const DATOS_JUEGO = {
         "magia"
       ],
       "descripcion": "Caballero inmortal de la Mesa Redonda. Maestro cervecero de pociones alquímicas y custodio enciclopédico de lo arcano.",
-      "imagen": "imagenes/personajes/jenkins.jpg",
+      "imagen": "https://ovationtv.com/app/uploads/2019/05/John_Larroquette_as_Jenkins_Librarians_thumb-255x260-c-default.jpg",
+      "fuenteImagen": "https://ovationtv.com/librarians/",
       "cita": "Lamento interrumpir su entusiasmo, pero ese grimorio podría pulverizar este hemisferio."
     },
     "cassandra": {
@@ -59,7 +62,8 @@ const DATOS_JUEGO = {
         "sinestesia"
       ],
       "descripcion": "Matemática genial afectada por sinestesia auditiva y espacial. Ve números, sonidos y patrones mágicos como colores flotantes.",
-      "imagen": "imagenes/personajes/cassandra.jpg",
+      "imagen": "https://ovationtv.com/app/uploads/2019/05/Lindy_Booth_as_Cassandra_Cillian_Librarians_thumb-255x260-c-default.jpg",
+      "fuenteImagen": "https://ovationtv.com/librarians/",
       "cita": "Los números no mienten: la trayectoria mágica converge exactamente aquí."
     },
     "stone": {
@@ -73,7 +77,8 @@ const DATOS_JUEGO = {
         "historia"
       ],
       "descripcion": "Rudo obrero petrolero de Oklahoma con un coeficiente intelectual de 190 y doctorados ocultos en historia del arte e ingeniería estructural.",
-      "imagen": "imagenes/personajes/stone.jpg",
+      "imagen": "https://ovationtv.com/app/uploads/2019/05/Christian_Kane_as_Jacob_Stone_Librarians_thumb-255x260-c-default.jpg",
+      "fuenteImagen": "https://ovationtv.com/librarians/",
       "cita": "Ese capitel corintio no pertenece a esta época... es una trampa de presión."
     },
     "ezekiel": {
@@ -87,7 +92,8 @@ const DATOS_JUEGO = {
         "infiltracion"
       ],
       "descripcion": "Ladrón de guante blanco de clase mundial, maestro hacker y escapista. Si algo está cerrado o protegido con láser, es un desafío personal.",
-      "imagen": "imagenes/personajes/ezekiel.jpg",
+      "imagen": "https://ovationtv.com/app/uploads/2019/05/John_Kim_as_Ezekiel_Jone_Librarians_thumb-255x260-c-default.jpg",
+      "fuenteImagen": "https://ovationtv.com/librarians/",
       "cita": "La cerradura más segura del planeta me llevó cuarenta y tres segundos."
     },
     "nicole": {
@@ -101,7 +107,8 @@ const DATOS_JUEGO = {
         "sigilo"
       ],
       "descripcion": "Intrépida, sarcástica y letal. La primera guardiana de Flynn que domina técnicas de combate cuerpo a cuerpo y supervivencia extrema.",
-      "imagen": "imagenes/personajes/nicole.jpg",
+      "imagen": "https://static.tvmaze.com/uploads/images/medium_portrait/138/346178.jpg",
+      "fuenteImagen": "https://www.tvmaze.com/shows/340/the-librarians/characters",
       "cita": "Menos discursos académicos y más correr si quieres conservar la cabeza."
     },
     "judson": {
@@ -115,7 +122,8 @@ const DATOS_JUEGO = {
         "magia"
       ],
       "descripcion": "Figura legendaria de la Biblioteca original. Su sabiduría sigue guiando a los elegidos a través de los espejos y recortes del destino.",
-      "imagen": "imagenes/personajes/judson.jpg",
+      "imagen": "https://static.tvmaze.com/uploads/images/medium_portrait/23/58334.jpg",
+      "fuenteImagen": "https://www.tvmaze.com/shows/340/the-librarians/characters",
       "cita": "La Biblioteca elige a quienes tienen el coraje de creer en lo imposible."
     },
     "charlene": {
@@ -129,7 +137,8 @@ const DATOS_JUEGO = {
         "tactica"
       ],
       "descripcion": "Guardián implacable del presupuesto y de los contratos milenarios. Firma con sangre y exige recibos firmados para cada artefacto.",
-      "imagen": "imagenes/personajes/charlene.jpg",
+      "imagen": "https://static.tvmaze.com/uploads/images/medium_portrait/5/14570.jpg",
+      "fuenteImagen": "https://www.tvmaze.com/shows/340/the-librarians/characters",
       "cita": "Salva el mundo, pero no te olvides de traer los justificantes de gastos."
     },
     "emily": {
@@ -142,8 +151,9 @@ const DATOS_JUEGO = {
         "antropologia",
         "historia"
       ],
-      "descripcion": "Especialista en jeroglíficos predinásticos y dialectos cuneiformes de Mesopotamia. Aguda observadora de costumbres arcaicas.",
-      "imagen": "imagenes/personajes/emily.jpg",
+      "descripcion": "Arqueóloga británica con veinticinco titulaciones y una formación excepcional en historia antigua, textos bíblicos y geografía. Conoce el cifrado Akon y acompaña a Flynn en la búsqueda de las Minas del Rey Salomón antes de continuar su propia investigación sobre la Reina de Saba.",
+      "imagen": "https://m.media-amazon.com/images/M/MV5BMTg1MDkyMjQ3MF5BMl5BanBnXkFtZTYwNTY0MDg3._V1_.jpg",
+      "fuenteImagen": "https://www.imdb.com/title/tt0455596/mediaindex/",
       "cita": "Este sello no es una bendición real; es una advertencia para los saqueadores."
     },
     "simone": {
@@ -156,8 +166,9 @@ const DATOS_JUEGO = {
         "ocultismo",
         "combate"
       ],
-      "descripcion": "Vampiresa renegada de Nueva Orleans, cantante de jazz y custodia centenaria de la clave musical del Cáliz de Judas.",
-      "imagen": "imagenes/personajes/simone.jpg",
+      "descripcion": "Cantante francesa de Nueva Orleans nacida en 1603 y convertida en vampira por el profesor Lazlo, que resulta ser Vlad Dracul. Protege una de las pistas del Cáliz de Judas y ayuda a Flynn a impedir que el cáliz devuelva el poder a su creador.",
+      "imagen": "https://m.media-amazon.com/images/M/MV5BNDA4NjU1NjcxNV5BMl5BanBnXkFtZTcwNzUwOTkwMg%40%40._V1_.jpg",
+      "fuenteImagen": "https://www.imdb.com/title/tt1146438/mediaindex/",
       "cita": "La música conecta el mundo de los vivos con los secretos que la tierra intentó olvidar."
     }
   },

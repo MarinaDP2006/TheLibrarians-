@@ -261,3 +261,62 @@ body.en-biblioteca { overflow:hidden; }
  .intro.puertas-abiertas::after,.intro.video-activo::after{transform:translateX(101%)}
  .intro.cerrando{transition:none}
 }
+
+
+/* Biblioteca 3D explorable: la cuadrícula queda como alternativa accesible si WebGL no está disponible. */
+.biblioteca-3d{display:none;position:relative;width:min(100%,1500px);height:clamp(480px,68vh,780px);margin:1.4rem auto 1.1rem;overflow:hidden;border:1px solid rgba(198,166,108,.25);background:#080b0d;box-shadow:0 28px 90px rgba(0,0,0,.62),inset 0 0 90px rgba(0,0,0,.5);isolation:isolate}
+.biblioteca-3d canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.biblioteca-3d canvas:active{cursor:grabbing}
+.biblioteca-3d-indicaciones{position:absolute;top:1rem;left:1.2rem;z-index:2;max-width:min(70%,560px);pointer-events:none;text-align:left;text-shadow:0 2px 12px #000}
+.biblioteca-3d-sello{color:#d5b77f;font:600 .58rem/1.5 var(--font-display,Georgia,serif);letter-spacing:.22em}
+.biblioteca-3d-indicaciones p{margin:.35rem 0 0;color:#e4dac6;font:italic .92rem/1.45 var(--font-body,Georgia,serif)}
+.biblioteca-3d-restablecer{position:absolute;right:1rem;top:1rem;z-index:3;padding:.55rem .8rem;border:1px solid rgba(205,172,111,.45);color:#e9dfca;background:rgba(8,10,12,.72);backdrop-filter:blur(10px);font:600 .58rem var(--font-display,Georgia,serif);letter-spacing:.12em;cursor:pointer}
+.biblioteca-3d-ficha{position:absolute;right:clamp(1rem,3vw,2.4rem);bottom:clamp(1rem,3vw,2.4rem);z-index:4;width:min(390px,calc(100% - 2rem));padding:1.5rem 1.6rem 1.4rem;border:1px solid rgba(201,169,112,.58);background:linear-gradient(145deg,rgba(28,22,17,.96),rgba(8,11,13,.97));box-shadow:0 24px 70px rgba(0,0,0,.65);color:#e9dfca;text-align:left}
+.biblioteca-3d-ficha[hidden]{display:none}
+.biblioteca-3d-cerrar{position:absolute;right:.7rem;top:.55rem;border:0;color:#d6c6a8;background:none;font-size:1.6rem;cursor:pointer}
+.biblioteca-3d-ficha-kicker{color:#c6a66c;font:600 .55rem/1.4 var(--font-display,Georgia,serif);letter-spacing:.2em}
+.biblioteca-3d-ficha h2{margin:.65rem 1.4rem .55rem 0;color:#f2e7d2;font:600 1.5rem/1.2 var(--font-display,Georgia,serif)}
+.biblioteca-3d-ficha p{margin:0 0 1rem;color:#c5b99f;font:1rem/1.55 var(--font-body,Georgia,serif)}
+.biblioteca-3d-ficha-abrir{padding:.75rem 1rem;border:1px solid rgba(209,177,118,.72);color:#17130f;background:linear-gradient(135deg,#d4b77f,#a17a43);font:600 .6rem var(--font-display,Georgia,serif);letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.biblioteca-3d-estado{position:absolute;left:1rem;bottom:.85rem;z-index:2;margin:0;color:rgba(231,219,196,.68);font:.7rem var(--font-body,Georgia,serif);text-shadow:0 1px 8px #000;pointer-events:none}
+html.biblioteca-webgl-activa .biblioteca-3d{display:block}
+html.biblioteca-webgl-activa .portal-arquitectura{display:none}
+html.biblioteca-webgl-activa .portal-pie-contenido{margin-top:.25rem}
+.portal-arquitectura[aria-label*="alternativos"]{margin-top:1rem}
+@media(max-width:700px){
+ .biblioteca-3d{height:64svh;min-height:430px;margin:.8rem auto}
+ .biblioteca-3d-indicaciones{top:.75rem;left:.8rem;max-width:65%}
+ .biblioteca-3d-indicaciones p{font-size:.76rem}
+ .biblioteca-3d-sello{font-size:.5rem}
+ .biblioteca-3d-restablecer{right:.65rem;top:.65rem;padding:.45rem .55rem;font-size:.5rem}
+ .biblioteca-3d-estado{font-size:.62rem;left:.7rem;bottom:.55rem}
+ .biblioteca-3d-ficha{right:.6rem;bottom:.65rem;width:calc(100% - 1.2rem);padding:1.2rem}
+}
+@media(prefers-reduced-motion:reduce){.biblioteca-3d-ficha{scroll-behavior:auto}}
+
+
+html.biblioteca-webgl-activa .portal-contenido{width:min(1500px,calc(100% - 3rem));max-width:1500px;padding-top:clamp(1.2rem,3vh,2.4rem);padding-bottom:1.1rem}
+html.biblioteca-webgl-activa .portal-contenido h1{font-size:clamp(2.5rem,5vw,4.2rem)}
+html.biblioteca-webgl-activa .portal-lema{margin:.55rem auto 1rem;font-size:clamp(.9rem,1.4vw,1.12rem)}
+html.biblioteca-webgl-activa .biblioteca-3d{height:clamp(460px,66vh,760px)}
+@media(max-width:700px){
+ html.biblioteca-webgl-activa .portal-contenido{width:calc(100% - 1rem);padding-top:1rem}
+ html.biblioteca-webgl-activa .portal-contenido h1{font-size:clamp(2.25rem,10vw,3.2rem)}
+ html.biblioteca-webgl-activa .portal-lema{margin:.45rem auto .7rem}
+ html.biblioteca-webgl-activa .biblioteca-3d{height:64svh}
+}
+
+
+/* Navegación alternativa sin tarjetas cuando WebGL no está disponible. */
+.portal-arquitectura{display:flex;flex-wrap:wrap;justify-content:center;gap:.35rem 1rem;padding:1rem 0;border:0;background:transparent;box-shadow:none;perspective:none;transform:none}
+.portal-arquitectura::before,.portal-arquitectura::after{display:none}
+.portal-sala{flex:1 1 190px;min-height:0;display:flex;flex-direction:row;justify-content:flex-start;align-items:center;gap:.65rem;padding:.7rem .8rem;border:0;outline:0;box-shadow:none;background:rgba(15,17,18,.48)!important;transform:none!important;text-align:left}
+.portal-sala::before,.portal-sala::after{display:none}
+.portal-sala-icono{flex:0 0 auto;width:auto;height:auto;margin:0;border:0;border-radius:0;box-shadow:none;font-size:1.15rem;transform:none}
+.portal-sala-numero{position:static;flex:0 0 auto}
+.portal-sala strong{font-size:.82rem}
+.portal-sala small{display:none}
+.portal-sala-acceso{margin-left:auto;font-size:.48rem;white-space:nowrap}
+.portal-sala-cronicas{flex:1 1 100%;min-height:0;justify-content:center;padding:.85rem 1rem}
+.portal-sala-cronicas .portal-sala-icono{flex:0 0 auto;width:auto;height:auto}
+@media(max-width:520px){.portal-sala{flex:1 1 100%;padding:.55rem .65rem}.portal-sala-cronicas{flex-wrap:nowrap}.portal-sala-acceso{font-size:.43rem}}
