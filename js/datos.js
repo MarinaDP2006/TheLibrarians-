@@ -3460,10 +3460,10 @@ const DATOS_JUEGO = {
           ],
           "puzle": {
             "tipo": "cifrado",
-            "cifrado": "HQG",
+            "cifrado": "ILQ",
             "desplazamiento": 3,
             "pregunta": "El fotograma final conserva tres letras sustituidas. La claqueta anota que el cifrado avanza tres posiciones en el alfabeto; recupera la palabra que cierra la película.",
-            "solucion": "END",
+            "solucion": "FIN",
             "respuestasPosibles": [
               "end"
             ],
