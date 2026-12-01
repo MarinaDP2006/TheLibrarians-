@@ -858,6 +858,8 @@ assert(cssBiblioteca.includes(".portal-arquitectura") && cssBiblioteca.includes(
   cssBiblioteca.includes("@media(max-width:520px)"),
   "El portal incluye salas interactivas, diseño adaptable y respeto por movimiento reducido");
 
+assert((html.match(/class="portal-video"/g) || []).length === 1,
+  "El vídeo ambiental aparece una sola vez en el portal, sin duplicar la reproducción");
 assert(html.includes('class="portal-video"') && html.includes('src="intro.mp4"') &&
   html.includes('poster="imagenes/escenarios/m1-biblioteca.jpg"') &&
   cssBiblioteca.includes(".portal-video") && cssBiblioteca.includes("prefers-reduced-motion:reduce"),
@@ -929,10 +931,11 @@ assert(["imagenes/escenarios/anexo-serbia.svg", "imagenes/escenarios/sala-antigu
 assert(!html.includes(String.fromCharCode(92) + "n  <link rel=\"stylesheet\"") &&
   html.includes('enciclopedia.html?categoria=linea') &&
   html.includes('enciclopedia.html?categoria=magia') &&
-  html.includes("Cartografía de Líneas Ley") &&
-  html.includes("Laboratorio de Magia"),
+  html.includes("Cartografía de líneas ley") &&
+  html.includes("Laboratorio de magia"),
   "La cabecera HTML no contiene saltos de línea escapados y los accesos del portal apuntan a los índices correctos");
 assert(cssBiblioteca.includes(".portal-sala-lectura") &&
+  cssBiblioteca.includes(".portal-sala-ley") &&
   cssBiblioteca.includes("sala-antiguedades.svg") &&
   cssBiblioteca.includes("corredor-puertas.svg") &&
   cssBiblioteca.includes("seccion-restringida.svg") &&
