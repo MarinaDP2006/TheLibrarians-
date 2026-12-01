@@ -1807,22 +1807,26 @@ const EstadoJuego = {
   reproducirFxArchivo(tipo) {
     if (!this.estado || !this.estado.sonido || typeof Audio === "undefined") return;
     const archivos = {
-      clic: "audio/efectos/pagina-pasar.wav",
+      clic: "audio/efectos/clic.wav",
+      tecla: "audio/efectos/tecla.wav",
       pagina: "audio/efectos/pagina-pasar.wav",
       libro: "audio/efectos/libro-abrir.wav",
       correr: "audio/efectos/pasos-correr.wav",
-      puerta: "audio/efectos/templo-piedra.wav",
+      puerta: "audio/efectos/puerta-madera.wav",
+      templo: "audio/efectos/templo-piedra.wav",
       mecanismo: "audio/efectos/mecanismo-antiguo.wav",
-      exito: "audio/efectos/mecanismo-antiguo.wav",
-      victoria: "audio/efectos/libro-abrir.wav",
-      fallo: "audio/efectos/templo-piedra.wav",
+      exito: "audio/efectos/exito.wav",
+      victoria: "audio/efectos/victoria.wav",
+      fallo: "audio/efectos/fallo.wav",
       radio: "audio/efectos/radio-estatica.wav",
-      chispa: "audio/efectos/mecanismo-antiguo.wav"
+      "radio-conectar": "audio/efectos/radio-conectar.wav",
+      magia: "audio/efectos/magia.wav",
+      chispa: "audio/efectos/magia.wav"
     };
     const ruta = archivos[tipo];
     if (!ruta) return;
     const audio = new Audio(ruta);
-    audio.volume = tipo === "clic" ? 0.22 : 0.52;
+    audio.volume = ({ clic: 0.22, tecla: 0.16, radio: 0.28, "radio-conectar": 0.34 })[tipo] || 0.52;
     audio.play().catch(() => {});
   },
 
@@ -1839,13 +1843,50 @@ const EstadoJuego = {
   ambienteParaEscena(mision, escena) {
     const texto = `${escena?.titulo || ""} ${escena?.texto || ""}`.toLowerCase();
     const imagen = String(escena?.imagen || mision?.imagenFondo || "").toLowerCase();
-    if (mision.id === 1) {
-      if (/templo|puerta sagrada|cripta/.test(texto)) return "temple";
-      if (/himalaya|tibet|tíbet|hielo/.test(texto) || imagen.includes("himalaya")) return "storm";
-      if (/amazonas|jungla|selva/.test(texto) || imagen.includes("amazonas")) return "jungle";
-      return "annex";
-    }
-    return this.ambienteParaMision(mision.id);
+    if (mision.id === 1 && /templo|puerta sagrada|cripta/.test(texto)) return "temple";
+    const porImagen = [
+      [/m1-amazonas/, "jungle"],
+      [/m1-himalaya/, "storm"],
+      [/m1-biblioteca/, "annex"],
+      [/m2-paquete/, "interior"],
+      [/m2-persecucion/, "ciudad"],
+      [/m2-(puerta|minas)/, "mine"],
+      [/m3-nueva-orleans/, "ciudad"],
+      [/m3-(profesor|cripta)/, "crypt"],
+      [/m4-(hospital|camara|casa)/, "interior"],
+      [/m4-bar|m4-torre-londres/, "ciudad"],
+      [/m4-circulo-piedras|m4-arbol/, "bosque"],
+      [/m4-tunel|m4-laberinto/, "cueva"],
+      [/m4-anexo/, "annex"],
+      [/m5-cueva/, "cueva"],
+      [/m5-tormenta|m5-final/, "storm"],
+      [/m5-(libros|contrato|videojuego|moriarty)/, "interior"],
+      [/m6-egipto|m6-final/, "egypt"],
+      [/m6-agencia/, "interior"],
+      [/m6-mar/, "mar"],
+      [/m6-anexo/, "annex"],
+      [/m7-casino|m7-cine/, "multitud"],
+      [/m7-recuerdos|m7-final/, "loom"],
+      [/m7-biblioteca|m7-anexo/, "annex"]
+    ];
+    const coincidencia = porImagen.find(([patron]) => patron.test(imagen));
+    if (coincidencia) return coincidencia[1];
+
+    const reglasTexto = [
+      [/himalaya|tibet|tíbet|hielo|tormenta|tempestad/, "storm"],
+      [/mar|oceano|océano|naufragio|barca|barco|puerto|muelle|río|rio/, "mar"],
+      [/bosque|selva|jungla|henge|árbol|arbol|vegetación|vegetacion/, "bosque"],
+      [/cripta|cementerio|catacumba|tumba|mausoleo|vampiro/, "crypt"],
+      [/mina|galería|galeria|túnel|tunel|cueva|caverna|abismo|subterráneo|subterraneo/, mision.id === 2 ? "mine" : "cueva"],
+      [/templo|santuario|pirámide|piramide|altar/, mision.id === 6 ? "egypt" : "temple"],
+      [/castillo|camelot|caballero|corte/, "castle"],
+      [/hospital|laboratorio|archivo|camerino|salón|salon|biblioteca|observatorio/, "interior"],
+      [/ciudad|calle|barrio|ginebra|londres|alejandría|alejandria|casablanca|mercado/, "ciudad"],
+      [/teatro|multitud|público|publico|concierto|aplausos|plaza/, "multitud"],
+      [/fuego|lava|volcán|volcan|explosión|explosion|forja|horno/, "fuego"]
+    ];
+    const regla = reglasTexto.find(([patron]) => patron.test(texto));
+    return regla ? regla[1] : this.ambienteParaMision(mision.id);
   },
 
   cambiarAmbienteMision(id) {
