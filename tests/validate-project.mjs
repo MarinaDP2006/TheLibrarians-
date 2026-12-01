@@ -83,10 +83,6 @@ const escenasInalcanzables = DATOS.misiones.flatMap(m => {
 });
 assert(escenasInalcanzables.length === 0,
   `Todas las escenas son alcanzables desde el inicio por opciones o transiciones especiales (inalcanzables: ${escenasInalcanzables.join(", ")})`);
-const totalEscenasAmpliadas = DATOS.misiones.reduce((n, m) => n + Object.keys(m.escenas).length, 0);
-const totalPuzlesAmpliados = DATOS.misiones.reduce((n, m) => n + Object.values(m.escenas).filter(e => e.puzle).length, 0);
-assert(totalEscenasAmpliadas === 131, `Las siete campañas suman 131 escenas (Encontradas: ${totalEscenasAmpliadas})`);
-assert(totalPuzlesAmpliados === 35, `Las siete campañas contienen 35 acertijos y pruebas (Encontrados: ${totalPuzlesAmpliados})`);
 assert([16, 13, 12].every((total, index) => Object.keys(DATOS.misiones[index].escenas).length === total),
   "Las tres campañas cinematográficas amplían sus rutas a 16, 13 y 12 escenas");
 const rutasCinematograficas = [
@@ -121,13 +117,46 @@ assert(rutasCinematograficas.every(({ mision, enlaces }) => {
     escenas[origen] && escenas[destino] &&
     (escenas[origen].opciones || []).some(opcion => opcion.ir === destino));
 }), "Las tres películas incorporan rutas narrativas alternativas que convergen antes de sus clímax");
-assert(DATOS.misiones.every(m => [1, 2].includes(m.dificultad)), "Las siete campañas son de nivel fácil o medio");
+
+const totalEscenasAmpliadas = DATOS.misiones.reduce((n, m) => n + Object.keys(m.escenas).length, 0);
+const totalPuzlesAmpliados = DATOS.misiones.reduce((n, m) => n + Object.values(m.escenas).filter(e => e.puzle).length, 0);
+assert(totalEscenasAmpliadas === 131, `Las siete campañas suman 131 escenas (Encontradas: ${totalEscenasAmpliadas})`);
+assert(totalPuzlesAmpliados === 35, `Las siete campañas contienen 35 acertijos y pruebas (Encontrados: ${totalPuzlesAmpliados})`);
+assert(DATOS.misiones.every((m, i) => m.dificultad === [1, 2, 2, 3, 3, 4, 4][i]),
+  "Las siete campañas siguen una progresión de cuatro niveles: fácil, medio, difícil y experto");
 const todosLosPuzles = DATOS.misiones.flatMap(m => Object.values(m.escenas).filter(e => e.puzle).map(e => e.puzle));
-assert(todosLosPuzles.every(p => [1, 2].includes(p.dificultad)), "Cada acertijo es de dificultad fácil o media");
-assert([1, 2].every(n => todosLosPuzles.some(p => p.dificultad === n)), "Hay acertijos fáciles y medios");
+assert(todosLosPuzles.every(p => [1, 2, 3, 4].includes(p.dificultad)), "Cada acertijo declara uno de los cuatro niveles de dificultad");
+assert([1, 2, 3, 4].every(n => todosLosPuzles.some(p => p.dificultad === n)), "Hay acertijos representativos de los cuatro niveles");
+assert(todosLosPuzles.filter(p => p.dificultad === 4).length >= 10,
+  "El nivel experto contiene suficientes pruebas para sostener el tramo final de la campaña");
 assert(todosLosPuzles.every(p => p.tipo !== "secuencia" || (p.patron?.length >= 3 && p.opcionesDisponibles?.length > p.patron.length)), "Las secuencias tienen al menos tres pasos y señuelos");
+assert(todosLosPuzles.filter(p => p.tipo === "secuencia").every(p => p.pista && !p.ayuda),
+  "Las ayudas de secuencia están normalizadas para que la radio las pueda ofrecer sin revelar el orden");
 assert(todosLosPuzles.every(p => p.tipo !== "test" || (p.opciones?.length >= 4 && Number.isInteger(p.respuestaCorrecta) && p.opciones[p.respuestaCorrecta])), "Las pruebas de deducción tienen cuatro opciones plausibles y solución definida");
 assert(todosLosPuzles.every(p => p.tipo !== "cifrado" || (p.cifrado && p.solucion && Number.isInteger(p.desplazamiento))), "Los cifrados tienen texto, solución y desplazamiento definidos");
+assert(todosLosPuzles.every(p => typeof p.disciplina === "string" && p.disciplina.length > 3 &&
+  typeof p.explicacion === "string" && p.explicacion.length > 20 &&
+  Array.isArray(p.evidencias) && p.evidencias.length >= 2),
+  "Los 35 retos incluyen disciplina, explicación y al menos dos evidencias verificables");
+assert(todosLosPuzles.filter(p => p.tipo === "secuencia").every(p =>
+  typeof p.enunciado === "string" && p.enunciado.length > 30 &&
+  p.patron.every(item => p.opcionesDisponibles.includes(item)) &&
+  new Set(p.patron).size === p.patron.length),
+  "Las secuencias tienen instrucciones propias, patrón válido y elementos sin repetir");
+assert(todosLosPuzles.filter(p => ["palabra", "test", "cifrado"].includes(p.tipo))
+  .every(p => typeof p.pregunta === "string" && p.pregunta.length > 60),
+  "Los retos de palabra, deducción y cifrado presentan enunciados desarrollados");
+assert(contenidoJuego.includes('this.texto(puzle.enunciado || "Selecciona los elementos en el orden indicado por las evidencias:")'),
+  "El motor presenta el enunciado específico de cada secuencia");
+assert(!todosLosPuzles.some(p => ["HONOR", "ECO", "FIN"].includes(p.solucion)),
+  "Se han retirado respuestas triviales heredadas del catálogo anterior");
+
+const cifrados = todosLosPuzles.filter(p => p.tipo === "cifrado");
+const descifrarCesar = (texto, desplazamiento) => [...texto].map(letra =>
+  String.fromCharCode(65 + (letra.charCodeAt(0) - 65 - desplazamiento + 26) % 26)).join("");
+assert(cifrados.length === 6, `Hay seis retos de cifrado César (Encontrados: ${cifrados.length})`);
+assert(cifrados.every(p => descifrarCesar(p.cifrado, p.desplazamiento) === p.solucion.toUpperCase()),
+  "Los seis textos cifrados se descifran exactamente a su solución declarada");
 assert(DATOS.misiones.every(m => Object.values(m.escenas).filter(e => e.puzle).length >= 3), "Cada campaña incluye al menos tres pruebas encadenadas");
 assert(Object.keys(DATOS.personajes).length === 11, `Existen exactamente 11 personajes (Encontrados: ${Object.keys(DATOS.personajes).length})`);
 assert(Object.keys(DATOS.villanos).length === 11, `Existen exactamente 11 villanos (Encontrados: ${Object.keys(DATOS.villanos).length})`);
@@ -270,6 +299,11 @@ const contenidoInmersion = fs.readFileSync(path.join(baseDir, 'js/inmersion.js')
 const contenidoDialogos = fs.readFileSync(path.join(baseDir, 'js/dialogos.js'), 'utf-8');
 const contenidoHTML = fs.readFileSync(path.join(baseDir, 'index.html'), 'utf-8');
 assert(/Math\.min\(4, Math\.max\(1, puzle\.dificultad/.test(contenidoJuego), "La interfaz muestra cuatro niveles de dificultad por acertijo");
+assert(contenidoJuego.includes('puzle.pregunta || "Descifra el texto y escribe el mensaje original."') &&
+  !contenidoJuego.includes("Desplazamiento César:"),
+  "Los cifrados muestran el enunciado y el texto, pero no revelan directamente la clave");
+assert(!contenidoJuego.includes("ayudaPalabra"),
+  "La radio ofrece orientación contextual, pero nunca coloca letras ni resuelve el acertijo");
 assert(!contenidoJuego.includes("btn-mostrar-pista") && !contenidoJuego.includes("palabra-pista") &&
   !contenidoJuego.includes("puzle-pista"),
   "Los acertijos no duplican las ayudas de la radio con pistas en pantalla");
@@ -375,6 +409,7 @@ assert(contenidoJuego.includes("boton-episodio-campana") && contenidoJuego.inclu
   "La ficha permite abrir la campaña de temporada desde el episodio y respeta el bloqueo de progresión");
 assert(contenidoJuego.includes("no es una aventura jugable individual"),
   "La ficha deja claro que la relación con una campaña no inventa una misión individual");
+
 assert(DATOS.episodiosSerie.every(ep => Array.isArray(ep.personajesRelacionados) &&
   ep.personajesRelacionados.every(id => DATOS.personajes[id])),
   "Las relaciones de personajes de los episodios apuntan a fichas existentes");
