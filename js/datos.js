@@ -5448,6 +5448,75 @@ const DATOS_JUEGO = {
       ]
     }
   ],
+  "bibliotecas": [
+    {
+      "id": "biblioteca-principal",
+      "nombre": "La Biblioteca",
+      "tipo": "Sede extradimensional",
+      "ubicacion": "Dimensión alternativa; conectada al mundo físico mediante accesos y anclajes mágicos",
+      "descripcion": "Estructura mágica que alberga libros y artefactos míticos. Su espacio se expande para contener la colección y su propia inteligencia organiza y protege sus dependencias. La Biblioteca puede perder su conexión con el mundo físico si se rompe su anclaje.",
+      "imagen": "imagenes/escenarios/m7-biblioteca.jpg",
+      "fuente": "https://thelibrarians.fandom.com/wiki/The_Library"
+    },
+    {
+      "id": "anexo-portland",
+      "nombre": "Anexo de Portland",
+      "tipo": "Interfaz remota de la Biblioteca",
+      "ubicacion": "Base del puente St. Johns, Portland, Oregón",
+      "descripcion": "Sede mantenida originalmente por Jenkins. Su sala principal reproduce la disposición del Catálogo de Fichas y permite acceder a libros y documentos de la Biblioteca, aunque no sustituye el acceso directo a los artefactos de la sede principal.",
+      "imagen": "imagenes/escenarios/m4-anexo.jpg",
+      "fuente": "https://thelibrarians.fandom.com/wiki/Annex"
+    },
+    {
+      "id": "anexo-serbia",
+      "nombre": "Anexo de Serbia",
+      "tipo": "Anexo vinculado a un pozo de energía mágica",
+      "ubicacion": "Castillo de Vikram Chamberlain, Belgrado, Serbia",
+      "descripcion": "El castillo de Vikram Chamberlain alberga un Anexo conectado a un pozo de energía mágica. La liberación de esa energía puede reactivar líneas ley latentes y potenciar artefactos de la región.",
+      "imagen": "",
+      "fuente": "https://thelibrarians.fandom.com/wiki/Vikram_Chamberlain%27s_castle"
+    }
+  ],
+  "lineasLey": [
+    {
+      "id": "lineas-ley",
+      "nombre": "Líneas ley",
+      "tipo": "Red de energía mágica",
+      "descripcion": "Corrientes de energía mágica que recorren la Tierra y distribuyen la magia. Cuando su energía se debilitó, parte de ella quedó transferida a objetos que se convirtieron en artefactos. La restauración de la magia reactivó las líneas y las confluencias místicas.",
+      "referencias": ["s1e02", "s2e10"],
+      "imagen": "imagenes/escenarios/m4-arbol.jpg",
+      "fuente": "https://thelibrarians.fandom.com/wiki/Ley_lines"
+    },
+    {
+      "id": "confluencias-magicas",
+      "nombre": "Confluencias místicas",
+      "tipo": "Puntos de convergencia",
+      "descripcion": "Lugares donde la energía mágica de las líneas ley converge. Su actividad aumenta cuando las líneas recuperan fuerza; no todas las confluencias tienen una ubicación o descripción individual documentada en el catálogo actual.",
+      "referencias": ["s1e02", "s2e10"],
+      "imagen": "",
+      "fuente": "https://thelibrarians.fandom.com/wiki/Ley_lines"
+    }
+  ],
+  "magia": [
+    {
+      "id": "magia-restaurada",
+      "nombre": "El retorno de la magia",
+      "tipo": "Fenómeno mágico global",
+      "descripcion": "La colocación de Excalibur en la piedra del rey Arturo libera de nuevo la magia en el mundo y restaura las líneas ley y las confluencias místicas. Más adelante, Próspero amplifica esa energía y provoca nuevas manifestaciones mágicas.",
+      "referencias": ["s1e02", "s2e10"],
+      "imagen": "imagenes/escenarios/m4-arbol.jpg",
+      "fuente": "https://thelibrarians.fandom.com/wiki/Ley_lines"
+    },
+    {
+      "id": "artefactos-y-magia",
+      "nombre": "Magia contenida en artefactos",
+      "tipo": "Manifestación mágica",
+      "descripcion": "Cuando las líneas ley se debilitaron, parte de la magia pasó a objetos que se convirtieron en artefactos. Al regresar la energía a las líneas, nuevos objetos también comenzaron a manifestar propiedades mágicas.",
+      "referencias": ["s1e02", "s2e10"],
+      "imagen": "imagenes/artefactos/arbol-del-conocimiento.jpg",
+      "fuente": "https://thelibrarians.fandom.com/wiki/Ley_lines"
+    }
+  ],
   "protagonistas": [
     "flynn",
     "eve",
