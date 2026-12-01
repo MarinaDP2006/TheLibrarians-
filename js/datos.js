@@ -1010,7 +1010,7 @@ const DATOS_JUEGO = {
           "imagen": "imagenes/escenarios/m1-amazonas.jpg",
           "capitulo": "Relato de Flynn",
           "puzle": {
-            "dificultad": 1,
+            "dificultad": 2,
             "tipo": "secuencia",
             "opcionesDisponibles": [
               "luna llena",
@@ -1050,7 +1050,7 @@ const DATOS_JUEGO = {
               "honor"
             ],
             "pista": "Piensa en la última frase de la escena: la respuesta aparece en ella con otras palabras.",
-            "dificultad": 1
+            "dificultad": 2
           },
           "opciones": [
             {
@@ -1071,7 +1071,7 @@ const DATOS_JUEGO = {
       "subtitulo": "El secreto del Libro de la Ley y el Valle de las Sombras",
       "villano": "general-samir",
       "artefacto": "mapa-minas-salomon",
-      "dificultad": 1,
+      "dificultad": 2,
       "disponibles": [
         "emily",
         "judson",
@@ -1156,7 +1156,7 @@ const DATOS_JUEGO = {
           "texto": "La inscripción dice: 'Abrid en el orden de las tribus: primero Rubí (Judá), luego Topacio (Simeón), después Esmeralda (Leví) y por último Zafiro (Dan)'. Pulsa las gemas en ese orden.",
           "imagen": "imagenes/escenarios/m2-puerta.jpg",
           "puzle": {
-            "dificultad": 1,
+            "dificultad": 2,
             "tipo": "secuencia",
             "opcionesDisponibles": [
               "zafiro",
@@ -1263,7 +1263,7 @@ const DATOS_JUEGO = {
           "imagen": "imagenes/escenarios/m2-puerta.jpg",
           "capitulo": "Relato de Flynn",
           "puzle": {
-            "dificultad": 1,
+            "dificultad": 2,
             "tipo": "secuencia",
             "opcionesDisponibles": [
               "cuarzo",
@@ -1296,7 +1296,7 @@ const DATOS_JUEGO = {
           "imagen": "imagenes/escenarios/m2-puerta.jpg",
           "capitulo": "Relato de Flynn",
           "puzle": {
-            "dificultad": 1,
+            "dificultad": 2,
             "tipo": "test",
             "pregunta": "El mecanismo ofrece cuatro traducciones del juramento real. Solo una coincide con las pistas del diario: no se hereda, no se compra, se demuestra cuando nadie observa y obliga a renunciar a una ventaja injusta. ¿Qué virtud exige?",
             "opciones": [
@@ -1328,7 +1328,7 @@ const DATOS_JUEGO = {
       "subtitulo": "Sombras en el Barrio Francés y el Cáliz de las Treinta Monedas",
       "villano": "profesor-lazlo",
       "artefacto": "caliz-de-judas",
-      "dificultad": 1,
+      "dificultad": 2,
       "disponibles": [
         "simone",
         "judson",
@@ -1392,14 +1392,16 @@ const DATOS_JUEGO = {
           "texto": "Sobre la caja de contención hay una placa de plomo con una palabra medio borrada por el tiempo. Es el nombre de lo que guarda dentro: la copa forjada con las treinta monedas de plata.",
           "imagen": "imagenes/escenarios/m3-cripta.jpg",
           "puzle": {
-            "tipo": "palabra",
-            "pregunta": "Completa la palabra escondida.",
+            "tipo": "cifrado",
+            "cifrado": "FDOLC",
+            "desplazamiento": 3,
+            "pregunta": "El grabado usa un alfabeto desplazado. La nota del inquisidor indica que cada letra debe retroceder el mismo número de posiciones; la clave está escondida en las tres muescas repetidas del borde.",
             "solucion": "CALIZ",
             "respuestasPosibles": [
               "caliz"
             ],
-            "pista": "Piensa en la última frase de la escena: la respuesta aparece en ella con otras palabras.",
-            "dificultad": 1
+            "pista": "Cuenta las muescas del borde y aplica el mismo retroceso a cada letra. Comprueba el resultado como una palabra relacionada con la reliquia.",
+            "dificultad": 2
           },
           "opciones": [
             {
@@ -1490,7 +1492,7 @@ const DATOS_JUEGO = {
           "imagen": "imagenes/escenarios/m3-cripta.jpg",
           "capitulo": "Relato de Flynn",
           "puzle": {
-            "dificultad": 1,
+            "dificultad": 2,
             "tipo": "secuencia",
             "opcionesDisponibles": [
               "invierno",
@@ -1531,7 +1533,7 @@ const DATOS_JUEGO = {
               "la sombra"
             ],
             "pista": "Piensa en lo que aparece en una pared cuando un cuerpo interrumpe un haz de luz.",
-            "dificultad": 1
+            "dificultad": 3
           },
           "opciones": [
             {
@@ -1552,7 +1554,7 @@ const DATOS_JUEGO = {
       "subtitulo": "Los últimos candidatos, la Hermandad de la Serpiente y el Telar del Destino",
       "villano": "dulaque",
       "artefacto": "excalibur",
-      "dificultad": 2,
+      "dificultad": 3,
       "disponibles": [
         "flynn",
         "eve",
@@ -1759,7 +1761,7 @@ const DATOS_JUEGO = {
             }
           ],
           "puzle": {
-            "dificultad": 1,
+            "dificultad": 2,
             "tipo": "test",
             "pregunta": "Stone compara dos muestras del retrato. El análisis detecta ácido carmínico y restos de cochinilla americana. ¿Qué conclusión cronológica es válida?",
             "opciones": [
@@ -1787,14 +1789,16 @@ const DATOS_JUEGO = {
             }
           ],
           "puzle": {
-            "tipo": "palabra",
-            "pregunta": "Completa la palabra escondida.",
+            "tipo": "cifrado",
+            "cifrado": "FRURQD",
+            "desplazamiento": 3,
+            "pregunta": "El alfabeto del sello se ha desplazado. Una anotación indica que la primera letra cifrada aparece tres posiciones después de la original. Descifra el nombre del objeto que busca la Hermandad.",
             "solucion": "CORONA",
             "respuestasPosibles": [
               "corona"
             ],
-            "pista": "Piensa en la última frase de la escena: la respuesta aparece en ella con otras palabras.",
-            "dificultad": 1
+            "pista": "No cambies el orden de las letras. Deshaz el desplazamiento indicado por la anotación y revisa el resultado en el contexto de Camelot.",
+            "dificultad": 3
           }
         },
         "henge_selva": {
@@ -1833,7 +1837,7 @@ const DATOS_JUEGO = {
             }
           ],
           "puzle": {
-            "dificultad": 2,
+            "dificultad": 3,
             "tipo": "secuencia",
             "opcionesDisponibles": [
               "oeste",
@@ -1978,7 +1982,7 @@ const DATOS_JUEGO = {
               "magnetita"
             ],
             "pista": "Su nombre está emparentado con el fenómeno que hace que dos polos se atraigan o se repelan.",
-            "dificultad": 1
+            "dificultad": 3
           }
         },
         "bajo_buckingham": {
@@ -2109,7 +2113,7 @@ const DATOS_JUEGO = {
               "hilo de ariadna"
             ],
             "pista": "No es un mapa ni una llave. Se desenrolla al avanzar y permite seguir el trayecto de vuelta.",
-            "dificultad": 1
+            "dificultad": 3
           }
         },
         "casa_encantada": {
@@ -2209,7 +2213,7 @@ const DATOS_JUEGO = {
             }
           ],
           "puzle": {
-            "dificultad": 2,
+            "dificultad": 4,
             "tipo": "secuencia",
             "opcionesDisponibles": [
               "hebra A",
@@ -2290,7 +2294,7 @@ const DATOS_JUEGO = {
           "imagen": "imagenes/escenarios/m6-egipto.jpg",
           "capitulo": "Capítulo 9 · El Telar del Destino",
           "puzle": {
-            "dificultad": 2,
+            "dificultad": 4,
             "tipo": "secuencia",
             "opcionesDisponibles": [
               "valor",
@@ -2333,7 +2337,7 @@ const DATOS_JUEGO = {
               "el reino unido"
             ],
             "pista": "No es una persona ni un edificio. Es la comunidad política que permanece aunque cambien sus gobernantes.",
-            "dificultad": 1
+            "dificultad": 4
           },
           "opciones": [
             {
@@ -2352,7 +2356,7 @@ const DATOS_JUEGO = {
       "subtitulo": "Personajes que escapan de los libros, el Libro Ahogado y el último telón",
       "villano": "prospero",
       "artefacto": "baculo-de-prospero",
-      "dificultad": 2,
+      "dificultad": 3,
       "disponibles": [
         "flynn",
         "eve",
@@ -2442,7 +2446,7 @@ const DATOS_JUEGO = {
             }
           ],
           "puzle": {
-            "dificultad": 1,
+            "dificultad": 3,
             "tipo": "test",
             "pregunta": "El libro de Próspero tiene una página arrancada. En el margen se lee: «duque de Milán, isla, Ariel, Calibán». ¿A qué obra pertenecen conjuntamente estos personajes?",
             "opciones": [
@@ -2528,7 +2532,7 @@ const DATOS_JUEGO = {
               "juicio propio"
             ],
             "pista": "No es un recuerdo ni una emoción concreta. Es la capacidad de valorar una situación nueva y decidir por cuenta propia.",
-            "dificultad": 1
+            "dificultad": 3
           }
         },
         "infierno": {
@@ -2569,7 +2573,7 @@ const DATOS_JUEGO = {
             }
           ],
           "puzle": {
-            "dificultad": 2,
+            "dificultad": 3,
             "tipo": "test",
             "pregunta": "El contrato de Próspero contiene una firma auténtica, pero el testigo declara que la persona firmó bajo amenaza de muerte. ¿Qué elemento jurídico esencial está viciado?",
             "opciones": [
@@ -2699,7 +2703,7 @@ const DATOS_JUEGO = {
               "aplausos"
             ],
             "pista": "Es la respuesta del público al terminar una representación.",
-            "dificultad": 1
+            "dificultad": 4
           }
         },
         "decision_prospero": {
@@ -2762,7 +2766,7 @@ const DATOS_JUEGO = {
           "imagen": "imagenes/escenarios/m5-final.jpg",
           "capitulo": "Capítulo 5 · El último telón",
           "puzle": {
-            "dificultad": 2,
+            "dificultad": 4,
             "tipo": "secuencia",
             "opcionesDisponibles": [
               "isla",
@@ -2804,7 +2808,7 @@ const DATOS_JUEGO = {
               "renunciar al poder"
             ],
             "pista": "No consiste en esconder el báculo ni delegar su uso. Consiste en dejar de reclamar ese poder.",
-            "dificultad": 1
+            "dificultad": 4
           },
           "opciones": [
             {
@@ -2823,7 +2827,7 @@ const DATOS_JUEGO = {
       "subtitulo": "Apep, la D.O.S.A., Charlene en peligro y la Caja de Pandora",
       "villano": "apep",
       "artefacto": "caja-de-pandora",
-      "dificultad": 2,
+      "dificultad": 4,
       "disponibles": [
         "flynn",
         "eve",
@@ -2952,7 +2956,7 @@ const DATOS_JUEGO = {
             }
           ],
           "puzle": {
-            "dificultad": 1,
+            "dificultad": 3,
             "tipo": "test",
             "pregunta": "El papiro muestra a Apep atacando la barca solar durante el viaje nocturno. ¿Qué dios conduce la barca y representa al sol?",
             "opciones": [
@@ -3023,7 +3027,7 @@ const DATOS_JUEGO = {
               "permiso"
             ],
             "pista": "No es una llave física: debe concederla voluntariamente alguien que tenga derecho a recibirlo en la casa.",
-            "dificultad": 1
+            "dificultad": 3
           }
         },
         "profecia": {
@@ -3105,7 +3109,7 @@ const DATOS_JUEGO = {
             }
           ],
           "puzle": {
-            "dificultad": 2,
+            "dificultad": 4,
             "tipo": "secuencia",
             "opcionesDisponibles": [
               "Cuba",
@@ -3194,7 +3198,7 @@ const DATOS_JUEGO = {
               "la esperanza"
             ],
             "pista": "No es un mal ni un objeto: es la expectativa de que todavía puede ocurrir algo mejor.",
-            "dificultad": 1
+            "dificultad": 4
           }
         },
         "decision_apep": {
@@ -3260,7 +3264,7 @@ const DATOS_JUEGO = {
           "imagen": "imagenes/escenarios/m6-final.jpg",
           "capitulo": "Capítulo 5 · La ira del caos",
           "puzle": {
-            "dificultad": 2,
+            "dificultad": 4,
             "tipo": "secuencia",
             "opcionesDisponibles": [
               "amanecer",
@@ -3300,7 +3304,7 @@ const DATOS_JUEGO = {
               "amanecer"
             ],
             "pista": "Piensa en la última frase de la escena: la respuesta aparece en ella con otras palabras.",
-            "dificultad": 1
+            "dificultad": 4
           },
           "opciones": [
             {
@@ -3319,7 +3323,7 @@ const DATOS_JUEGO = {
       "subtitulo": "Las piedras de Alejandría, el juicio del uno y Nicole Noone",
       "villano": "nicole-inmortal",
       "artefacto": "vinculo",
-      "dificultad": 2,
+      "dificultad": 4,
       "disponibles": [
         "flynn",
         "eve",
@@ -3392,7 +3396,7 @@ const DATOS_JUEGO = {
               "el faro de alejandria"
             ],
             "pista": "Es la gran estructura luminosa levantada en la isla de Faros.",
-            "dificultad": 1
+            "dificultad": 3
           }
         },
         "fortuna": {
@@ -3462,14 +3466,16 @@ const DATOS_JUEGO = {
             }
           ],
           "puzle": {
-            "tipo": "palabra",
-            "pregunta": "Completa la palabra escondida.",
+            "tipo": "cifrado",
+            "cifrado": "HQG",
+            "desplazamiento": 3,
+            "pregunta": "El fotograma final conserva tres letras sustituidas. La claqueta anota que el cifrado avanza tres posiciones en el alfabeto; recupera la palabra que cierra la película.",
             "solucion": "END",
             "respuestasPosibles": [
               "end"
             ],
-            "pista": "Piensa en la última frase de la escena: la respuesta aparece en ella con otras palabras.",
-            "dificultad": 1
+            "pista": "El mensaje es corto. Retrocede tres posiciones por cada letra y lee el resultado completo, no letra por letra como palabras separadas.",
+            "dificultad": 3
           }
         },
         "tumbas": {
@@ -3565,7 +3571,7 @@ const DATOS_JUEGO = {
               "los secretos"
             ],
             "pista": "Es una información que se mantiene fuera del conocimiento de los demás.",
-            "dificultad": 1
+            "dificultad": 3
           }
         },
         "campanas": {
@@ -3688,7 +3694,7 @@ const DATOS_JUEGO = {
           "texto": "Nicole alza la mano y los hilos del Telar se detienen. 'Demostradme que sabéis lo que sois. ¿Para qué existe la Biblioteca?'",
           "imagen": "imagenes/escenarios/m7-recuerdos.jpg",
           "puzle": {
-            "dificultad": 2,
+            "dificultad": 4,
             "tipo": "test",
             "pregunta": "El Telar proyecta cuatro posibles juramentos. El correcto debe proteger a las personas del daño de la magia, pero también impedir que el miedo humano destruya todo lo mágico. ¿Cuál expresa el equilibrio de la Biblioteca?",
             "opciones": [
@@ -3942,7 +3948,7 @@ const DATOS_JUEGO = {
           "imagen": "imagenes/escenarios/m7-recuerdos.jpg",
           "capitulo": "La última crónica",
           "puzle": {
-            "dificultad": 2,
+            "dificultad": 4,
             "tipo": "secuencia",
             "opcionesDisponibles": [
               "memoria",
@@ -3983,7 +3989,7 @@ const DATOS_JUEGO = {
               "la libertad"
             ],
             "pista": "No es ausencia de consecuencias. Es poder elegir de forma consciente, incluso cuando la elección cuesta algo.",
-            "dificultad": 1
+            "dificultad": 4
           },
           "opciones": [
             {
