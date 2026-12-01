@@ -2235,6 +2235,8 @@ const EstadoJuego = {
     this.sonido("pagina");
     const fecha = new Date(episodio.fechaEmision + "T12:00:00").toLocaleDateString("es-ES", {day:"numeric",month:"long",year:"numeric"});
     const campanaTemporada = DATOS_JUEGO.misiones.find(m => m.id === episodio.misionId);
+    const lugaresRelacionados = (DATOS_JUEGO.lugaresTemporada || []).filter(lugar =>
+      (lugar.episodiosRelacionados || []).includes(episodio.id));
     let dialogo = document.getElementById("dialogo-ficha-episodio");
     if (!dialogo) {
       dialogo = document.createElement("dialog");
@@ -2253,6 +2255,10 @@ const EstadoJuego = {
         <section class="ficha-episodio-relaciones" aria-label="Personajes relacionados">
           <h4>Personajes relacionados</h4>
           <div class="ficha-episodio-etiquetas">${(episodio.personajesRelacionados || []).map(id => DATOS_JUEGO.personajes[id]).filter(Boolean).map(personaje => `<span class="ficha-episodio-etiqueta">${escHTML(personaje.nombre)}</span>`).join("") || "<span class='ficha-episodio-sin-datos'>Sin personajes indexados en este registro.</span>"}</div>
+        </section>
+        <section class="ficha-episodio-relaciones" aria-label="Lugares relacionados">
+          <h4>Lugares relacionados</h4>
+          <div class="ficha-episodio-etiquetas">${lugaresRelacionados.map(lugar => `<span class="ficha-episodio-etiqueta">${escHTML(lugar.nombre)}</span>`).join("") || "<span class='ficha-episodio-sin-datos'>Sin escenarios indexados en este registro.</span>"}</div>
         </section>
         <section class="ficha-episodio-campana">
           <h4>Volumen narrativo relacionado</h4>
@@ -2339,6 +2345,26 @@ const EstadoJuego = {
       }
     });
 
+    (DATOS_JUEGO.lugaresTemporada || []).forEach(lugar => {
+      const mision = DATOS_JUEGO.misiones.find(m => m.id === lugar.misionId);
+      const escena = mision && mision.escenas[lugar.escenaId];
+      const id = "lugar:" + lugar.id;
+      agregar({
+        id, tipo: "lugar", clave: lugar.id, nombre: lugar.nombre,
+        subtitulo: `Temporada ${lugar.temporada} · ${mision ? mision.titulo : "Campaña de temporada"}`,
+        descripcion: lugar.descripcion,
+        imagen: escena && escena.imagen || "", relaciones: []
+      });
+      const relacionados = [];
+      if (mision && mision.villano) relacionados.push("antagonista:" + mision.villano);
+      if (mision && mision.artefacto) relacionados.push("artefacto:" + mision.artefacto);
+      (lugar.episodiosRelacionados || []).forEach(idEpisodio => {
+        const episodio = (DATOS_JUEGO.episodiosSerie || []).find(ep => ep.id === idEpisodio);
+        (episodio && episodio.personajesRelacionados || []).forEach(idPersonaje => relacionados.push("personaje:" + idPersonaje));
+      });
+      [...new Set(relacionados)].forEach(ref => relacionar(id, ref));
+    });
+
     (DATOS_JUEGO.episodiosSerie || []).forEach(episodio => {
       const ids = (episodio.personajesRelacionados || []).map(id => "personaje:" + id);
       for (let i = 0; i < ids.length; i++) {
@@ -2396,6 +2422,12 @@ const EstadoJuego = {
         (DATOS_JUEGO.episodiosSerie || []).filter(ep => ep.temporada === idMision - 3)
           .forEach(ep => (ep.personajesRelacionados || []).forEach(id => agregar("personaje:" + id)));
       }
+    });
+
+    const escenasVisitadas = new Set(this.estado.escenasVisitadas || []);
+    (DATOS_JUEGO.lugaresTemporada || []).forEach(lugar => {
+      const claveEscena = `m${lugar.misionId}_${lugar.escenaId}`;
+      if (escenasVisitadas.has(claveEscena)) agregar("lugar:" + lugar.id);
     });
 
     const despues = [...descubiertos];
