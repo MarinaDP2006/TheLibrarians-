@@ -2434,7 +2434,7 @@ const DATOS_JUEGO = {
   "tipo": "secuencia",
   "dificultad": 4,
   "disciplina": "tecnología textil y lógica mecánica",
-  "enunciado": "Reconstruye el ciclo básico del telar: prepara los hilos longitudinales, introduce el hilo transversal, forma la trama y compacta el tejido. Descarta la herramienta de corte.",
+  "enunciado": "El esquema del telar mezcla materiales, herramientas y resultados del tejido. Identifica qué elementos intervienen realmente en la operación y reconstruye sus dependencias funcionales; una pieza pertenece a otro oficio.",
   "opcionesDisponibles": [
     "peine",
     "urdimbre",
@@ -2448,11 +2448,11 @@ const DATOS_JUEGO = {
     "trama",
     "peine"
   ],
-  "pista": "Distingue los hilos que ya están tensados de la herramienta que transporta el hilo transversal. El peine actúa después de insertar la pasada.",
+  "pista": "Clasifica cada elemento por su función y determina qué operación depende de que otra ya se haya realizado. No confundas el material trabajado con la herramienta que lo manipula.",
   "explicacion": "La urdimbre se prepara primero; la lanzadera lleva el hilo de trama; la trama queda insertada y el peine la bate para compactarla.",
   "evidencias": [
     "La urdimbre está formada por los hilos longitudinales tensados en el telar.",
-    "La lanzadera transporta la trama y el peine compacta cada pasada."
+    "La lanzadera solo puede introducir la trama cuando la urdimbre está tensada; el peine compacta la pasada después de su inserción."
   ]
 }
         },
@@ -2522,7 +2522,7 @@ const DATOS_JUEGO = {
   "tipo": "secuencia",
   "dificultad": 4,
   "disciplina": "historia medieval y protocolo feudal",
-  "enunciado": "Ordena las cuatro imágenes del homenaje feudal desde el gesto inicial hasta la confirmación pública del vínculo. Dos escenas pertenecen a ceremonias distintas.",
+  "enunciado": "Cuatro miniaturas pertenecen a un mismo homenaje feudal. Reconstruye la ceremonia a partir de los gestos y de la diferencia entre promesa, reconocimiento y concesión; descarta las imágenes de otros ritos.",
   "opcionesDisponibles": [
     "investidura",
     "coronación",
@@ -2537,7 +2537,7 @@ const DATOS_JUEGO = {
     "juramento de fidelidad",
     "investidura"
   ],
-  "pista": "Busca el orden ritual: postura de subordinación, gesto de homenaje, promesa verbal y entrega simbólica del feudo o autoridad.",
+  "pista": "Compara quién actúa en cada miniatura y qué compromiso representa. Distingue el reconocimiento mutuo de la concesión efectiva de autoridad, sin confundirlos con ceremonias de sucesión.",
   "explicacion": "El homenaje comienza con el vasallo arrodillado, continúa con las manos entre las del señor, sigue con el juramento y concluye con la investidura.",
   "evidencias": [
     "Las miniaturas muestran primero una postura de subordinación y después el gesto de las manos.",
@@ -3064,7 +3064,7 @@ const DATOS_JUEGO = {
   "tipo": "secuencia",
   "dificultad": 4,
   "disciplina": "dramaturgia y cronología",
-  "enunciado": "Reconstruye la cadena causal de los acontecimientos en la isla: la acción de Próspero desencadena un desastre marítimo, que conduce a los supervivientes a tierra y permite el enfrentamiento final.",
+  "enunciado": "Los atriles mezclan escenas de distintos momentos de la obra. Selecciona las cuatro que pertenecen al mismo episodio y ordénalas según las relaciones causales que puedan demostrarse en el texto.",
   "opcionesDisponibles": [
     "reconciliación",
     "tormenta",
@@ -3079,7 +3079,7 @@ const DATOS_JUEGO = {
     "desembarco",
     "reconciliación"
   ],
-  "pista": "No ordenes los hechos por importancia. Sigue la causalidad: primero se altera el mar, después se pierde el barco, los supervivientes llegan a la isla y finalmente se resuelve el conflicto.",
+  "pista": "Traza qué acontecimiento provoca otro y cuáles son consecuencias necesarias. Separa la intervención deliberada de Próspero de los hechos que ocurren después, y reserva la resolución para cuando ya no queden consecuencias pendientes.",
   "explicacion": "La tormenta provoca el naufragio; los supervivientes desembarcan en la isla y los acontecimientos conducen a la reconciliación.",
   "evidencias": [
     "La tormenta es una acción deliberada de Próspero.",
@@ -3626,7 +3626,7 @@ const DATOS_JUEGO = {
   "tipo": "secuencia",
   "dificultad": 4,
   "disciplina": "egiptología y ciclo solar",
-  "enunciado": "Ordena el viaje nocturno de la barca solar desde la desaparición del sol hasta su regreso. Los discos de mediodía y eclipse pertenecen a otro ritual.",
+  "enunciado": "Los discos mezclan etapas de un ciclo solar con símbolos de otra ceremonia. Identifica cuáles describen el viaje nocturno y ordénalos atendiendo a los cambios que experimentan la barca y la luz.",
   "opcionesDisponibles": [
     "amanecer",
     "combate",
@@ -3641,7 +3641,7 @@ const DATOS_JUEGO = {
     "combate",
     "amanecer"
   ],
-  "pista": "Distingue el momento en que la barca entra en el inframundo del enfrentamiento que sucede durante el viaje. El ciclo termina cuando la luz reaparece.",
+  "pista": "Separa las etapas del recorrido de los acontecimientos que suceden dentro de una de ellas. Comprueba qué símbolo marca el tránsito entre mundos y cuál solo puede corresponder al cierre del ciclo.",
   "explicacion": "El recorrido comienza con el ocaso, continúa con el descenso al inframundo, incluye el combate contra Apep y concluye con el amanecer.",
   "evidencias": [
     "El viaje nocturno comienza cuando el sol desaparece en el horizonte.",
@@ -4375,7 +4375,7 @@ const DATOS_JUEGO = {
   "tipo": "secuencia",
   "dificultad": 4,
   "disciplina": "lógica temporal y memoria",
-  "enunciado": "Ordena los cuatro recuerdos que sí ocurrieron. El origen precede a cualquier decisión; la pérdida depende de una elección previa; la memoria conserva un hecho ya vivido. Dos fichas describen futuros hipotéticos.",
+  "enunciado": "El Índice mezcla recuerdos, hipótesis y símbolos. Separa los hechos que pertenecen a una misma biografía y ordénalos según las relaciones temporales que puedan demostrarse en el expediente.",
   "opcionesDisponibles": [
     "memoria",
     "olvido",
@@ -4390,7 +4390,7 @@ const DATOS_JUEGO = {
     "pérdida",
     "memoria"
   ],
-  "pista": "Convierte las tres relaciones en restricciones: origen antes que elección, elección antes que pérdida y memoria después del hecho recordado. Descarta destino y olvido porque el expediente los marca como posibilidades, no recuerdos vividos.",
+  "pista": "Representa cada afirmación como una dependencia temporal. Elimina las fichas que describen posibilidades no vividas y comprueba que ningún efecto aparezca antes de su causa.",
   "explicacion": "El orden causal es origen, elección, pérdida y memoria: primero existe la situación, después se decide, la decisión produce una pérdida y finalmente queda el recuerdo.",
   "evidencias": [
     "El origen es condición previa a cualquier decisión.",
