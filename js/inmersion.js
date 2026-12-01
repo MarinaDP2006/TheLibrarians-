@@ -366,8 +366,8 @@
     const texto = String(escena && escena.texto || "").toLowerCase();
     const imagen = String(escena && escena.imagen || mision && mision.imagenFondo || "").toLowerCase();
     const contexto = `${titulo} ${texto}`;
-    if (/cripta|cementerio|catacumba|tumba|mausoleo|vampir|drácula|dracula/.test(contexto)) return "crypt";
     if (/templo|puerta sagrada|santuario|altar/.test(contexto)) return mision.id === 6 ? "egypt" : "temple";
+    if (/cripta|cementerio|catacumba|tumba|mausoleo|vampir|drácula|dracula/.test(contexto)) return "crypt";
     for (const [re, amb] of AMBIENTES_POR_IMAGEN) if (re.test(imagen)) return amb;
     for (const [re, amb] of LUGARES) if (re.test(contexto)) return amb;
     return this.ambienteParaMision(mision.id);
