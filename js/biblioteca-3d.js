@@ -154,10 +154,10 @@
       scene.add(shelf);
       addBox(shelf,4.9,4.8,.72,darkWood,0,2.4,0);
       addBox(shelf,4.7,4.55,.18,wood,0,2.42,.39);
+      addBox(shelf,.14,4.75,.88,wood,-2.42,2.42,.54);
+      addBox(shelf,.14,4.75,.88,wood,2.42,2.42,.54);
       for(const y of [.35,1.55,2.78,4.0,4.72]){
         addBox(shelf,4.95,.16,.9,woodLight,0,y,.58);
-        addBox(shelf,.14,4.75,.88,wood,-2.42,2.42,.54);
-        addBox(shelf,.14,4.75,.88,wood,2.42,2.42,.54);
       }
       for(let row=0;row<3;row++){
         for(let col=0;col<10;col++){
@@ -166,11 +166,9 @@
           const bx = -1.25+col*.27;
           const by = .46+row*1.22;
           const bz = .11 + ((col+shelfIndex)%3)*.018;
-          const book = makeBook(x+side*0,by,zCenter, inward, bookColor,targetIndex,false);
-          book.position.set(x,by,zCenter);
-          // La fila de libros se dispone a lo largo del frente de cada estantería.
-          book.position.add(new THREE.Vector3(Math.cos(inward)*bx,0,Math.sin(inward)*bx));
-          book.position.z += .45;
+          const book = makeBook(x,by,zCenter, inward, bookColor,targetIndex,false);
+          // El lomo mira hacia el pasillo; cada volumen queda delante del fondo de la balda.
+          book.position.set(x+Math.sin(inward)*.48,by,zCenter-Math.sin(inward)*bx);
           book.rotation.y = inward;
           book.userData.originalPosition.copy(book.position);
           book.userData.originalRotation.copy(book.rotation);
