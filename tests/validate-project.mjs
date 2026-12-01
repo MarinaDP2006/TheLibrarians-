@@ -381,8 +381,10 @@ idsRequeridos.forEach(id => {
   assert(regex.test(html), `index.html contiene el elemento con id='${id}'`);
 });
 
-assert(/<video[^>]+id=["']intro-video["'][^>]*autoplay[^>]*muted/i.test(html),
-  "La introducción incluye vídeo local con reproducción automática silenciada");
+assert(/<video[^>]+id=["']intro-video["'][^>]*muted/i.test(html) &&
+  !/<video[^>]+id=["']intro-video["'][^>]*autoplay/i.test(html) &&
+  contenidoJuego.includes('const reproduccion = video.play()'),
+  "La introducción reproduce el vídeo local después de abrir las puertas, sin autoplay prematuro");
 assert(/src=["']intro\.mp4["']/i.test(html),
   "La introducción carga el archivo intro.mp4");
 assert(/id=["']btn-intro-sonido["']/.test(html),
@@ -863,12 +865,12 @@ assert(cssBiblioteca.includes(".portal-arquitectura") && cssBiblioteca.includes(
   cssBiblioteca.includes("@media(max-width:520px)"),
   "El portal incluye salas interactivas, diseño adaptable y respeto por movimiento reducido");
 
-assert((html.match(/class="portal-video"/g) || []).length === 1,
-  "El vídeo ambiental aparece una sola vez en el portal, sin duplicar la reproducción");
-assert(html.includes('class="portal-video"') && html.includes('src="intro.mp4"') &&
+assert(!html.includes('class="portal-video"') && (html.match(/id="intro-video"/g) || []).length === 1,
+  "El vídeo de introducción aparece una sola vez y no permanece como fondo del portal");
+assert(html.includes('id="intro-video"') && html.includes('src="intro.mp4"') &&
   html.includes('poster="imagenes/escenarios/m1-biblioteca.jpg"') &&
-  cssBiblioteca.includes(".portal-video") && cssBiblioteca.includes("prefers-reduced-motion:reduce"),
-  "El portal integra el vídeo ambiental de inicio con imagen de respaldo y alternativa para movimiento reducido");
+  cssExperiencia.includes(".intro-video") && cssExperiencia.includes("prefers-reduced-motion:reduce"),
+  "La introducción cinematográfica conserva vídeo local, imagen de respaldo y tratamiento accesible");
 assert(html.includes('id="btn-portal-sonido"') && contenidoJuego.includes('on("btn-portal-sonido", "click"') &&
   contenidoJuego.includes('getElementById("btn-portal-sonido")') &&
   contenidoJuego.includes('M.play().then(() => actualizarBotonPortal(true)') &&
