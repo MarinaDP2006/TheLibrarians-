@@ -86,8 +86,7 @@ assert(todosLosPuzles.filter(p => p.tipo === "secuencia").every(p =>
 assert(todosLosPuzles.filter(p => ["palabra", "test", "cifrado"].includes(p.tipo))
   .every(p => typeof p.pregunta === "string" && p.pregunta.length > 60),
   "Los retos de palabra, deducción y cifrado presentan enunciados desarrollados");
-assert(contenidoJuego.includes('this.texto(puzle.enunciado || "Selecciona los elementos en el orden indicado por las evidencias:")'),
-  "El motor presenta el enunciado específico de cada secuencia");
+
 assert(!todosLosPuzles.some(p => ["HONOR", "ECO", "FIN"].includes(p.solucion)),
   "Se han retirado respuestas triviales heredadas del catálogo anterior");
 
@@ -235,6 +234,8 @@ assert(!html.includes('class="anexo-bajada"') && !html.includes('class="seccion-
 console.log("\n4. Validación de lógica del motor y seguridad de guardado:");
 const rutaJuego = path.join(baseDir, 'js/juego.js');
 const contenidoJuego = fs.readFileSync(rutaJuego, 'utf-8');
+assert(contenidoJuego.includes('this.texto(puzle.enunciado || "Selecciona los elementos en el orden indicado por las evidencias:")'),
+  "El motor presenta el enunciado específico de cada secuencia");
 const contenidoInmersion = fs.readFileSync(path.join(baseDir, 'js/inmersion.js'), 'utf-8');
 const contenidoDialogos = fs.readFileSync(path.join(baseDir, 'js/dialogos.js'), 'utf-8');
 const contenidoHTML = fs.readFileSync(path.join(baseDir, 'index.html'), 'utf-8');
