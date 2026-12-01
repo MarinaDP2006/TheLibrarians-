@@ -29,10 +29,10 @@ La inspección de los datos de las siete campañas arroja esta distribución:
 | Las Minas del Rey Salomón | 13 | 3 |
 | La Maldición del Cáliz de Judas | 12 | 3 |
 | La Corona del Rey Arturo | 27 | 8 |
-| La Tempestad de Próspero | 16 | 6 |
-| El Dios del Caos | 16 | 6 |
+| La Tempestad de Próspero | 22 | 6 |
+| El Dios del Caos | 21 | 6 |
 | El Vínculo | 31 | 6 |
-| **Total** | **131** | **35** |
+| **Total** | **142** | **35** |
 
 La auditoría de grafo ha comprobado que todas las referencias de opciones apuntan a escenas existentes dentro de su campaña. También se han tenido en cuenta las transiciones especiales por cuenta atrás y por nivel de Caos: con esas aristas incluidas, las **131 escenas son alcanzables desde el inicio**. Por tanto, no se debe confundir una escena con cero opciones entrantes ordinarias con una escena inalcanzable.
 
@@ -48,11 +48,20 @@ Se han añadido cuatro escenas a cada campaña cinematográfica, sin crear acert
 
 Las nuevas escenas tienen enlaces explícitos y forman parte del recorrido principal; no son entradas huérfanas añadidas para aumentar el contador. Las pruebas automáticas verifican cada bifurcación y convergencia.
 
+## Expansión de los arcos de temporada dos y tres
+
+La segunda entrega amplía dos arcos que antes comprimían demasiados episodios en una única transición:
+
+- **Temporada 2 · La Tempestad de Próspero:** seis escenas nuevas para el bucle temporal del centro de investigación, el núcleo que lo mantiene, la salida del ciclo, las vidas ideales del pueblo, la intervención de Ariel y el viaje de Flynn y Eve a Londres en 1611 para coordinarse con Shakespeare.
+- **Temporada 3 · El Dios del Caos:** cinco escenas nuevas para la convención demoníaca y el artefacto adherido a Cassandra, la visión de Eve y la profecía, el retiro de vampiros que han encontrado una forma de caminar bajo el sol, la defensa de Shangri-La y el asedio simultáneo de D.O.S.A. y Apep a la Biblioteca.
+
+Las rutas se integran en los puntos de la campaña donde tienen sentido y vuelven a converger con el arco principal. No se han creado once misiones independientes ni se han añadido acertijos para inflar el contador: se amplían las escenas, decisiones y consecuencias narrativas de los episodios.
+
 ## Qué no se ha hecho todavía
 
 - No se han inventado 42 aventuras independientes.
 - No se ha dividido artificialmente cada arco de temporada en misiones sin diseño narrativo.
-- No se han ampliado todavía los cuatro arcos de temporada ni se han convertido los 42 episodios en aventuras independientes.
+- No se han ampliado todavía los arcos de las temporadas uno y cuatro. Tampoco se han convertido los 42 episodios en aventuras independientes.
 - No se han convertido los 42 episodios en aventuras independientes. El PR #17 ya aporta la reescritura integral de los 35 acertijos, con cuatro niveles, disciplinas, evidencias y explicaciones; este PR hereda esa base.
 - No se ha hecho una partida manual completa ni una revisión visual de todos los recorridos.
 
@@ -60,7 +69,7 @@ Las nuevas escenas tienen enlaces explícitos y forman parte del recorrido princ
 
 1. Auditar el grafo de escenas de cada campaña: inicio, rutas alternativas, convergencias, escenas opcionales, cierres y referencias rotas.
 2. Revisar la continuidad entre escenas y la coherencia de los artefactos, antagonistas y lugares.
-3. Diseñar la expansión de los arcos de temporada para que cada episodio tenga una función narrativa reconocible, evitando repetir el mismo patrón de misión.
+3. Completar la expansión de los arcos de las temporadas uno y cuatro para que los episodios pendientes tengan funciones narrativas reconocibles, evitando repetir el mismo patrón de misión.
 4. Implementar por entregas las escenas y decisiones adicionales, con validación de enlaces y guardado de progreso.
 5. Verificar que todas las elecciones de protagonista siguen permitidas y que Flynn conserva su papel en los relatos que le corresponden.
 
@@ -70,4 +79,4 @@ La suite CI del commit histórico `1740128fd380b26f9773696bce23705b7e0c9477` ter
 
 - Se añaden pruebas para exigir que los 42 episodios tengan un `misionId` válido según su temporada.
 - Se comprueba que las fichas muestran el arco vinculado y siguen distinguiendo catálogo de aventura jugable.
-- La validación estática combinada confirma 131 escenas alcanzables, 35 acertijos con metadatos completos y rutas alternativas verificadas en las tres campañas cinematográficas.\n- Falta CI del commit actual y una partida manual con revisión visual.
+- La validación estática combinada confirma 142 escenas alcanzables, 35 acertijos con metadatos completos y rutas alternativas verificadas en las tres campañas cinematográficas y en los arcos de las temporadas dos y tres.\n- Falta CI del commit actual y una partida manual con revisión visual.
