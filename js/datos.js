@@ -5210,6 +5210,7 @@ const DATOS_JUEGO = {
       "escenaId": "anexo_jenkins",
       "nombre": "Anexo de la Biblioteca",
       "descripcion": "La sede oculta bajo un puente colgante. Jenkins mantiene aquí el acceso a la información de la Biblioteca y consulta el Libro de los Recortes para seguir los despertares de la magia.",
+      "imagen": "imagenes/escenarios/m4-anexo.jpg",
       "episodiosRelacionados": [
         "s1e10"
       ]
@@ -5287,6 +5288,18 @@ const DATOS_JUEGO = {
       "escenaId": "inicio",
       "nombre": "Excavación de Egipto",
       "descripcion": "Un yacimiento bajo la arena donde los arqueólogos empiezan a enloquecer tras el despertar de Apep, la serpiente que amenaza el ciclo solar.",
+      "episodiosRelacionados": [
+        "s3e01"
+      ]
+    },
+    {
+      "id": "museo-cientifico-apep",
+      "temporada": 3,
+      "misionId": 6,
+      "escenaId": "inicio",
+      "nombre": "Museo científico",
+      "descripcion": "Museo donde los Bibliotecarios investigan las señales relacionadas con Apep y buscan advertencias ocultas entre las figuras y exposiciones. La referencia procede de la sinopsis del episodio «And the Rise of Chaos».",
+      "imagen": "imagenes/escenarios/m4-museo.jpg",
       "episodiosRelacionados": [
         "s3e01"
       ]
