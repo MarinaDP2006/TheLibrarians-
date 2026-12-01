@@ -23,17 +23,11 @@
     <section class="enc-portada">
       <p class="enc-kicker">ARCHIVO DEL ANEXO · PORTLAND</p>
       <h1>Enciclopedia <em>de la Biblioteca</em></h1>
-      <p>Los registros no se consultan en tarjetas: se abren como volúmenes del archivo. Cada ficha conserva sus referencias, su procedencia y las páginas que la Biblioteca ha permitido descubrir.</p>
+      <p>El archivo está abierto desde el primer acceso. Consulta las fichas completas, sus imágenes, procedencias, referencias, relaciones, episodios y películas sin necesitar una partida.</p>
       <div class="enc-portada-regla"><span></span> <b>ARCHIVO CLASIFICADO</b> <span></span></div>
     </section>
     <section class="enc-control" aria-label="Herramientas de consulta">
-      <div class="enc-progreso">
-        <div><span class="enc-label">ARCHIVO PERSONAL</span><strong id="enc-perfil">Perfil activo</strong></div>
-        <label for="enc-perfil-select" class="sr-only">Perfil de partida</label>
-        <select id="enc-perfil-select" aria-label="Seleccionar perfil"></select>
-        <div class="enc-progreso-dato"><strong id="enc-progreso-num">0 / 0</strong><span>registros descubiertos</span></div>
-      </div>
-      <div class="enc-barra" aria-hidden="true"><span id="enc-barra-progreso"></span></div>
+      <p id="enc-total-registros" class="enc-total-registros" aria-live="polite">Cargando catálogo completo…</p>
       <div class="enc-busqueda">
         <label class="sr-only" for="enc-buscar">Buscar en la enciclopedia</label>
         <input id="enc-buscar" type="search" placeholder="Buscar persona, artefacto, biblioteca, línea ley o fenómeno mágico…" autocomplete="off">
@@ -52,10 +46,12 @@
         <button class="enc-filtro" data-filtro="dependencia" aria-pressed="false">Salas y dependencias</button>
         <button class="enc-filtro" data-filtro="linea" aria-pressed="false">Líneas ley</button>
         <button class="enc-filtro" data-filtro="magia" aria-pressed="false">Magia</button>
+        <button class="enc-filtro" data-filtro="pelicula" aria-pressed="false">Películas</button>
+        <button class="enc-filtro" data-filtro="episodio" aria-pressed="false">Episodios</button>
       </nav>
     </section>
     <div id="enc-resultados" class="enc-resultados enc-estanterias" aria-live="polite"></div>
-    <p class="enc-nota">Los registros sellados forman parte del catálogo, pero sus detalles permanecen ocultos hasta que la partida los descubra.</p>
+    <p class="enc-nota">Archivo de consulta independiente del progreso del juego. Todos los registros disponibles se muestran desde el primer acceso.</p>
   </main>
   <dialog id="enc-dialogo" class="enc-dialogo" aria-label="Ficha de archivo"></dialog>
   <footer class="enc-footer">THE LIBRARIANS · CRÓNICAS DEL ANEXO <span>ARCHIVO DE CONSULTA · FAN PROJECT</span></footer>
