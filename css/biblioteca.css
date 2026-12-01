@@ -69,3 +69,20 @@ body.en-biblioteca { overflow:hidden; }
 @media(max-width:850px) { .portal-arquitectura{grid-template-columns:repeat(2,minmax(0,1fr))}.portal-sala{min-height:210px}.portal-contenido{padding-top:2.5rem} }
 @media(max-width:520px) { .portal-cabecera,.portal-footer{padding:.9rem 1rem}.portal-sello{font-size:.48rem;letter-spacing:.1em}.portal-contenido{width:calc(100% - 1.25rem);padding:2rem 0 1.4rem}.portal-lema{margin:.8rem auto 1.5rem}.portal-arquitectura{grid-template-columns:1fr 1fr}.portal-sala{min-height:190px;padding:1.2rem .65rem}.portal-sala-icono{width:55px;height:55px;font-size:2rem}.portal-sala strong{font-size:.82rem}.portal-sala small{font-size:.72rem}.portal-sala-acceso{font-size:.48rem}.portal-pie-contenido{flex-wrap:wrap;justify-content:center}.menu-volver{position:static;display:block;margin:0 auto 1.2rem}.menu-cronicas-marco{padding:1.4rem 1rem}.menu-opcion{grid-template-columns:28px 1fr 18px;gap:.55rem;padding:.75rem}.menu-opcion small{font-size:.7rem} }
 @media(prefers-reduced-motion:reduce) { .portal-luz,.portal-polvo,.menu-cronicas-marco{animation:none!important}.portal-sala,.portal-sala-icono,.menu-opcion{transition:none!important}.portal-sala:hover,.menu-opcion:hover{transform:none} }
+
+
+/* Portal cinematográfico: vídeo ambiental, biblioteca visible y control de música. */
+.portal-biblioteca{background:#08090b}
+.portal-atmosfera{z-index:-1}
+.portal-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.34;filter:brightness(.58) saturate(.62) contrast(1.08);transform:scale(1.035)}
+.portal-biblioteca::before{z-index:0;background:linear-gradient(90deg,rgba(7,8,9,.9),rgba(8,9,10,.53) 48%,rgba(7,8,9,.88)),linear-gradient(180deg,rgba(5,6,7,.35),rgba(5,6,7,.76) 78%,#08090b)}
+.portal-atmosfera{z-index:0}
+.portal-cabecera,.portal-contenido,.portal-footer{position:relative;z-index:1}
+.portal-sonido{display:inline-flex;align-items:center;gap:.55rem;padding:.55rem .8rem;border:1px solid rgba(199,166,109,.32);color:#d8c49b;background:rgba(5,7,8,.55);font:600 .58rem var(--font-display,Georgia,serif);letter-spacing:.14em;cursor:pointer;transition:background .25s,border-color .25s}
+.portal-sonido:hover,.portal-sonido:focus-visible{background:rgba(199,166,109,.13);border-color:rgba(199,166,109,.7)}
+.portal-sonido[aria-pressed="false"]{color:#9e9587}
+.portal-sala{background-blend-mode:normal}
+.portal-sala-lectura{background-image:linear-gradient(180deg,rgba(14,13,12,.46),rgba(8,9,10,.96)),url("../imagenes/escenarios/m4-anexo.jpg");background-size:cover;background-position:center}
+.portal-sala-artefactos{background-image:linear-gradient(180deg,rgba(14,13,12,.55),rgba(8,9,10,.96)),url("../imagenes/escenarios/m4-museo.jpg");background-size:cover;background-position:center}
+@media(max-width:520px){.portal-sonido{padding:.48rem .58rem}.portal-sonido span{font-size:.48rem}.portal-video{opacity:.23}}
+@media(prefers-reduced-motion:reduce){.portal-video{display:none}}
