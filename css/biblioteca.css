@@ -1,0 +1,70 @@
+/* Portal inmersivo de la Biblioteca */
+.portal-biblioteca {
+  --portal-oro:#c7a66d; --portal-marfil:#e9dfca; --portal-muted:#a99b83;
+  position:fixed; inset:0; z-index:1000; display:flex; flex-direction:column; min-height:100svh;
+  overflow:auto; isolation:isolate; color:var(--portal-marfil);
+  background:
+    linear-gradient(90deg,rgba(8,9,10,.94),rgba(13,13,14,.62) 48%,rgba(8,9,10,.92)),
+    radial-gradient(ellipse at 50% 35%,rgba(133,99,53,.28),transparent 54%),
+    linear-gradient(180deg,#161412,#08090b 75%);
+}
+.portal-biblioteca::before { content:""; position:absolute; inset:0; z-index:-1; opacity:.34; pointer-events:none;
+  background:
+    repeating-linear-gradient(90deg,transparent 0 7.8%,rgba(199,166,109,.13) 7.9%,transparent 8.1% 16.4%),
+    linear-gradient(180deg,transparent 0 17%,rgba(199,166,109,.16) 17.1%,transparent 17.3% 77%,rgba(199,166,109,.14) 77.2%,transparent 77.4%);
+  mask-image:linear-gradient(180deg,transparent,#000 15%,#000 85%,transparent);
+}
+.portal-atmosfera { position:absolute; inset:0; z-index:-1; overflow:hidden; pointer-events:none; }
+.portal-luz { position:absolute; width:38vw; height:75vh; top:-15vh; filter:blur(48px); opacity:.12; background:#d0a76b; transform:rotate(18deg); animation:portal-luz 13s ease-in-out infinite alternate; }
+.portal-luz-uno { left:18%; } .portal-luz-dos { right:12%; animation-delay:-6s; opacity:.08; }
+.portal-polvo { position:absolute; inset:0; opacity:.2; background-image:radial-gradient(#d7bd8a .65px,transparent .8px); background-size:43px 47px; animation:portal-polvo 28s linear infinite; }
+.portal-cabecera,.portal-footer { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1.15rem clamp(1.2rem,4vw,4rem); border-bottom:1px solid rgba(199,166,109,.22); }
+.portal-marca { display:flex; align-items:center; gap:.75rem; color:var(--portal-marfil); text-decoration:none; font:600 .78rem/1 var(--font-display,Georgia,serif); letter-spacing:.2em; }
+.portal-marca img { filter:drop-shadow(0 0 12px rgba(199,166,109,.28)); }
+.portal-sello,.portal-footer { color:var(--portal-muted); font:600 .59rem/1.5 var(--font-display,Georgia,serif); letter-spacing:.17em; }
+.portal-contenido { width:min(1160px,calc(100% - 2.5rem)); margin:auto; padding:clamp(2.5rem,7vh,5.5rem) 0 2.4rem; text-align:center; }
+.portal-kicker { margin:0 0 .85rem; color:var(--portal-oro); font:600 .65rem/1.5 var(--font-display,Georgia,serif); letter-spacing:.3em; }
+.portal-contenido h1,.menu-cronicas h2 { margin:0; color:#f1e7d4; font:600 clamp(2.8rem,7vw,5.7rem)/1.08 var(--font-display,Georgia,serif); letter-spacing:.025em; text-shadow:0 5px 35px rgba(0,0,0,.8); }
+.portal-lema { max-width:42rem; margin:1.1rem auto 2.7rem; color:#c6b99f; font:italic clamp(1rem,2vw,1.3rem)/1.65 var(--font-body,Georgia,serif); }
+.portal-arquitectura { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1px; border:1px solid rgba(199,166,109,.28); background:rgba(199,166,109,.25); box-shadow:0 24px 80px rgba(0,0,0,.45); }
+.portal-sala { position:relative; min-height:245px; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:.65rem; padding:1.5rem 1rem 1.4rem; overflow:hidden; color:var(--portal-marfil); text-decoration:none; background:linear-gradient(180deg,rgba(22,20,18,.48),rgba(8,9,10,.96)),radial-gradient(ellipse at 50% 20%,rgba(191,151,87,.24),transparent 65%),#151311; transition:background .45s ease,transform .45s cubic-bezier(.2,.7,.2,1); }
+.portal-sala::before { content:""; position:absolute; inset:13px; border:1px solid rgba(199,166,109,.13); pointer-events:none; transition:inset .45s ease,border-color .45s ease; }
+.portal-sala::after { content:""; position:absolute; top:-30%; left:50%; width:1px; height:70%; background:linear-gradient(transparent,rgba(221,189,132,.3),transparent); transform:rotate(20deg); opacity:.6; }
+.portal-sala:hover,.portal-sala:focus-visible { z-index:1; transform:translateY(-7px); background:linear-gradient(180deg,rgba(50,38,25,.45),rgba(8,9,10,.95)),radial-gradient(ellipse at 50% 20%,rgba(191,151,87,.36),transparent 65%),#151311; }
+.portal-sala:hover::before,.portal-sala:focus-visible::before { inset:8px; border-color:rgba(199,166,109,.5); }
+.portal-sala-numero { position:absolute; top:1.2rem; left:1.3rem; color:rgba(199,166,109,.7); font:italic 1rem Georgia,serif; }
+.portal-sala-icono { display:grid; place-items:center; width:74px; height:74px; margin-bottom:.45rem; border:1px solid rgba(199,166,109,.42); border-radius:50%; color:#d5b77f; font:2.6rem/1 Georgia,serif; box-shadow:0 0 30px rgba(199,166,109,.08),inset 0 0 24px rgba(199,166,109,.08); transition:transform .55s ease,box-shadow .55s ease; }
+.portal-sala:hover .portal-sala-icono { transform:translateY(-5px) rotate(8deg); box-shadow:0 0 35px rgba(199,166,109,.24),inset 0 0 24px rgba(199,166,109,.12); }
+.portal-sala strong { font:600 1rem/1.3 var(--font-display,Georgia,serif); letter-spacing:.025em; }
+.portal-sala small { min-height:2.8em; color:var(--portal-muted); font:.83rem/1.45 var(--font-body,Georgia,serif); }
+.portal-sala-acceso { margin-top:.3rem; color:var(--portal-oro); font:600 .57rem/1.5 var(--font-display,Georgia,serif); letter-spacing:.17em; }
+.portal-sala-cronicas { background:linear-gradient(180deg,rgba(42,34,25,.52),rgba(8,9,10,.97)),radial-gradient(ellipse at 50% 20%,rgba(199,166,109,.3),transparent 65%),#151311; }
+.portal-pie-contenido { display:flex; justify-content:space-between; gap:1rem; margin-top:1.5rem; color:#8d806c; font:600 .56rem/1.5 var(--font-display,Georgia,serif); letter-spacing:.16em; }
+.portal-estado { color:#b5a27e; } .portal-estado i { display:inline-block; width:6px; height:6px; margin-right:.45rem; border-radius:50%; background:#9aab79; box-shadow:0 0 10px #9aab79; }
+.portal-footer { border-top:1px solid rgba(199,166,109,.2); border-bottom:0; } .portal-footer a { color:var(--portal-oro); text-decoration:none; }
+.menu-cronicas { position:fixed; inset:0; z-index:1001; display:grid; place-items:center; overflow:auto; padding:2rem 1rem; color:var(--portal-marfil); background:radial-gradient(ellipse at 50% 25%,rgba(112,82,46,.3),transparent 55%),rgba(7,8,9,.97); backdrop-filter:blur(14px); }
+.menu-cronicas[hidden] { display:none; }
+.menu-cronicas-marco { position:relative; width:min(680px,100%); padding:clamp(1.5rem,5vw,3.2rem); border:1px solid rgba(199,166,109,.38); background:linear-gradient(145deg,rgba(38,30,22,.95),rgba(11,12,13,.98)); box-shadow:0 25px 100px #000; text-align:center; animation:menu-aparecer .55s ease both; }
+.menu-cronicas-marco::before { content:""; position:absolute; inset:9px; border:1px solid rgba(199,166,109,.13); pointer-events:none; }
+.menu-volver { position:absolute; top:1.1rem; left:1.25rem; padding:.45rem 0; border:0; color:#b6a78e; background:none; font:600 .57rem var(--font-display,Georgia,serif); letter-spacing:.12em; cursor:pointer; }
+.menu-cronicas h2 { margin-top:1.4rem; font-size:clamp(2.2rem,6vw,3.8rem); }
+.menu-cronicas-intro { margin:.8rem auto 1.8rem; color:#b9aa91; font:italic 1rem/1.6 var(--font-body,Georgia,serif); }
+.menu-opciones { display:grid; gap:.65rem; text-align:left; }
+.menu-opcion { display:grid; grid-template-columns:42px 1fr 24px; align-items:center; gap:1rem; width:100%; min-height:76px; padding:.9rem 1rem; border:1px solid rgba(199,166,109,.24); color:var(--portal-marfil); background:rgba(255,255,255,.025); text-decoration:none; cursor:pointer; transition:background .25s ease,border-color .25s ease,transform .25s ease; }
+.menu-opcion:hover:not(:disabled),.menu-opcion:focus-visible { transform:translateX(4px); border-color:rgba(199,166,109,.72); background:rgba(199,166,109,.1); }
+.menu-opcion:disabled { opacity:.4; cursor:not-allowed; }
+.menu-opcion-numero { color:var(--portal-oro); font:italic 1rem Georgia,serif; }
+.menu-opcion strong,.menu-opcion small { display:block; } .menu-opcion strong { font:600 .9rem var(--font-display,Georgia,serif); } .menu-opcion small { margin-top:.32rem; color:#aa9b84; font:.78rem/1.4 var(--font-body,Georgia,serif); }
+.menu-opcion>b { color:var(--portal-oro); font-size:1.2rem; font-weight:400; text-align:right; }
+.menu-opcion-principal { background:rgba(199,166,109,.09); border-color:rgba(199,166,109,.42); }
+.menu-opcion-secundaria { margin-top:.35rem; background:transparent; }
+.menu-estado-guardado { min-height:1.2em; margin:1rem 0 0; color:#a99b83; font:.75rem/1.4 var(--font-body,Georgia,serif); }
+.visualmente-oculto { position:absolute!important; width:1px!important; height:1px!important; padding:0!important; margin:-1px!important; overflow:hidden!important; clip:rect(0,0,0,0)!important; white-space:nowrap!important; border:0!important; }
+body.en-biblioteca .hud-superior,body.en-biblioteca .area-juego,body.en-biblioteca #btn-radio,body.en-biblioteca .pie-pagina,body.en-biblioteca #pantalla-intro { visibility:hidden; pointer-events:none; }
+body.en-biblioteca { overflow:hidden; }
+@keyframes portal-luz { from{transform:translateX(-3vw) rotate(18deg)} to{transform:translateX(4vw) rotate(24deg)} }
+@keyframes portal-polvo { from{transform:translate3d(0,0,0)} to{transform:translate3d(-30px,-45px,0)} }
+@keyframes menu-aparecer { from{opacity:0;transform:translateY(12px) scale(.985)} to{opacity:1;transform:translateY(0) scale(1)} }
+@media(max-width:850px) { .portal-arquitectura{grid-template-columns:repeat(2,minmax(0,1fr))}.portal-sala{min-height:210px}.portal-contenido{padding-top:2.5rem} }
+@media(max-width:520px) { .portal-cabecera,.portal-footer{padding:.9rem 1rem}.portal-sello{font-size:.48rem;letter-spacing:.1em}.portal-contenido{width:calc(100% - 1.25rem);padding:2rem 0 1.4rem}.portal-lema{margin:.8rem auto 1.5rem}.portal-arquitectura{grid-template-columns:1fr 1fr}.portal-sala{min-height:190px;padding:1.2rem .65rem}.portal-sala-icono{width:55px;height:55px;font-size:2rem}.portal-sala strong{font-size:.82rem}.portal-sala small{font-size:.72rem}.portal-sala-acceso{font-size:.48rem}.portal-pie-contenido{flex-wrap:wrap;justify-content:center}.menu-volver{position:static;display:block;margin:0 auto 1.2rem}.menu-cronicas-marco{padding:1.4rem 1rem}.menu-opcion{grid-template-columns:28px 1fr 18px;gap:.55rem;padding:.75rem}.menu-opcion small{font-size:.7rem} }
+@media(prefers-reduced-motion:reduce) { .portal-luz,.portal-polvo,.menu-cronicas-marco{animation:none!important}.portal-sala,.portal-sala-icono,.menu-opcion{transition:none!important}.portal-sala:hover,.menu-opcion:hover{transform:none} }
