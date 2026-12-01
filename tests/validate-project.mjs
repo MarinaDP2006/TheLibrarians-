@@ -227,10 +227,49 @@ assert(DATOS.misiones.every(m => Object.values(m.escenas).filter(e => e.puzle).l
 assert(Object.keys(DATOS.personajes).length === 11, `Existen exactamente 11 personajes (Encontrados: ${Object.keys(DATOS.personajes).length})`);
 assert(Object.keys(DATOS.villanos).length === 11, `Existen exactamente 11 villanos (Encontrados: ${Object.keys(DATOS.villanos).length})`);
 assert(Object.keys(DATOS.artefactos).length === 11, `Existen exactamente 11 artefactos (Encontrados: ${Object.keys(DATOS.artefactos).length})`);
+
+// Integridad de identificadores: las claves del catálogo y los IDs públicos deben ser únicos.
+const catalogosConId = [
+  ["personajes", Object.entries(DATOS.personajes || {})],
+  ["antagonistas", Object.entries(DATOS.villanos || {})],
+  ["artefactos", Object.entries(DATOS.artefactos || {})],
+  ["episodios", (DATOS.episodiosSerie || []).map(registro => [registro.id, registro])],
+  ["lugares", (DATOS.lugaresTemporada || []).map(registro => [registro.id, registro])],
+  ["películas", (DATOS.archivoPeliculas || []).map(registro => [registro.id, registro])]
+];
+assert(catalogosConId.every(([, entradas]) =>
+  entradas.every(([clave, registro]) => Boolean(clave) && registro.id === clave) &&
+  new Set(entradas.map(([clave]) => clave)).size === entradas.length
+), "Todos los catálogos mantienen IDs no vacíos, coherentes con sus claves y sin duplicados");
 assert(Object.values(DATOS.artefactos).every(a => !a.imagen || fs.existsSync(path.join(baseDir, a.imagen))),
   "Los artefactos solo referencian imágenes existentes o usan el recurso alternativo");
 assert(Object.values(DATOS.villanos).every(v => !v.imagen || fs.existsSync(path.join(baseDir, v.imagen))),
   "Los antagonistas solo referencian imágenes existentes o usan el recurso alternativo");
+
+// Integridad del inventario visual: personajes, fondos y escenas también deben existir.
+const referenciasImagenes = [
+  ...Object.values(DATOS.personajes || {}).map(p => p.imagen),
+  ...Object.values(DATOS.artefactos || {}).map(a => a.imagen),
+  ...Object.values(DATOS.villanos || {}).map(v => v.imagen),
+  ...(DATOS.misiones || []).flatMap(m => [
+    m.imagenFondo,
+    ...Object.values(m.escenas || {}).map(escena => escena.imagen)
+  ])
+].filter(Boolean);
+const imagenesFaltantes = [...new Set(referenciasImagenes)]
+  .filter(ruta => !fs.existsSync(path.join(baseDir, ruta)));
+assert(imagenesFaltantes.length === 0,
+  `Todas las referencias visuales de personajes, artefactos, amenazas y escenas existen (faltan: ${imagenesFaltantes.join(", ")})`);
+
+const carpetasVisuales = ["personajes", "artefactos", "villanos", "escenarios"];
+const imagenesDisponibles = carpetasVisuales.flatMap(carpeta =>
+  fs.readdirSync(path.join(baseDir, "imagenes", carpeta))
+    .filter(nombre => /\.(png|jpe?g|webp|gif)$/i.test(nombre))
+    .map(nombre => `imagenes/${carpeta}/${nombre}`)
+);
+const referenciasUnicas = new Set(referenciasImagenes);
+const imagenesSinReferencia = imagenesDisponibles.filter(ruta => !referenciasUnicas.has(ruta));
+console.log(`  [INFO] Recursos visuales sin referencia en datos: ${imagenesSinReferencia.length ? imagenesSinReferencia.join(", ") : "ninguno"}`);
 
 
 ["decision_lanza", "decision_salomon", "decision_caliz"].forEach(id => {
@@ -545,6 +584,8 @@ assert(html.includes('id="tab-enciclopedia"') && html.includes('id="enciclopedia
   "La enciclopedia tiene una pestaña y un panel propios en el Anexo");
 const registrosEnciclopedia = EstadoJuego.obtenerRegistrosEnciclopedia();
 const idsEnciclopedia = new Set(registrosEnciclopedia.map(r => r.id));
+assert(idsEnciclopedia.size === registrosEnciclopedia.length,
+  "La enciclopedia no genera identificadores duplicados entre sus registros");
 assert(["personaje", "artefacto", "antagonista", "lugar"].every(tipo => registrosEnciclopedia.some(r => r.tipo === tipo)),
   "La enciclopedia contiene personajes, artefactos, antagonistas y lugares");
 assert(registrosEnciclopedia.every(r => r.relaciones.every(id => idsEnciclopedia.has(id))),
@@ -752,6 +793,10 @@ assert(html.includes('href="enciclopedia.html"') && html.includes('id="tab-encic
   "El Anexo enlaza a la enciclopedia como página independiente");
 assert(htmlEnciclopedia.includes('id="enc-resultados"') && htmlEnciclopedia.includes('id="enc-buscar"'),
   "La enciclopedia independiente incorpora resultados y búsqueda");
+assert(htmlEnciclopedia.includes('href="index.html"') &&
+  htmlEnciclopedia.includes('href="css/estilo.css"') &&
+  htmlEnciclopedia.includes('src="js/datos.js"'),
+  "El juego y la enciclopedia son páginas del mismo sitio y comparten estilos y datos");
 assert(["personaje", "artefacto", "antagonista", "lugar"].every(tipo => jsEnciclopedia.includes('tipo:"' + tipo + '"')),
   "La enciclopedia independiente conserva las cuatro categorías de archivo");
 assert(jsEnciclopedia.includes("TheLibrarians_Perfil_v2:") &&
@@ -761,6 +806,41 @@ assert(jsEnciclopedia.includes("TheLibrarians_Perfil_v2:") &&
 assert(cssEnciclopedia.includes("@media(prefers-reduced-motion:reduce)") &&
   cssEnciclopedia.includes(".enc-card:hover"),
   "La enciclopedia incorpora microinteracciones y respeta movimiento reducido");
+assert(jsEnciclopedia.includes("normalizarTexto") &&
+  jsEnciclopedia.includes("r.descripcion") &&
+  jsEnciclopedia.includes("busqueda=normalizarTexto"),
+  "La búsqueda encuentra nombres, subtítulos y descripciones sin distinguir acentos");
+assert(jsEnciclopedia.includes("aria-label", jsEnciclopedia.indexOf("function renderizar")) &&
+  jsEnciclopedia.includes("Prueba con otro término o cambia la categoría"),
+  "La enciclopedia anuncia el total de resultados y ofrece un estado vacío útil");
+assert(jsEnciclopedia.includes("enc-card-desc") && cssEnciclopedia.includes(".enc-card-desc"),
+  "Las fichas descubiertas muestran un extracto breve de su descripción");
+assert(jsEnciclopedia.includes('tipo:"PELÍCULA"') &&
+  jsEnciclopedia.includes('tipo:"EPISODIO"') &&
+  jsEnciclopedia.includes("renderizarReferencias"),
+  "Las fichas de lugares muestran su película o los episodios de origen");
+assert(jsEnciclopedia.includes("ref.titulo") && jsEnciclopedia.includes("ref.detalle") &&
+  jsEnciclopedia.includes("r.referencias"),
+  "Las referencias cronológicas también se pueden localizar desde la búsqueda");
+assert(htmlEnciclopedia.includes("Archivo de consulta del Anexo") &&
+  !htmlEnciclopedia.includes("Archivo independiente de la Biblioteca"),
+  "Los metadatos presentan la enciclopedia como parte del Anexo y del mismo sitio");
+
+// Portal de entrada: Biblioteca y selección explícita del modo de acceso.
+const cssBiblioteca = fs.readFileSync(path.join(baseDir, "css/biblioteca.css"), "utf-8");
+assert(html.includes('id="portal-biblioteca"') && html.includes('id="portal-ir-cronicas"') &&
+  html.includes('href="enciclopedia.html"'),
+  "La página inicial presenta la Biblioteca y enlaza con su archivo de conocimiento");
+assert(["cronicas-continuar", "cronicas-nueva", "cronicas-cargar", "cronicas-seguir-biblioteca"]
+  .every(id => html.includes('id="' + id + '"')),
+  "El acceso a Crónicas ofrece continuar, nueva partida, cargar archivo o permanecer en Biblioteca");
+assert(contenidoJuego.includes('TheLibrarians_PerfilActivo_v2') && contenidoJuego.includes("continuarDesdePortal") &&
+  contenidoJuego.includes("cargarDesdePortal") && contenidoJuego.includes("iniciarDesdePortal"),
+  "La continuidad y la importación reutilizan el guardado local y el creador de personaje existentes");
+assert(cssBiblioteca.includes(".portal-arquitectura") && cssBiblioteca.includes(".portal-sala:hover") &&
+  cssBiblioteca.includes("@media(prefers-reduced-motion:reduce)") &&
+  cssBiblioteca.includes("@media(max-width:520px)"),
+  "El portal incluye salas interactivas, diseño adaptable y respeto por movimiento reducido");
 
 // Renovación visual de la introducción y controles de interfaz.
 // Se normaliza el CSS porque las hojas del proyecto no requieren espacios entre tokens.
@@ -768,6 +848,7 @@ const cssExperiencia = fs.readFileSync(path.join(baseDir, "css/experiencia.css")
 const cssExperienciaNormalizado = cssExperiencia.replace(/\s+/g, "");
 assert(html.includes('href="css/experiencia.css"') && html.includes('class="intro-lema"'),
   "La introducción carga su capa visual y presenta una línea narrativa");
+
 assert(cssExperiencia.includes(".intro-video") && cssExperiencia.includes(".intro-lema") &&
   cssExperienciaNormalizado.includes("@media(prefers-reduced-motion:reduce)"),
   "La introducción tiene tratamiento cinematográfico accesible y movimiento reducido");
