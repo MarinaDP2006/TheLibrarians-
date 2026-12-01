@@ -907,19 +907,27 @@ const DATOS_JUEGO = {
         "puzle_puerta": {
           "id": "puzle_puerta",
           "titulo": "Enigma de la Puerta Sagrada",
-          "texto": "En el dintel está escrito: 'No tengo voz y hablo; no tengo oídos y escucho. No tengo cuerpo, pero el viento me da vida. ¿Qué soy?'",
+          "texto": "El globo del Anexo proyecta sobre el mapa una red de trazos que atraviesa continentes. Las líneas se concentran en antiguos santuarios y en zonas con anomalías magnéticas. Flynn pide comparar la distribución con los registros de minerales antes de activar la puerta.",
           "imagen": "imagenes/escenarios/m1-amazonas.jpg",
           "puzle": {
-            "tipo": "palabra",
-            "pregunta": "La puerta no pregunta por un objeto, sino por un fenómeno. En el corredor hay tres señales: una pared lisa, una campana apagada y un pozo profundo. La inscripción añade: «Nace cuando el sonido encuentra un límite y muere cuando el espacio lo absorbe». ¿Qué fenómeno activa la cerradura?",
-            "solucion": "ECO",
-            "respuestasPosibles": [
-              "eco",
-              "el eco"
-            ],
-            "pista": "No es el sonido original: es su repetición causada por una superficie que lo refleja.",
-            "dificultad": 1
-          },
+  "tipo": "palabra",
+  "dificultad": 1,
+  "disciplina": "magia y geografía",
+  "solucion": "LINEASLEY",
+  "respuestasPosibles": [
+    "lineasley",
+    "lineas ley",
+    "ley lines",
+    "leylineas"
+  ],
+  "pregunta": "El globo del Anexo superpone tres capas: antiguos santuarios, anomalías magnéticas y vetas de minerales poco comunes. Las rutas no siguen fronteras ni caminos romanos; convergen en puntos donde la energía parece concentrarse. ¿Cómo llama la Biblioteca a esa red terrestre de poder?",
+  "pista": "No busques una ruta construida por personas. Flynn la describió como una red natural que atraviesa el planeta y puede concentrar la magia.",
+  "explicacion": "La Biblioteca denomina líneas ley a la red de líneas de fuerza que recorre el mundo y conecta lugares de concentración mágica.",
+  "evidencias": [
+    "Las rutas atraviesan accidentes geográficos sin seguir caminos humanos.",
+    "Los puntos de convergencia coinciden con lugares de poder y minerales conductores."
+  ]
+},
           "opciones": [
             {
               "texto": "La cámara revela un segundo nivel de seguridad. Examinar las inscripciones antes de continuar.",
@@ -1006,28 +1014,35 @@ const DATOS_JUEGO = {
         "archivo_oculto_m1": {
           "id": "archivo_oculto_m1",
           "titulo": "La Cámara de los Astrónomos",
-          "texto": "La cámara contiene cuatro discos con fases lunares y dos símbolos astronómicos que no pertenecen a ese ciclo. La inscripción describe una transición completa: parte de la ausencia de disco visible, alcanza la mitad iluminada mientras la luz crece, llega al disco completo y termina en la mitad menguante.",
+          "texto": "La cámara contiene seis discos astronómicos. Cuatro representan fases lunares y dos son fenómenos de otro tipo. Una inscripción describe cómo cambia la fracción iluminada durante un ciclo completo.",
           "imagen": "imagenes/escenarios/m1-amazonas.jpg",
           "capitulo": "Relato de Flynn",
           "puzle": {
-            "dificultad": 2,
-            "tipo": "secuencia",
-            "opcionesDisponibles": [
-              "luna llena",
-              "eclipse",
-              "cuarto menguante",
-              "luna nueva",
-              "cuarto creciente",
-              "solsticio"
-            ],
-            "patron": [
-              "luna nueva",
-              "cuarto creciente",
-              "luna llena",
-              "cuarto menguante"
-            ],
-            "pista": "Distingue una fase lunar de un fenómeno ocasional. Después sigue el cambio de iluminación, no la posición de las constelaciones."
-          },
+  "tipo": "secuencia",
+  "dificultad": 2,
+  "disciplina": "astronomía",
+  "enunciado": "Alinea las cuatro fases en el orden de un ciclo lunar, desde la primera noche sin disco visible hasta la fase menguante.",
+  "opcionesDisponibles": [
+    "luna llena",
+    "eclipse",
+    "cuarto menguante",
+    "luna nueva",
+    "cuarto creciente",
+    "solsticio"
+  ],
+  "patron": [
+    "luna nueva",
+    "cuarto creciente",
+    "luna llena",
+    "cuarto menguante"
+  ],
+  "pista": "El eclipse y el solsticio no son fases. Sigue el crecimiento de la parte iluminada y después su disminución.",
+  "explicacion": "El ciclo empieza en luna nueva, crece hasta cuarto creciente y luna llena, y después mengua hasta cuarto menguante.",
+  "evidencias": [
+    "La inscripción habla de una transición completa de iluminación, no de un acontecimiento excepcional.",
+    "La secuencia pasa de ausencia de luz visible a máximo y luego a disminución."
+  ]
+},
           "opciones": [
             {
               "texto": "Alinear los discos según el ciclo lunar y abrir el compartimento interior",
@@ -1039,19 +1054,27 @@ const DATOS_JUEGO = {
         "prueba_final_m1": {
           "id": "prueba_final_m1",
           "titulo": "El Juramento de la Lanza",
-          "texto": "En el pedestal hay tres inscripciones: «La guerra la reclama», «La paz la oculta» y «La ambición la despierta». Una última línea pregunta qué debe permanecer intacto para que la Lanza no domine a quien la empuña.",
+          "texto": "En el pedestal hay un fragmento de inventario romano, una representación de una ejecución y una lanza conservada bajo sello. El texto pide identificar al hombre asociado a la reliquia, no el nombre moderno del arma.",
           "imagen": "imagenes/escenarios/m1-amazonas.jpg",
           "capitulo": "Relato de Flynn",
           "puzle": {
-            "tipo": "palabra",
-            "pregunta": "El juramento de la Lanza se resume en una palabra: lo que un Bibliotecario nunca vende ni pierde.",
-            "solucion": "HONOR",
-            "respuestasPosibles": [
-              "honor"
-            ],
-            "pista": "Piensa en la última frase de la escena: la respuesta aparece en ella con otras palabras.",
-            "dificultad": 2
-          },
+  "tipo": "palabra",
+  "dificultad": 2,
+  "disciplina": "historia antigua y reliquias",
+  "solucion": "LONGINO",
+  "respuestasPosibles": [
+    "longino",
+    "longinus",
+    "lanza de longino"
+  ],
+  "pregunta": "El inventario romano no registra el arma por el nombre de su dueño, sino por el soldado asociado a su último acto. El expediente menciona a un centurión que atravesó el costado de un condenado durante una ejecución y cuya lanza terminó convertida en reliquia. ¿Qué nombre identifica la tradición a ese soldado?",
+  "pista": "Separa el nombre del arma del nombre del hombre. Busca la tradición cristiana vinculada al centurión que realizó la herida.",
+  "explicacion": "La Lanza del Destino también se conoce como Lanza de Longino, por la tradición que atribuye la herida a un centurión llamado Longino.",
+  "evidencias": [
+    "El registro sitúa el episodio en una crucifixión romana.",
+    "La reliquia se identifica por el nombre tradicional del centurión, no por una unidad militar."
+  ]
+},
           "opciones": [
             {
               "texto": "Continuar al interior del templo tras abrir el portal",
@@ -1153,27 +1176,34 @@ const DATOS_JUEGO = {
         "puzle_secuencia": {
           "id": "puzle_secuencia",
           "titulo": "Secuencia del Pectoral de Aarón",
-          "texto": "El pectoral está dibujado como un rombo alineado al norte. La tabla conserva cuatro equivalencias: Rubí/Judá, Topacio/Simeón, Esmeralda/Leví y Zafiro/Dan. Una nota sitúa a Judá en el vértice norte y a Leví en el sur; otra indica que Simeón mira al amanecer y Dan al ocaso. La cerradura lee en sentido horario desde la marca norte. Dos gemas del inventario son señuelos.",
+          "texto": "El pectoral está dibujado como un rombo orientado al norte. La tabla conserva cuatro equivalencias entre tribus y gemas; una segunda nota indica el sentido de lectura de la cerradura. Dos piedras del inventario son añadidos posteriores.",
           "imagen": "imagenes/escenarios/m2-puerta.jpg",
           "puzle": {
-            "dificultad": 2,
-            "tipo": "secuencia",
-            "opcionesDisponibles": [
-              "zafiro",
-              "rubí",
-              "amatista",
-              "topacio",
-              "esmeralda",
-              "diamante"
-            ],
-            "patron": [
-              "rubí",
-              "topacio",
-              "esmeralda",
-              "zafiro"
-            ],
-            "pista": "Primero relaciona cada tribu con su gema; después usa la orientación del rombo y el sentido de lectura. No sigas el orden en que aparecen los nombres en la tabla."
-          },
+  "tipo": "secuencia",
+  "dificultad": 2,
+  "disciplina": "arqueología bíblica y orientación",
+  "enunciado": "Reconstruye la lectura del pectoral: empieza en el vértice norte y avanza en sentido horario. Selecciona solo las cuatro gemas asociadas a las tribus registradas.",
+  "opcionesDisponibles": [
+    "zafiro",
+    "rubí",
+    "amatista",
+    "topacio",
+    "esmeralda",
+    "diamante"
+  ],
+  "patron": [
+    "rubí",
+    "topacio",
+    "esmeralda",
+    "zafiro"
+  ],
+  "pista": "Cruza la tabla de equivalencias con la orientación del rombo. Dos gemas no aparecen asociadas a ninguna de las cuatro tribus del expediente.",
+  "explicacion": "Judá ocupa el norte y corresponde al rubí; Simeón, al este y al topacio; Leví, al sur y a la esmeralda; Dan, al oeste y al zafiro.",
+  "evidencias": [
+    "La tabla asocia Judá/rubí, Simeón/topacio, Leví/esmeralda y Dan/zafiro.",
+    "La marca norte fija el inicio y la cerradura lee en sentido horario."
+  ]
+},
           "opciones": [
             {
               "texto": "La cámara revela un segundo nivel de seguridad. Examinar las inscripciones antes de continuar.",
@@ -1259,28 +1289,35 @@ const DATOS_JUEGO = {
         "archivo_oculto_m2": {
           "id": "archivo_oculto_m2",
           "titulo": "El Registro de los Mineros",
-          "texto": "En la galería inferior aparecen seis sellos minerales. El diario describe una veta cuya extracción avanzaba de la muestra más blanda a la más resistente al rayado. Solo cuatro minerales pertenecen a esa veta; los otros dos fueron añadidos por los saqueadores para falsear el registro.",
+          "texto": "En la galería inferior aparecen seis muestras minerales. El diario describe una prueba de rayado realizada en el orden en que se excavó la veta. Dos muestras fueron introducidas por los saqueadores para falsear la lectura.",
           "imagen": "imagenes/escenarios/m2-puerta.jpg",
           "capitulo": "Relato de Flynn",
           "puzle": {
-            "dificultad": 2,
-            "tipo": "secuencia",
-            "opcionesDisponibles": [
-              "cuarzo",
-              "diamante",
-              "yeso",
-              "pirita",
-              "corindón",
-              "calcita"
-            ],
-            "patron": [
-              "yeso",
-              "calcita",
-              "cuarzo",
-              "corindón"
-            ],
-            "pista": "Identifica la escala que compara la resistencia de los minerales al rayado. No ordenes por valor económico ni por brillo."
-          },
+  "tipo": "secuencia",
+  "dificultad": 2,
+  "disciplina": "mineralogía",
+  "enunciado": "Ordena las cuatro muestras de menor a mayor resistencia al rayado. No uses el precio, el brillo ni la rareza como criterio.",
+  "opcionesDisponibles": [
+    "cuarzo",
+    "diamante",
+    "yeso",
+    "pirita",
+    "corindón",
+    "calcita"
+  ],
+  "patron": [
+    "yeso",
+    "calcita",
+    "cuarzo",
+    "corindón"
+  ],
+  "pista": "El diario describe una prueba de rayado. Identifica la escala mineralógica adecuada y descarta las muestras que no pertenecen a la serie descrita.",
+  "explicacion": "En la escala de Mohs, yeso (2) es más blando que calcita (3), cuarzo (7) y corindón (9). Pirita y diamante son señuelos.",
+  "evidencias": [
+    "El yeso se raya con facilidad y corresponde al valor 2 de Mohs.",
+    "Calcita, cuarzo y corindón tienen durezas 3, 7 y 9."
+  ]
+},
           "opciones": [
             {
               "texto": "Ordenar los sellos por dureza y liberar el torno antiguo",
@@ -1292,23 +1329,28 @@ const DATOS_JUEGO = {
         "prueba_final_m2": {
           "id": "prueba_final_m2",
           "titulo": "La Cámara del Rey",
-          "texto": "La última puerta no responde a una llave. Cuatro frases están grabadas en la piedra: «No se compra», «No se hereda», «Se demuestra cuando nadie observa» y «Un rey sin ella solo lleva una corona».",
+          "texto": "Dos planos reclaman ser el original de la mina. Ambos contienen símbolos auténticos, pero solo uno respeta las relaciones entre las capas, las vetas y las fallas geológicas observadas en la cámara.",
           "imagen": "imagenes/escenarios/m2-puerta.jpg",
           "capitulo": "Relato de Flynn",
           "puzle": {
-            "dificultad": 2,
-            "tipo": "test",
-            "pregunta": "El mecanismo ofrece cuatro traducciones del juramento real. Solo una coincide con las pistas del diario: no se hereda, no se compra, se demuestra cuando nadie observa y obliga a renunciar a una ventaja injusta. ¿Qué virtud exige?",
-            "opciones": [
-              "Lealtad: obedecer siempre al soberano.",
-              "Integridad: actuar correctamente incluso sin testigos.",
-              "Valentía: no sentir miedo ante el peligro.",
-              "Prudencia: evitar cualquier decisión arriesgada."
-            ],
-            "respuestaCorrecta": 1,
-            "pista": "La clave no es obedecer a una persona, sino mantener el mismo criterio cuando nadie puede premiarte o castigarte.",
-            "explicacion": "La integridad es la coherencia entre principios y conducta, también cuando no hay vigilancia."
-          },
+  "tipo": "test",
+  "dificultad": 2,
+  "disciplina": "geología y razonamiento forense",
+  "pregunta": "Dos mapas reclaman ser el plano original de la mina. El primero se apoya en una leyenda real, pero coloca la veta de oro antes de la roca que la atraviesa. El segundo muestra una falla que desplaza la veta y una intrusión que corta una capa anterior. ¿Qué criterio permite establecer el orden geológico con mayor fiabilidad?",
+  "opciones": [
+    "La tinta más antigua del mapa, aunque contradiga las capas observadas.",
+    "El símbolo de la corona, porque identifica una orden real.",
+    "Las relaciones de corte: una falla o intrusión que atraviesa otra estructura es posterior a ella.",
+    "La ruta más corta entre la entrada y el filón."
+  ],
+  "respuestaCorrecta": 2,
+  "pista": "No decidas por el aspecto del documento. En geología, una estructura que corta otra no puede ser anterior a aquello que atraviesa.",
+  "explicacion": "El principio de relaciones de corte permite ordenar acontecimientos geológicos: la falla o intrusión que corta una estructura es posterior a ella.",
+  "evidencias": [
+    "El mapa contiene una falla que desplaza la veta.",
+    "Una intrusión atraviesa una capa anterior; ambas relaciones establecen cronología relativa."
+  ]
+},
           "opciones": [
             {
               "texto": "Adentrarse en las galerías de oro y lava",
@@ -1389,20 +1431,27 @@ const DATOS_JUEGO = {
         "puzle_cifrado": {
           "id": "puzle_cifrado",
           "titulo": "La Placa del Inquisidor",
-          "texto": "Sobre la caja de contención hay una placa de plomo con una palabra medio borrada por el tiempo. Es el nombre de lo que guarda dentro: la copa forjada con las treinta monedas de plata.",
+          "texto": "Sobre la caja de contención hay una placa de plomo con cinco caracteres. El borde conserva tres muescas y una anotación del inquisidor advierte que el copista sustituyó cada letra siguiendo una regla constante.",
           "imagen": "imagenes/escenarios/m3-cripta.jpg",
           "puzle": {
-            "tipo": "cifrado",
-            "cifrado": "FDOLC",
-            "desplazamiento": 3,
-            "pregunta": "El grabado usa un alfabeto desplazado. La nota del inquisidor indica que cada letra debe retroceder el mismo número de posiciones; la clave está escondida en las tres muescas repetidas del borde.",
-            "solucion": "CALIZ",
-            "respuestasPosibles": [
-              "caliz"
-            ],
-            "pista": "Cuenta las muescas del borde y aplica el mismo retroceso a cada letra. Comprueba el resultado como una palabra relacionada con la reliquia.",
-            "dificultad": 2
-          },
+  "tipo": "cifrado",
+  "dificultad": 2,
+  "disciplina": "criptografía clásica",
+  "cifrado": "FDOLC",
+  "desplazamiento": 3,
+  "solucion": "CALIZ",
+  "respuestasPosibles": [
+    "caliz",
+    "cáliz"
+  ],
+  "pregunta": "La placa de plomo conserva cinco letras. En el borde hay tres muescas iguales y la nota del inquisidor indica que el copista desplazó el alfabeto siempre en la misma dirección. Recupera el nombre del recipiente descrito en el inventario de la reliquia.",
+  "pista": "Las muescas fijan el desplazamiento. No alteres el orden de los caracteres: deshaz el mismo movimiento en cada letra.",
+  "explicacion": "Al retroceder tres posiciones en el alfabeto, FDOLC se convierte en CALIZ. La placa nombra el recipiente asociado a Judas.",
+  "evidencias": [
+    "El borde conserva tres muescas idénticas.",
+    "La inscripción declara un desplazamiento uniforme y el inventario describe un recipiente."
+  ]
+},
           "opciones": [
             {
               "texto": "La cámara revela un segundo nivel de seguridad. Examinar las inscripciones antes de continuar.",
@@ -1488,28 +1537,35 @@ const DATOS_JUEGO = {
         "archivo_oculto_m3": {
           "id": "archivo_oculto_m3",
           "titulo": "El Coro de la Cripta",
-          "texto": "Las paredes contienen nombres de santos, fechas y notas musicales. Cuatro epitafios describen cambios del paisaje: el deshielo, la mayor duración de la luz, la caída de las hojas y la noche más extensa. Las fechas fueron alteradas deliberadamente; el mecanismo responde al ciclo natural, no al calendario escrito.",
+          "texto": "Las paredes contienen epitafios y observaciones del paisaje. Cuatro describen cambios estacionales; otros dos mencionan fenómenos astronómicos que no forman parte de la secuencia pedida. Las fechas fueron alteradas deliberadamente.",
           "imagen": "imagenes/escenarios/m3-cripta.jpg",
           "capitulo": "Relato de Flynn",
           "puzle": {
-            "dificultad": 2,
-            "tipo": "secuencia",
-            "opcionesDisponibles": [
-              "invierno",
-              "otoño",
-              "eclipse",
-              "primavera",
-              "equinoccio",
-              "verano"
-            ],
-            "patron": [
-              "primavera",
-              "verano",
-              "otoño",
-              "invierno"
-            ],
-            "pista": "Relaciona cada descripción con el ciclo anual y usa la duración de la luz y los cambios de temperatura. Ignora las fechas falsas."
-          },
+  "tipo": "secuencia",
+  "dificultad": 2,
+  "disciplina": "astronomía y cronología natural",
+  "enunciado": "Ordena las estaciones según el ciclo anual del hemisferio norte. Los epitafios describen fenómenos naturales, no fechas del calendario.",
+  "opcionesDisponibles": [
+    "invierno",
+    "otoño",
+    "eclipse",
+    "primavera",
+    "equinoccio",
+    "verano"
+  ],
+  "patron": [
+    "primavera",
+    "verano",
+    "otoño",
+    "invierno"
+  ],
+  "pista": "Usa el deshielo y el crecimiento, después el máximo de luz, luego la caída de las hojas y finalmente el periodo de noches más largas. Eclipse y equinoccio no son estaciones.",
+  "explicacion": "El ciclo anual pasa de primavera a verano, otoño e invierno; los otros dos términos describen fenómenos o hitos astronómicos, no estaciones.",
+  "evidencias": [
+    "El deshielo y el crecimiento corresponden al comienzo del ciclo templado.",
+    "La mayor duración de la luz precede a la caída de las hojas y a la noche más extensa."
+  ]
+},
           "opciones": [
             {
               "texto": "Reproducir el ciclo de las estaciones en el mecanismo coral",
@@ -1521,20 +1577,26 @@ const DATOS_JUEGO = {
         "prueba_final_m3": {
           "id": "prueba_final_m3",
           "titulo": "La Copa y la Sombra",
-          "texto": "Una copa vacía proyecta dos sombras bajo una lámpara. El texto advierte: «Lo que buscas no está dentro del cáliz, sino en aquello que la luz no permite ver». La cripta espera una respuesta que no puede beberse.",
+          "texto": "Una copa vacía proyecta dos regiones de sombra bajo una lámpara. El mecanismo cambia la distancia entre la fuente y el objeto, y la inscripción pide el término óptico preciso para la zona donde no llega luz directa.",
           "imagen": "imagenes/escenarios/m3-cripta.jpg",
           "capitulo": "Relato de Flynn",
           "puzle": {
-            "tipo": "palabra",
-            "pregunta": "La lámpara está fija y la copa no se mueve. Al girar el disco de la pared, la silueta cambia de tamaño, pero permanece unida al objeto que bloquea la luz. La inscripción dice: «No soy el objeto ni la luz; soy la ausencia que adopta su contorno». ¿Qué debes nombrar?",
-            "solucion": "SOMBRA",
-            "respuestasPosibles": [
-              "sombra",
-              "la sombra"
-            ],
-            "pista": "Piensa en lo que aparece en una pared cuando un cuerpo interrumpe un haz de luz.",
-            "dificultad": 3
-          },
+  "tipo": "palabra",
+  "dificultad": 3,
+  "disciplina": "óptica",
+  "solucion": "UMBRA",
+  "respuestasPosibles": [
+    "umbra",
+    "sombra central"
+  ],
+  "pregunta": "La copa interrumpe el haz de una lámpara y proyecta dos regiones: una exterior, donde solo parte de la fuente queda oculta, y otra interior, donde la fuente desaparece por completo. La inscripción no pide el objeto que bloquea la luz, sino el nombre técnico de la región más oscura.",
+  "pista": "En óptica de sombras hay una zona parcial y otra de ocultación total. Busca el término latino usado para esta última.",
+  "explicacion": "La umbra es la región central de una sombra donde la fuente luminosa queda completamente oculta; la penumbra recibe luz de una parte de la fuente.",
+  "evidencias": [
+    "La lámpara tiene una fuente extensa, por lo que aparecen dos regiones de sombra.",
+    "La región interior no recibe luz directa de ninguna parte de la fuente."
+  ]
+},
           "opciones": [
             {
               "texto": "Abrir la cámara de contención e intervenir",
