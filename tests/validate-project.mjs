@@ -386,8 +386,9 @@ idsRequeridos.forEach(id => {
 });
 
 assert(/<video[^>]+id=["']intro-video["'][^>]*muted/i.test(html) &&
-  !/<video[^>]+id=["']intro-video["'][^>]*autoplay/i.test(html),
-  "La introducción reserva la reproducción del vídeo para después de abrir las puertas");
+  !/<video[^>]+id=["']intro-video["'][^>]*autoplay/i.test(html) &&
+  html.includes('src="intro.mp4"'),
+  "La introducción usa un vídeo local, silenciado por defecto y sin controles de inicio obligatorios");
 assert(/src=["']intro\.mp4["']/i.test(html),
   "La introducción carga el archivo intro.mp4");
 assert(/id=["']btn-intro-sonido["']/.test(html),
@@ -395,8 +396,9 @@ assert(/id=["']btn-intro-sonido["']/.test(html),
 
 assert(!html.includes('class="intro-insignia"'),
   "La intro no muestra el símbolo encima de Crónicas del Anexo");
-assert(html.includes('class="intro-lema"') && !html.includes('class="intro-kicker"'),
-  "La intro conserva el lema narrativo y evita un encabezado redundante");
+assert(!html.includes('class="intro-lema"') && !html.includes('class="intro-texto"') &&
+  html.includes('id="intro-video"'),
+  "La intro es una secuencia cinematográfica directa, sin pantalla de título ni menú intermedio");
 assert(!html.includes('class="anexo-bajada"') && !html.includes('class="seccion-intro"'),
   "El Anexo no muestra párrafos de instrucciones redundantes");
 
@@ -857,7 +859,7 @@ assert(jsEnciclopedia.includes("coincideFiltro") &&
 // Portal de entrada: Biblioteca y selección explícita del modo de acceso.
 const cssBiblioteca = fs.readFileSync(path.join(baseDir, "css/biblioteca.css"), "utf-8");
 assert(html.includes('id="portal-biblioteca"') && html.includes('id="portal-ir-cronicas"') &&
-  html.includes('href="enciclopedia.html"'),
+  html.includes('href="enciclopedia.html?categoria=todos"'),
   "La página inicial presenta la Biblioteca y enlaza con su archivo de conocimiento");
 assert(["cronicas-continuar", "cronicas-nueva", "cronicas-cargar", "cronicas-seguir-biblioteca"]
   .every(id => html.includes('id="' + id + '"')),
@@ -897,7 +899,7 @@ assert(["biblioteca", "linea", "magia"].every(tipo => htmlEnciclopedia.includes(
 assert(jsEnciclopedia.includes('tipo:"biblioteca"') && jsEnciclopedia.includes('tipo:"linea"') &&
   jsEnciclopedia.includes('tipo:"magia"') && jsEnciclopedia.includes("renderizarFuente"),
   "Las fichas mágicas y de sedes se integran en la búsqueda y enlazan con sus fuentes");
-assert(["lectura","antiguedades","catalogo","corredor","moderna","restringida","recuerdos","catacumbas","mazmorra"].every(id => html.includes('data-door-id="'+id+'"')) &&
+assert(["lectura","antiguedades","catalogo","corredor","moderna","restringida","recuerdos","catacumbas","mazmorra"].every(id => html.includes('data-room-target="'+id+'"')) &&
   html.includes("THE LIBRARY · ESPACIO INTERDIMENSIONAL") && !html.includes("PORTLAND · OREGON"),
   "El portal presenta nueve accesos de salas canónicas y no confunde la Biblioteca con el Anexo de Portland");
 assert(cssBiblioteca.includes(".portal-arquitectura{") && cssBiblioteca.includes("transform-style:preserve-3d") &&
@@ -1006,18 +1008,30 @@ assert(portalJs.includes('this.transicionPuerta(() => this.mostrarMenuCronicas()
 const biblioteca3dJs = fs.readFileSync(path.join(baseDir, "js/biblioteca-3d.js"), "utf-8");
 assert(biblioteca3dJs.includes("three.module.js") && biblioteca3dJs.includes("WebGLRenderer"),
   "La Biblioteca incorpora un motor WebGL real con Three.js");
-assert(biblioteca3dJs.includes("Raycaster") && biblioteca3dJs.includes('userData.kind = "door"') && biblioteca3dJs.includes('kind:"book"'),
+assert(biblioteca3dJs.includes("Raycaster") && biblioteca3dJs.includes('leaf.userData.kind="door"') && biblioteca3dJs.includes('book.userData.kind="book"'),
   "La escena 3D permite seleccionar puertas y libros mediante interacción espacial");
-assert(html.includes('id="biblioteca-3d-canvas"') && html.includes('id="biblioteca-3d-ficha"'),
-  "El portal incluye el escenario WebGL y la ficha interactiva de los libros");
-assert(biblioteca3dJs.includes("const buildRoom = door") && biblioteca3dJs.includes("const enterRoom = door") &&
-  biblioteca3dJs.includes("const returnToLibrary") && !biblioteca3dJs.includes("anchor.click()"),
-  "Las puertas abren estancias 3D dentro de la Biblioteca y permiten regresar a la sala central");
+assert(html.includes('id="biblioteca-3d-canvas"') && html.includes('id="biblioteca-3d-sala"'),
+  "El portal incluye el escenario WebGL y un panel contextual de salas y artefactos");
+assert(biblioteca3dJs.includes("const buildCorridor=") && biblioteca3dJs.includes("const buildRoom=") &&
+  biblioteca3dJs.includes("const enterRoom=") && biblioteca3dJs.includes("const returnRoom=") &&
+  !biblioteca3dJs.includes("anchor.click()"),
+  "Las puertas abren estancias 3D dentro de la Biblioteca y permiten regresar por el corredor");
 assert(["lectura","antiguedades","catalogo","corredor","moderna","restringida","recuerdos","catacumbas","mazmorra"].every(id => biblioteca3dJs.includes('id:"'+id+'"')),
   "El motor WebGL dispone de nueve puertas con destinos de sala diferenciados");
-assert(html.includes('id="biblioteca-3d-sala"') && html.includes('id="biblioteca-3d-sala-volver"'),
-  "Cada estancia dispone de placa de identificación y control para regresar al vestíbulo");
+assert(html.includes('id="biblioteca-3d-sala"') && html.includes('id="biblioteca-3d-sala-volver"') &&
+  biblioteca3dJs.includes('window.addEventListener("biblioteca:entrada",startEntry)'),
+  "Cada estancia tiene identificación y la entrada abre dos puertas 3D reales al finalizar el vídeo");
 
+assert(biblioteca3dJs.includes('imagenes/escenarios/m1-biblioteca.jpg') &&
+  biblioteca3dJs.includes('imagenes/escenarios/m7-biblioteca.jpg') &&
+  biblioteca3dJs.includes('const modelArtifact=') &&
+  ["Cáliz de Judas","Excalibur","Caja de Pandora","Báculo de Próspero","Piedra Filosofal","Lanza del Destino","Llave de Salomón","Libro de Recortes"].every(nombre => biblioteca3dJs.includes(nombre)),
+  "La sala 3D usa fotogramas locales de la serie y modelos tridimensionales de ocho artefactos documentados");
+assert(biblioteca3dJs.includes("WASD") || html.includes("<kbd>W</kbd>"),
+  "La cámara dispone de controles de desplazamiento además de giro y zoom");
+assert(html.includes('href="imagenes/logo.svg"') &&
+  fs.readFileSync(path.join(baseDir,"imagenes/logo.svg"),"utf-8").includes('viewBox="0 0 256 256"'),
+  "El icono del sitio usa el nuevo emblema de la puerta y el libro");
 assert(contenidoDatos.includes("ovationtv.com/app/uploads/2019/05/Noah_Wyle_as_Flynn_Carsen") &&
   contenidoDatos.includes("ovationtv.com/app/uploads/2019/05/Rebecca_Romijn_as_Eve_Baird") &&
   contenidoDatos.includes('"fuenteImagen": "https://ovationtv.com/librarians/"'),
