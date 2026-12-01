@@ -992,3 +992,19 @@ if (errores.length === 0) {
   console.log("=================================================\n");
   process.exit(1);
 }
+
+
+// -----------------------------------------------------------------
+// 10. ENTRADA CINEMATOGRÁFICA Y TRANSICIONES DE PUERTA
+// -----------------------------------------------------------------
+const portalJs = fs.readFileSync(path.join(baseDir, "js/juego.js"), "utf-8");
+const portalHtml = fs.readFileSync(path.join(baseDir, "index.html"), "utf-8");
+const portalCss = fs.readFileSync(path.join(baseDir, "css/biblioteca.css"), "utf-8");
+assert(portalHtml.includes('<div class="portal-arquitectura-atmosfera"') && !portalHtml.includes('class="portal-video"'),
+  "El vídeo deja de ser un fondo permanente de la Biblioteca");
+assert(portalJs.includes('this.mostrarIntro(false)') && portalJs.includes('this.cerrarIntro()'),
+  "La introducción se reproduce antes de mostrar la Biblioteca y puede omitirse");
+assert(portalJs.includes('intro.classList.add("puertas-abriendo")') && portalCss.includes(".intro.video-activo::before") && portalCss.includes(".intro.video-activo::after"),
+  "La secuencia de entrada abre las dos hojas de la puerta antes del vídeo");
+assert(portalJs.includes('this.transicionPuerta(() => this.mostrarMenuCronicas())') && portalJs.includes('window.location.href = destino'),
+  "Los accesos de sala atraviesan una transición de puerta antes de navegar");
