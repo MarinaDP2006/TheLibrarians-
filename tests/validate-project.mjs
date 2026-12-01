@@ -1034,6 +1034,12 @@ assert(archivoHtml.includes("Los registros no se consultan en tarjetas") && arch
   archivoHtml.includes("ARCHIVO DEL ANEXO · PORTLAND") && !archivoHtml.includes("BIBLIOTECA METAFÍSICA · PORTLAND"),
   "La presentación usa el archivo físico del Anexo y no confunde Portland con la sede de la Biblioteca");
 
+assert(contenidoDatos.includes("m.media-amazon.com/images/M/MV5BMTg1MDkyMjQ3MF5BMl5BanBnXkFtZTYwNTY0MDg3") &&
+  contenidoDatos.includes("m.media-amazon.com/images/M/MV5BNDA4NjU1NjcxNV5BMl5BanBnXkFtZTcwNzUwOTkwMg") &&
+  contenidoDatos.includes("Arqueóloga británica con veinticinco titulaciones") &&
+  contenidoDatos.includes("Cantante francesa de Nueva Orleans nacida en 1603"),
+  "Emily y Simone usan fotogramas verificados y descripciones ajustadas al canon");
+
 // -----------------------------------------------------------------
 // RESULTADOS FINALES
 // -----------------------------------------------------------------
