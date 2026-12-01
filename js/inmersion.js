@@ -215,7 +215,7 @@
     const texto = document.getElementById("radio-llamada-texto");
     if (texto) texto.textContent = `${DATOS_JUEGO.radio[id].nombre} intenta contactar contigo. Puedes responder ahora o continuar con la misión.`;
     if (aviso) aviso.hidden = false;
-    this.sonido("radio");
+    this.sonido("radio-alerta");
   };
 
   const responder = document.getElementById("btn-radio-responder");
@@ -308,11 +308,16 @@
   // SONIDO: ambientes por lugar con fundido, efectos con sala
   // ---------------------------------------------------------------
   const RUTA_FX = {
-    clic: "clic", pagina: "pagina-pasar", libro: "libro-abrir", correr: "pasos-correr",
-    puerta: "puerta-madera", mecanismo: "mecanismo-antiguo", exito: "exito", victoria: "victoria",
-    fallo: "fallo", radio: "radio-conectar", chispa: "magia", tecla: "tecla", piedra: "templo-piedra"
+    clic: "clic", tecla: "tecla", pagina: "pagina-pasar", libro: "libro-abrir",
+    correr: "pasos-correr", puerta: "puerta-madera", piedra: "templo-piedra",
+    mecanismo: "mecanismo-antiguo", exito: "exito", victoria: "victoria",
+    fallo: "fallo", radio: "radio-conectar", "radio-alerta": "radio-estatica",
+    estatica: "radio-estatica", magia: "magia", chispa: "magia"
   };
-  const VOL_FX = { clic: 0.3, tecla: 0.12, pagina: 0.5, radio: 0.5, chispa: 0.45 };
+  const VOL_FX = {
+    clic: 0.22, tecla: 0.14, pagina: 0.42, radio: 0.34,
+    "radio-alerta": 0.26, estatica: 0.22, chispa: 0.4, magia: 0.45
+  };
   J.reproducirFxArchivo = function (tipo) {
     if (!this.estado || !this.estado.sonido || typeof Audio === "undefined") return;
     const nombre = RUTA_FX[tipo];
@@ -329,24 +334,42 @@
   };
 
   const LUGARES = [
-    [/hospital|médic|clínic/, "interior"],
-    [/casino|apuest|fortuna|cine|película|pantalla|teatro|proyector|recreativ|videojuego|arcade/, "multitud"],
-    [/mar |barco|océano|triángulo|bermudas|costa|playa/, "mar"],
-    [/ciudad|calle|portland|londres|ginebra|torre|rascacielos|oklahoma|bar |nueva orleans/, "ciudad"],
-    [/bosque|selva negra|árbol|campamento|círculo de piedras/, "bosque"],
+    [/hospital|médic|clínic|laboratorio|archivo|camerino|salón|salon|observatorio/, "interior"],
+    [/casino|apuest|fortuna|cine|película|pantalla|teatro|proyector|recreativ|videojuego|arcade|multitud|concierto|aplausos/, "multitud"],
+    [/cripta|cementerio|catacumba|tumba|mausoleo|vampir|drácula|dracula/, "crypt"],
+    [/cueva|túnel|tunel|mina|minas|galería|galeria|laberinto|subterr|caverna/, "cueva"],
+    [/mar\b|barco|océano|oceano|triángulo|triangulo|bermudas|costa|playa|naufragio|barca|muelle/, "mar"],
+    [/bosque|selva negra|árbol|arbol|campamento|círculo de piedras|circulo de piedras/, "bosque"],
     [/selva|amazonas|jungla/, "jungle"],
-    [/cueva|túnel|mina|minas|laberinto|subterr|cementerio/, "cueva"],
-    [/cripta|tumba|vampir|drácula|catacumba/, "crypt"],
-    [/templo|pirámide|egipto|desierto|jeroglíf|apep/, "egypt"],
-    [/tormenta|nieve|himalaya|tíbet|hielo/, "storm"],
-    [/fuego|chimenea|incendio|llamas/, "fuego"],
-    [/telar|vínculo|ritual|ceremonia|campanas/, "loom"],
-    [/castillo|camelot|excalibur|espada/, "castle"],
+    [/tormenta|tempestad|nieve|himalaya|tíbet|tibet|hielo/, "storm"],
+    [/fuego|chimenea|incendio|llamas|lava|volcán|volcan/, "fuego"],
+    [/telar|vínculo|vinculo|ritual|ceremonia|campanas/, "loom"],
+    [/castillo|camelot|excalibur|espada|caballero/, "castle"],
+    [/ciudad|calle|portland|londres|ginebra|torre|rascacielos|oklahoma|bar\b|nueva orleans|casablanca/, "ciudad"],
     [/anexo|biblioteca|libro/, "annex"]
   ];
+  const AMBIENTES_POR_IMAGEN = [
+    [/m1-amazonas/, "jungle"], [/m1-himalaya/, "storm"], [/m1-biblioteca/, "annex"],
+    [/m2-paquete/, "interior"], [/m2-persecucion/, "ciudad"], [/m2-(puerta|minas)/, "mine"],
+    [/m3-nueva-orleans/, "ciudad"], [/m3-(profesor|cripta)/, "crypt"],
+    [/m4-(hospital|camara|casa)/, "interior"], [/m4-bar|m4-torre-londres/, "ciudad"],
+    [/m4-circulo-piedras|m4-arbol/, "bosque"], [/m4-tunel|m4-laberinto/, "cueva"],
+    [/m4-anexo/, "annex"], [/m5-cueva/, "cueva"], [/m5-tormenta|m5-final/, "storm"],
+    [/m5-(libros|contrato|videojuego|moriarty)/, "interior"],
+    [/m6-egipto|m6-final/, "egypt"], [/m6-agencia/, "interior"],
+    [/m6-mar/, "mar"], [/m6-anexo/, "annex"],
+    [/m7-casino|m7-cine/, "multitud"], [/m7-recuerdos|m7-final/, "loom"],
+    [/m7-biblioteca|m7-anexo/, "annex"]
+  ];
   J.ambienteParaEscena = function (mision, escena) {
-    const texto = `${escena && escena.titulo || ""} ${escena && escena.texto || ""} ${escena && escena.imagen || ""}`.toLowerCase();
-    for (const [re, amb] of LUGARES) if (re.test(texto)) return amb;
+    const titulo = String(escena && escena.titulo || "").toLowerCase();
+    const texto = String(escena && escena.texto || "").toLowerCase();
+    const imagen = String(escena && escena.imagen || mision && mision.imagenFondo || "").toLowerCase();
+    const contexto = `${titulo} ${texto}`;
+    if (/cripta|cementerio|catacumba|tumba|mausoleo|vampir|drácula|dracula/.test(contexto)) return "crypt";
+    if (/templo|puerta sagrada|santuario|altar/.test(contexto)) return mision.id === 6 ? "egypt" : "temple";
+    for (const [re, amb] of AMBIENTES_POR_IMAGEN) if (re.test(imagen)) return amb;
+    for (const [re, amb] of LUGARES) if (re.test(contexto)) return amb;
     return this.ambienteParaMision(mision.id);
   };
 
