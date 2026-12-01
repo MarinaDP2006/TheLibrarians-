@@ -337,6 +337,8 @@ assert(DATOS.episodiosSerie.every(ep => DATOS.misiones.some(m => m.id === ep.mis
   "Todos los vínculos episódicos apuntan a una campaña existente");
 assert(contenidoJuego.includes("campanaTemporada") && contenidoJuego.includes("ficha-episodio-campana"),
   "La ficha episódica muestra el volumen narrativo de temporada al que pertenece");
+assert(contenidoJuego.includes("boton-episodio-campana") && contenidoJuego.includes('tomo.querySelector(".boton-tapa-libro")'),
+  "La ficha permite abrir la campaña de temporada desde el episodio y respeta el bloqueo de progresión");
 assert(contenidoJuego.includes("no es una aventura jugable individual"),
   "La ficha deja claro que la relación con una campaña no inventa una misión individual");
 assert(DATOS.episodiosSerie.every(ep => Array.isArray(ep.personajesRelacionados) &&
