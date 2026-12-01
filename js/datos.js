@@ -225,6 +225,18 @@ const DATOS_JUEGO = {
       "descripcion": "Arrojada 500 años al pasado por la explosión de la máquina del tiempo, corrompida por siglos de soledad y rencor.",
       "imagen": "imagenes/villanos/nicole-inmortal.jpg"
     }
+    ,"uncle-jerry": {
+      "id": "uncle-jerry",
+      "nombre": "Uncle Jerry",
+      "titulo": "El traidor de las Minas de Salomón",
+      "descripcion": "Antiguo amigo de la familia Carsen que traiciona a Flynn para obtener el poder de la Llave de Salomón y alterar el tiempo."
+    },
+    "sergei-kubichek": {
+      "id": "sergei-kubichek",
+      "nombre": "Sergei Kubichek",
+      "titulo": "Cabecilla de la expedición del Cáliz",
+      "descripcion": "Exagente soviético que pretende resucitar a Vlad Drácula utilizando el Cáliz de Judas."
+    }
   },
   "artefactos": {
     "lanza-del-destino": {
@@ -289,6 +301,20 @@ const DATOS_JUEGO = {
       "origen": "El Anexo / Jenkins",
       "poder": "Manifiesta recortes de periódico mágicos en tiempo real indicando dónde irrumpe la magia.",
       "imagen": "imagenes/artefactos/libro-de-recortes.jpg"
+    }
+    ,"llave-de-salomon": {
+      "id": "llave-de-salomon",
+      "nombre": "La Llave de Salomón",
+      "origen": "Minas del rey Salomón",
+      "poder": "Libro arcano que permite a quien lo lee controlar el tiempo y el espacio.",
+      "imagen": "imagenes/artefactos/llave-de-salomon.jpg"
+    },
+    "piedra-filosofal": {
+      "id": "piedra-filosofal",
+      "nombre": "La Piedra Filosofal",
+      "origen": "Tradición alquímica",
+      "poder": "Sustancia legendaria capaz de transmutar aquello que toca en oro.",
+      "imagen": "imagenes/artefactos/piedra-filosofal.jpg"
     }
   },
   "origenesOC": {
@@ -650,6 +676,101 @@ const DATOS_JUEGO = {
       ]
     }
   },
+  "archivoPeliculas": [
+    {
+        "id": "pelicula-1",
+        "numero": 1,
+        "titulo": "The Librarian: Quest for the Spear",
+        "tituloEspanol": "En busca de la Lanza Perdida",
+        "anio": 2004,
+        "misionId": 1,
+        "sinopsis": "Flynn Carsen, un académico brillante que apenas ha vivido fuera de los libros, descubre que su nuevo puesto en la Biblioteca Metropolitana consiste en proteger reliquias extraordinarias. Cuando la Hermandad de la Serpiente roba uno de los fragmentos de la Lanza del Destino, Flynn y su Guardiana, Nicole Noone, recorren distintos lugares del mundo para impedir que la reliquia sea reunida y utilizada para dominar el destino.",
+        "personajesRelacionados": [
+            "flynn",
+            "nicole",
+            "judson",
+            "charlene"
+        ],
+        "antagonistasRelacionados": [
+            "edward-wilde"
+        ],
+        "artefactosRelacionados": [
+            "lanza-del-destino",
+            "excalibur"
+        ],
+        "lugares": [
+            "Biblioteca Metropolitana, Nueva York",
+            "Cuenca del Amazonas",
+            "Shangri-La, Himalaya",
+            "Universidad y pirámide de la ceremonia final"
+        ],
+        "conexion": "Presenta el nombramiento de Flynn como Bibliotecario, la función de la Guardiana y la amenaza de la Hermandad de la Serpiente. Es el primer relato de la colección cinematográfica y corresponde a la campaña 1 del juego.",
+        "estadoContenido": "catalogo"
+    },
+    {
+        "id": "pelicula-2",
+        "numero": 2,
+        "titulo": "The Librarian: Return to King Solomon's Mines",
+        "tituloEspanol": "El regreso a las Minas del Rey Salomón",
+        "anio": 2006,
+        "misionId": 2,
+        "sinopsis": "Un año después de convertirse en Bibliotecario, Flynn recibe un mapa que conduce a las legendarias Minas del rey Salomón. Para descifrarlo necesita recuperar una pieza de la leyenda y unir las pistas con la ayuda de la arqueóloga Emily Davenport. La expedición atraviesa Marruecos y África oriental mientras el general Samir y el propio pasado familiar de Flynn amenazan con convertir el descubrimiento en una catástrofe.",
+        "personajesRelacionados": [
+            "flynn",
+            "emily",
+            "judson"
+        ],
+        "antagonistasRelacionados": [
+            "general-samir",
+            "uncle-jerry"
+        ],
+        "artefactosRelacionados": [
+            "mapa-minas-salomon",
+            "llave-de-salomon"
+        ],
+        "lugares": [
+            "Volubilis, Marruecos",
+            "Casablanca",
+            "Serengeti y Gedi, África oriental",
+            "Montaña de las Tres Brujas, cerca de Mombasa",
+            "Minas del rey Salomón"
+        ],
+        "conexion": "Continúa la vida de Flynn después de su primera misión y profundiza en la historia de su familia. Corresponde a la campaña 2 del juego; la Llave de Salomón queda registrada como artefacto de esta película.",
+        "estadoContenido": "catalogo"
+    },
+    {
+        "id": "pelicula-3",
+        "numero": 3,
+        "titulo": "The Librarian: Curse of the Judas Chalice",
+        "tituloEspanol": "La maldición del Cáliz de Judas",
+        "anio": 2008,
+        "misionId": 3,
+        "sinopsis": "Mientras intenta recuperar una reliquia en Europa, Flynn termina siguiendo una serie de pistas hasta Nueva Orleans. Allí conoce a Simone Renoir, guardiana de un secreto ligado al Cáliz de Judas. Un grupo dirigido por Sergei Kubichek busca utilizar el cáliz para devolver la vida a Vlad Drácula, y Flynn debe descubrir la verdad antes de que la ceremonia llegue a completarse.",
+        "personajesRelacionados": [
+            "flynn",
+            "simone",
+            "judson",
+            "charlene"
+        ],
+        "antagonistasRelacionados": [
+            "profesor-lazlo",
+            "sergei-kubichek"
+        ],
+        "artefactosRelacionados": [
+            "caliz-de-judas",
+            "piedra-filosofal"
+        ],
+        "lugares": [
+            "Londres",
+            "Bucarest, Rumanía",
+            "Nueva Orleans",
+            "Tumba de Marie Laveau",
+            "Bayou de Luisiana y el pecio de Jean Lafitte"
+        ],
+        "conexion": "Cierra la trilogía cinematográfica de Flynn y amplía el archivo de reliquias de la Biblioteca. Corresponde a la campaña 3 del juego y enlaza con la historia de Simone Renoir.",
+        "estadoContenido": "catalogo"
+    }
+],
   "misiones": [
     {
       "id": 1,
