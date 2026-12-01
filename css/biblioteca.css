@@ -337,3 +337,76 @@ html.biblioteca-webgl-activa .biblioteca-3d{height:clamp(460px,66vh,760px)}
 .biblioteca-3d-sala-acciones a,.biblioteca-3d-sala-acciones button{padding:.7rem .85rem;border:1px solid rgba(209,177,118,.55);background:rgba(8,10,12,.55);color:#ead9b5;font:600 .58rem Cinzel,serif;letter-spacing:.07em;text-decoration:none;cursor:pointer}
 .biblioteca-3d-sala-acciones a{background:linear-gradient(135deg,#d4b77f,#a17a43);color:#17130f}
 @media(max-width:700px){.biblioteca-3d-sala{right:.6rem;bottom:.65rem;width:calc(100% - 1.2rem);padding:1.1rem}.biblioteca-3d-sala-acciones a,.biblioteca-3d-sala-acciones button{font-size:.52rem}}
+
+/* THE LIBRARY · rediseño inmersivo a pantalla completa */
+:root{--font-display:"Cinzel Decorative","Cinzel",serif;--font-body:"Cormorant Garamond","EB Garamond",serif}
+body.en-biblioteca{overflow:hidden}
+.portal-biblioteca{position:fixed;inset:0;z-index:1000;display:block;overflow:hidden;background:#080c10;color:#e9dfca;isolation:isolate}
+.portal-biblioteca[hidden]{display:none!important}
+.portal-biblioteca::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(180deg,rgba(5,8,10,.72),transparent 22%,transparent 75%,rgba(5,8,10,.55))}
+.portal-cabecera{position:absolute;z-index:6;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem clamp(1rem,3vw,2.8rem);border:0;background:linear-gradient(180deg,rgba(5,8,10,.78),transparent)}
+.portal-marca{display:flex;align-items:center;gap:.75rem;color:#efe5d1;text-decoration:none;font:600 .72rem/1 var(--font-display);letter-spacing:.18em}
+.portal-marca img{width:42px;height:42px;filter:drop-shadow(0 0 12px rgba(207,173,112,.35))}
+.portal-sello{color:rgba(226,211,183,.72);font:500 .52rem/1.5 "Cinzel",serif;letter-spacing:.19em}
+.portal-acciones{display:flex;align-items:center;gap:.8rem}
+.portal-sonido,.portal-cronicas{border:1px solid rgba(202,170,113,.38);background:rgba(8,12,15,.58);color:#e8d8b8;padding:.62rem .8rem;font:600 .52rem "Cinzel",serif;letter-spacing:.12em;cursor:pointer;backdrop-filter:blur(8px)}
+.portal-cronicas{background:linear-gradient(135deg,rgba(198,163,99,.95),rgba(117,81,39,.95));color:#17120c}
+.portal-contenido{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0}
+.biblioteca-3d{position:absolute;inset:0;width:100%;height:100%;margin:0;overflow:hidden;border:0;background:#080c10;box-shadow:none;isolation:isolate}
+.biblioteca-3d canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.biblioteca-3d canvas:active{cursor:grabbing}
+.biblioteca-3d-marca{position:absolute;left:clamp(1rem,3vw,2.6rem);top:clamp(5rem,10vh,7rem);z-index:2;max-width:30rem;pointer-events:none;text-shadow:0 3px 18px #000}
+.biblioteca-3d-kicker{color:#d5b77f;font:600 .55rem/1.5 "Cinzel",serif;letter-spacing:.24em}
+.biblioteca-3d-marca p{margin:.35rem 0;color:#e9dfca;font:italic 1.08rem/1.4 var(--font-body)}
+.biblioteca-3d-controles{position:absolute;left:clamp(1rem,3vw,2.6rem);bottom:1.15rem;z-index:3;display:flex;flex-wrap:wrap;gap:.5rem 1.1rem;color:rgba(235,223,199,.72);font:500 .48rem "Cinzel",serif;letter-spacing:.13em;text-shadow:0 2px 8px #000;pointer-events:none}
+.biblioteca-3d-controles span{display:flex;align-items:center;gap:.25rem}
+.biblioteca-3d-controles kbd{min-width:1.1rem;padding:.2rem .28rem;border:1px solid rgba(208,177,119,.45);color:#e9d8b6;background:rgba(7,10,12,.6);font:600 .48rem "Cinzel",serif;text-align:center}
+.biblioteca-3d-restablecer{position:absolute;right:1.2rem;bottom:1rem;z-index:3;padding:.6rem .8rem;border:1px solid rgba(205,172,111,.42);color:#e9dfca;background:rgba(8,10,12,.62);backdrop-filter:blur(10px);font:600 .49rem "Cinzel",serif;letter-spacing:.12em;cursor:pointer}
+.biblioteca-3d-sala{position:absolute;right:clamp(1rem,3vw,2.3rem);bottom:clamp(4rem,8vh,5.5rem);z-index:5;width:min(410px,calc(100% - 2rem));max-height:70vh;overflow:auto;padding:1.45rem 1.5rem 1.25rem;border:1px solid rgba(201,169,112,.55);background:linear-gradient(145deg,rgba(20,25,26,.97),rgba(6,10,12,.98));box-shadow:0 24px 70px rgba(0,0,0,.72);color:#e9dfca}
+.biblioteca-3d-sala[hidden]{display:none}
+.biblioteca-3d-sala-cerrar{position:absolute;right:.7rem;top:.45rem;border:0;color:#d6c6a8;background:none;font-size:1.5rem;cursor:pointer}
+.biblioteca-3d-sala-kicker{color:#c6a66c;font:600 .5rem "Cinzel",serif;letter-spacing:.2em}
+.biblioteca-3d-sala h2{margin:.55rem 1.5rem .5rem 0;color:#f2e7d2;font:600 1.35rem/1.2 var(--font-display)}
+.biblioteca-3d-sala img{display:block;width:100%;max-height:190px;object-fit:cover;margin:.8rem 0;border:1px solid rgba(201,169,112,.35)}
+.biblioteca-3d-sala img[hidden]{display:none}
+.biblioteca-3d-sala p{margin:.6rem 0 1rem;color:#c5b99f;font:1rem/1.5 var(--font-body)}
+.biblioteca-3d-sala-acciones{display:flex;flex-wrap:wrap;gap:.55rem}
+.biblioteca-3d-sala-acciones a,.biblioteca-3d-sala-acciones button{padding:.68rem .78rem;border:1px solid rgba(209,177,118,.55);background:rgba(8,10,12,.55);color:#ead9b5;font:600 .49rem "Cinzel",serif;letter-spacing:.07em;text-decoration:none;cursor:pointer}
+.biblioteca-3d-sala-acciones a{background:linear-gradient(135deg,#d4b77f,#a17a43);color:#17130f}
+.biblioteca-3d-estado{position:absolute;left:50%;bottom:.95rem;z-index:2;transform:translateX(-50%);margin:0;color:rgba(231,219,196,.68);font:.66rem var(--font-body);text-shadow:0 1px 8px #000;pointer-events:none;text-align:center}
+.portal-arquitectura{position:absolute;z-index:4;left:1rem;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:.5rem;width:min(260px,78vw);padding:.8rem 1rem;border-left:1px solid rgba(199,166,109,.5);background:rgba(7,10,12,.7);backdrop-filter:blur(12px)}
+.portal-sala{display:block;min-height:0;padding:.3rem 0;border:0;border-bottom:1px solid rgba(199,166,109,.15);background:transparent!important;color:#e8dfcb;text-decoration:none;font:500 .7rem var(--font-body);letter-spacing:.04em}
+.portal-sala:hover,.portal-sala:focus-visible{color:#e2c58f;transform:none!important}
+html.biblioteca-webgl-activa .portal-arquitectura{display:none}
+html.biblioteca-webgl-activa .biblioteca-3d{display:block}
+.intro{position:fixed;inset:0;z-index:1100;overflow:hidden;background:#050709;opacity:1}
+.intro[hidden]{display:none!important}
+.intro::before,.intro::after{display:none!important}
+.intro-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1}
+.intro-velo{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(3,5,7,.14),transparent 38%,rgba(3,5,7,.3))}
+.intro-texto,.intro-pie,.intro-marco,.intro-grano{display:none!important}
+.intro-controles{position:absolute;right:clamp(1rem,3vw,2.6rem);bottom:clamp(1rem,3vh,2rem);z-index:5;display:flex;gap:.65rem}
+.intro-sonido,.intro-saltar{padding:.68rem .9rem;border:1px solid rgba(226,201,153,.48);color:#f0e2c4;background:rgba(5,8,10,.62);backdrop-filter:blur(8px);font:600 .52rem "Cinzel",serif;letter-spacing:.14em;cursor:pointer}
+.intro-menu{position:absolute;left:50%;bottom:5rem;z-index:6;transform:translateX(-50%)}
+.intro-menu[hidden]{display:none}
+.intro-entrar{padding:.8rem 1.1rem;border:1px solid #d4b77f;background:rgba(8,10,12,.82);color:#ead9b5;font:600 .6rem "Cinzel",serif;letter-spacing:.12em;cursor:pointer}
+.intro.cerrando{opacity:0;transition:opacity .7s ease}
+@media(max-width:700px){
+ .portal-cabecera{padding:.7rem .75rem;gap:.4rem}
+ .portal-marca{gap:.4rem;font-size:.57rem;letter-spacing:.1em}
+ .portal-marca img{width:34px;height:34px}
+ .portal-sello{display:none}
+ .portal-acciones{gap:.35rem}
+ .portal-sonido,.portal-cronicas{padding:.55rem .5rem;font-size:.43rem;letter-spacing:.07em}
+ .biblioteca-3d-marca{top:4.5rem;left:.85rem;max-width:70vw}
+ .biblioteca-3d-kicker{font-size:.46rem}
+ .biblioteca-3d-marca p{font-size:.9rem}
+ .biblioteca-3d-controles{left:.75rem;bottom:.65rem;gap:.35rem .65rem;font-size:.4rem}
+ .biblioteca-3d-restablecer{right:.65rem;bottom:.6rem;padding:.5rem;font-size:.4rem}
+ .biblioteca-3d-estado{bottom:2.9rem;width:90%;font-size:.58rem}
+ .biblioteca-3d-sala{right:.55rem;bottom:4.4rem;width:calc(100% - 1.1rem);max-height:55vh;padding:1rem}
+ .biblioteca-3d-sala h2{font-size:1.15rem}
+ .intro-controles{right:.7rem;bottom:.7rem;gap:.35rem}
+ .intro-sonido,.intro-saltar{padding:.58rem .55rem;font-size:.43rem}
+}
+@media(prefers-reduced-motion:reduce){.intro.cerrando{transition:none}.biblioteca-3d-sala{scroll-behavior:auto}}
