@@ -47,7 +47,7 @@
       (p.artefactosRelacionados||[]).forEach(id=>relacionados.push("artefacto:"+id));
       (p.lugares||[]).forEach((nombre,i)=>{
         const id="lugar:"+p.id+":"+i;
-        add({id,tipo:"lugar",nombre,subtitulo:p.tituloEspanol,descripcion:"Escenario registrado en el archivo cinematográfico. "+(p.conexion||""),imagen:"",clave:id});
+        add({id,tipo:"lugar",nombre,subtitulo:p.tituloEspanol,descripcion:"Escenario registrado en el archivo cinematográfico. "+(p.conexion||""),imagen:"",clave:id,referencias:[{tipo:"PELÍCULA",titulo:p.tituloEspanol,detalle:(p.anio||"Año no registrado")+" · Campaña "+p.misionId}]});
         relacionados.push(id);
       });
       for(let i=0;i<relacionados.length;i++)for(let j=i+1;j<relacionados.length;j++)enlazar(relacionados[i],relacionados[j]);
@@ -55,7 +55,11 @@
     (D.lugaresTemporada||[]).forEach(l=>{
       const m=(D.misiones||[]).find(x=>x.id===l.misionId), escena=m&&m.escenas[l.escenaId];
       const id="lugar:"+l.id;
-      add({id,tipo:"lugar",nombre:l.nombre,subtitulo:"Temporada "+l.temporada+" · "+(m?m.titulo:"Campaña"),descripcion:l.descripcion,imagen:escena&&escena.imagen||"",clave:l.id});
+      const referencias=(l.episodiosRelacionados||[]).map(eid=>{
+        const ep=(D.episodiosSerie||[]).find(x=>x.id===eid);
+        return ep?{tipo:"EPISODIO",titulo:ep.tituloOriginal,detalle:"Temporada "+ep.temporada+" · Episodio "+ep.episodio+" · "+ep.fechaEmision}:null;
+      }).filter(Boolean);
+      add({id,tipo:"lugar",nombre:l.nombre,subtitulo:"Temporada "+l.temporada+" · "+(m?m.titulo:"Campaña"),descripcion:l.descripcion,imagen:escena&&escena.imagen||"",clave:l.id,referencias});
       const rel=[];
       if(m&&m.villano)rel.push("antagonista:"+m.villano);
       if(m&&m.artefacto)rel.push("artefacto:"+m.artefacto);
@@ -93,9 +97,12 @@
     } catch {}
   }
   function tituloTipo(tipo){return ({personaje:"PERSONAJE",artefacto:"ARTEFACTO",antagonista:"AMENAZA",lugar:"LUGAR"})[tipo]||"REGISTRO";}
+  function normalizarTexto(valor) {
+    return String(valor ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("es");
+  }
   function renderizar() {
     const filtrados=registros.filter(r=>(filtro==="todos"||r.tipo===filtro)&&
-      (String(r.nombre||"").toLocaleLowerCase("es").includes(busqueda)||String(r.subtitulo||"").toLocaleLowerCase("es").includes(busqueda)) );
+      [r.nombre,r.subtitulo,r.descripcion,(r.referencias||[]).map(ref=>ref.titulo+" "+ref.detalle).join(" ")].some(valor=>normalizarTexto(valor).includes(busqueda)) );
     const total=registros.length, totalDesc=registros.filter(r=>descubiertos.has(r.id)).length;
     $("#enc-perfil").textContent=perfilClave?($("#enc-perfil-select").selectedOptions[0]?.textContent||"Perfil activo"):"Sin partida local";
     $("#enc-progreso-num").textContent=totalDesc+" / "+total;
@@ -106,20 +113,26 @@
       if(!items.length)return "";
       const vistos=items.filter(r=>descubiertos.has(r.id)).length;
       return '<section class="enc-grupo"><header class="enc-grupo-head"><div><span class="enc-label">ÍNDICE DE ARCHIVO</span><h2>'+titulo+'</h2></div><span class="enc-contador">'+vistos+' / '+items.length+'</span></header><div class="enc-grid">'+items.map(tarjeta).join("")+'</div></section>';
-    }).join("")||'<p class="enc-vacio">No hay expedientes que coincidan con esa búsqueda.</p>';
+    }).join("")||'<p class="enc-vacio">'+(busqueda?'No hay expedientes que coincidan con «'+esc($("#enc-buscar").value.trim())+'». Prueba con otro término o cambia la categoría.':'No hay registros en esta categoría.')+'</p>';
+    $("#enc-resultados").setAttribute("aria-label",filtrados.length+" registros encontrados");
     $("#enc-resultados").querySelectorAll("[data-registro]").forEach(b=>b.addEventListener("click",()=>abrirFicha(b.dataset.registro)));
   }
   function tarjeta(r) {
     const abierto=descubiertos.has(r.id);
     const imagen=abierto&&r.imagen?'<img src="'+esc(r.imagen)+'" alt="" loading="lazy" onerror="this.parentElement.classList.add(\'sin-imagen\');this.remove()">':'';
-    return '<button class="enc-card '+(abierto?"descubierto":"sellado")+'" type="button" data-registro="'+esc(r.id)+'"><span class="enc-card-imagen '+(!imagen?"sin-imagen":"")+'">'+imagen+'<span class="enc-card-sello">'+(abierto?"✦":"✧")+'</span></span><span class="enc-card-meta">'+tituloTipo(r.tipo)+'</span><strong>'+(abierto?esc(r.nombre):"Registro sellado")+'</strong><span class="enc-card-sub">'+(abierto?esc(r.subtitulo||""):"Descúbrelo durante una crónica")+'</span></button>';
+    return '<button class="enc-card '+(abierto?"descubierto":"sellado")+'" type="button" data-registro="'+esc(r.id)+'"><span class="enc-card-imagen '+(!imagen?"sin-imagen":"")+'">'+imagen+'<span class="enc-card-sello">'+(abierto?"✦":"✧")+'</span></span><span class="enc-card-meta">'+tituloTipo(r.tipo)+'</span><strong>'+(abierto?esc(r.nombre):"Registro sellado")+'</strong><span class="enc-card-sub">'+(abierto?esc(r.subtitulo||""):"Descúbrelo durante una crónica")+'</span>'+(abierto&&r.descripcion?'<span class="enc-card-desc">'+esc(r.descripcion)+'</span>':'')+'</button>';
+  }
+  function renderizarReferencias(r) {
+    const referencias=r.referencias||[];
+    if(!referencias.length)return "";
+    return '<section class="enc-origen"><h3>Crónicas de origen</h3><ul>'+referencias.map(ref=>'<li><span>'+esc(ref.tipo)+'</span><strong>'+esc(ref.titulo)+'</strong><small>'+esc(ref.detalle||"")+'</small></li>').join("")+'</ul></section>';
   }
   function abrirFicha(id) {
     const r=mapa.get(id); if(!r)return;
     const abierto=descubiertos.has(id);
     const relacionados=abierto?r.relaciones.map(ref=>mapa.get(ref)).filter(x=>x&&descubiertos.has(x.id)):[];
     const dialogo=$("#enc-dialogo");
-    dialogo.innerHTML='<article class="enc-ficha"><button class="enc-cerrar" type="button" aria-label="Cerrar">×</button><span class="enc-label">EXPEDIENTE · '+tituloTipo(r.tipo)+'</span><h2>'+(abierto?esc(r.nombre):"Registro sellado")+'</h2>'+(abierto?'<p class="enc-ficha-sub">'+esc(r.subtitulo||"")+'</p>'+(r.imagen?'<img class="enc-ficha-img" src="'+esc(r.imagen)+'" alt="'+esc(r.nombre)+'" onerror="this.hidden=true">':'')+'<p class="enc-ficha-desc">'+esc(r.descripcion||"No hay más datos en este registro.")+'</p><section class="enc-relaciones"><h3>Registros relacionados</h3>'+(relacionados.length?relacionados.map(x=>'<button type="button" data-rel="'+esc(x.id)+'"><span>'+tituloTipo(x.tipo)+'</span>'+esc(x.nombre)+'</button>').join(""):'<p>Aún no hay conexiones descubiertas.</p>')+'</section>':'<p class="enc-ficha-desc">Este expediente todavía no forma parte del conocimiento de esta partida. Continúa explorando las crónicas para desbloquearlo.</p>')+'<button class="enc-cerrar-sec" type="button">Cerrar expediente</button></article>';
+    dialogo.innerHTML='<article class="enc-ficha"><button class="enc-cerrar" type="button" aria-label="Cerrar">×</button><span class="enc-label">EXPEDIENTE · '+tituloTipo(r.tipo)+'</span><h2>'+(abierto?esc(r.nombre):"Registro sellado")+'</h2>'+(abierto?'<p class="enc-ficha-sub">'+esc(r.subtitulo||"")+'</p>'+(r.imagen?'<img class="enc-ficha-img" src="'+esc(r.imagen)+'" alt="'+esc(r.nombre)+'" onerror="this.hidden=true">':'')+'<p class="enc-ficha-desc">'+esc(r.descripcion||"No hay más datos en este registro.")+'</p>'+renderizarReferencias(r)+'<section class="enc-relaciones"><h3>Registros relacionados</h3>'+(relacionados.length?relacionados.map(x=>'<button type="button" data-rel="'+esc(x.id)+'"><span>'+tituloTipo(x.tipo)+'</span>'+esc(x.nombre)+'</button>').join(""):'<p>Aún no hay conexiones descubiertas.</p>')+'</section>':'<p class="enc-ficha-desc">Este expediente todavía no forma parte del conocimiento de esta partida. Continúa explorando las crónicas para desbloquearlo.</p>')+'<button class="enc-cerrar-sec" type="button">Cerrar expediente</button></article>';
     const cerrar=()=>dialogo.close();
     dialogo.querySelectorAll(".enc-cerrar,.enc-cerrar-sec").forEach(b=>b.addEventListener("click",cerrar));
     dialogo.querySelectorAll("[data-rel]").forEach(b=>b.addEventListener("click",()=>abrirFicha(b.dataset.rel)));
@@ -128,7 +141,7 @@
   function iniciar() {
     registros=construirRegistros(); mapa=new Map(registros.map(r=>[r.id,r]));
     cargarPerfiles(); cargarDescubrimientos(); renderizar();
-    $("#enc-buscar").addEventListener("input",e=>{busqueda=e.target.value.trim().toLocaleLowerCase("es");renderizar();});
+    $("#enc-buscar").addEventListener("input",e=>{busqueda=normalizarTexto(e.target.value.trim());renderizar();});
     document.querySelectorAll("[data-filtro]").forEach(b=>b.addEventListener("click",()=>{
       filtro=b.dataset.filtro;
       document.querySelectorAll("[data-filtro]").forEach(x=>{const activo=x===b;x.classList.toggle("activo",activo);x.setAttribute("aria-pressed",String(activo));});
