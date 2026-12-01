@@ -73,6 +73,11 @@ assert(DATOS.misiones.every(m => Object.values(m.escenas).filter(e => e.puzle).l
 assert(Object.keys(DATOS.personajes).length === 11, `Existen exactamente 11 personajes (Encontrados: ${Object.keys(DATOS.personajes).length})`);
 assert(Object.keys(DATOS.villanos).length === 11, `Existen exactamente 11 villanos (Encontrados: ${Object.keys(DATOS.villanos).length})`);
 assert(Object.keys(DATOS.artefactos).length === 11, `Existen exactamente 11 artefactos (Encontrados: ${Object.keys(DATOS.artefactos).length})`);
+assert(Object.values(DATOS.artefactos).every(a => !a.imagen || fs.existsSync(path.join(baseDir, a.imagen))),
+  "Los artefactos solo referencian imágenes existentes o usan el recurso alternativo");
+assert(Object.values(DATOS.villanos).every(v => !v.imagen || fs.existsSync(path.join(baseDir, v.imagen))),
+  "Los antagonistas solo referencian imágenes existentes o usan el recurso alternativo");
+
 
 ["decision_lanza", "decision_salomon", "decision_caliz"].forEach(id => {
   const coincidencias = [...contenidoDatos.matchAll(new RegExp(`["']?${id}["']?\\s*:`, "g"))];
