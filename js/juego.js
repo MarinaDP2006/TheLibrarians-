@@ -713,6 +713,7 @@ const EstadoJuego = {
   mostrarIntro(directo) {
     const intro = document.getElementById("pantalla-intro");
     if (!intro) return;
+    document.body.classList.remove("en-biblioteca");
     document.body.classList.add("en-intro");
     intro.hidden = false;
     intro.classList.remove("abierta", "cerrando");
