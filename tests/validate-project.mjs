@@ -1029,3 +1029,23 @@ if (errores.length === 0) {
   console.log("=================================================\n");
   process.exit(1);
 }
+
+
+// -----------------------------------------------------------------
+// 12. ARCHIVO EN VOLÚMENES Y PÁGINAS DE PERGAMINO
+// -----------------------------------------------------------------
+const archivoJs = fs.readFileSync(path.join(baseDir, "js/enciclopedia.js"), "utf-8");
+const archivoCss = fs.readFileSync(path.join(baseDir, "css/enciclopedia.css"), "utf-8");
+const archivoHtml = fs.readFileSync(path.join(baseDir, "enciclopedia.html"), "utf-8");
+assert(archivoJs.includes("enc-libro-abierto") && archivoJs.includes("enc-pagina-izq") && archivoJs.includes("enc-pagina-der"),
+  "Las fichas se abren como libros de dos páginas y no como tarjetas");
+assert(archivoJs.includes("fuenteImagen:p.fuenteImagen") && archivoJs.includes("Procedencia del retrato"),
+  "Los retratos de personajes conservan su procedencia dentro del archivo");
+assert(archivoJs.includes('["biblioteca","Bibliotecas y Anexos"]') && archivoJs.includes('["dependencia","Salas y Dependencias"]') &&
+  archivoJs.includes('["linea","Cartografía de Líneas Ley"]') && archivoJs.includes('["magia","Fenómenos y Prácticas Mágicas"]'),
+  "El archivo muestra bibliotecas, dependencias, líneas ley y magia como colecciones consultables");
+assert(archivoCss.includes(".enc-libro-cubierta") && archivoCss.includes(".enc-libro-abierto") &&
+  archivoCss.includes("IM Fell English") && archivoCss.includes("@keyframes enc-libro-abre"),
+  "El diseño usa lomos de libros, papel envejecido y animación de apertura");
+assert(archivoHtml.includes("Los registros no se consultan en tarjetas") && archivoHtml.includes("enc-estanterias"),
+  "La presentación explica el archivo físico y organiza los resultados como estanterías");
