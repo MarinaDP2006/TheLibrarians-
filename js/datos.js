@@ -1399,12 +1399,11 @@ const DATOS_JUEGO = {
               "disciplina": "geología y razonamiento forense",
               "pregunta": "Dos mapas reclaman ser el plano original de la mina. El primero se apoya en una leyenda real, pero coloca la veta de oro antes de la roca que la atraviesa. El segundo muestra una falla que desplaza la veta y una intrusión que corta una capa anterior. ¿Qué criterio permite establecer el orden geológico con mayor fiabilidad?",
               "opciones": [
-              {
-                "texto": "Adentrarse en las galerías de oro y lava",
-                "ir": "registro_minero_m2",
-                "gana": 5
-              }
-          ],
+                "La tinta más antigua del mapa, aunque contradiga las capas observadas.",
+                "El símbolo de la corona, porque identifica una orden real.",
+                "Las relaciones de corte: una falla o intrusión que atraviesa otra estructura es posterior a ella.",
+                "La ruta más corta entre la entrada y el filón."
+              ],
               "respuestaCorrecta": 2,
               "pista": "No decidas por el aspecto del documento. En geología, una estructura que corta otra no puede ser anterior a aquello que atraviesa.",
               "explicacion": "El principio de relaciones de corte permite ordenar acontecimientos geológicos: la falla o intrusión que corta una estructura es posterior a ella.",
@@ -1414,11 +1413,11 @@ const DATOS_JUEGO = {
               ]
           },
           "opciones": [
-            {
-              "texto": "Adentrarse en las galerías de oro y lava",
-              "ir": "camara_salomon",
-              "gana": 5
-            }
+              {
+                "texto": "Adentrarse en las galerías de oro y lava",
+                "ir": "registro_minero_m2",
+                "gana": 5
+              }
           ]
         },
         "registro_minero_m2": {
