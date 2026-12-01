@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#101b20">
-  <meta name="description" content="Archivo de consulta del Anexo: personajes, reliquias, amenazas y lugares de The Librarians.">
+  <meta name="description" content="Archivo de la Biblioteca: personal, artefactos, bibliotecas, líneas ley, magia y amenazas de The Librarians.">
   <title>Enciclopedia de la Biblioteca · The Librarians</title>
   <link rel="icon" type="image/svg+xml" href="imagenes/logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,7 +23,7 @@
     <section class="enc-portada">
       <p class="enc-kicker">BIBLIOTECA METAFÍSICA · PORTLAND</p>
       <h1>Enciclopedia <em>de la Biblioteca</em></h1>
-      <p>Un registro de personas, objetos, amenazas y lugares vinculados a las crónicas. Los expedientes se abren conforme los descubres durante tus partidas.</p>
+      <p>Un archivo de personal, artefactos, sedes, líneas ley y fenómenos mágicos. Consulta el canon y sigue las referencias que conectan cada registro con sus crónicas de origen.</p>
       <div class="enc-portada-regla"><span></span> <b>ARCHIVO CLASIFICADO</b> <span></span></div>
     </section>
     <section class="enc-control" aria-label="Herramientas de consulta">
@@ -36,7 +36,7 @@
       <div class="enc-barra" aria-hidden="true"><span id="enc-barra-progreso"></span></div>
       <div class="enc-busqueda">
         <label class="sr-only" for="enc-buscar">Buscar en la enciclopedia</label>
-        <input id="enc-buscar" type="search" placeholder="Buscar personaje, reliquia, amenaza o lugar…" autocomplete="off">
+        <input id="enc-buscar" type="search" placeholder="Buscar persona, artefacto, biblioteca, línea ley o fenómeno mágico…" autocomplete="off">
         <span aria-hidden="true">⌕</span>
       </div>
       <nav class="enc-filtros" aria-label="Filtrar por categoría">
@@ -48,6 +48,9 @@
         <button class="enc-filtro" data-filtro="artefacto" aria-pressed="false">Artefactos</button>
         <button class="enc-filtro" data-filtro="antagonista" aria-pressed="false">Amenazas</button>
         <button class="enc-filtro" data-filtro="lugar" aria-pressed="false">Lugares</button>
+        <button class="enc-filtro" data-filtro="biblioteca" aria-pressed="false">Bibliotecas y Anexos</button>
+        <button class="enc-filtro" data-filtro="linea" aria-pressed="false">Líneas ley</button>
+        <button class="enc-filtro" data-filtro="magia" aria-pressed="false">Magia</button>
       </nav>
     </section>
     <div id="enc-resultados" class="enc-resultados" aria-live="polite"></div>
