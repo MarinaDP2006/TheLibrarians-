@@ -2,7 +2,8 @@
 
 Fan game web inmersivo inspirado en *The Librarians*.
 
-- **Juego:** https://the-librarians.onrender.com/
+- **Web/Juego:** https://the-librarians.onrender.com/
+- **Render:** https://dashboard.render.com/static/srv-dc4v1eei0phs73bon7jg/deploys
 - **Repositorio:** https://github.com/MarinaDP2006/TheLibrarians-
 
 ## Experiencia
