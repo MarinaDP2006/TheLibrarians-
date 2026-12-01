@@ -343,6 +343,38 @@ assert(descubrimientosPrueba.includes("antagonista:edward-wilde") &&
   "Completar una campaña descubre sus amenazas, reliquias y escenarios relacionados");
 assert(guardadoDescubrimientos && EstadoJuego.estado.descubrimientosBiblioteca.length === descubrimientosPrueba.length,
   "Los descubrimientos nuevos se guardan en la partida y no en datos globales");
+
+// La normalización de partidas antiguas y los datos JSON conservan el nuevo índice.
+const estadoAntesNormalizar = EstadoJuego.estado;
+EstadoJuego.estado = {
+  perfil: { nombre: "Partida migrada", oc: null },
+  misionesCompletadas: [1],
+  artefactosObtenidos: ["lanza-del-destino"],
+  equipoSeleccionado: [],
+  descubrimientosBiblioteca: ["personaje:flynn", "artefacto:lanza-del-destino"],
+  conocimiento: 20,
+  corazones: 5
+};
+EstadoJuego.normalizarPartida();
+assert(EstadoJuego.estado.descubrimientosBiblioteca.includes("personaje:flynn") &&
+  EstadoJuego.estado.descubrimientosBiblioteca.includes("artefacto:lanza-del-destino"),
+  "La normalización conserva los descubrimientos de una partida exportada e importada");
+const jsonDescubrimientos = JSON.parse(JSON.stringify(EstadoJuego.estado));
+assert(jsonDescubrimientos.descubrimientosBiblioteca.length === 2,
+  "La exportación JSON conserva el índice de descubrimientos del perfil");
+EstadoJuego.estado = {
+  perfil: { nombre: "Partida antigua", oc: null },
+  misionesCompletadas: [],
+  artefactosObtenidos: [],
+  equipoSeleccionado: [],
+  conocimiento: 0,
+  corazones: 5
+};
+EstadoJuego.normalizarPartida();
+assert(Array.isArray(EstadoJuego.estado.descubrimientosBiblioteca) &&
+  EstadoJuego.estado.descubrimientosBiblioteca.length === 0,
+  "Las partidas antiguas reciben un índice vacío sin perder compatibilidad");
+EstadoJuego.estado = estadoAntesNormalizar;
 EstadoJuego.estado = {
   perfil: { nombre: "Perfil independiente", oc: null },
   personajeActivo: "cassandra",
