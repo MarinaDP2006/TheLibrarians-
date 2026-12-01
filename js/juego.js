@@ -638,7 +638,8 @@ const EstadoJuego = {
   hayPartidaLocal() {
     try {
       const clave = localStorage.getItem("TheLibrarians_PerfilActivo_v2");
-      return Boolean(clave && localStorage.getItem("TheLibrarians_Perfil_v2:" + clave));
+      const guardada = clave && localStorage.getItem("TheLibrarians_Perfil_v2:" + clave);
+      return Boolean(guardada && this.validarEstructuraPartida(JSON.parse(guardada)));
     } catch { return false; }
   },
 
@@ -677,6 +678,10 @@ const EstadoJuego = {
     if (portal) portal.hidden = true;
     if (menu) menu.hidden = true;
     document.body.classList.remove("en-biblioteca");
+    this.estado = JSON.parse(JSON.stringify(this.datosPorDefecto));
+    this.estado.perfil.fechaCreacion = new Date().toISOString();
+    this.normalizarPartida();
+    this.sinGuardar = false;
     this.mostrarCreadorOC(true);
   },
 
