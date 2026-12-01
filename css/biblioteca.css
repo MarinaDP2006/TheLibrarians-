@@ -293,3 +293,15 @@ html.biblioteca-webgl-activa .portal-pie-contenido{margin-top:.25rem}
  .biblioteca-3d-ficha{right:.6rem;bottom:.65rem;width:calc(100% - 1.2rem);padding:1.2rem}
 }
 @media(prefers-reduced-motion:reduce){.biblioteca-3d-ficha{scroll-behavior:auto}}
+
+
+html.biblioteca-webgl-activa .portal-contenido{width:min(1500px,calc(100% - 3rem));max-width:1500px;padding-top:clamp(1.2rem,3vh,2.4rem);padding-bottom:1.1rem}
+html.biblioteca-webgl-activa .portal-contenido h1{font-size:clamp(2.5rem,5vw,4.2rem)}
+html.biblioteca-webgl-activa .portal-lema{margin:.55rem auto 1rem;font-size:clamp(.9rem,1.4vw,1.12rem)}
+html.biblioteca-webgl-activa .biblioteca-3d{height:clamp(460px,66vh,760px)}
+@media(max-width:700px){
+ html.biblioteca-webgl-activa .portal-contenido{width:calc(100% - 1rem);padding-top:1rem}
+ html.biblioteca-webgl-activa .portal-contenido h1{font-size:clamp(2.25rem,10vw,3.2rem)}
+ html.biblioteca-webgl-activa .portal-lema{margin:.45rem auto .7rem}
+ html.biblioteca-webgl-activa .biblioteca-3d{height:64svh}
+}
