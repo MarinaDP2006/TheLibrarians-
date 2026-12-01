@@ -25,10 +25,10 @@ Tipos de interacción:
 
 | Tipo | Cantidad |
 |---|---:|
-| Reconstrucción de palabra | 15 |
+| Reconstrucción de palabra | 11 |
 | Secuencia | 11 |
-| Deducción de opción múltiple | 6 |
-| Cifrado César | 3 |
+| Deducción de opción múltiple | 7 |
+| Cifrado César | 6 |
 | **Total** | **35** |
 
 Se han convertido tres retos que antes eran simples respuestas de palabra en cifrados César interactivos: la placa del Cáliz, el alfabeto desplazado de Camelot y el fotograma final. La interfaz muestra el enunciado y el texto cifrado, pero no revela el desplazamiento como dato visible.
@@ -57,7 +57,7 @@ La vida solo disminuye al fallar una respuesta de un reto. Explorar, desplazarse
 - 35 acertijos identificados y distribuidos en cuatro niveles.
 - Los cuatro niveles están presentes y el tramo experto contiene 13 pruebas.
 - Los tres cifrados incluyen texto, solución y desplazamiento entero.
-- Los 11 retos de secuencia conservan al menos tres pasos y elementos señuelo.
+- Los 11 retos de secuencia conservan al menos tres pasos y elementos señuelo; sus ayudas se han normalizado para la radio y se han reescrito para no revelar el orden completo.
 - La progresión de dificultad de las siete campañas es 1, 2, 2, 3, 3, 4 y 4.
 - El análisis estático confirma que las 119 escenas de la rama del PR #17 siguen siendo alcanzables.
 - La CI del último commit todavía debe confirmarse; no se declara cerrado el bloque hasta entonces.
