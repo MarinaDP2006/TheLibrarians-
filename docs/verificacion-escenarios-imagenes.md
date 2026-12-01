@@ -49,3 +49,22 @@ La relación de nombres y archivos procede de la galería de [The Library en The
 - Verificar si `m1-biblioteca.jpg` y `m1-biblioteca-secreta.jpg` deben representar el mismo espacio o dos espacios distintos.
 - Revisar las referencias a `m7-anexo.jpg` antes de decidir si conservar el alias o unificarlo.
 - Continuar con el resto de escenarios por episodio, sin cambios masivos basados únicamente en nombres de archivo.
+
+## Contraste adicional de episodios y nombres de salas (1 de diciembre de 2026)
+
+Se ha contrastado la nomenclatura de la galería con dos fuentes de episodios:
+
+- La ficha de [The Library en Fandom](https://thelibrarians.fandom.com/wiki/The_Library) describe la **Reading Room** como la mayor colección de libros reales y como la imagen icónica de la Biblioteca. También distingue la **Antiquities Room** como la sala más antigua, destinada a artefactos grecorromanos, y el **Large Collections Annex** como espacio para objetos de gran tamaño. Esta distinción es importante: no deben tratarse como nombres intercambiables.
+- La página oficial de [The CW para “And the Final Curtain” (S2E10)](https://www.cwtv.com/series/the-librarians/?play=c9716ef9-2387-491c-8cd1-d9b2ff13e61f) confirma que el episodio gira en torno a Próspero, la alteración de la tecnología y el viaje de Flynn y Eve a 1611. La ficha de [TV Guide de la temporada 2](https://www.tvguide.com/tvshows/the-librarians/episodes-season-2/1000582708/) aporta el mismo contexto.
+- Por tanto, el título «Estanterías vacías» por sí solo **no demuestra** que la escena pertenezca a S2E10 ni que deba ilustrarse con la Reading Room. Se mantiene la imagen como pendiente hasta localizar la misión concreta y comprobar el encuadre que necesita.
+
+### Decisiones de asignación más precisas
+
+| Nombre canónico de sala | Qué representa | Regla para asignar imágenes |
+|---|---|---|
+| Reading Room | Gran colección de libros reales; sala icónica de la Biblioteca. | Usar solo en escenas de sala principal o estanterías generales cuando el encuadre coincida. |
+| Antiquities Room | Sala antigua de artefactos grecorromanos. | Reservar para escenas de reliquias/antigüedades, no para estanterías genéricas. |
+| Large Collections Annex | Espacio para objetos de gran tamaño, como el Arca de Noé. | No confundir con el Anexo principal bajo el puente de St. Johns. |
+| Library hallway | Pasillo interior de la Biblioteca. | Usar solo para escenas de tránsito o pasillos. |
+
+**Resultado de esta fase:** mejora la identificación semántica de los espacios, pero no se aprueba todavía ninguna descarga ni sustitución. Los archivos de la galería siguen siendo candidatos hasta inspeccionar visualmente el recurso concreto y verificar las condiciones de reutilización.
