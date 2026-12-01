@@ -767,7 +767,8 @@ const EstadoJuego = {
 
   cerrarIntro() {
     const intro = document.getElementById("pantalla-intro");
-    if (!intro || intro.hidden || intro.dataset.finalizada === "true") return;\n    intro.dataset.finalizada = "true";
+    if (!intro || intro.hidden || intro.dataset.finalizada === "true") return;
+    intro.dataset.finalizada = "true";
     intro.classList.add("cerrando");
     const video = document.getElementById("intro-video");
     if (video) video.pause();
@@ -778,7 +779,8 @@ const EstadoJuego = {
       intro.classList.remove("cerrando", "video-activo", "puertas-abriendo", "puertas-abiertas");
       if (portal) portal.hidden = false;
       document.body.classList.add("en-biblioteca");
-      this.actualizarAccesoPartida();\n      window.dispatchEvent(new CustomEvent("biblioteca:entrada"));
+      this.actualizarAccesoPartida();
+      window.dispatchEvent(new CustomEvent("biblioteca:entrada"));
     }, 700);
   },
 
