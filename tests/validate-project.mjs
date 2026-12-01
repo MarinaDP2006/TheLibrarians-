@@ -83,6 +83,22 @@ assert(todosLosPuzles.filter(p => p.tipo === "secuencia").every(p =>
   p.patron.every(item => p.opcionesDisponibles.includes(item)) &&
   new Set(p.patron).size === p.patron.length),
   "Las secuencias tienen instrucciones propias, patrón válido y elementos sin repetir");
+
+const secuenciasExpertas = todosLosPuzles.filter(p => p.tipo === "secuencia" && p.dificultad === 4);
+const revelaPatronCompleto = p => {
+  const normalizar = texto => String(texto).toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g, "");
+  const orientacion = normalizar(`${p.enunciado || ""} ${p.pista || ""}`);
+  let cursor = -1;
+  for (const elemento of p.patron) {
+    const siguiente = orientacion.indexOf(normalizar(elemento), cursor + 1);
+    if (siguiente < 0) return false;
+    cursor = siguiente;
+  }
+  return true;
+};
+assert(secuenciasExpertas.length >= 5, "Hay suficientes secuencias expertas para sostener el tramo avanzado");
+assert(secuenciasExpertas.every(p => !revelaPatronCompleto(p)),
+  "Los enunciados y la primera ayuda no enumeran la solución completa de las secuencias expertas");
 assert(todosLosPuzles.filter(p => ["palabra", "test", "cifrado"].includes(p.tipo))
   .every(p => typeof p.pregunta === "string" && p.pregunta.length > 60),
   "Los retos de palabra, deducción y cifrado presentan enunciados desarrollados");
