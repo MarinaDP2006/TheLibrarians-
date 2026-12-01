@@ -1006,7 +1006,7 @@ const DATOS_JUEGO = {
         "archivo_oculto_m1": {
           "id": "archivo_oculto_m1",
           "titulo": "La Cámara de los Astrónomos",
-          "texto": "La cámara contiene cuatro discos con fases lunares y dos símbolos astronómicos que no pertenecen a ese ciclo. Una inscripción distingue el tramo en que la superficie iluminada aumenta del tramo en que disminuye. El mecanismo solo acepta las cuatro fases consecutivas del periodo creciente.",
+          "texto": "La cámara contiene cuatro discos con fases lunares y dos símbolos astronómicos que no pertenecen a ese ciclo. La inscripción describe una transición completa: parte de la ausencia de disco visible, alcanza la mitad iluminada mientras la luz crece, llega al disco completo y termina en la mitad menguante.",
           "imagen": "imagenes/escenarios/m1-amazonas.jpg",
           "capitulo": "Relato de Flynn",
           "puzle": {
@@ -1153,7 +1153,7 @@ const DATOS_JUEGO = {
         "puzle_secuencia": {
           "id": "puzle_secuencia",
           "titulo": "Secuencia del Pectoral de Aarón",
-          "texto": "El pectoral está dibujado como un rombo orientado al norte. La tabla conserva cuatro equivalencias: Rubí/Judá, Topacio/Simeón, Esmeralda/Leví y Zafiro/Dan. Una flecha señala el vértice norte y la inscripción ordena leer la placa en sentido horario. Dos gemas del inventario no pertenecen a las tribus representadas.",
+          "texto": "El pectoral está dibujado como un rombo alineado al norte. La tabla conserva cuatro equivalencias: Rubí/Judá, Topacio/Simeón, Esmeralda/Leví y Zafiro/Dan. Una nota sitúa a Judá en el vértice norte y a Leví en el sur; otra indica que Simeón mira al amanecer y Dan al ocaso. La cerradura lee en sentido horario desde la marca norte. Dos gemas del inventario son señuelos.",
           "imagen": "imagenes/escenarios/m2-puerta.jpg",
           "puzle": {
             "dificultad": 2,
