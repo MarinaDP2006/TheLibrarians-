@@ -93,9 +93,12 @@
     } catch {}
   }
   function tituloTipo(tipo){return ({personaje:"PERSONAJE",artefacto:"ARTEFACTO",antagonista:"AMENAZA",lugar:"LUGAR"})[tipo]||"REGISTRO";}
+  function normalizarTexto(valor) {
+    return String(valor ?? "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLocaleLowerCase("es");
+  }
   function renderizar() {
     const filtrados=registros.filter(r=>(filtro==="todos"||r.tipo===filtro)&&
-      (String(r.nombre||"").toLocaleLowerCase("es").includes(busqueda)||String(r.subtitulo||"").toLocaleLowerCase("es").includes(busqueda)) );
+      [r.nombre,r.subtitulo,r.descripcion].some(valor=>normalizarTexto(valor).includes(busqueda)) );
     const total=registros.length, totalDesc=registros.filter(r=>descubiertos.has(r.id)).length;
     $("#enc-perfil").textContent=perfilClave?($("#enc-perfil-select").selectedOptions[0]?.textContent||"Perfil activo"):"Sin partida local";
     $("#enc-progreso-num").textContent=totalDesc+" / "+total;
@@ -106,13 +109,14 @@
       if(!items.length)return "";
       const vistos=items.filter(r=>descubiertos.has(r.id)).length;
       return '<section class="enc-grupo"><header class="enc-grupo-head"><div><span class="enc-label">ÍNDICE DE ARCHIVO</span><h2>'+titulo+'</h2></div><span class="enc-contador">'+vistos+' / '+items.length+'</span></header><div class="enc-grid">'+items.map(tarjeta).join("")+'</div></section>';
-    }).join("")||'<p class="enc-vacio">No hay expedientes que coincidan con esa búsqueda.</p>';
+    }).join("")||'<p class="enc-vacio">'+(busqueda?'No hay expedientes que coincidan con «'+esc($("#enc-buscar").value.trim())+'». Prueba con otro término o cambia la categoría.':'No hay registros en esta categoría.')+'</p>';
+    $("#enc-resultados").setAttribute("aria-label",filtrados.length+" registros encontrados");
     $("#enc-resultados").querySelectorAll("[data-registro]").forEach(b=>b.addEventListener("click",()=>abrirFicha(b.dataset.registro)));
   }
   function tarjeta(r) {
     const abierto=descubiertos.has(r.id);
     const imagen=abierto&&r.imagen?'<img src="'+esc(r.imagen)+'" alt="" loading="lazy" onerror="this.parentElement.classList.add(\'sin-imagen\');this.remove()">':'';
-    return '<button class="enc-card '+(abierto?"descubierto":"sellado")+'" type="button" data-registro="'+esc(r.id)+'"><span class="enc-card-imagen '+(!imagen?"sin-imagen":"")+'">'+imagen+'<span class="enc-card-sello">'+(abierto?"✦":"✧")+'</span></span><span class="enc-card-meta">'+tituloTipo(r.tipo)+'</span><strong>'+(abierto?esc(r.nombre):"Registro sellado")+'</strong><span class="enc-card-sub">'+(abierto?esc(r.subtitulo||""):"Descúbrelo durante una crónica")+'</span></button>';
+    return '<button class="enc-card '+(abierto?"descubierto":"sellado")+'" type="button" data-registro="'+esc(r.id)+'"><span class="enc-card-imagen '+(!imagen?"sin-imagen":"")+'">'+imagen+'<span class="enc-card-sello">'+(abierto?"✦":"✧")+'</span></span><span class="enc-card-meta">'+tituloTipo(r.tipo)+'</span><strong>'+(abierto?esc(r.nombre):"Registro sellado")+'</strong><span class="enc-card-sub">'+(abierto?esc(r.subtitulo||""):"Descúbrelo durante una crónica")+'</span>'+(abierto&&r.descripcion?'<span class="enc-card-desc">'+esc(r.descripcion)+'</span>':'')+'</button>';
   }
   function abrirFicha(id) {
     const r=mapa.get(id); if(!r)return;
