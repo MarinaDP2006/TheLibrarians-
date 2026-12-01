@@ -1296,10 +1296,8 @@ const EstadoJuego = {
 
     } else {
       this.fallosPuzle = (this.fallosPuzle || 0) + 1;
-      const ayuda = document.getElementById("ayuda-secuencia");
-      if (ayuda) ayuda.classList.remove("oculta");
       fb.className = "puzle-feedback error";
-      fb.textContent = "Respuesta incorrecta: el mecanismo reacciona y pierdes un corazón. La prueba sigue abierta; puedes estudiar las pistas y volver a intentarlo.";
+      fb.textContent = "Respuesta incorrecta: el mecanismo reacciona y pierdes un corazón. La prueba sigue abierta; puedes pedir orientación por radio y volver a intentarlo.";
       this.sonido("fallo");
       this.estado.equipoSeleccionado.forEach(id => this.cambiarConfianza(id, -1));
       this.cambiarDestino("caos", 1);
