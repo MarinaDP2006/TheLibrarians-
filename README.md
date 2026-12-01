@@ -11,8 +11,8 @@ El juego y la enciclopedia forman parte del mismo sitio estático y del mismo re
 
 ## Experiencia
 
-- Introducción audiovisual con jerarquía narrativa, capas atmosféricas y transiciones refinadas.
-- Enciclopedia integrada en el mismo sitio, disponible en `enciclopedia.html`, con consulta por categorías, búsqueda y fichas relacionadas.
+- Portal de Biblioteca con vídeo ambiental `intro.mp4`, imagen de respaldo de la sala principal y música en bucle `Intro-web.mp3` (la reproducción sonora comienza tras la primera interacción, según las políticas del navegador). La introducción audiovisual secundaria conserva controles propios.
+- Enciclopedia integrada en el mismo sitio, disponible en `enciclopedia.html`, con consulta por categorías, búsqueda y fichas relacionadas. Los accesos desde las salas abren directamente la colección seleccionada.
 - Creación de personaje original y selección de bibliotecarios del equipo.
 - Biblioteca organizada en tres películas y cuatro temporadas.
 - Sala de Biblioteca construida con CSS 3D: estanterías, volúmenes seleccionables, iluminación y controles de giro.
