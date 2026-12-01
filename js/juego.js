@@ -1849,6 +1849,7 @@ const EstadoJuego = {
   ambienteParaEscena(mision, escena) {
     const texto = `${escena?.titulo || ""} ${escena?.texto || ""}`.toLowerCase();
     const imagen = String(escena?.imagen || mision?.imagenFondo || "").toLowerCase();
+    if (mision.id === 1 && /templo|puerta sagrada|cripta/.test(texto)) return "temple";
     const porImagen = [
       [/m1-amazonas/, "jungle"],
       [/m1-himalaya/, "storm"],
