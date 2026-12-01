@@ -24,7 +24,8 @@
     const add = r => { agregar(lista, r); porId.set(r.id, r); };
     Object.values(D.personajes || {}).forEach(p => add({
       id:"personaje:"+p.id, tipo:"personaje", nombre:p.nombre, subtitulo:p.rol,
-      descripcion:p.descripcion, imagen:p.imagen || "", clave:p.id
+      descripcion:p.descripcion, imagen:p.imagen || "", clave:p.id,
+      departamentos:clasificarDepartamento(p.rol)
     }));
     Object.values(D.artefactos || {}).forEach(a => add({
       id:"artefacto:"+a.id, tipo:"artefacto", nombre:a.nombre, subtitulo:a.origen || "Reliquia catalogada",
@@ -97,11 +98,26 @@
     } catch {}
   }
   function tituloTipo(tipo){return ({personaje:"PERSONAJE",artefacto:"ARTEFACTO",antagonista:"AMENAZA",lugar:"LUGAR"})[tipo]||"REGISTRO";}
+  function clasificarDepartamento(rol) {
+    const texto=normalizarTexto(rol);
+    const departamentos=[];
+    if(texto.includes("bibliotecario"))departamentos.push("BIBLIOTECARIO");
+    if(texto.includes("guardian"))departamentos.push("GUARDIAN");
+    if(texto.includes("cuidador")||texto.includes("custodio"))departamentos.push("CUIDADOR · CUSTODIO");
+    return departamentos;
+  }
+  function coincideFiltro(registro) {
+    if(filtro==="todos")return true;
+    if(filtro==="bibliotecarios")return registro.tipo==="personaje"&&(registro.departamentos||[]).includes("BIBLIOTECARIO");
+    if(filtro==="guardianes")return registro.tipo==="personaje"&&(registro.departamentos||[]).includes("GUARDIAN");
+    if(filtro==="custodios")return registro.tipo==="personaje"&&(registro.departamentos||[]).includes("CUIDADOR · CUSTODIO");
+    return registro.tipo===filtro;
+  }
   function normalizarTexto(valor) {
     return String(valor ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("es");
   }
   function renderizar() {
-    const filtrados=registros.filter(r=>(filtro==="todos"||r.tipo===filtro)&&
+    const filtrados=registros.filter(r=>coincideFiltro(r)&&
       [r.nombre,r.subtitulo,r.descripcion,(r.referencias||[]).map(ref=>ref.titulo+" "+ref.detalle).join(" ")].some(valor=>normalizarTexto(valor).includes(busqueda)) );
     const total=registros.length, totalDesc=registros.filter(r=>descubiertos.has(r.id)).length;
     $("#enc-perfil").textContent=perfilClave?($("#enc-perfil-select").selectedOptions[0]?.textContent||"Perfil activo"):"Sin partida local";
@@ -120,7 +136,7 @@
   function tarjeta(r) {
     const abierto=descubiertos.has(r.id);
     const imagen=abierto&&r.imagen?'<img src="'+esc(r.imagen)+'" alt="" loading="lazy" onerror="this.parentElement.classList.add(\'sin-imagen\');this.remove()">':'';
-    return '<button class="enc-card '+(abierto?"descubierto":"sellado")+'" type="button" data-registro="'+esc(r.id)+'"><span class="enc-card-imagen '+(!imagen?"sin-imagen":"")+'">'+imagen+'<span class="enc-card-sello">'+(abierto?"✦":"✧")+'</span></span><span class="enc-card-meta">'+tituloTipo(r.tipo)+'</span><strong>'+(abierto?esc(r.nombre):"Registro sellado")+'</strong><span class="enc-card-sub">'+(abierto?esc(r.subtitulo||""):"Descúbrelo durante una crónica")+'</span>'+(abierto&&r.descripcion?'<span class="enc-card-desc">'+esc(r.descripcion)+'</span>':'')+'</button>';
+    return '<button class="enc-card '+(abierto?"descubierto":"sellado")+'" type="button" data-registro="'+esc(r.id)+'"><span class="enc-card-imagen '+(!imagen?"sin-imagen":"")+'">'+imagen+'<span class="enc-card-sello">'+(abierto?"✦":"✧")+'</span></span><span class="enc-card-meta">'+esc((r.departamentos||[]).join(" · ")||tituloTipo(r.tipo))+'</span><strong>'+(abierto?esc(r.nombre):"Registro sellado")+'</strong><span class="enc-card-sub">'+(abierto?esc(r.subtitulo||""):"Descúbrelo durante una crónica")+'</span>'+(abierto&&r.descripcion?'<span class="enc-card-desc">'+esc(r.descripcion)+'</span>':'')+'</button>';
   }
   function renderizarReferencias(r) {
     const referencias=r.referencias||[];
