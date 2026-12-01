@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
-    branches: [main, 'mejora/**']
+    branches: [main, 'mejora/**', 'feature/**']
 
 permissions:
   contents: read
@@ -26,3 +26,5 @@ jobs:
           node --check js/biblioteca-3d.js
       - name: Validar datos y rutas de las misiones
         run: node tests/validate-project.mjs
+      - name: Auditar referencias y duplicados de imágenes
+        run: node tests/audit-images.mjs
