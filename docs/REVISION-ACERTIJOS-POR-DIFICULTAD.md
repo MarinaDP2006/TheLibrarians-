@@ -37,7 +37,7 @@ Los retos de palabra escalan la cantidad de letras ocultas por nivel: aproximada
 
 ## Radio y ayudas
 
-La radio es el canal de ayuda contextual. La primera intervención utiliza la orientación específica del acertijo; las siguientes ofrecen estrategias generales según el tipo de prueba. No se muestran botones de pista duplicados en la pantalla, no se colocan letras automáticamente y la radio no revela la solución.
+La radio es el canal de ayuda contextual. La primera intervención utiliza la orientación específica del acertijo; las siguientes ofrecen estrategias generales según el tipo de prueba. Las 11 ayudas de secuencia se han normalizado al campo `pista`, que es el que consume la radio. No se muestran botones de pista duplicados en la pantalla, no se colocan letras automáticamente y la radio no revela la solución.
 
 La ayuda no sustituye la investigación ni completa el mecanismo por la persona que juega.
 
