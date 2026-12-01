@@ -15,7 +15,7 @@ El juego y la enciclopedia forman parte del mismo sitio estático y del mismo re
 - Enciclopedia integrada en el mismo sitio, disponible en `enciclopedia.html`, con consulta por categorías, búsqueda y fichas relacionadas. Los accesos desde las salas abren directamente la colección seleccionada.
 - Creación de personaje original y selección de bibliotecarios del equipo.
 - Biblioteca organizada en tres películas y cuatro temporadas.
-- Sala de Biblioteca construida con CSS 3D: estanterías, volúmenes seleccionables, iluminación y controles de giro.
+- Biblioteca 3D WebGL con Three.js: sala de lectura monumental, galerías, estanterías, mobiliario, iluminación, escalera, corredor de puertas y dependencias explorables con objetos interactivos. En PC admite teclado, ratón y rueda; en móvil incorpora controles táctiles de movimiento, giro por arrastre y zoom en pantalla.
 - Archivo cinematográfico con fichas de las tres películas, personajes, antagonistas, artefactos y lugares relacionados.
 - Catálogo de los **42 episodios** de las cuatro temporadas (10 + 10 + 10 + 12), con título original, fecha de emisión y sinopsis en español. Las fichas episódicas son registros de catálogo; no son todavía 42 aventuras jugables independientes.
 - Archivo de personajes, artefactos, antagonistas, lugares, bibliotecas y anexos, salas y dependencias, líneas ley y fenómenos mágicos integrado en la web. Incluye búsqueda contextual sin distinción de acentos, filtros por tipo de registro y por departamento del personal, progreso por perfil, extractos, fichas conectadas y referencias a películas o episodios de origen. Los expedientes canónicos incorporan enlaces a sus fuentes de consulta e ilustraciones propias para las salas y categorías mágicas.
