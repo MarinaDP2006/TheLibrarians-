@@ -34,7 +34,7 @@ La inspección de los datos de las siete campañas arroja esta distribución:
 | El Vínculo | 31 | 6 |
 | **Total** | **142** | **35** |
 
-La auditoría de grafo ha comprobado que todas las referencias de opciones apuntan a escenas existentes dentro de su campaña. También se han tenido en cuenta las transiciones especiales por cuenta atrás y por nivel de Caos: con esas aristas incluidas, las **131 escenas son alcanzables desde el inicio**. Por tanto, no se debe confundir una escena con cero opciones entrantes ordinarias con una escena inalcanzable.
+La auditoría de grafo ha comprobado que todas las referencias de opciones apuntan a escenas existentes dentro de su campaña. También se han tenido en cuenta las transiciones especiales por cuenta atrás y por nivel de Caos: con esas aristas incluidas, las **142 escenas son alcanzables desde el inicio**. Por tanto, no se debe confundir una escena con cero opciones entrantes ordinarias con una escena inalcanzable.
 
 La distribución revela además un desequilibrio: las tres campañas cinematográficas tienen ahora entre 12 y 16 escenas y tres pruebas cada una, mientras que los arcos de temporada tienen entre 16 y 31 escenas y entre 6 y 8 pruebas. La ampliación debe reforzar especialmente las campañas cortas, sin inflar escenas con texto repetido.
 
@@ -62,7 +62,7 @@ Las rutas se integran en los puntos de la campaña donde tienen sentido y vuelve
 - No se han inventado 42 aventuras independientes.
 - No se ha dividido artificialmente cada arco de temporada en misiones sin diseño narrativo.
 - No se han ampliado todavía los arcos de las temporadas uno y cuatro. Tampoco se han convertido los 42 episodios en aventuras independientes.
-- No se han convertido los 42 episodios en aventuras independientes. El PR #17 ya aporta la reescritura integral de los 35 acertijos, con cuatro niveles, disciplinas, evidencias y explicaciones; este PR hereda esa base.
+- El PR #17 aporta la reescritura integral de los 35 acertijos, con cuatro niveles, disciplinas, evidencias y explicaciones; este PR hereda esa base.
 - No se ha hecho una partida manual completa ni una revisión visual de todos los recorridos.
 
 ## Integración con el rediseño de acertijos\n\nEste PR está ahora apilado sobre el PR #17, por lo que incorpora su reescritura de los 35 acertijos y la actualización del motor para mostrar enunciados específicos en las secuencias. La integración conserva tanto los nuevos retos como las 12 escenas cinematográficas y el vínculo de los 42 episodios.\n\n## Siguiente trabajo dentro del PR #18
