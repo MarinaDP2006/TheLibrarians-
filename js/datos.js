@@ -2715,34 +2715,11 @@ const DATOS_JUEGO = {
           "texto": "Ezekiel despierta dentro de una simulación: cada vez que alguien del equipo cae, todo vuelve a empezar. Solo él recuerda las partidas anteriores. Por primera vez, el mejor ladrón del mundo no sabe cómo salir.",
           "imagen": "imagenes/escenarios/m5-videojuego.jpg",
           "opciones": [
-            {
-              "texto": "Confiar en lo que Ezekiel recuerda y seguir su plan",
-              "ir": "telón",
-              "confianza": {
-                "ezekiel": 10
-              },
-              "efectos": {
-                "vinculo": 1
+              {
+                "texto": "Seguir la señal del artefacto hasta el centro de investigación",
+                "ir": "bucle_m5",
+                "gana": 3
               }
-            },
-            {
-              "texto": "Desmontar el código del juego",
-              "ir": "telón",
-              "nec": "tecnologia",
-              "gana": 4,
-              "confianza": {
-                "ezekiel": 5
-              }
-            },
-            {
-              "texto": "Hacerlo a tu manera, aunque falles",
-              "ir": "telón",
-              "coste": 1,
-              "gana": 1,
-              "confianza": {
-                "ezekiel": -4
-              }
-            }
           ]
         },
         "telón": {
@@ -2782,23 +2759,16 @@ const DATOS_JUEGO = {
           "texto": "Moriarty os intercepta. No ataca. 'Próspero quiere un mundo de personajes sin autor. Yo prefiero tener una historia que termine bien.' Ofrece ayudaros, a su manera.",
           "imagen": "imagenes/escenarios/m5-moriarty.jpg",
           "opciones": [
-            {
-              "texto": "Aceptar su ayuda, pero sin quitarle el ojo",
-              "ir": "puzle_epílogo",
-              "confianza": {
-                "eve": -2
+              {
+                "texto": "Aceptar su ayuda sin perderlo de vista",
+                "ir": "pueblo_ideal_m5",
+                "gana": 3
               },
-              "efectos": {
-                "vinculo": 1
+              {
+                "texto": "Rechazar el trato, pero seguir la pista que ha dejado",
+                "ir": "pueblo_ideal_m5",
+                "gana": 4
               }
-            },
-            {
-              "texto": "Rechazarle: no se negocia con Moriarty",
-              "ir": "puzle_epílogo",
-              "confianza": {
-                "eve": 3
-              }
-            }
           ]
         },
         "puzle_epílogo": {
@@ -2951,10 +2921,99 @@ const DATOS_JUEGO = {
               ]
           },
           "opciones": [
+              {
+                "texto": "Leer el epílogo y coordinar el viaje al pasado",
+                "ir": "shakespeare_1611_m5",
+                "gana": 4
+              }
+          ]
+        },
+        "bucle_m5": {
+          "id": "bucle_m5",
+          "titulo": "El mismo minuto",
+          "texto": "El centro de investigación repite los últimos minutos. Los científicos vuelven a entrar por la misma puerta, el ascensor marca idéntico piso y una alarma se reinicia antes de que podáis advertirles. El artefacto del laboratorio está atrapando el edificio en un bucle temporal.",
+          "imagen": "imagenes/escenarios/m5-videojuego.jpg",
+          "capitulo": "Capítulo 4 · El punto de salvación",
+          "opciones": [
             {
-              "texto": "Leer el epílogo en voz alta",
+              "texto": "Seguir la anomalía hasta el núcleo de energía",
+              "ir": "nucleo_bucle_m5",
+              "gana": 3
+            }
+          ]
+        },
+        "nucleo_bucle_m5": {
+          "id": "nucleo_bucle_m5",
+          "titulo": "El núcleo que reinicia el tiempo",
+          "texto": "El artefacto no está acelerando el tiempo: está restaurando una misma configuración cada vez que detecta una variación. El equipo debe separar la fuente de energía del circuito de memoria sin provocar otro reinicio.",
+          "imagen": "imagenes/escenarios/m5-videojuego.jpg",
+          "capitulo": "Capítulo 4 · El punto de salvación",
+          "opciones": [
+            {
+              "texto": "Desconectar el anclaje cuando el ciclo alcance el punto de reinicio",
+              "ir": "salida_bucle_m5",
+              "gana": 4
+            }
+          ]
+        },
+        "salida_bucle_m5": {
+          "id": "salida_bucle_m5",
+          "titulo": "El punto de salida",
+          "texto": "El ciclo se rompe. Los investigadores recuperan la consciencia y el equipo conserva el recuerdo de cada repetición. No habéis vencido al tiempo: habéis identificado el ancla que lo obligaba a repetirse.",
+          "imagen": "imagenes/escenarios/m5-videojuego.jpg",
+          "capitulo": "Capítulo 4 · El punto de salvación",
+          "opciones": [
+            {
+              "texto": "Reunirte con el equipo y seguir el rastro de Próspero",
+              "ir": "telón",
+              "gana": 3
+            }
+          ]
+        },
+        "pueblo_ideal_m5": {
+          "id": "pueblo_ideal_m5",
+          "titulo": "La vida que cada uno habría elegido",
+          "texto": "El pueblo parece perfecto, pero cada miembro del equipo vive una versión distinta de lo que más desea. Los detalles no encajan entre sí: la misma calle conduce a recuerdos incompatibles y nadie recuerda cómo llegó. La ilusión está diseñada para mantenerlos separados.",
+          "imagen": "imagenes/escenarios/m5-tormenta.jpg",
+          "capitulo": "Capítulo 5 · Los finales felices",
+          "opciones": [
+            {
+              "texto": "Buscar el detalle que delata la ilusión",
+              "ir": "ariel_m5",
+              "gana": 3
+            },
+            {
+              "texto": "Reunir al equipo antes de que el pueblo cambie otra vez",
+              "ir": "ariel_m5",
+              "gana": 4
+            }
+          ]
+        },
+        "ariel_m5": {
+          "id": "ariel_m5",
+          "titulo": "El mensajero de Próspero",
+          "texto": "Ariel aparece y confirma que la ilusión responde al poder recuperado por Próspero. Sigue ligado a su amo y no puede desobedecer una orden directa, pero deja claro que la magia del pueblo depende de una instrucción que puede ser interrumpida.",
+          "imagen": "imagenes/escenarios/m5-tormenta.jpg",
+          "capitulo": "Capítulo 5 · Los finales felices",
+          "opciones": [
+            {
+              "texto": "Aprovechar la grieta en la orden de Ariel y seguir hacia el epílogo",
+              "ir": "puzle_epílogo",
+              "gana": 4
+            }
+          ]
+        },
+        "shakespeare_1611_m5": {
+          "id": "shakespeare_1611_m5",
+          "titulo": "Londres, 1611",
+          "texto": "Flynn y Eve alcanzan el pasado y encuentran a Shakespeare en plena preparación de la obra. En el presente, el resto del equipo contiene a Próspero. La única oportunidad consiste en coordinar ambas épocas sin alterar el texto que debe llegar al escenario.",
+          "imagen": "imagenes/escenarios/m5-final.jpg",
+          "capitulo": "Capítulo 6 · El último telón",
+          "opciones": [
+            {
+              "texto": "Enviar a Shakespeare la advertencia y sincronizar el ataque del equipo",
               "ir": "decision_prospero",
-              "gana": 5
+              "gana": 4
             }
           ]
         }
@@ -3058,28 +3117,16 @@ const DATOS_JUEGO = {
           "texto": "En el Anexo solo queda una taza de café aún caliente y la agenda de Charlene abierta. Apep se la ha llevado. Flynn se queda inmóvil: Charlene lleva con él desde el primer día.",
           "imagen": "imagenes/escenarios/m6-anexo.jpg",
           "opciones": [
-            {
-              "texto": "Poner la mano en el hombro de Flynn",
-              "ir": "puzle_apep",
-              "confianza": {
-                "flynn": 10
+              {
+                "texto": "Investigar el artefacto adherido a Cassandra y la convención demoníaca",
+                "ir": "convencion_demonios_m6",
+                "gana": 3
+              },
+              {
+                "texto": "Seguir directamente el rastro de Charlene hacia el subsuelo",
+                "ir": "puzle_apep",
+                "gana": 4
               }
-            },
-            {
-              "texto": "Ponerte a buscar pistas sin perder un segundo",
-              "ir": "puzle_apep",
-              "nec": "arqueologia",
-              "gana": 3
-            },
-            {
-              "texto": "Revisar con Jenkins los archivos sobre Apep",
-              "ir": "puzle_apep",
-              "nec": "historia",
-              "gana": 3,
-              "confianza": {
-                "jenkins": 4
-              }
-            }
           ]
         },
         "puzle_apep": {
@@ -3185,36 +3232,11 @@ const DATOS_JUEGO = {
           "texto": "Una profecía circula entre los agentes de la D.O.S.A.: uno de los Bibliotecarios traicionará a los demás. Las miradas se cruzan. Apep se alimenta exactamente de esto.",
           "imagen": "imagenes/escenarios/m6-agencia.jpg",
           "opciones": [
-            {
-              "texto": "Decirlo en voz alta: 'No vamos a dejar que nos separe'",
-              "ir": "triangulo",
-              "efectos": {
-                "vinculo": 2
-              },
-              "confianza": {
-                "cassandra": 4,
-                "stone": 4,
-                "ezekiel": 4
+              {
+                "texto": "Escuchar la visión de Eve y analizar la profecía",
+                "ir": "vision_baird_m6",
+                "gana": 4
               }
-            },
-            {
-              "texto": "Vigilar en secreto a tus compañeros",
-              "ir": "triangulo",
-              "efectos": {
-                "caos": 1
-              },
-              "confianza": {
-                "cassandra": -5,
-                "stone": -5,
-                "ezekiel": -5
-              }
-            },
-            {
-              "texto": "Buscar el origen de la profecía",
-              "ir": "triangulo",
-              "nec": "intuicion",
-              "gana": 3
-            }
           ]
         },
         "triangulo": {
@@ -3288,33 +3310,11 @@ const DATOS_JUEGO = {
           "texto": "Apep por fin muestra lo que quería: la Caja de Pandora, donde duerme el Mal Puro. Tiene a Charlene a su lado, atada con cadenas de sombra. Rockwell y sus agentes llegan a la vez que vosotros. Por primera vez, la D.O.S.A. ve la magia de verdad.",
           "imagen": "imagenes/escenarios/m6-final.jpg",
           "opciones": [
-            {
-              "texto": "Pedir a Rockwell que trabaje con vosotros",
-              "ir": "rescate",
-              "nec": "liderazgo",
-              "gana": 4,
-              "efectos": {
-                "vinculo": 1
+              {
+                "texto": "Investigar el retiro donde los vampiros han vencido al sol",
+                "ir": "spa_vampiros_m6",
+                "gana": 3
               }
-            },
-            {
-              "texto": "Ir directo a liberar a Charlene",
-              "ir": "rescate",
-              "nec": "robo",
-              "gana": 4,
-              "confianza": {
-                "ezekiel": 5
-              }
-            },
-            {
-              "texto": "Lanzarte contra Apep sin plan",
-              "ir": "rescate",
-              "coste": 2,
-              "gana": 1,
-              "confianza": {
-                "eve": -5
-              }
-            }
           ]
         },
         "rescate": {
@@ -3324,11 +3324,11 @@ const DATOS_JUEGO = {
           "texto": "Charlene está libre y furiosa: 'Treinta años en la Biblioteca y es la primera vez que me secuestran. Que conste en acta'. Pero Apep ya tiene las manos sobre la tapa de la caja.",
           "imagen": "imagenes/escenarios/m6-final.jpg",
           "opciones": [
-            {
-              "texto": "Encerrarle con el conjuro del papiro",
-              "ir": "puzle_caja",
-              "gana": 3
-            }
+              {
+                "texto": "Seguir la pista del coleccionista hasta Shangri-La",
+                "ir": "shangrila_m6",
+                "gana": 4
+              }
           ]
         },
         "puzle_caja": {
@@ -3483,10 +3483,80 @@ const DATOS_JUEGO = {
               ]
           },
           "opciones": [
+              {
+                "texto": "Contener la ofensiva simultánea de D.O.S.A. y Apep",
+                "ir": "wrath_dosa_m6",
+                "gana": 4
+              }
+          ]
+        },
+        "convencion_demonios_m6": {
+          "id": "convencion_demonios_m6",
+          "titulo": "La convención bajo la ventisca",
+          "texto": "Un artefacto se ha adherido a Cassandra y reacciona a cada presencia sobrenatural. Stone y ella buscan refugio en un hotel aislado por la ventisca; dentro se celebra una convención de demonios que pretende hacerse con el objeto. Jenkins, Ezekiel y Eve buscan la forma de sacarlos sin entregar la reliquia.",
+          "imagen": "imagenes/escenarios/m6-anexo.jpg",
+          "capitulo": "Capítulo 1 · El ascenso del caos",
+          "opciones": [
             {
-              "texto": "Cerrar la caja con Apep dentro",
+              "texto": "Aislar el artefacto y sacar a Cassandra del hotel",
+              "ir": "puzle_apep",
+              "gana": 4
+            }
+          ]
+        },
+        "vision_baird_m6": {
+          "id": "vision_baird_m6",
+          "titulo": "La muerte que Eve ya ha visto",
+          "texto": "Eve describe una visión en la que un asesino sobrenatural la mata. Cada intento de evitarla parece acercar los acontecimientos a la misma escena. Jenkins advierte que una profecía puede convertirse en una trampa cuando todos actúan como si su desenlace fuera inevitable.",
+          "imagen": "imagenes/escenarios/m6-agencia.jpg",
+          "capitulo": "Capítulo 3 · La profecía",
+          "opciones": [
+            {
+              "texto": "Investigar qué condición mantiene activa la profecía",
+              "ir": "triangulo",
+              "gana": 4
+            }
+          ]
+        },
+        "spa_vampiros_m6": {
+          "id": "spa_vampiros_m6",
+          "titulo": "El retiro del sol",
+          "texto": "Los informes de combustión espontánea conducen a un retiro de bienestar dirigido por vampiros. Han encontrado un método para caminar bajo la luz del día y lo están probando con huéspedes que ignoran el precio. La cura aparente es otra forma de convertir a las personas en combustible.",
+          "imagen": "imagenes/escenarios/m3-cripta.jpg",
+          "capitulo": "Capítulo 5 · La cuestión eterna",
+          "opciones": [
+            {
+              "texto": "Seguir el rastro del tratamiento hasta el laboratorio del retiro",
+              "ir": "rescate",
+              "gana": 4
+            }
+          ]
+        },
+        "shangrila_m6": {
+          "id": "shangrila_m6",
+          "titulo": "La patria del Rey Mono",
+          "texto": "El rastro conduce a Shangri-La. La patria sagrada del Rey Mono ha sido ocupada por un coleccionista que busca artefactos capaces de alterar el equilibrio del universo. El equipo debe decidir qué reliquias evacuar primero y cómo evitar que el saqueo desestabilice el santuario.",
+          "imagen": "imagenes/escenarios/m6-final.jpg",
+          "capitulo": "Capítulo 6 · La separación fatal",
+          "opciones": [
+            {
+              "texto": "Proteger el santuario y recuperar el acceso a la cámara de la Caja",
+              "ir": "puzle_caja",
+              "gana": 4
+            }
+          ]
+        },
+        "wrath_dosa_m6": {
+          "id": "wrath_dosa_m6",
+          "titulo": "La Biblioteca bajo asedio",
+          "texto": "D.O.S.A. entra en la Biblioteca al mismo tiempo que Apep intenta liberar el caos. La agencia cree que puede contener la magia con protocolos y armamento; Apep aprovecha cada brecha de seguridad. El equipo debe impedir que ambos frentes conviertan el Anexo en el campo de batalla final.",
+          "imagen": "imagenes/escenarios/m6-final.jpg",
+          "capitulo": "Capítulo 7 · La ira del caos",
+          "opciones": [
+            {
+              "texto": "Cerrar el acceso de D.O.S.A. y sellar la cámara de Apep",
               "ir": "decision_apep",
-              "gana": 5
+              "gana": 4
             }
           ]
         }
