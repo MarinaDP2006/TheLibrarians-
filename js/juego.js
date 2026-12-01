@@ -863,8 +863,7 @@ const EstadoJuego = {
   iniciarMision(idMision) {
     const mision = DATOS_JUEGO.misiones.find(m => m.id === idMision);
     if (!mision) return;
-    const primeraRuta = canonSeleccionado && canonSeleccionado !== "flynn" ? 4 : 1;
-    if (idMision > primeraRuta && !this.estado.misionesCompletadas.includes(idMision - 1)) {
+    if (idMision > 1 && !this.estado.misionesCompletadas.includes(idMision - 1)) {
       this.mostrarNotificacionGuardado("Este tomo sigue sellado. Completa primero el anterior.", 3000);
       return;
     }
@@ -1952,7 +1951,7 @@ const EstadoJuego = {
         const mision = DATOS_JUEGO.misiones.find(m => m.id === id);
         if (!mision) return;
         const estaCompletada = this.estado.misionesCompletadas.includes(mision.id);
-        const anteriorCompletada = index === 0 || this.estado.misionesCompletadas.includes(mision.id - 1);
+        const anteriorCompletada = mision.id === 1 || this.estado.misionesCompletadas.includes(mision.id - 1);
         const estaDesbloqueada = anteriorCompletada || estaCompletada;
         const libro = document.createElement("article");
         libro.className = `tomo-mision ${estaCompletada ? "completada" : ""} ${!estaDesbloqueada ? "bloqueada" : ""}`;
