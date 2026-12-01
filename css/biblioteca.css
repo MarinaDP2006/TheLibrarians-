@@ -230,3 +230,34 @@ body.en-biblioteca { overflow:hidden; }
   .portal-arquitectura,.portal-sala{transform:none!important;perspective:none}
   .portal-arquitectura::before,.portal-arquitectura::after{display:none}
 }
+
+
+/* Entrada cinematográfica: puertas físicas antes del vídeo, no vídeo de fondo. */
+.portal-arquitectura-atmosfera{position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(ellipse at 50% 28%,rgba(190,145,78,.16),transparent 58%),
+  linear-gradient(90deg,rgba(8,9,10,.92),rgba(8,9,10,.18) 48%,rgba(8,9,10,.9));}
+.portal-biblioteca[hidden]{display:none!important}
+.intro{z-index:1100;overflow:hidden}
+.intro::before,.intro::after{content:"";position:absolute;z-index:5;top:0;bottom:0;width:50.5%;pointer-events:none;
+  background:
+    repeating-linear-gradient(90deg,transparent 0 7%,rgba(221,184,117,.08) 7.2%,transparent 7.5% 14%),
+    linear-gradient(90deg,#090b0c,#302317 18%,#17120e 48%,#3b2a1a 92%,#090b0c);
+  border:1px solid rgba(202,164,103,.48);
+  box-shadow:inset 0 0 55px rgba(0,0,0,.8),0 0 35px rgba(0,0,0,.65);
+  transition:transform 1.45s cubic-bezier(.76,0,.24,1);}
+.intro::before{left:0;transform-origin:left center;border-right:3px solid #8e6d3e}
+.intro::after{right:0;transform-origin:right center;border-left:3px solid #8e6d3e}
+.intro.puertas-abiertas::before,.intro.video-activo::before{transform:perspective(1200px) rotateY(-92deg);transform-origin:left}
+.intro.puertas-abiertas::after,.intro.video-activo::after{transform:perspective(1200px) rotateY(92deg);transform-origin:right}
+.intro.video-activo .intro-video{opacity:1;transition:opacity .8s ease .25s}
+.intro:not(.video-activo) .intro-video{opacity:0}
+.intro.puertas-abriendo .intro-texto,.intro.puertas-abriendo .intro-controles,.intro.puertas-abriendo .intro-pie{opacity:0}
+.intro.video-activo .intro-texto,.intro.video-activo .intro-controles,.intro.video-activo .intro-pie{z-index:6}
+.intro.cerrando{opacity:0;transition:opacity .65s ease}
+.intro-saltar{z-index:8}
+@media(prefers-reduced-motion:reduce){
+ .intro::before,.intro::after{transition:none}
+ .intro.puertas-abiertas::before,.intro.video-activo::before{transform:translateX(-101%)}
+ .intro.puertas-abiertas::after,.intro.video-activo::after{transform:translateX(101%)}
+ .intro.cerrando{transition:none}
+}

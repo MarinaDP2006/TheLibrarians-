@@ -381,8 +381,9 @@ idsRequeridos.forEach(id => {
   assert(regex.test(html), `index.html contiene el elemento con id='${id}'`);
 });
 
-assert(/<video[^>]+id=["']intro-video["'][^>]*autoplay[^>]*muted/i.test(html),
-  "La introducción incluye vídeo local con reproducción automática silenciada");
+assert(/<video[^>]+id=["']intro-video["'][^>]*muted/i.test(html) &&
+  !/<video[^>]+id=["']intro-video["'][^>]*autoplay/i.test(html),
+  "La introducción reserva la reproducción del vídeo para después de abrir las puertas");
 assert(/src=["']intro\.mp4["']/i.test(html),
   "La introducción carga el archivo intro.mp4");
 assert(/id=["']btn-intro-sonido["']/.test(html),
@@ -863,12 +864,12 @@ assert(cssBiblioteca.includes(".portal-arquitectura") && cssBiblioteca.includes(
   cssBiblioteca.includes("@media(max-width:520px)"),
   "El portal incluye salas interactivas, diseño adaptable y respeto por movimiento reducido");
 
-assert((html.match(/class="portal-video"/g) || []).length === 1,
-  "El vídeo ambiental aparece una sola vez en el portal, sin duplicar la reproducción");
-assert(html.includes('class="portal-video"') && html.includes('src="intro.mp4"') &&
+assert(!html.includes('class="portal-video"') && (html.match(/id="intro-video"/g) || []).length === 1,
+  "El vídeo de introducción aparece una sola vez y no permanece como fondo del portal");
+assert(html.includes('id="intro-video"') && html.includes('src="intro.mp4"') &&
   html.includes('poster="imagenes/escenarios/m1-biblioteca.jpg"') &&
-  cssBiblioteca.includes(".portal-video") && cssBiblioteca.includes("prefers-reduced-motion:reduce"),
-  "El portal integra el vídeo ambiental de inicio con imagen de respaldo y alternativa para movimiento reducido");
+  cssBiblioteca.includes(".intro-video") && cssBiblioteca.includes("prefers-reduced-motion:reduce"),
+  "La introducción cinematográfica conserva vídeo local, imagen de respaldo y tratamiento accesible");
 assert(html.includes('id="btn-portal-sonido"') && contenidoJuego.includes('on("btn-portal-sonido", "click"') &&
   contenidoJuego.includes('getElementById("btn-portal-sonido")') &&
   contenidoJuego.includes('M.play().then(() => actualizarBotonPortal(true)') &&
@@ -992,3 +993,20 @@ if (errores.length === 0) {
   console.log("=================================================\n");
   process.exit(1);
 }
+
+
+// -----------------------------------------------------------------
+// 10. ENTRADA CINEMATOGRÁFICA Y TRANSICIONES DE PUERTA
+// -----------------------------------------------------------------
+const portalJs = fs.readFileSync(path.join(baseDir, "js/juego.js"), "utf-8");
+const portalHtml = fs.readFileSync(path.join(baseDir, "index.html"), "utf-8");
+const portalCss = fs.readFileSync(path.join(baseDir, "css/biblioteca.css"), "utf-8");
+assert(portalHtml.includes('<div class="portal-arquitectura-atmosfera"') && !portalHtml.includes('class="portal-video"') && !portalHtml.includes('id="intro-video" class="intro-video" autoplay'),
+  "El vídeo deja de ser un fondo permanente de la Biblioteca");
+assert(portalJs.includes('this.mostrarIntro(false)') && portalJs.includes('this.cerrarIntro()') &&
+  portalJs.includes('document.body.classList.remove("en-biblioteca")'),
+  "La introducción se reproduce antes de mostrar la Biblioteca, permanece visible y puede omitirse");
+assert(portalJs.includes('intro.classList.add("puertas-abiertas")') && portalCss.includes(".intro.puertas-abiertas::before") && portalCss.includes(".intro.puertas-abiertas::after"),
+  "La secuencia de entrada abre las dos hojas de la puerta antes del vídeo");
+assert(portalJs.includes('this.transicionPuerta(() => this.mostrarMenuCronicas())') && portalJs.includes('window.location.href = destino'),
+  "Los accesos de sala atraviesan una transición de puerta antes de navegar");

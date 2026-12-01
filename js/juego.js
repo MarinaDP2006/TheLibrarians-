@@ -68,15 +68,11 @@ const EstadoJuego = {
     this.pilaAtras = [];
     this.vincularEventosGlobales();
     document.body.classList.add("en-biblioteca");
-    this.musica("anexo");
+    this.musica("intro");
     this.aplicarSonido();
-    const videoPortal = document.querySelector(".portal-video");
-    if (videoPortal) {
-      const reproduccionPortal = videoPortal.play();
-      if (reproduccionPortal && typeof reproduccionPortal.catch === "function") reproduccionPortal.catch(() => videoPortal.classList.add("video-no-disponible"));
-    }
-    const introInicial = document.getElementById("pantalla-intro");
-    if (introInicial) introInicial.hidden = true;
+    const portalInicial = document.getElementById("portal-biblioteca");
+    if (portalInicial) portalInicial.hidden = true;
+    this.mostrarIntro(false);
     this.actualizarAccesoPartida();
     // Ayuda automática: un único vigilante global durante toda la sesión.
     if (this.intervaloAtasco) clearInterval(this.intervaloAtasco);
@@ -717,20 +713,39 @@ const EstadoJuego = {
   mostrarIntro(directo) {
     const intro = document.getElementById("pantalla-intro");
     if (!intro) return;
+    document.body.classList.remove("en-biblioteca");
     document.body.classList.add("en-intro");
     intro.hidden = false;
     intro.classList.remove("abierta", "cerrando");
     document.getElementById("intro-menu").hidden = Boolean(directo);
     document.getElementById("intro-menu-final").hidden = !directo;
     const video = document.getElementById("intro-video");
+    intro.classList.add("puertas-abriendo");
+    const portal = document.getElementById("portal-biblioteca");
+    if (portal) portal.hidden = true;
     if (video) {
-      if (directo) {
-        video.pause();
+      video.pause();
+      video.muted = true;
+      video.currentTime = 0;
+      if (!directo) {
+        const esperaPuertas = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1450;
+        setTimeout(() => {
+          if (intro.hidden || !intro.isConnected) return;
+          intro.classList.remove("puertas-abriendo");
+          intro.classList.add("puertas-abiertas");
+          setTimeout(() => {
+            if (intro.hidden || !intro.isConnected) return;
+            intro.classList.add("video-activo");
+            const reproduccion = video.play();
+            if (reproduccion && typeof reproduccion.catch === "function") reproduccion.catch(() => {
+              const boton = document.getElementById("btn-intro-entrar");
+              if (boton) boton.hidden = false;
+            });
+          }, esperaPuertas);
+        }, esperaPuertas);
       } else {
-        video.muted = true;
-        video.currentTime = 0;
-        const reproduccion = video.play();
-        if (reproduccion && typeof reproduccion.catch === "function") reproduccion.catch(() => {});
+        intro.classList.remove("puertas-abriendo");
+        intro.classList.add("video-activo", "abierta");
       }
     }
     const botonSonido = document.getElementById("btn-intro-sonido");
@@ -764,7 +779,14 @@ const EstadoJuego = {
     const video = document.getElementById("intro-video");
     if (video) video.pause();
     document.body.classList.remove("en-intro");
-    setTimeout(() => { intro.hidden = true; intro.classList.remove("cerrando"); }, 700);
+    const portal = document.getElementById("portal-biblioteca");
+    setTimeout(() => {
+      intro.hidden = true;
+      intro.classList.remove("cerrando", "video-activo", "puertas-abriendo", "puertas-abiertas");
+      if (portal) portal.hidden = false;
+      document.body.classList.add("en-biblioteca");
+      this.actualizarAccesoPartida();
+    }, 700);
   },
 
   transicionPuerta(despues) {
@@ -2841,7 +2863,17 @@ const EstadoJuego = {
 
     // Portal de la Biblioteca y menú de crónicas.
     const on = (id, ev, fn) => { const el = document.getElementById(id); if (el) el.addEventListener(ev, fn); };
-    on("portal-ir-cronicas", "click", (e) => { e.preventDefault(); this.mostrarMenuCronicas(); });
+    on("portal-ir-cronicas", "click", (e) => {
+      e.preventDefault();
+      this.transicionPuerta(() => this.mostrarMenuCronicas());
+    });
+    document.querySelectorAll('.portal-sala[href^="enciclopedia.html"]').forEach(enlace => {
+      enlace.addEventListener("click", event => {
+        event.preventDefault();
+        const destino = enlace.href;
+        this.transicionPuerta(() => { window.location.href = destino; });
+      });
+    });
     on("btn-portal-sonido", "click", () => {
       const pista = this.prepararMusicaWeb();
       if (this.estado.sonido && pista && pista.paused) {
@@ -2857,8 +2889,8 @@ const EstadoJuego = {
     on("cronicas-cargar", "change", (e) => { if (e.target.files.length) this.cargarDesdePortal(e.target.files[0]); e.target.value = ""; });
 
     // Intro heredada, conservada para compatibilidad.
-    on("btn-intro-entrar", "click", () => this.abrirPuertasIntro());
-    on("btn-intro-saltar", "click", () => { this.aplicarSonido(); this.musica("intro"); this.mostrarIntro(true); });
+    on("btn-intro-entrar", "click", () => this.cerrarIntro());
+    on("btn-intro-saltar", "click", () => this.cerrarIntro());
     on("btn-intro-sonido", "click", () => {
       const video = document.getElementById("intro-video");
       const boton = document.getElementById("btn-intro-sonido");
@@ -2876,9 +2908,7 @@ const EstadoJuego = {
       boton.textContent = video.muted ? "ACTIVAR SONIDO" : "SILENCIAR VÍDEO";
       boton.setAttribute("aria-pressed", String(!video.muted));
     });
-    on("intro-video", "ended", () => {
-      if (!document.getElementById("pantalla-intro")?.classList.contains("abierta")) this.abrirPuertasIntro();
-    });
+    on("intro-video", "ended", () => this.cerrarIntro());
     on("btn-intro-nueva", "click", () => { this.sonido("pagina"); this.mostrarCreadorOC(true); });
     on("input-intro-cargar", "change", (e) => { if (e.target.files.length) this.importarPartidaJSON(e.target.files[0]); e.target.value = ""; });
     on("btn-exportar-hud", "click", () => this.exportarPartidaJSON());
