@@ -831,6 +831,15 @@ const EstadoJuego = {
     const base = DATOS_JUEGO.personajes[idPersonaje];
     if (!base) return;
 
+    // Cada bibliotecario conserva su propia partida: guarda la identidad actual
+    // antes de cambiar y recupera el perfil del personaje elegido, si ya existe.
+    const claveDestino = "canon-" + idPersonaje;
+    if (this.clavePerfilActual() !== claveDestino) {
+      this.guardarPartida();
+      this.cargarPartida(claveDestino);
+      this.normalizarPartida();
+    }
+
     const identidadAnterior = this.oc();
     this.estado.perfil.oc = {
       tipo: "canon",
