@@ -2073,6 +2073,7 @@ const EstadoJuego = {
           <div class="detalle-libro">
             <p class="subtitulo-libro">${escHTML(mision.subtitulo || "")}</p>
             <p class="origen-libro">${coleccion.id === "peliculas" ? "Película · relato de Flynn" : "Temporada " + numero} · ${escenas} escenas jugables</p>
+            ${coleccion.id === "peliculas" ? '<button class="boton-ficha-pelicula" type="button">Consultar archivo cinematográfico</button>' : ""}
             <button class="boton-abrir-mision boton-dorado" type="button" ${!estaDesbloqueada ? "disabled" : ""}>
               ${estaCompletada ? "Volver a explorar" : "Abrir este tomo"}
             </button>
@@ -2087,6 +2088,11 @@ const EstadoJuego = {
         };
         libro.querySelector(".boton-tapa-libro").addEventListener("click", abrir);
         libro.querySelector(".boton-abrir-mision").addEventListener("click", abrir);
+        const botonFicha = libro.querySelector(".boton-ficha-pelicula");
+        if (botonFicha) {
+          const ficha = (DATOS_JUEGO.archivoPeliculas || []).find(p => p.misionId === mision.id);
+          botonFicha.addEventListener("click", () => this.mostrarFichaPelicula(ficha));
+        }
         fila.appendChild(libro);
       });
       contenedor.appendChild(seccion);
@@ -2154,6 +2160,57 @@ const EstadoJuego = {
       archivoEpisodios.appendChild(volumen);
     });
     contenedor.appendChild(archivoEpisodios);
+  },
+
+  mostrarFichaPelicula(pelicula) {
+    if (!pelicula) return;
+    this.sonido("pagina");
+    let dialogo = document.getElementById("dialogo-ficha-pelicula");
+    if (!dialogo) {
+      dialogo = document.createElement("dialog");
+      dialogo.id = "dialogo-ficha-pelicula";
+      dialogo.className = "dialogo-ficha-pelicula";
+      document.body.appendChild(dialogo);
+    }
+    const renderEtiquetas = (ids, origen) => (ids || []).map(id => origen[id]).filter(Boolean)
+      .map(item => `<span class="ficha-pelicula-etiqueta">${escHTML(item.nombre)}</span>`).join("")
+      || '<span class="ficha-pelicula-vacio">Sin registros relacionados.</span>';
+    const artefactos = renderEtiquetas(pelicula.artefactosRelacionados, DATOS_JUEGO.artefactos);
+    const personajes = renderEtiquetas(pelicula.personajesRelacionados, DATOS_JUEGO.personajes);
+    const antagonistas = renderEtiquetas(pelicula.antagonistasRelacionados, DATOS_JUEGO.villanos);
+    dialogo.innerHTML = `
+      <article class="ficha-pelicula-marco">
+        <button class="cerrar-ficha-pelicula" type="button" aria-label="Cerrar ficha">×</button>
+        <span class="estanteria-kicker">ARCHIVO CINEMATOGRÁFICO · ${pelicula.anio}</span>
+        <h3>${escHTML(pelicula.titulo)}</h3>
+        <p class="ficha-pelicula-titulo-es">${escHTML(pelicula.tituloEspanol)}</p>
+        <div class="ficha-pelicula-separador" aria-hidden="true">✦</div>
+        <p class="ficha-pelicula-resumen">${escHTML(pelicula.sinopsis)}</p>
+        <section class="ficha-pelicula-seccion">
+          <h4>Personajes</h4><div class="ficha-pelicula-etiquetas">${personajes}</div>
+        </section>
+        <section class="ficha-pelicula-seccion">
+          <h4>Antagonistas</h4><div class="ficha-pelicula-etiquetas">${antagonistas}</div>
+        </section>
+        <section class="ficha-pelicula-seccion">
+          <h4>Artefactos</h4><div class="ficha-pelicula-etiquetas">${artefactos}</div>
+        </section>
+        <section class="ficha-pelicula-seccion">
+          <h4>Escenarios y lugares</h4>
+          <ul class="ficha-pelicula-lugares">${(pelicula.lugares || []).map(lugar => `<li>${escHTML(lugar)}</li>`).join("")}</ul>
+        </section>
+        <section class="ficha-pelicula-conexion">
+          <h4>Conexión con la Biblioteca</h4>
+          <p>${escHTML(pelicula.conexion)}</p>
+          <span>Campaña vinculada: ${pelicula.misionId} · ${escHTML((DATOS_JUEGO.misiones.find(m => m.id === pelicula.misionId) || {}).titulo || "Sin campaña")}</span>
+        </section>
+        <p class="ficha-pelicula-nota">Ficha de archivo cinematográfico. La campaña vinculada conserva sus propias escenas y progreso; esta ficha no desbloquea contenido por sí sola.</p>
+      </article>
+    `;
+    const cerrar = () => dialogo.close();
+    dialogo.querySelector(".cerrar-ficha-pelicula").addEventListener("click", cerrar);
+    dialogo.addEventListener("click", event => { if (event.target === dialogo) cerrar(); });
+    if (!dialogo.open) dialogo.showModal();
   },
 
   mostrarFichaEpisodio(episodio) {
