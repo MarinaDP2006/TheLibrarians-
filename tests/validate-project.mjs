@@ -834,8 +834,8 @@ assert(html.includes('id="portal-biblioteca"') && html.includes('id="portal-ir-c
 assert(["cronicas-continuar", "cronicas-nueva", "cronicas-cargar", "cronicas-seguir-biblioteca"]
   .every(id => html.includes('id="' + id + '"')),
   "El acceso a Crónicas ofrece continuar, nueva partida, cargar archivo o permanecer en Biblioteca");
-assert(contenidoJuego.includes('TheLibrarians_PerfilActivo_v2') && js.includes("continuarDesdePortal") &&
-  js.includes("cargarDesdePortal") && js.includes("iniciarDesdePortal"),
+assert(contenidoJuego.includes('TheLibrarians_PerfilActivo_v2') && contenidoJuego.includes("continuarDesdePortal") &&
+  contenidoJuego.includes("cargarDesdePortal") && contenidoJuego.includes("iniciarDesdePortal"),
   "La continuidad y la importación reutilizan el guardado local y el creador de personaje existentes");
 assert(cssBiblioteca.includes(".portal-arquitectura") && cssBiblioteca.includes(".portal-sala:hover") &&
   cssBiblioteca.includes("@media(prefers-reduced-motion:reduce)") &&
