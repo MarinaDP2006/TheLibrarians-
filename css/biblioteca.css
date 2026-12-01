@@ -320,3 +320,20 @@ html.biblioteca-webgl-activa .biblioteca-3d{height:clamp(460px,66vh,760px)}
 .portal-sala-cronicas{flex:1 1 100%;min-height:0;justify-content:center;padding:.85rem 1rem}
 .portal-sala-cronicas .portal-sala-icono{flex:0 0 auto;width:auto;height:auto}
 @media(max-width:520px){.portal-sala{flex:1 1 100%;padding:.55rem .65rem}.portal-sala-cronicas{flex-wrap:nowrap}.portal-sala-acceso{font-size:.43rem}}
+
+/* Índice textual de respaldo: nombres de salas, nunca tarjetas promocionales. */
+.portal-arquitectura{display:flex;flex-wrap:wrap;justify-content:center;gap:.45rem 1.4rem;padding:1rem 0;border:0;background:transparent;box-shadow:none}
+.portal-sala{flex:0 1 auto;min-height:0;display:inline-flex;flex-direction:row;align-items:baseline;gap:.55rem;padding:.45rem .2rem;border:0;border-bottom:1px solid rgba(199,166,109,.22);background:transparent!important;color:#e8dfcb;text-decoration:none}
+.portal-sala::before,.portal-sala::after{display:none}
+.portal-sala span{color:#a99b82;font:italic .92rem "EB Garamond",serif}
+.portal-sala strong{font:600 .72rem Cinzel,serif;letter-spacing:.06em}
+.portal-sala:hover,.portal-sala:focus-visible{transform:none!important;color:#e2c58f;border-color:#c5a66c}
+.portal-sala:hover span,.portal-sala:focus-visible span{color:#e4d6bb}
+.biblioteca-3d-sala{position:absolute;right:clamp(1rem,3vw,2.4rem);bottom:clamp(1rem,3vw,2.4rem);z-index:5;width:min(460px,calc(100% - 2rem));padding:1.5rem 1.6rem;border:1px solid rgba(201,169,112,.62);background:linear-gradient(145deg,rgba(23,29,29,.97),rgba(7,11,13,.98));box-shadow:0 24px 70px rgba(0,0,0,.7);color:#e9dfca}
+.biblioteca-3d-sala[hidden]{display:none}
+.biblioteca-3d-sala h2{margin:.5rem 0;color:#f2e7d2;font:600 1.45rem/1.2 Cinzel,serif}
+.biblioteca-3d-sala p{margin:0 0 1rem;color:#c5b99f;font:1rem/1.55 "EB Garamond",serif}
+.biblioteca-3d-sala-acciones{display:flex;flex-wrap:wrap;gap:.65rem}
+.biblioteca-3d-sala-acciones a,.biblioteca-3d-sala-acciones button{padding:.7rem .85rem;border:1px solid rgba(209,177,118,.55);background:rgba(8,10,12,.55);color:#ead9b5;font:600 .58rem Cinzel,serif;letter-spacing:.07em;text-decoration:none;cursor:pointer}
+.biblioteca-3d-sala-acciones a{background:linear-gradient(135deg,#d4b77f,#a17a43);color:#17130f}
+@media(max-width:700px){.biblioteca-3d-sala{right:.6rem;bottom:.65rem;width:calc(100% - 1.2rem);padding:1.1rem}.biblioteca-3d-sala-acciones a,.biblioteca-3d-sala-acciones button{font-size:.52rem}}
