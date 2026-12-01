@@ -1015,23 +1015,6 @@ assert(contenidoDatos.includes("ovationtv.com/app/uploads/2019/05/Noah_Wyle_as_F
   "Los retratos principales usan fotografías reales con fuente oficial identificada");
 
 // -----------------------------------------------------------------
-// RESULTADOS FINALES
-// -----------------------------------------------------------------
-console.log("\n=================================================");
-console.log(`RESUMEN: ${pruebasExitosas} de ${totalPruebas} pruebas superadas.`);
-if (errores.length === 0) {
-  console.log("¡TODAS LAS PRUEBAS AUTOMATIZADAS HAN PASADO CON ÉXITO! (100% OK)");
-  console.log("=================================================\n");
-  process.exit(0);
-} else {
-  console.error(`SE ENCONTRARON ${errores.length} ERRORES:`);
-  errores.forEach(e => console.error(` - ${e}`));
-  console.log("=================================================\n");
-  process.exit(1);
-}
-
-
-// -----------------------------------------------------------------
 // 12. ARCHIVO EN VOLÚMENES Y PÁGINAS DE PERGAMINO
 // -----------------------------------------------------------------
 const archivoJs = fs.readFileSync(path.join(baseDir, "js/enciclopedia.js"), "utf-8");
@@ -1049,3 +1032,19 @@ assert(archivoCss.includes(".enc-libro-cubierta") && archivoCss.includes(".enc-l
   "El diseño usa lomos de libros, papel envejecido y animación de apertura");
 assert(archivoHtml.includes("Los registros no se consultan en tarjetas") && archivoHtml.includes("enc-estanterias"),
   "La presentación explica el archivo físico y organiza los resultados como estanterías");
+
+// -----------------------------------------------------------------
+// RESULTADOS FINALES
+// -----------------------------------------------------------------
+console.log("\n=================================================");
+console.log(`RESUMEN: ${pruebasExitosas} de ${totalPruebas} pruebas superadas.`);
+if (errores.length === 0) {
+  console.log("¡TODAS LAS PRUEBAS AUTOMATIZADAS HAN PASADO CON ÉXITO! (100% OK)");
+  console.log("=================================================\n");
+  process.exit(0);
+} else {
+  console.error(`SE ENCONTRARON ${errores.length} ERRORES:`);
+  errores.forEach(e => console.error(` - ${e}`));
+  console.log("=================================================\n");
+  process.exit(1);
+}
