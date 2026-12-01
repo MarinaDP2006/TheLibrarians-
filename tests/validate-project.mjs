@@ -826,6 +826,22 @@ assert(htmlEnciclopedia.includes("Archivo de consulta del Anexo") &&
   !htmlEnciclopedia.includes("Archivo independiente de la Biblioteca"),
   "Los metadatos presentan la enciclopedia como parte del Anexo y del mismo sitio");
 
+// Portal de entrada: Biblioteca y selección explícita del modo de acceso.
+const cssBiblioteca = fs.readFileSync(path.join(baseDir, "css/biblioteca.css"), "utf-8");
+assert(html.includes('id="portal-biblioteca"') && html.includes('id="portal-ir-cronicas"') &&
+  html.includes('href="enciclopedia.html"'),
+  "La página inicial presenta la Biblioteca y enlaza con su archivo de conocimiento");
+assert(["cronicas-continuar", "cronicas-nueva", "cronicas-cargar", "cronicas-seguir-biblioteca"]
+  .every(id => html.includes('id="' + id + '"')),
+  "El acceso a Crónicas ofrece continuar, nueva partida, cargar archivo o permanecer en Biblioteca");
+assert(js.includes('TheLibrarians_PerfilActivo_v2') && js.includes("continuarDesdePortal") &&
+  js.includes("cargarDesdePortal") && js.includes("iniciarDesdePortal"),
+  "La continuidad y la importación reutilizan el guardado local y el creador de personaje existentes");
+assert(cssBiblioteca.includes(".portal-arquitectura") && cssBiblioteca.includes(".portal-sala:hover") &&
+  cssBiblioteca.includes("@media(prefers-reduced-motion:reduce)") &&
+  cssBiblioteca.includes("@media(max-width:520px)"),
+  "El portal incluye salas interactivas, diseño adaptable y respeto por movimiento reducido");
+
 // Renovación visual de la introducción y controles de interfaz.
 const cssExperiencia = fs.readFileSync(path.join(baseDir, "css/experiencia.css"), "utf-8");
 assert(html.includes('href="css/experiencia.css"') && html.includes('class="intro-lema"'),
