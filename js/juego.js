@@ -2386,10 +2386,10 @@ const EstadoJuego = {
     const registros = this.obtenerRegistrosEnciclopedia();
     const descubiertos = new Set(this.sincronizarDescubrimientosBiblioteca());
     const grupos = [
-      { tipo: "personaje", titulo: "Personajes", icono: "i-persona" },
-      { tipo: "artefacto", titulo: "Artefactos", icono: "i-vitrina" },
-      { tipo: "antagonista", titulo: "Antagonistas", icono: "i-serpiente" },
-      { tipo: "lugar", titulo: "Lugares y escenarios", icono: "i-columna" }
+      { tipo: "personaje", titulo: "Personajes", etiqueta: "Personaje" },
+      { tipo: "artefacto", titulo: "Artefactos", etiqueta: "Artefacto" },
+      { tipo: "antagonista", titulo: "Antagonistas", etiqueta: "Antagonista" },
+      { tipo: "lugar", titulo: "Lugares y escenarios", etiqueta: "Lugar" }
     ];
     contenedor.innerHTML = grupos.map(grupo => {
       const items = registros.filter(r => r.tipo === grupo.tipo);
@@ -2407,7 +2407,7 @@ const EstadoJuego = {
                 <button class="enciclopedia-registro ${abierto ? "descubierto" : "sellado"}" type="button"
                   data-enciclopedia-id="${escHTML(registro.id)}" aria-label="${abierto ? "Consultar " + escHTML(registro.nombre) : "Registro sellado"}">
                   <span class="enciclopedia-sello" aria-hidden="true">${abierto ? "✦" : "✧"}</span>
-                  <span class="enciclopedia-tipo">${grupo.titulo.slice(0, -1)}</span>
+                  <span class="enciclopedia-tipo">${grupo.etiqueta}</span>
                   <strong>${abierto ? escHTML(registro.nombre) : "Registro sellado"}</strong>
                   <span class="enciclopedia-subtitulo">${abierto ? escHTML(registro.subtitulo || "") : "Continúa explorando para descubrirlo"}</span>
                 </button>
