@@ -274,8 +274,7 @@ assert(contenidoJuego.includes("mostrarFichaEpisodio") && contenidoJuego.include
   "La Biblioteca representa los episodios como libros consultables");
 assert(contenidoJuego.includes("renderizarSalaBiblioteca3D") && contenidoJuego.includes("sala-3d-escena"),
   "La Biblioteca incorpora una sala tridimensional con controles de perspectiva");
-assert(css.includes("transform-style:preserve-3d") && css.includes(".sala-3d-libro:hover"),
-  "La sala y los libros tienen profundidad y animación CSS 3D");
+
 
 // Probar validador con objeto correcto
 const partidaValida = {
@@ -343,6 +342,8 @@ Object.entries(metodosOriginales).forEach(([k, v]) => { EstadoJuego[k] = v; });
 // -----------------------------------------------------------------
 console.log("\n5. Validación de reglas CSS:");
 const css = fs.readFileSync(path.join(baseDir, 'css/estilo.css'), 'utf-8');
+assert(css.includes("transform-style:preserve-3d") && css.includes(".sala-3d-libro:hover"),
+  "La sala y los libros tienen profundidad y animación CSS 3D");
 assert(css.includes('.opcion-bloqueada'), "CSS define la clase .opcion-bloqueada");
 assert(css.includes('.badge-habilidad'), "CSS define la clase .badge-habilidad");
 assert(css.includes('.tarjeta-puzle'), "CSS define la clase .tarjeta-puzle");
