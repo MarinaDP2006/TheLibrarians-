@@ -62,10 +62,13 @@ const totalEscenasAmpliadas = DATOS.misiones.reduce((n, m) => n + Object.keys(m.
 const totalPuzlesAmpliados = DATOS.misiones.reduce((n, m) => n + Object.values(m.escenas).filter(e => e.puzle).length, 0);
 assert(totalEscenasAmpliadas === 119, `Las siete campañas suman 119 escenas (Encontradas: ${totalEscenasAmpliadas})`);
 assert(totalPuzlesAmpliados === 35, `Las siete campañas contienen 35 acertijos y pruebas (Encontrados: ${totalPuzlesAmpliados})`);
-assert(DATOS.misiones.every(m => [1, 2].includes(m.dificultad)), "Las siete campañas son de nivel fácil o medio");
+assert(DATOS.misiones.every((m, i) => m.dificultad === [1, 2, 2, 3, 3, 4, 4][i]),
+  "Las siete campañas siguen una progresión de cuatro niveles: fácil, medio, difícil y experto");
 const todosLosPuzles = DATOS.misiones.flatMap(m => Object.values(m.escenas).filter(e => e.puzle).map(e => e.puzle));
-assert(todosLosPuzles.every(p => [1, 2].includes(p.dificultad)), "Cada acertijo es de dificultad fácil o media");
-assert([1, 2].every(n => todosLosPuzles.some(p => p.dificultad === n)), "Hay acertijos fáciles y medios");
+assert(todosLosPuzles.every(p => [1, 2, 3, 4].includes(p.dificultad)), "Cada acertijo declara uno de los cuatro niveles de dificultad");
+assert([1, 2, 3, 4].every(n => todosLosPuzles.some(p => p.dificultad === n)), "Hay acertijos representativos de los cuatro niveles");
+assert(todosLosPuzles.filter(p => p.dificultad === 4).length >= 10,
+  "El nivel experto contiene suficientes pruebas para sostener el tramo final de la campaña");
 assert(todosLosPuzles.every(p => p.tipo !== "secuencia" || (p.patron?.length >= 3 && p.opcionesDisponibles?.length > p.patron.length)), "Las secuencias tienen al menos tres pasos y señuelos");
 assert(todosLosPuzles.every(p => p.tipo !== "test" || (p.opciones?.length >= 4 && Number.isInteger(p.respuestaCorrecta) && p.opciones[p.respuestaCorrecta])), "Las pruebas de deducción tienen cuatro opciones plausibles y solución definida");
 assert(todosLosPuzles.every(p => p.tipo !== "cifrado" || (p.cifrado && p.solucion && Number.isInteger(p.desplazamiento))), "Los cifrados tienen texto, solución y desplazamiento definidos");
@@ -211,6 +214,11 @@ const contenidoInmersion = fs.readFileSync(path.join(baseDir, 'js/inmersion.js')
 const contenidoDialogos = fs.readFileSync(path.join(baseDir, 'js/dialogos.js'), 'utf-8');
 const contenidoHTML = fs.readFileSync(path.join(baseDir, 'index.html'), 'utf-8');
 assert(/Math\.min\(4, Math\.max\(1, puzle\.dificultad/.test(contenidoJuego), "La interfaz muestra cuatro niveles de dificultad por acertijo");
+assert(contenidoJuego.includes('puzle.pregunta || "Descifra el texto y escribe el mensaje original."') &&
+  !contenidoJuego.includes("Desplazamiento César:"),
+  "Los cifrados muestran el enunciado y el texto, pero no revelan directamente la clave");
+assert(!contenidoJuego.includes("ayudaPalabra"),
+  "La radio ofrece orientación contextual, pero nunca coloca letras ni resuelve el acertijo");
 assert(!contenidoJuego.includes("btn-mostrar-pista") && !contenidoJuego.includes("palabra-pista") &&
   !contenidoJuego.includes("puzle-pista"),
   "Los acertijos no duplican las ayudas de la radio con pistas en pantalla");
