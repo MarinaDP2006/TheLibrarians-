@@ -51,3 +51,108 @@
 .enc-fuente span{color:#a99065;font:600 .55rem Cinzel,serif;letter-spacing:.16em}
 .enc-fuente a{color:#d8c49b;font:.88rem "EB Garamond",serif;text-decoration:none}
 .enc-fuente a:hover{text-decoration:underline;text-underline-offset:3px}
+
+
+/* Archivo físico: lomos en estanterías y fichas que se abren como un libro antiguo. */
+.pagina-enciclopedia{background:
+ radial-gradient(ellipse at 50% 0,rgba(104,77,43,.18),transparent 44%),
+ repeating-linear-gradient(90deg,rgba(0,0,0,.12) 0 2px,transparent 2px 6px),
+ linear-gradient(145deg,#100e0b,#21180f 48%,#100e0b);color:#e8dfcb}
+.enc-header{background:rgba(12,10,8,.88);border-color:rgba(184,143,82,.35)}
+.enc-main{width:min(1440px,calc(100% - 34px))}
+.enc-portada{max-width:900px;margin-bottom:32px}
+.enc-portada h1{font-family:"IM Fell English",Georgia,serif;font-weight:400;letter-spacing:.01em}
+.enc-portada h1 em{font-family:"IM Fell English",Georgia,serif;font-style:italic}
+.enc-portada>p:not(.enc-kicker){font-family:"EB Garamond",Georgia,serif}
+.enc-control{border:1px solid rgba(183,143,82,.34);background:linear-gradient(135deg,rgba(38,28,19,.96),rgba(17,15,12,.96));box-shadow:0 20px 55px rgba(0,0,0,.34)}
+.enc-progreso select,.enc-busqueda input{background:#17130f;border-color:rgba(183,143,82,.42);color:#eadfc9}
+.enc-filtro{background:rgba(13,11,8,.65);border-color:rgba(183,143,82,.35);color:#d5c5a5}
+.enc-filtro:hover,.enc-filtro.activo{background:#b18b54;border-color:#d6b77c;color:#17120c}
+.enc-grupo{margin:48px 0 56px}
+.enc-grupo-head{border-color:rgba(187,147,87,.45)}
+.enc-grupo-head h2{font-family:"IM Fell English",Georgia,serif;font-size:clamp(1.7rem,3vw,2.4rem);font-weight:400}
+.enc-grupo-head .enc-label{letter-spacing:.24em}
+.enc-grid{display:flex;align-items:stretch;gap:14px;overflow-x:auto;overflow-y:hidden;padding:18px 10px 26px;scroll-snap-type:x proximity;perspective:1200px}
+.enc-card.enc-libro{position:relative;display:block;flex:0 0 174px;min-height:290px;padding:0;border:0;border-radius:3px;overflow:visible;background:transparent;box-shadow:none;transform-style:preserve-3d;scroll-snap-align:start}
+.enc-card.enc-libro:hover{transform:translateY(-7px) rotateY(-5deg);box-shadow:none;border:0}
+.enc-libro-cubierta{position:relative;display:flex;min-height:290px;height:100%;flex-direction:column;align-items:center;padding:17px 13px 15px;overflow:hidden;border:1px solid rgba(216,184,127,.56);border-left:7px solid rgba(15,10,7,.8);border-radius:3px 7px 7px 3px;background:
+ repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px),
+ linear-gradient(90deg,rgba(0,0,0,.38),transparent 13%,rgba(255,255,255,.05) 50%,rgba(0,0,0,.24)),
+ linear-gradient(145deg,#59402b,#2a2017 62%,#16110d);box-shadow:inset 4px 0 9px rgba(0,0,0,.5),inset 0 0 0 4px rgba(209,174,113,.12),0 12px 22px rgba(0,0,0,.38);transition:box-shadow .3s ease,filter .3s ease}
+.enc-libro-cubierta::before{content:"";position:absolute;inset:9px;border:1px solid rgba(217,186,128,.38);pointer-events:none}
+.enc-libro-cubierta::after{content:"";position:absolute;left:15px;right:15px;top:15px;height:1px;background:rgba(221,191,137,.55)}
+.enc-libro-clasificacion{position:relative;z-index:1;align-self:stretch;margin:3px 0 12px;color:#d4b77f;font:600 .48rem Cinzel,serif;letter-spacing:.13em;text-align:center;text-transform:uppercase}
+.enc-libro-retrato{position:relative;display:grid;place-items:center;width:104px;height:112px;margin:0 auto 13px;padding:4px;border:1px solid rgba(218,184,126,.56);background:#17120d;box-shadow:0 5px 13px rgba(0,0,0,.4);color:#c6a66c;font:2rem Georgia,serif}
+.enc-libro-retrato img{width:100%;height:100%;object-fit:cover;filter:saturate(.78) sepia(.12) contrast(1.04)}
+.enc-libro-retrato.sin-retrato{background:radial-gradient(circle,#8a6b3f 0 1px,transparent 2px),linear-gradient(145deg,#2c2116,#110e0a)}
+.enc-libro-titulo{position:relative;z-index:1;margin:0 0 7px;color:#f0dfbd;font:600 1rem/1.18 "IM Fell English",Georgia,serif;text-align:center;text-wrap:balance}
+.enc-libro-subtitulo{position:relative;z-index:1;display:-webkit-box;overflow:hidden;max-height:2.5em;margin:0 0 8px;color:#c5b08b;font:.76rem/1.25 "EB Garamond",Georgia,serif;text-align:center;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.enc-libro-folio{position:relative;z-index:1;margin-top:auto;padding-top:9px;color:#a98b59;font:600 .43rem Cinzel,serif;letter-spacing:.16em}
+.enc-card-sello{position:absolute;right:17px;bottom:12px;color:#d5b77f;font:1rem Georgia,serif}
+.enc-card-desc{display:none}
+.enc-card.sellado .enc-libro-cubierta{filter:grayscale(.45) brightness(.7)}
+.enc-card.sellado .enc-libro-retrato{opacity:.35}
+.enc-card.sellado .enc-libro-titulo{color:#b4a58c}
+.enc-card:focus-visible .enc-libro-cubierta{outline:2px solid #e0c58f;outline-offset:4px}
+.enc-nota{color:#b8a17b;font:italic 1rem "IM Fell English",Georgia,serif}
+.enc-dialogo{width:min(1120px,calc(100% - 24px));max-width:1120px;max-height:92vh;padding:0;border:0;overflow:visible;background:transparent;box-shadow:none}
+.enc-dialogo::backdrop{background:rgba(3,3,2,.86);backdrop-filter:blur(7px)}
+.enc-libro-abierto{display:grid;grid-template-columns:1fr 1fr;position:relative;min-height:min(720px,84vh);max-height:88vh;perspective:1800px;filter:drop-shadow(0 28px 55px rgba(0,0,0,.72));animation:enc-libro-abre .62s cubic-bezier(.2,.8,.2,1) both}
+.enc-pagina{position:relative;min-width:0;overflow-y:auto;padding:clamp(25px,4vw,48px);color:#332719;background:
+ radial-gradient(ellipse at 20% 12%,rgba(255,255,255,.5),transparent 50%),
+ repeating-linear-gradient(0deg,rgba(92,66,34,.035) 0 1px,transparent 1px 4px),
+ linear-gradient(90deg,#cbb58a,#e8d9b8 7%,#eadfca 50%,#d7c49f);box-shadow:inset 0 0 32px rgba(87,58,27,.16)}
+.enc-pagina::before{content:"";position:absolute;inset:13px;border:1px solid rgba(112,82,45,.27);pointer-events:none}
+.enc-pagina-izq{border-radius:7px 0 0 7px;transform-origin:right center;border-right:1px solid rgba(76,51,27,.34)}
+.enc-pagina-der{border-radius:0 7px 7px 0;transform-origin:left center;background:
+ radial-gradient(ellipse at 80% 8%,rgba(255,255,255,.38),transparent 48%),
+ repeating-linear-gradient(0deg,rgba(92,66,34,.035) 0 1px,transparent 1px 4px),
+ linear-gradient(90deg,#d9c7a4,#efe3cc 12%,#e8d9bc 100%)}
+.enc-pagina-cabecera,.enc-pagina-nota,.enc-pagina-folio{position:relative;z-index:1;display:block;color:#84653d;font:600 .52rem Cinzel,serif;letter-spacing:.17em;text-align:center}
+.enc-pagina-cabecera{margin:0 0 20px;padding-bottom:12px;border-bottom:1px solid rgba(112,82,45,.35)}
+.enc-retrato{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:9px;margin:14px auto 22px}
+.enc-retrato img{width:min(100%,300px);max-height:360px;object-fit:contain;padding:7px;border:1px solid rgba(112,82,45,.48);background:#e8d9bc;box-shadow:0 10px 24px rgba(57,39,20,.25);filter:sepia(.08) contrast(1.04)}
+.enc-retrato figcaption{color:#80633d;font:italic .8rem "IM Fell English",Georgia,serif}
+.enc-retrato-vacio{min-height:280px;justify-content:center;border:1px solid rgba(112,82,45,.28);background:rgba(110,79,42,.06);color:#9a7847;font:3rem Georgia,serif}
+.enc-retrato-vacio small{font:600 .5rem Cinzel,serif;letter-spacing:.2em}
+.enc-pagina-nota{margin:20px 0 9px}
+.enc-pagina-folio{position:absolute;bottom:24px;left:0;right:0;font-size:.48rem}
+.enc-ficha{position:relative;padding:0}
+.enc-cerrar{position:absolute;z-index:4;right:17px;top:12px;width:34px;height:34px;border:1px solid rgba(112,82,45,.42);border-radius:50%;background:rgba(255,255,255,.2);color:#5d472d;font-size:1.45rem;cursor:pointer}
+.enc-label{color:#886941}
+.enc-pagina-der h2{position:relative;z-index:1;margin:18px 0 8px;color:#332719;font:400 clamp(2rem,4vw,3rem)/1.06 "IM Fell English",Georgia,serif;text-align:left}
+.enc-ficha-sub{position:relative;z-index:1;margin:0 0 24px;padding-bottom:15px;border-bottom:1px solid rgba(112,82,45,.28);color:#8a6a41;font:italic 1.15rem "EB Garamond",Georgia,serif}
+.enc-ficha-desc{position:relative;z-index:1;color:#453522;font:1.14rem/1.62 "IM Fell English",Georgia,serif;white-space:pre-line}
+.enc-origen,.enc-relaciones{position:relative;z-index:1;margin:22px 0;padding-top:15px;border-top:1px solid rgba(112,82,45,.28)}
+.enc-origen h3,.enc-relaciones h3{margin:0 0 12px;color:#6e522f;font:600 .7rem Cinzel,serif;letter-spacing:.12em;text-transform:uppercase}
+.enc-origen ul{display:grid;gap:9px;padding:0;margin:0;list-style:none}
+.enc-origen li{display:grid;grid-template-columns:85px 1fr;gap:3px 10px;color:#463521}
+.enc-origen li>span{grid-row:span 2;color:#8b6a3e;font:600 .48rem Cinzel,serif;letter-spacing:.1em}
+.enc-origen li strong{font:600 1rem "EB Garamond",Georgia,serif}
+.enc-origen li small{color:#79613e;font:.86rem "EB Garamond",Georgia,serif}
+.enc-fuente{position:relative;z-index:1;margin:18px 0;color:#7a6039;font:.86rem "EB Garamond",Georgia,serif}
+.enc-fuente>span{display:block;margin-bottom:5px;font:600 .48rem Cinzel,serif;letter-spacing:.15em}
+.enc-fuente a{color:#6b4d28;text-decoration:underline;text-underline-offset:3px}
+.enc-fuente-separador{color:#a88b5d}
+.enc-relaciones button{display:inline-flex;flex-direction:column;margin:4px;padding:7px 10px;border:1px solid rgba(112,82,45,.32);background:rgba(255,255,255,.18);color:#493722;font:1rem "EB Garamond",Georgia,serif;cursor:pointer}
+.enc-relaciones button span{color:#8b6a3e;font:600 .46rem Cinzel,serif;letter-spacing:.1em}
+.enc-cerrar-sec{position:relative;z-index:1;margin-top:18px;padding:9px 14px;border:1px solid rgba(112,82,45,.48);background:rgba(112,82,45,.08);color:#60482a;font:600 .55rem Cinzel,serif;letter-spacing:.12em;cursor:pointer}
+.enc-sellado-texto{margin-top:30px;font-style:italic}
+@keyframes enc-libro-abre{from{opacity:0;transform:rotateX(8deg) translateY(18px) scale(.97)}to{opacity:1;transform:rotateX(0) translateY(0) scale(1)}}
+.enc-footer{background:#0b0907;color:#bba174}
+@media(max-width:760px){
+ .enc-main{width:calc(100% - 22px)}
+ .enc-progreso{grid-template-columns:1fr;gap:10px}.enc-progreso-dato{text-align:left;flex-direction:row;align-items:baseline;gap:8px}
+ .enc-filtros{gap:6px}.enc-filtro{padding:8px 10px;font-size:.55rem}
+ .enc-libro-abierto{grid-template-columns:1fr;max-height:90vh;overflow-y:auto}
+ .enc-pagina-izq{min-height:220px;border-radius:7px 7px 0 0;border-right:0;border-bottom:1px solid rgba(76,51,27,.34)}
+ .enc-pagina-der{border-radius:0 0 7px 7px}
+ .enc-pagina-folio{position:static;margin-top:15px}
+ .enc-retrato img{max-height:260px}
+ .enc-dialogo{max-height:94vh}
+}
+@media(prefers-reduced-motion:reduce){
+ .enc-card,.enc-card-imagen img,.enc-barra span{transition:none}
+ .enc-card:hover{transform:none}
+ .enc-libro-abierto{animation:none}
+}
