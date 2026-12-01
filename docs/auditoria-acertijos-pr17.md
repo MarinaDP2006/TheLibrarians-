@@ -62,3 +62,16 @@ No existe todavía una progresión real de dificultad avanzada en los metadatos:
 - [ ] Diseño de interacciones nuevas.
 - [ ] Rediseño y sustitución de acertijos.
 - [ ] Pruebas completas.
+
+
+## Actualización tras el primer rediseño
+
+La tabla anterior conserva la fotografía inicial de la auditoría. Después de esa revisión, el PR #17 ha aplicado una primera progresión:
+
+- Campañas 1–7: dificultad general 1, 2, 2, 3, 3, 4 y 4.
+- Los 35 acertijos se distribuyen ahora en niveles 1 (1 prueba), 2 (8), 3 (13) y 4 (13).
+- Se han añadido tres interacciones de cifrado César y se ha retirado la clave visible de la interfaz.
+- La radio conserva la orientación contextual; no rellena letras ni resuelve pruebas automáticamente.
+- La revisión de calidad del resto de los retos, las partidas manuales y la CI del commit final siguen pendientes.
+
+Para el estado actual debe consultarse `docs/REVISION-ACERTIJOS-POR-DIFICULTAD.md`. Esta auditoría se mantiene como registro de los problemas detectados al inicio.
