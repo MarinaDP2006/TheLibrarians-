@@ -16,8 +16,9 @@ const DATOS_JUEGO = {
         "arqueologia",
         "idiomas"
       ],
-      "descripcion": "Titular de 22 doctorados. Impulsivo, brillante y capaz de descifrar lenguas muertas en segundos bajo fuego enemigo.",
+      "descripcion": "Erudito con una formación académica extraordinaria. Su curiosidad y sus conocimientos de historia, lenguas y culturas antiguas lo convierten en el Bibliotecario titular.",
       "imagen": "https://ovationtv.com/app/uploads/2019/05/Noah_Wyle_as_Flynn_Carsen_Librarians_thumb-255x260-c-default.jpg",
+      "fuente": "https://ovationtv.com/librarians/",
       "fuenteImagen": "https://ovationtv.com/librarians/",
       "cita": "¡Es magia, no una ciencia exacta... bueno, en realidad es ambas cosas!"
     },
@@ -31,8 +32,9 @@ const DATOS_JUEGO = {
         "tactica",
         "liderazgo"
       ],
-      "descripcion": "Excomandante antiterrorista de la OTAN. Protege a los bibliotecarios con disciplina táctica y letal eficacia física.",
+      "descripcion": "Exagente antiterrorista de la OTAN. La Biblioteca la elige como Guardiana y pone su experiencia táctica al servicio de la protección de Flynn y del nuevo equipo.",
       "imagen": "https://ovationtv.com/app/uploads/2019/05/Rebecca_Romijn_as_Eve_Baird_Librarians_thumb-255x260-c-default.jpg",
+      "fuente": "https://ovationtv.com/librarians/",
       "fuenteImagen": "https://ovationtv.com/librarians/",
       "cita": "Mi trabajo es mantenerte con vida hasta que salves el mundo."
     },
@@ -46,8 +48,9 @@ const DATOS_JUEGO = {
         "historia",
         "magia"
       ],
-      "descripcion": "Caballero inmortal de la Mesa Redonda. Maestro cervecero de pociones alquímicas y custodio enciclopédico de lo arcano.",
+      "descripcion": "Cuidador reservado del Anexo de la Biblioteca en Oregón. Conoce la historia oculta tras numerosos mitos y leyendas, y guarda secretos vinculados a la época del rey Arturo.",
       "imagen": "https://ovationtv.com/app/uploads/2019/05/John_Larroquette_as_Jenkins_Librarians_thumb-255x260-c-default.jpg",
+      "fuente": "https://ovationtv.com/librarians/",
       "fuenteImagen": "https://ovationtv.com/librarians/",
       "cita": "Lamento interrumpir su entusiasmo, pero ese grimorio podría pulverizar este hemisferio."
     },
@@ -61,8 +64,9 @@ const DATOS_JUEGO = {
         "geometria",
         "sinestesia"
       ],
-      "descripcion": "Matemática genial afectada por sinestesia auditiva y espacial. Ve números, sonidos y patrones mágicos como colores flotantes.",
+      "descripcion": "Matemática con sinestesia, capaz de asociar sus sentidos y recuerdos de una forma extraordinaria. Su talento para las matemáticas y las ciencias la ayuda a interpretar fenómenos que otros no perciben.",
       "imagen": "https://ovationtv.com/app/uploads/2019/05/Lindy_Booth_as_Cassandra_Cillian_Librarians_thumb-255x260-c-default.jpg",
+      "fuente": "https://ovationtv.com/librarians/",
       "fuenteImagen": "https://ovationtv.com/librarians/",
       "cita": "Los números no mienten: la trayectoria mágica converge exactamente aquí."
     },
@@ -76,8 +80,9 @@ const DATOS_JUEGO = {
         "arquitectura",
         "historia"
       ],
-      "descripcion": "Rudo obrero petrolero de Oklahoma con un coeficiente intelectual de 190 y doctorados ocultos en historia del arte e ingeniería estructural.",
+      "descripcion": "Trabajador de una plataforma petrolífera de Oklahoma y erudito autodidacta. Oculta una gran preparación en arte, arquitectura e historia tras una apariencia de hombre corriente.",
       "imagen": "https://ovationtv.com/app/uploads/2019/05/Christian_Kane_as_Jacob_Stone_Librarians_thumb-255x260-c-default.jpg",
+      "fuente": "https://ovationtv.com/librarians/",
       "fuenteImagen": "https://ovationtv.com/librarians/",
       "cita": "Ese capitel corintio no pertenece a esta época... es una trampa de presión."
     },
@@ -91,8 +96,9 @@ const DATOS_JUEGO = {
         "tecnologia",
         "infiltracion"
       ],
-      "descripcion": "Ladrón de guante blanco de clase mundial, maestro hacker y escapista. Si algo está cerrado o protegido con láser, es un desafío personal.",
+      "descripcion": "Ladrón de talla internacional y técnico excepcional. Su habilidad para abrir cerraduras, manejar tecnología y salir de situaciones comprometidas lo convierte en un recurso imprevisible para el equipo.",
       "imagen": "https://ovationtv.com/app/uploads/2019/05/John_Kim_as_Ezekiel_Jone_Librarians_thumb-255x260-c-default.jpg",
+      "fuente": "https://ovationtv.com/librarians/",
       "fuenteImagen": "https://ovationtv.com/librarians/",
       "cita": "La cerradura más segura del planeta me llevó cuarenta y tres segundos."
     },
@@ -108,6 +114,7 @@ const DATOS_JUEGO = {
       ],
       "descripcion": "Intrépida, sarcástica y letal. La primera guardiana de Flynn que domina técnicas de combate cuerpo a cuerpo y supervivencia extrema.",
       "imagen": "https://static.tvmaze.com/uploads/images/medium_portrait/138/346178.jpg",
+      "fuente": "https://www.tvmaze.com/shows/340/the-librarians/characters",
       "fuenteImagen": "https://www.tvmaze.com/shows/340/the-librarians/characters",
       "cita": "Menos discursos académicos y más correr si quieres conservar la cabeza."
     },
@@ -123,6 +130,7 @@ const DATOS_JUEGO = {
       ],
       "descripcion": "Figura legendaria de la Biblioteca original. Su sabiduría sigue guiando a los elegidos a través de los espejos y recortes del destino.",
       "imagen": "https://static.tvmaze.com/uploads/images/medium_portrait/23/58334.jpg",
+      "fuente": "https://www.tvmaze.com/shows/340/the-librarians/characters",
       "fuenteImagen": "https://www.tvmaze.com/shows/340/the-librarians/characters",
       "cita": "La Biblioteca elige a quienes tienen el coraje de creer en lo imposible."
     },
@@ -138,6 +146,7 @@ const DATOS_JUEGO = {
       ],
       "descripcion": "Guardián implacable del presupuesto y de los contratos milenarios. Firma con sangre y exige recibos firmados para cada artefacto.",
       "imagen": "https://static.tvmaze.com/uploads/images/medium_portrait/5/14570.jpg",
+      "fuente": "https://www.tvmaze.com/shows/340/the-librarians/characters",
       "fuenteImagen": "https://www.tvmaze.com/shows/340/the-librarians/characters",
       "cita": "Salva el mundo, pero no te olvides de traer los justificantes de gastos."
     },
