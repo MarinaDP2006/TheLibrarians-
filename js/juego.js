@@ -1991,7 +1991,7 @@ const EstadoJuego = {
         boton.style.setProperty("--libro-orden", String(index));
         boton.innerHTML = `
           <span class="sala-3d-libro-banda">${coleccion.etiqueta} ${index + 1}</span>
-          <span class="sala-3d-libro-titulo">${escHTML(mision.titulo.replace(/^(Relato \\d+:|Misión \\d+:)\\s*/, ""))}</span>
+          <span class="sala-3d-libro-titulo">${escHTML(mision.titulo.replace(/^(Relato \d+:|Misión \d+:)\s*/, ""))}</span>
           <span class="sala-3d-libro-sello" aria-hidden="true">${desbloqueada ? "✦" : "✧"}</span>
         `;
         boton.setAttribute("aria-label", (desbloqueada ? "Abrir " : "Bloqueado: ") + coleccion.etiqueta + " " + (index + 1) + ", " + mision.titulo);
@@ -2066,7 +2066,7 @@ const EstadoJuego = {
         libro.innerHTML = `
           <button class="lomo-libro boton-tapa-libro" type="button" aria-label="Consultar ${escHTML(tipo)}: ${escHTML(mision.titulo)}" ${!estaDesbloqueada ? "disabled" : ""}>
             <span class="numero-tomo">${tipo}</span>
-            <span class="titulo-tomo">${escHTML(mision.titulo.replace(/^(Relato \\d+:|Misión \\d+:)\\s*/, ""))}</span>
+            <span class="titulo-tomo">${escHTML(mision.titulo.replace(/^(Relato \d+:|Misión \d+:)\s*/, ""))}</span>
             <span class="icono-estado">${estaCompletada ? icono("hecho") + " Descubierto" : (estaDesbloqueada ? icono("libro") + " Disponible" : icono("candado") + " Sellado")}</span>
             <span class="adorno-lomo" aria-hidden="true">✦</span>
           </button>
