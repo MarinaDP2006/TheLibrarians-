@@ -2209,7 +2209,7 @@ const EstadoJuego = {
     `;
     const cerrar = () => dialogo.close();
     dialogo.querySelector(".cerrar-ficha-pelicula").addEventListener("click", cerrar);
-    dialogo.addEventListener("click", event => { if (event.target === dialogo) cerrar(); });
+    dialogo.onclick = event => { if (event.target === dialogo) cerrar(); };
     if (!dialogo.open) dialogo.showModal();
   },
 
