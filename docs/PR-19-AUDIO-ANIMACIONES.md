@@ -31,7 +31,7 @@ Las pruebas comprueban:
 
 ## Pendiente antes de cerrar
 
-- Ejecutar CI sobre el commit final. El workflow de PR #16 ya incluye destinos `mejora/**`, pero aún falta confirmar una ejecución sobre esta cadena integrada.
+- CI del commit integrado `fa358ce`: **744/744 pruebas superadas**.
 - Probar en navegador los cambios de ambiente durante una partida completa.
 - Escuchar los efectos con auriculares y altavoces de móvil para comprobar niveles, repetición y transiciones.
 - Revisar visualmente las animaciones con movimiento normal y con movimiento reducido.\n\n## Dependencia\n\nEste PR está apilado sobre `mejora/campanas-episodicas-v1` (PR #18), que depende de PR #17 y PR #16. La cadena es #16 → #17 → #18 → #19. No fusionar ni desplegar antes de completar las verificaciones.
