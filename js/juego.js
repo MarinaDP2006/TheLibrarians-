@@ -32,6 +32,7 @@ const EstadoJuego = {
     },
     misionesCompletadas: [],
     artefactosObtenidos: [],
+    descubrimientosBiblioteca: [],
     conocimiento: 0,
     corazones: 5,
     corazonesMax: 5,
@@ -77,7 +78,7 @@ const EstadoJuego = {
     const e = this.estado;
     e.perfil = e.perfil || { nombre: "Bibliotecaria Aspirante" };
     if (e.perfil.oc === undefined) e.perfil.oc = null;
-    ["historial", "puzlesResueltos", "escenasVisitadas", "misionesCompletadas", "artefactosObtenidos", "equipoSeleccionado"].forEach(k => {
+    ["historial", "puzlesResueltos", "escenasVisitadas", "misionesCompletadas", "artefactosObtenidos", "descubrimientosBiblioteca", "equipoSeleccionado"].forEach(k => {
       if (!Array.isArray(e[k])) e[k] = [];
     });
     e.equipoSeleccionado = e.equipoSeleccionado.filter(id => DATOS_JUEGO.personajes[id]).slice(0, 3);
@@ -781,6 +782,7 @@ const EstadoJuego = {
     this.renderizarEstanteriaMisiones();
     this.renderizarVitrinaArtefactos();
     this.renderizarArchivoVillanos();
+    this.renderizarEnciclopedia();
     this.renderizarSelectorEquipo();
     this.renderizarBitacora();
     this.comprobarCertificadoFinal();
@@ -2253,6 +2255,221 @@ const EstadoJuego = {
     dialogo.querySelector(".cerrar-ficha-episodio").addEventListener("click", cerrar);
     dialogo.querySelector(".cerrar-ficha-episodio-final").addEventListener("click", cerrar);
     dialogo.addEventListener("click", event => { if (event.target === dialogo) cerrar(); }, {once:true});
+    if (!dialogo.open) dialogo.showModal();
+  },
+
+  // ==========================================
+  // ENCICLOPEDIA INTERCONECTADA DE LA BIBLIOTECA
+  // ==========================================
+  obtenerRegistrosEnciclopedia() {
+    const registros = [];
+    const porId = new Map();
+    const agregar = registro => {
+      registro.relaciones = registro.relaciones || [];
+      registros.push(registro);
+      porId.set(registro.id, registro);
+      return registro;
+    };
+    const relacionar = (a, b) => {
+      const origen = porId.get(a);
+      const destino = porId.get(b);
+      if (!origen || !destino || a === b) return;
+      if (!origen.relaciones.includes(b)) origen.relaciones.push(b);
+      if (!destino.relaciones.includes(a)) destino.relaciones.push(a);
+    };
+
+    Object.values(DATOS_JUEGO.personajes).forEach(p => agregar({
+      id: "personaje:" + p.id, tipo: "personaje", clave: p.id,
+      nombre: p.nombre, subtitulo: p.rol, descripcion: p.descripcion,
+      imagen: p.imagen || "", relaciones: []
+    }));
+    Object.values(DATOS_JUEGO.artefactos).forEach(a => agregar({
+      id: "artefacto:" + a.id, tipo: "artefacto", clave: a.id,
+      nombre: a.nombre, subtitulo: a.origen || "Reliquia catalogada",
+      descripcion: a.poder, imagen: a.imagen || "", relaciones: []
+    }));
+    Object.values(DATOS_JUEGO.villanos).forEach(v => agregar({
+      id: "antagonista:" + v.id, tipo: "antagonista", clave: v.id,
+      nombre: v.nombre, subtitulo: v.titulo || "Expediente de amenaza",
+      descripcion: v.descripcion, imagen: v.imagen || "", relaciones: []
+    }));
+
+    (DATOS_JUEGO.archivoPeliculas || []).forEach(pelicula => {
+      const ids = [];
+      (pelicula.personajesRelacionados || []).forEach(id => ids.push("personaje:" + id));
+      (pelicula.antagonistasRelacionados || []).forEach(id => ids.push("antagonista:" + id));
+      (pelicula.artefactosRelacionados || []).forEach(id => ids.push("artefacto:" + id));
+      (pelicula.lugares || []).forEach((nombre, indice) => {
+        const id = "lugar:" + pelicula.id + ":" + indice;
+        agregar({
+          id, tipo: "lugar", clave: id, nombre,
+          subtitulo: pelicula.tituloEspanol,
+          descripcion: "Escenario registrado en el archivo cinematográfico. " + pelicula.conexion,
+          imagen: "", relaciones: []
+        });
+        ids.push(id);
+      });
+      for (let i = 0; i < ids.length; i++) {
+        for (let j = i + 1; j < ids.length; j++) relacionar(ids[i], ids[j]);
+      }
+    });
+
+    (DATOS_JUEGO.episodiosSerie || []).forEach(episodio => {
+      const ids = (episodio.personajesRelacionados || []).map(id => "personaje:" + id);
+      for (let i = 0; i < ids.length; i++) {
+        for (let j = i + 1; j < ids.length; j++) relacionar(ids[i], ids[j]);
+      }
+    });
+
+    (DATOS_JUEGO.misiones || []).forEach(mision => {
+      const relacionados = [];
+      if (mision.villano) relacionados.push("antagonista:" + mision.villano);
+      if (mision.artefacto) relacionados.push("artefacto:" + mision.artefacto);
+      const pelicula = (DATOS_JUEGO.archivoPeliculas || []).find(p => p.misionId === mision.id);
+      if (pelicula) {
+        (pelicula.personajesRelacionados || []).forEach(id => relacionados.push("personaje:" + id));
+        (pelicula.antagonistasRelacionados || []).forEach(id => relacionados.push("antagonista:" + id));
+        (pelicula.artefactosRelacionados || []).forEach(id => relacionados.push("artefacto:" + id));
+        (pelicula.lugares || []).forEach((_, indice) => relacionados.push("lugar:" + pelicula.id + ":" + indice));
+      } else if (mision.id >= 4 && mision.id <= 7) {
+        (DATOS_JUEGO.episodiosSerie || []).filter(ep => ep.temporada === mision.id - 3)
+          .forEach(ep => (ep.personajesRelacionados || []).forEach(id => relacionados.push("personaje:" + id)));
+      }
+      for (let i = 0; i < relacionados.length; i++) {
+        for (let j = i + 1; j < relacionados.length; j++) relacionar(relacionados[i], relacionados[j]);
+      }
+    });
+
+    return registros;
+  },
+
+  sincronizarDescubrimientosBiblioteca() {
+    if (!this.estado) return [];
+    const antes = Array.isArray(this.estado.descubrimientosBiblioteca)
+      ? this.estado.descubrimientosBiblioteca.slice() : [];
+    const descubiertos = new Set(antes);
+    const agregar = id => { if (id) descubiertos.add(id); };
+    const protagonista = this.oc();
+    const idProtagonista = protagonista && protagonista.tipo === "canon"
+      ? protagonista.canonId : this.estado.personajeActivo;
+    if (idProtagonista && DATOS_JUEGO.personajes[idProtagonista]) agregar("personaje:" + idProtagonista);
+    (this.estado.equipoSeleccionado || []).forEach(id => agregar("personaje:" + id));
+    (this.estado.artefactosObtenidos || []).forEach(id => agregar("artefacto:" + id));
+
+    (this.estado.misionesCompletadas || []).forEach(idMision => {
+      const mision = DATOS_JUEGO.misiones.find(m => m.id === idMision);
+      if (!mision) return;
+      if (mision.villano) agregar("antagonista:" + mision.villano);
+      if (mision.artefacto) agregar("artefacto:" + mision.artefacto);
+      const pelicula = (DATOS_JUEGO.archivoPeliculas || []).find(p => p.misionId === idMision);
+      if (pelicula) {
+        (pelicula.personajesRelacionados || []).forEach(id => agregar("personaje:" + id));
+        (pelicula.antagonistasRelacionados || []).forEach(id => agregar("antagonista:" + id));
+        (pelicula.artefactosRelacionados || []).forEach(id => agregar("artefacto:" + id));
+        (pelicula.lugares || []).forEach((_, indice) => agregar("lugar:" + pelicula.id + ":" + indice));
+      } else if (idMision >= 4 && idMision <= 7) {
+        (DATOS_JUEGO.episodiosSerie || []).filter(ep => ep.temporada === idMision - 3)
+          .forEach(ep => (ep.personajesRelacionados || []).forEach(id => agregar("personaje:" + id)));
+      }
+    });
+
+    const despues = [...descubiertos];
+    const cambio = despues.length !== antes.length;
+    this.estado.descubrimientosBiblioteca = despues;
+    if (cambio) this.guardarPartida();
+    return despues;
+  },
+
+  renderizarEnciclopedia() {
+    const contenedor = document.getElementById("enciclopedia-biblioteca");
+    if (!contenedor) return;
+    const registros = this.obtenerRegistrosEnciclopedia();
+    const descubiertos = new Set(this.sincronizarDescubrimientosBiblioteca());
+    const grupos = [
+      { tipo: "personaje", titulo: "Personajes", icono: "i-persona" },
+      { tipo: "artefacto", titulo: "Artefactos", icono: "i-vitrina" },
+      { tipo: "antagonista", titulo: "Antagonistas", icono: "i-serpiente" },
+      { tipo: "lugar", titulo: "Lugares y escenarios", icono: "i-columna" }
+    ];
+    contenedor.innerHTML = grupos.map(grupo => {
+      const items = registros.filter(r => r.tipo === grupo.tipo);
+      const conocidos = items.filter(r => descubiertos.has(r.id)).length;
+      return `
+        <section class="enciclopedia-grupo" aria-label="${grupo.titulo}">
+          <header class="enciclopedia-grupo-cabecera">
+            <h4>${grupo.titulo}</h4>
+            <span>${conocidos} / ${items.length} descubiertos</span>
+          </header>
+          <div class="enciclopedia-grid">
+            ${items.map(registro => {
+              const abierto = descubiertos.has(registro.id);
+              return `
+                <button class="enciclopedia-registro ${abierto ? "descubierto" : "sellado"}" type="button"
+                  data-enciclopedia-id="${escHTML(registro.id)}" aria-label="${abierto ? "Consultar " + escHTML(registro.nombre) : "Registro sellado"}">
+                  <span class="enciclopedia-sello" aria-hidden="true">${abierto ? "✦" : "✧"}</span>
+                  <span class="enciclopedia-tipo">${grupo.titulo.slice(0, -1)}</span>
+                  <strong>${abierto ? escHTML(registro.nombre) : "Registro sellado"}</strong>
+                  <span class="enciclopedia-subtitulo">${abierto ? escHTML(registro.subtitulo || "") : "Continúa explorando para descubrirlo"}</span>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        </section>`;
+    }).join("");
+
+    const dialogo = document.getElementById("dialogo-enciclopedia") || document.createElement("dialog");
+    if (!dialogo.id) {
+      dialogo.id = "dialogo-enciclopedia";
+      dialogo.className = "dialogo-enciclopedia";
+      document.body.appendChild(dialogo);
+    }
+    const mapa = new Map(registros.map(r => [r.id, r]));
+    contenedor.querySelectorAll("[data-enciclopedia-id]").forEach(boton => {
+      boton.addEventListener("click", () => this.mostrarFichaEnciclopedia(boton.dataset.enciclopediaId, mapa, descubiertos));
+    });
+  },
+
+  mostrarFichaEnciclopedia(id, mapa, descubiertos) {
+    const registro = mapa.get(id);
+    if (!registro) return;
+    let dialogo = document.getElementById("dialogo-enciclopedia");
+    if (!dialogo) {
+      dialogo = document.createElement("dialog");
+      dialogo.id = "dialogo-enciclopedia";
+      dialogo.className = "dialogo-enciclopedia";
+      document.body.appendChild(dialogo);
+    }
+    const abierto = descubiertos.has(registro.id);
+    const relaciones = abierto ? registro.relaciones.map(ref => mapa.get(ref))
+      .filter(item => item && descubiertos.has(item.id)) : [];
+    dialogo.innerHTML = `
+      <article class="enciclopedia-ficha">
+        <button class="enciclopedia-cerrar" type="button" aria-label="Cerrar ficha">×</button>
+        <span class="estanteria-kicker">ARCHIVO PERSONAL · ${escHTML(registro.tipo.toUpperCase())}</span>
+        <h3>${abierto ? escHTML(registro.nombre) : "Registro sellado"}</h3>
+        ${abierto ? `
+          <p class="enciclopedia-ficha-subtitulo">${escHTML(registro.subtitulo || "")}</p>
+          <p class="enciclopedia-ficha-descripcion">${escHTML(registro.descripcion || "No hay más datos en este registro.")}</p>
+          <section class="enciclopedia-relaciones">
+            <h4>Registros relacionados</h4>
+            <div class="enciclopedia-relaciones-lista">
+              ${relaciones.length ? relaciones.map(item => `
+                <button type="button" data-enciclopedia-ref="${escHTML(item.id)}">
+                  <span>${escHTML(item.tipo)}</span>${escHTML(item.nombre)}
+                </button>`).join("") : "<p>Este registro todavía no tiene conexiones descubiertas.</p>"}
+            </div>
+          </section>
+        ` : `<p class="enciclopedia-bloqueo">Este expediente aún no forma parte de tu conocimiento. Continúa con las crónicas y vuelve cuando hayas descubierto más.</p>`}
+        <button class="boton-dorado enciclopedia-volver" type="button">Volver a la enciclopedia</button>
+      </article>`;
+    const cerrar = () => { if (dialogo.open) dialogo.close(); };
+    dialogo.querySelector(".enciclopedia-cerrar").addEventListener("click", cerrar);
+    dialogo.querySelector(".enciclopedia-volver").addEventListener("click", cerrar);
+    dialogo.onclick = event => {
+      if (event.target === dialogo) { cerrar(); return; }
+      const enlace = event.target.closest("[data-enciclopedia-ref]");
+      if (enlace) this.mostrarFichaEnciclopedia(enlace.dataset.enciclopediaRef, mapa, descubiertos);
+    };
     if (!dialogo.open) dialogo.showModal();
   },
 
