@@ -762,6 +762,16 @@ assert(cssEnciclopedia.includes("@media(prefers-reduced-motion:reduce)") &&
   cssEnciclopedia.includes(".enc-card:hover"),
   "La enciclopedia incorpora microinteracciones y respeta movimiento reducido");
 
+// Renovación visual de la introducción y controles de interfaz.
+const cssExperiencia = fs.readFileSync(path.join(baseDir, "css/experiencia.css"), "utf-8");
+assert(html.includes('href="css/experiencia.css"') && html.includes('class="intro-lema"'),
+  "La introducción carga su capa visual y presenta una línea narrativa");
+assert(cssExperiencia.includes(".intro-video") && cssExperiencia.includes(".intro-lema") &&
+  cssExperiencia.includes("@media (prefers-reduced-motion: reduce)"),
+  "La introducción tiene tratamiento cinematográfico accesible y movimiento reducido");
+assert(cssExperiencia.includes(":focus-visible") && cssExperiencia.includes("@media (max-width: 700px)"),
+  "La interfaz renovada incorpora foco visible y ajustes para pantallas pequeñas");
+
 // -----------------------------------------------------------------
 // RESULTADOS FINALES
 // -----------------------------------------------------------------
