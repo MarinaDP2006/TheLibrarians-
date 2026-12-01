@@ -19,6 +19,25 @@ Cada episodio incorpora `misionId`, que lo vincula al arco narrativo de su tempo
 
 Las fichas de episodio muestran ahora el volumen narrativo al que pertenecen. Se conserva el aviso de que la ficha es de catálogo y no una misión individual.
 
+## Inventario estructural verificado
+
+La inspección de los datos de las siete campañas arroja esta distribución:
+
+| Campaña | Escenas | Pruebas |
+|---|---:|---:|
+| La Lanza del Destino | 12 | 3 |
+| Las Minas del Rey Salomón | 9 | 3 |
+| La Maldición del Cáliz de Judas | 8 | 3 |
+| La Corona del Rey Arturo | 27 | 8 |
+| La Tempestad de Próspero | 16 | 6 |
+| El Dios del Caos | 16 | 6 |
+| El Vínculo | 31 | 6 |
+| **Total** | **119** | **35** |
+
+La auditoría de grafo ha comprobado que todas las referencias de opciones apuntan a escenas existentes dentro de su campaña. También se han tenido en cuenta las transiciones especiales por cuenta atrás y por nivel de Caos: con esas aristas incluidas, las **119 escenas son alcanzables desde el inicio**. Por tanto, no se debe confundir una escena con cero opciones entrantes ordinarias con una escena inalcanzable.
+
+La distribución revela además un desequilibrio: las tres campañas cinematográficas tienen entre 8 y 12 escenas y tres pruebas cada una, mientras que los arcos de temporada tienen entre 16 y 31 escenas y entre 6 y 8 pruebas. La ampliación debe reforzar especialmente las campañas cortas, sin inflar escenas con texto repetido.
+
 ## Qué no se ha hecho todavía
 
 - No se han inventado 42 aventuras independientes.
