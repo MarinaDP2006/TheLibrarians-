@@ -225,6 +225,18 @@ const DATOS_JUEGO = {
       "descripcion": "Arrojada 500 años al pasado por la explosión de la máquina del tiempo, corrompida por siglos de soledad y rencor.",
       "imagen": "imagenes/villanos/nicole-inmortal.jpg"
     }
+    ,"uncle-jerry": {
+      "id": "uncle-jerry",
+      "nombre": "Uncle Jerry",
+      "titulo": "El traidor de las Minas de Salomón",
+      "descripcion": "Antiguo amigo de la familia Carsen que traiciona a Flynn para obtener el poder de la Llave de Salomón y alterar el tiempo."
+    },
+    "sergei-kubichek": {
+      "id": "sergei-kubichek",
+      "nombre": "Sergei Kubichek",
+      "titulo": "Cabecilla de la expedición del Cáliz",
+      "descripcion": "Exagente soviético que pretende resucitar a Vlad Drácula utilizando el Cáliz de Judas."
+    }
   },
   "artefactos": {
     "lanza-del-destino": {
@@ -289,6 +301,18 @@ const DATOS_JUEGO = {
       "origen": "El Anexo / Jenkins",
       "poder": "Manifiesta recortes de periódico mágicos en tiempo real indicando dónde irrumpe la magia.",
       "imagen": "imagenes/artefactos/libro-de-recortes.jpg"
+    }
+    ,"llave-de-salomon": {
+      "id": "llave-de-salomon",
+      "nombre": "La Llave de Salomón",
+      "origen": "Minas del rey Salomón",
+      "poder": "Libro arcano que permite a quien lo lee controlar el tiempo y el espacio.",
+    },
+    "piedra-filosofal": {
+      "id": "piedra-filosofal",
+      "nombre": "La Piedra Filosofal",
+      "origen": "Tradición alquímica",
+      "poder": "Sustancia legendaria capaz de transmutar aquello que toca en oro.",
     }
   },
   "origenesOC": {
@@ -583,7 +607,7 @@ const DATOS_JUEGO = {
       "estilo": [
         "¡Oh! ¡Oh! Mira esto:",
         "Vale, piensa como un Bibliotecario:",
-        "Te doy una pista, pero no se lo digas a Jenkins:"
+        "A ver, pensemos como Bibliotecarios:"
       ]
     },
     "eve": {
@@ -601,7 +625,7 @@ const DATOS_JUEGO = {
       "estilo": [
         "Si me permite la observación:",
         "Con el debido respeto, es evidente que:",
-        "Un caballero no hace trampas, pero sí da pistas:"
+        "Un caballero puede ayudarle a mirar el problema desde otro ángulo:"
       ]
     },
     "cassandra": {
@@ -628,7 +652,7 @@ const DATOS_JUEGO = {
       "estilo": [
         "Fácil, mira:",
         "Esto lo abro con los ojos cerrados:",
-        "Confía en mí, que nunca fallo:"
+        "Confía en mí. Casi siempre sé lo que hago:"
       ]
     },
     "judson": {
@@ -650,6 +674,101 @@ const DATOS_JUEGO = {
       ]
     }
   },
+  "archivoPeliculas": [
+    {
+        "id": "pelicula-1",
+        "numero": 1,
+        "titulo": "The Librarian: Quest for the Spear",
+        "tituloEspanol": "En busca de la Lanza Perdida",
+        "anio": 2004,
+        "misionId": 1,
+        "sinopsis": "Flynn Carsen, un académico brillante que apenas ha vivido fuera de los libros, descubre que su nuevo puesto en la Biblioteca Metropolitana consiste en proteger reliquias extraordinarias. Cuando la Hermandad de la Serpiente roba uno de los fragmentos de la Lanza del Destino, Flynn y su Guardiana, Nicole Noone, recorren distintos lugares del mundo para impedir que la reliquia sea reunida y utilizada para dominar el destino.",
+        "personajesRelacionados": [
+            "flynn",
+            "nicole",
+            "judson",
+            "charlene"
+        ],
+        "antagonistasRelacionados": [
+            "edward-wilde"
+        ],
+        "artefactosRelacionados": [
+            "lanza-del-destino",
+            "excalibur"
+        ],
+        "lugares": [
+            "Biblioteca Metropolitana, Nueva York",
+            "Cuenca del Amazonas",
+            "Shangri-La, Himalaya",
+            "Universidad y pirámide de la ceremonia final"
+        ],
+        "conexion": "Presenta el nombramiento de Flynn como Bibliotecario, la función de la Guardiana y la amenaza de la Hermandad de la Serpiente. Es el primer relato de la colección cinematográfica y corresponde a la campaña 1 del juego.",
+        "estadoContenido": "catalogo"
+    },
+    {
+        "id": "pelicula-2",
+        "numero": 2,
+        "titulo": "The Librarian: Return to King Solomon's Mines",
+        "tituloEspanol": "El regreso a las Minas del Rey Salomón",
+        "anio": 2006,
+        "misionId": 2,
+        "sinopsis": "Un año después de convertirse en Bibliotecario, Flynn recibe un mapa que conduce a las legendarias Minas del rey Salomón. Para descifrarlo necesita recuperar una pieza de la leyenda y unir las pistas con la ayuda de la arqueóloga Emily Davenport. La expedición atraviesa Marruecos y África oriental mientras el general Samir y el propio pasado familiar de Flynn amenazan con convertir el descubrimiento en una catástrofe.",
+        "personajesRelacionados": [
+            "flynn",
+            "emily",
+            "judson"
+        ],
+        "antagonistasRelacionados": [
+            "general-samir",
+            "uncle-jerry"
+        ],
+        "artefactosRelacionados": [
+            "mapa-minas-salomon",
+            "llave-de-salomon"
+        ],
+        "lugares": [
+            "Volubilis, Marruecos",
+            "Casablanca",
+            "Serengeti y Gedi, África oriental",
+            "Montaña de las Tres Brujas, cerca de Mombasa",
+            "Minas del rey Salomón"
+        ],
+        "conexion": "Continúa la vida de Flynn después de su primera misión y profundiza en la historia de su familia. Corresponde a la campaña 2 del juego; la Llave de Salomón queda registrada como artefacto de esta película.",
+        "estadoContenido": "catalogo"
+    },
+    {
+        "id": "pelicula-3",
+        "numero": 3,
+        "titulo": "The Librarian: Curse of the Judas Chalice",
+        "tituloEspanol": "La maldición del Cáliz de Judas",
+        "anio": 2008,
+        "misionId": 3,
+        "sinopsis": "Mientras intenta recuperar una reliquia en Europa, Flynn termina siguiendo una serie de pistas hasta Nueva Orleans. Allí conoce a Simone Renoir, guardiana de un secreto ligado al Cáliz de Judas. Un grupo dirigido por Sergei Kubichek busca utilizar el cáliz para devolver la vida a Vlad Drácula, y Flynn debe descubrir la verdad antes de que la ceremonia llegue a completarse.",
+        "personajesRelacionados": [
+            "flynn",
+            "simone",
+            "judson",
+            "charlene"
+        ],
+        "antagonistasRelacionados": [
+            "profesor-lazlo",
+            "sergei-kubichek"
+        ],
+        "artefactosRelacionados": [
+            "caliz-de-judas",
+            "piedra-filosofal"
+        ],
+        "lugares": [
+            "Londres",
+            "Bucarest, Rumanía",
+            "Nueva Orleans",
+            "Tumba de Marie Laveau",
+            "Bayou de Luisiana y el pecio de Jean Lafitte"
+        ],
+        "conexion": "Cierra la trilogía cinematográfica de Flynn y amplía el archivo de reliquias de la Biblioteca. Corresponde a la campaña 3 del juego y enlaza con la historia de Simone Renoir.",
+        "estadoContenido": "catalogo"
+    }
+],
   "misiones": [
     {
       "id": 1,
@@ -3877,6 +3996,597 @@ const DATOS_JUEGO = {
       }
     }
   ],
+  "episodiosSerie": [
+    {
+        "id": "s1e01",
+        "temporada": 1,
+        "episodio": 1,
+        "tituloOriginal": "And the Crown of King Arthur",
+        "fechaEmision": "2014-12-07",
+        "sinopsis": "Flynn y Eve deben proteger a los candidatos a Bibliotecario cuando una amenaza empieza a eliminarlos. La búsqueda conduce a la Corona de Arturo y a una conspiración que pone en peligro el futuro de la Biblioteca.",
+        "personajesRelacionados": [
+            "flynn",
+            "eve",
+            "cassandra",
+            "stone",
+            "ezekiel"
+        ],
+        "estadoContenido": "catalogo"
+    },
+    {
+        "id": "s1e02",
+        "temporada": 1,
+        "episodio": 2,
+        "tituloOriginal": "And the Sword in the Stone",
+        "fechaEmision": "2014-12-07",
+        "sinopsis": "La Hermandad de la Serpiente intenta devolver la magia al mundo. Flynn, Eve y los nuevos Bibliotecarios deben impedir que sus planes culminen alrededor de la espada legendaria.",
+        "personajesRelacionados": [
+            "flynn",
+            "eve",
+            "cassandra",
+            "stone",
+            "ezekiel"
+        ],
+        "estadoContenido": "catalogo"
+    },
+    {
+        "id": "s1e03",
+        "temporada": 1,
+        "episodio": 3,
+        "tituloOriginal": "And the Horns of a Dilemma",
+        "fechaEmision": "2014-12-14",
+        "sinopsis": "En su primera misión sin Flynn, el equipo queda atrapado en un laberinto sobrenatural oculto bajo un rascacielos. Eve debe encontrar la forma de reunirlos y guiarlos a salvo.",
+        "personajesRelacionados": [
+            "eve",
+            "cassandra",
+            "stone",
+            "ezekiel"
+        ],
+        "estadoContenido": "catalogo"
+    },
+    {
+        "id": "s1e04",
+        "temporada": 1,
+        "episodio": 4,
+        "tituloOriginal": "And Santa's Midnight Run",
+        "fechaEmision": "2014-12-21",
+        "sinopsis": "La Hermandad de la Serpiente amenaza a Santa Claus. Los Bibliotecarios emprenden una carrera para rescatarlo y permitir que cumpla el verdadero propósito mágico de la Navidad.",
+        "personajesRelacionados": [
+            "eve",
+            "cassandra",
+            "stone",
+            "ezekiel"
+        ],
+        "estadoContenido": "catalogo"
+    },
+    {
+        "id": "s1e05",
+        "temporada": 1,
+        "episodio": 5,
+        "tituloOriginal": "And the Apple of Discord",
+        "fechaEmision": "2014-12-28",
+        "sinopsis": "El despertar de dragones enterrados amenaza con provocar una catástrofe. Flynn regresa para ayudar al equipo a localizar el tesoro que puede estar relacionado con la antigua amenaza.",
+        "personajesRelacionados": [
+            "flynn",
+            "cassandra",
+            "stone",
+            "ezekiel"
+        ],
+        "estadoContenido": "catalogo"
+    },
+    {
+        "id": "s1e06",
+        "temporada": 1,
+        "episodio": 6,
+        "tituloOriginal": "And the Fables of Doom",
+        "fechaEmision": "2015-01-04",
+        "sinopsis": "En un pueblo, los cuentos de hadas dejan de ser relatos inofensivos y empiezan a cobrar vida. El equipo debe descubrir cómo detener las historias antes de que sus criaturas destruyan la localidad.",
+        "personajesRelacionados": [],
+        "estadoContenido": "catalogo"
+    },
+    {
+        "id": "s1e07",
+        "temporada": 1,
+        "episodio": 7,
+        "tituloOriginal": "And the Rule of Three",
+        "fechaEmision": "2015-01-11",
+        "sinopsis": "Un grupo de estudiantes utiliza la brujería para sabotearse entre sí. Los Bibliotecarios investigan el origen de la rivalidad mágica antes de que la competición termine en desastre.",
+        "personajesRelacionados": [],
+        "estadoContenido": "catalogo"
+    },
+    {
+        "id": "s1e08",
+        "temporada": 1,
+        "episodio": 8,
+        "tituloOriginal": "And the Heart of Darkness",
+        "fechaEmision": "2015-01-11",
+        "sinopsis": "El equipo se enfrenta a la casa que se encuentra detrás de las leyendas sobre casas encantadas. Para detener la amenaza, tendrá que descubrir la naturaleza de ese lugar y cómo destruirlo.",
+        "personajesRelacionados": [],
+        "estadoContenido": "catalogo"
+    },
+    {
+        "id": "s1e09",
+        "temporada": 1,
+        "episodio": 9,
+        "tituloOriginal": "And the City of Light",
+        "fechaEmision": "2015-01-18",
+        "sinopsis": "Una investigación por desapariciones en una pequeña localidad rural conduce a una explicación que parece apuntar a una invasión extraterrestre. Los Bibliotecarios deben separar las apariencias de la verdadera amenaza.",
+        "personajesRelacionados": [],
+        "estadoContenido": "catalogo"
+    },
+    {
+        "id": "s1e10",
+        "temporada": 1,
+        "episodio": 10,
+        "tituloOriginal": "And the Loom of Fate",
+        "fechaEmision": "2015-01-18",
+        "sinopsis": "Dulaque altera el curso del destino y Eve comienza a atravesar líneas temporales alternativas. Cada realidad muestra un futuro distinto para los Bibliotecarios y un peligro que parece aguardarla.",
+        "personajesRelacionados": [
+            "eve",
+            "flynn"
+        ],
+        "estadoContenido": "catalogo"
+    },
+    {
+        "id": "s2e01",
+        "temporada": 2,
+        "episodio": 1,
+        "tituloOriginal": "And the Drowned Book",
+        "fechaEmision": "2015-11-01",
+        "sinopsis": "Tras el regreso de la Biblioteca del Vacío, Jenkins detecta que algo no funciona como debería. Una enorme tormenta sobre Manhattan reúne de nuevo al equipo para investigar la anomalía.",
+        "personajesRelacionados": [
+            "jenkins",
+            "flynn",
+            "eve",
+            "cassandra",
+            "stone",
+            "ezekiel"
+        ],
+        "estadoContenido": "catalogo"
+    },
+    {
+        "id": "s2e02",
+        "temporada": 2,
+        "episodio": 2,
+        "tituloOriginal": "And the Broken Staff",
+        "fechaEmision": "2015-11-01",
+        "sinopsis": "Próspero convoca personajes ficticios para recuperar las partes de su báculo. Los Bibliotecarios se enfrentan a criaturas literarias y a Moriarty mientras Flynn y Eve discrepan sobre cómo detenerlo.",
+        "personajesRelacionados": [
+            "flynn",
+            "eve",
+            "jenkins",
+            "cassandra",
+            "stone",
+            "ezekiel"
+        ],
+        "estadoContenido": "catalogo"
+    },
+    {
+        "id": "s2e03",
+        "temporada": 2,
+        "episodio": 3,
+        "tituloOriginal": "And What Lies Beneath the Stones",
+        "fechaEmision": "2015-11-08",
+        "sinopsis": "Stone, Cassandra y Ezekiel investigan un derrumbe en una explotación petrolífera que ha liberado a Hokolonote, una entidad que cambia de forma y se fortalece con cada mentira. Para vencerla deberán afrontar sus propios conflictos.",
+        "personajesRelacionados": [
+            "cassandra",
+            "stone",
+            "ezekiel"
+        ],
+        "estadoContenido": "catalogo"
+    },
+    {
+        "id": "s2e04",
+        "temporada": 2,
+        "episodio": 4,
+        "tituloOriginal": "And the Cost of Education",
+        "fechaEmision": "2015-11-15",
+        "sinopsis": "La desaparición de estudiantes en Wexler College lleva al equipo a una institución vinculada a las teorías de un historiador y arquitecto obsesionado con otras dimensiones. Cassandra recibe además una propuesta difícil de rechazar.",
+        "personajesRelacionados": [
+            "cassandra"
+        ],
+        "estadoContenido": "catalogo"
+    },
+    {
+        "id": "s2e05",
+        "temporada": 2,
+        "episodio": 5,
+        "tituloOriginal": "And the Hollow Men",
+        "fechaEmision": "2015-11-22",
+        "sinopsis": "Mientras Flynn busca artefactos desaparecidos, un desconocido que sufre amnesia lo secuestra y aparece relacionado con las reliquias perdidas. La carrera por el Báculo de Zaratustra se complica con los planes de Próspero.",
+        "personajesRelacionados": [],
+        "estadoContenido": "catalogo"
+    },
+    {
+        "id": "s2e06",
+        "temporada": 2,
+        "episodio": 6,
+        "tituloOriginal": "And the Infernal Contract",
+        "fechaEmision": "2015-11-29",
+        "sinopsis": "Un antiguo amigo de Eve, candidato a alcalde, queda envuelto en un escándalo relacionado con una persona desaparecida y un contrato literal con el Diablo. Eve acaba luchando por su alma y por las del equipo.",
+        "personajesRelacionados": [
+            "eve"
+        ],
+        "estadoContenido": "catalogo"
+    },
+    {
+        "id": "s2e07",
+        "temporada": 2,
+        "episodio": 7,
+        "tituloOriginal": "And the Image of Image",
+        "fechaEmision": "2015-12-06",
+        "sinopsis": "Varias personas sufren las consecuencias de accidentes y actos que no cometieron. La investigación conduce a Dorian Gray y a una versión de su magia vinculada a los autorretratos digitales.",
+        "personajesRelacionados": [],
+        "estadoContenido": "catalogo"
+    },
+    {
+        "id": "s2e08",
+        "temporada": 2,
+        "episodio": 8,
+        "tituloOriginal": "And the Point of Salvation",
+        "fechaEmision": "2015-12-13",
+        "sinopsis": "El Libro de Recortes envía al equipo a un centro de investigación cuyos trabajadores han sido transformados por una fuente de energía extraña. Al desconectarla, los Bibliotecarios quedan atrapados en un bucle temporal.",
+        "personajesRelacionados": [],
+        "estadoContenido": "catalogo"
+    },
+    {
+        "id": "s2e09",
+        "temporada": 2,
+        "episodio": 9,
+        "tituloOriginal": "And the Happily Ever Afters",
+        "fechaEmision": "2015-12-20",
+        "sinopsis": "Los miembros del equipo aparecen viviendo versiones ideales de sus vidas y han olvidado quiénes son. Una nueva amenaza relacionada con Ariel los obliga a decidir si renuncian a sus finales perfectos para volver a estar juntos.",
+        "personajesRelacionados": [
+            "flynn",
+            "eve",
+            "jenkins",
+            "cassandra",
+            "stone",
+            "ezekiel"
+        ],
+        "estadoContenido": "catalogo"
+    },
+    {
+        "id": "s2e10",
+        "temporada": 2,
+        "episodio": 10,
+        "tituloOriginal": "And the Final Curtain",
+        "fechaEmision": "2015-12-27",
+        "sinopsis": "La magia renovada de Próspero altera la tecnología y transforma el mundo en una utopía forestal impuesta. Flynn y Eve viajan a 1611 mientras sus compañeros combaten en el presente; solo coordinándose podrán vencerlo.",
+        "personajesRelacionados": [
+            "flynn",
+            "eve",
+            "jenkins",
+            "cassandra",
+            "stone",
+            "ezekiel"
+        ],
+        "estadoContenido": "catalogo"
+    },
+    {
+        "id": "s3e01",
+        "temporada": 3,
+        "episodio": 1,
+        "tituloOriginal": "And the Rise of Chaos",
+        "fechaEmision": "2016-11-20",
+        "sinopsis": "Apep ocupa un cuerpo humano e intenta liberar el Mal Puro. Para detenerlo, los Bibliotecarios descifran pistas en un museo científico, donde incluso las figuras de exposición parecen tener advertencias que revelar.",
+        "personajesRelacionados": [
+            "flynn",
+            "eve",
+            "jenkins",
+            "cassandra",
+            "stone",
+            "ezekiel"
+        ],
+        "estadoContenido": "catalogo"
+    },
+    {
+        "id": "s3e02",
+        "temporada": 3,
+        "episodio": 2,
+        "tituloOriginal": "And the Fangs of Death",
+        "fechaEmision": "2016-11-27",
+        "sinopsis": "Flynn dirige una misión para rescatar a Charlene, pero el equipo cae en una trampa subterránea poblada por hombres lobo egipcios. Apep está detrás de la emboscada y pretende acabar con los Bibliotecarios.",
+        "personajesRelacionados": [
+            "flynn",
+            "eve",
+            "jenkins",
+            "cassandra",
+            "stone",
+            "ezekiel"
+        ],
+        "estadoContenido": "catalogo"
+    },
+    {
+        "id": "s3e03",
+        "temporada": 3,
+        "episodio": 3,
+        "tituloOriginal": "And the Reunion of Evil",
+        "fechaEmision": "2016-12-04",
+        "sinopsis": "Un artefacto se adhiere a Cassandra durante una recuperación rutinaria. Mientras tanto, Stone y ella buscan refugio de una tormenta en un hotel que celebra una convención de demonios interesados en la reliquia.",
+        "personajesRelacionados": [
+            "cassandra",
+            "stone"
+        ],
+        "estadoContenido": "catalogo"
+    },
+    {
+        "id": "s3e04",
+        "temporada": 3,
+        "episodio": 4,
+        "tituloOriginal": "And the Self-Fulfilling Prophecy",
+        "fechaEmision": "2016-12-11",
+        "sinopsis": "Una visión anuncia que un asesino sobrenatural matará a Eve. La Guardiana intenta cambiar el curso de la profecía, pero cada decisión puede acercarla al destino que quiere evitar.",
+        "personajesRelacionados": [
+            "eve"
+        ],
+        "estadoContenido": "catalogo"
+    },
+    {
+        "id": "s3e05",
+        "temporada": 3,
+        "episodio": 5,
+        "tituloOriginal": "And the Tears of a Clown",
+        "fechaEmision": "2016-12-18",
+        "sinopsis": "La investigación de un carnaval ambulante revela a un mago cuyo uso de magia auténtica ha terminado corrompiéndolo. El equipo debe descubrir qué se oculta tras el espectáculo.",
+        "personajesRelacionados": [],
+        "estadoContenido": "catalogo"
+    },
+    {
+        "id": "s3e06",
+        "temporada": 3,
+        "episodio": 6,
+        "tituloOriginal": "And the Trial of the Triangle",
+        "fechaEmision": "2016-12-25",
+        "sinopsis": "Para frenar la expansión del Mal Puro, los Bibliotecarios buscan el Ojo de Ra y estudian el misterio del Triángulo de las Bermudas. Flynn afronta una serie de pruebas que revelan aspectos de sí mismo.",
+        "personajesRelacionados": [
+            "flynn"
+        ],
+        "estadoContenido": "catalogo"
+    },
+    {
+        "id": "s3e07",
+        "temporada": 3,
+        "episodio": 7,
+        "tituloOriginal": "And the Curse of Cindy",
+        "fechaEmision": "2017-01-01",
+        "sinopsis": "Cindy Kroger se vuelve repentinamente popular gracias a una poción de amor. Los Bibliotecarios deben detenerla antes de que lance un hechizo capaz de convertir al mundo entero en sus admiradores.",
+        "personajesRelacionados": [],
+        "estadoContenido": "catalogo"
+    },
+    {
+        "id": "s3e08",
+        "temporada": 3,
+        "episodio": 8,
+        "tituloOriginal": "And the Eternal Question",
+        "fechaEmision": "2017-01-08",
+        "sinopsis": "Una serie de combustiones espontáneas conduce al equipo a un centro de bienestar dirigido por vampiros. Allí se investiga el secreto que les permite caminar bajo la luz del sol.",
+        "personajesRelacionados": [],
+        "estadoContenido": "catalogo"
+    },
+    {
+        "id": "s3e09",
+        "temporada": 3,
+        "episodio": 9,
+        "tituloOriginal": "And the Fatal Separation",
+        "fechaEmision": "2017-01-15",
+        "sinopsis": "Shangri-La, el hogar sagrado del Rey Mono, cae en manos de un despiadado coleccionista de artefactos mágicos. Los Bibliotecarios se reúnen para salvar el lugar, aunque el precio podría ser terrible.",
+        "personajesRelacionados": [
+            "flynn",
+            "eve",
+            "jenkins",
+            "cassandra",
+            "stone",
+            "ezekiel"
+        ],
+        "estadoContenido": "catalogo"
+    },
+    {
+        "id": "s3e10",
+        "temporada": 3,
+        "episodio": 10,
+        "tituloOriginal": "And the Wrath of Chaos",
+        "fechaEmision": "2017-01-22",
+        "sinopsis": "La batalla contra el Caos alcanza el Anexo: DOSA y Apep atacan al mismo tiempo. Flynn, Eve, Stone, Cassandra, Ezekiel y Jenkins deben dejar a un lado sus diferencias para salvar la Biblioteca y el mundo.",
+        "personajesRelacionados": [
+            "flynn",
+            "eve",
+            "jenkins",
+            "cassandra",
+            "stone",
+            "ezekiel"
+        ],
+        "estadoContenido": "catalogo"
+    },
+    {
+        "id": "s4e01",
+        "temporada": 4,
+        "episodio": 1,
+        "tituloOriginal": "And the Dark Secret",
+        "fechaEmision": "2017-12-13",
+        "sinopsis": "Una secta secreta vinculada al Vaticano descubre un mapa con la ubicación de las cuatro piedras angulares de la Biblioteca de Alejandría. Flynn y el equipo buscan impedir que se utilicen para destruir la Biblioteca.",
+        "personajesRelacionados": [
+            "flynn",
+            "eve",
+            "jenkins",
+            "cassandra",
+            "stone",
+            "ezekiel"
+        ],
+        "estadoContenido": "catalogo"
+    },
+    {
+        "id": "s4e02",
+        "temporada": 4,
+        "episodio": 2,
+        "tituloOriginal": "And the Steal of Fortune",
+        "fechaEmision": "2017-12-13",
+        "sinopsis": "Una oleada de accidentes provocados por la mala suerte conduce a los Bibliotecarios hasta un casino. Su propietario parece utilizar un artefacto capaz de robar la fortuna de otras personas.",
+        "personajesRelacionados": [
+            "flynn",
+            "eve",
+            "jenkins",
+            "cassandra",
+            "stone",
+            "ezekiel"
+        ],
+        "estadoContenido": "catalogo"
+    },
+    {
+        "id": "s4e03",
+        "temporada": 4,
+        "episodio": 3,
+        "tituloOriginal": "And the Christmas Thief",
+        "fechaEmision": "2017-12-20",
+        "sinopsis": "Santa se lleva a Flynn, Eve y Jenkins de vacaciones y deja su trineo al cuidado del equipo. Cuando la madre de Ezekiel roba la puerta mágica, los Bibliotecarios deben salvarla y proteger la Navidad del patrón de los ladrones.",
+        "personajesRelacionados": [
+            "flynn",
+            "eve",
+            "jenkins",
+            "ezekiel"
+        ],
+        "estadoContenido": "catalogo"
+    },
+    {
+        "id": "s4e04",
+        "temporada": 4,
+        "episodio": 4,
+        "tituloOriginal": "And the Silver Screen",
+        "fechaEmision": "2017-12-20",
+        "sinopsis": "Flynn y Eve quedan atrapados dentro de una película clásica de cine negro. El resto del equipo entra también en ese mundo cinematográfico y debe dominar sus reglas para encontrar la salida.",
+        "personajesRelacionados": [
+            "flynn",
+            "eve",
+            "jenkins",
+            "cassandra",
+            "stone",
+            "ezekiel"
+        ],
+        "estadoContenido": "catalogo"
+    },
+    {
+        "id": "s4e05",
+        "temporada": 4,
+        "episodio": 5,
+        "tituloOriginal": "And the Bleeding Crown",
+        "fechaEmision": "2017-12-27",
+        "sinopsis": "Un Bibliotecario de otra época se une al equipo para enfrentarse a un enemigo antiguo. Flynn conoce a su héroe, Darrington Dare, pero una advertencia sobre la existencia de un único Bibliotecario amenaza con dividirlos.",
+        "personajesRelacionados": [
+            "flynn",
+            "eve",
+            "jenkins",
+            "cassandra",
+            "stone",
+            "ezekiel"
+        ],
+        "estadoContenido": "catalogo"
+    },
+    {
+        "id": "s4e06",
+        "temporada": 4,
+        "episodio": 6,
+        "tituloOriginal": "And the Graves of Time",
+        "fechaEmision": "2017-12-27",
+        "sinopsis": "Eve intenta reparar la relación de Nicole Noone con la Biblioteca y termina acompañándola en la recuperación de un artefacto peligroso. La misión también obliga a ambas a enfrentarse a lo que significa ser Guardiana.",
+        "personajesRelacionados": [
+            "eve",
+            "nicole"
+        ],
+        "estadoContenido": "catalogo"
+    },
+    {
+        "id": "s4e07",
+        "temporada": 4,
+        "episodio": 7,
+        "tituloOriginal": "And the Disenchanted Forest",
+        "fechaEmision": "2018-01-03",
+        "sinopsis": "Las tensiones internas llevan a Eve a organizar una actividad de equipo en un campamento junto a un bosque. Las desapariciones y una posible criatura oculta convierten la convivencia en una investigación sobrenatural.",
+        "personajesRelacionados": [
+            "eve",
+            "flynn",
+            "jenkins",
+            "cassandra",
+            "stone",
+            "ezekiel"
+        ],
+        "estadoContenido": "catalogo"
+    },
+    {
+        "id": "s4e08",
+        "temporada": 4,
+        "episodio": 8,
+        "tituloOriginal": "And the Hidden Sanctuary",
+        "fechaEmision": "2018-01-10",
+        "sinopsis": "Después de quedarse paralizada durante una misión, Cassandra busca descanso en Havenport, una localidad que presume de ser la más segura del país. Pronto descubre que esa tranquilidad puede esconder un precio.",
+        "personajesRelacionados": [
+            "cassandra"
+        ],
+        "estadoContenido": "catalogo"
+    },
+    {
+        "id": "s4e09",
+        "temporada": 4,
+        "episodio": 9,
+        "tituloOriginal": "And a Town Called Feud",
+        "fechaEmision": "2018-01-17",
+        "sinopsis": "Una recreación de la Guerra Civil en el pueblo de Feud se ve perturbada por fantasmas. Los Bibliotecarios investigan qué ocurrió realmente allí más de un siglo atrás.",
+        "personajesRelacionados": [
+            "flynn",
+            "eve",
+            "jenkins",
+            "cassandra",
+            "stone",
+            "ezekiel"
+        ],
+        "estadoContenido": "catalogo"
+    },
+    {
+        "id": "s4e10",
+        "temporada": 4,
+        "episodio": 10,
+        "tituloOriginal": "And Some Dude Named Jeff",
+        "fechaEmision": "2018-01-24",
+        "sinopsis": "Jenkins intercambia cuerpos accidentalmente con Jeff, un joven de 28 años. Para regresar al Anexo y corregir el error, necesita la ayuda de los amigos aficionados a los juegos de rol de Jeff.",
+        "personajesRelacionados": [
+            "jenkins"
+        ],
+        "estadoContenido": "catalogo"
+    },
+    {
+        "id": "s4e11",
+        "temporada": 4,
+        "episodio": 11,
+        "tituloOriginal": "And the Trial of the One",
+        "fechaEmision": "2018-01-31",
+        "sinopsis": "La Biblioteca decide quién debe quedar vinculado a Eve y somete al equipo a una prueba extrema. Los Bibliotecarios quedan atrapados en un paisaje formado por sus peores pesadillas.",
+        "personajesRelacionados": [
+            "flynn",
+            "eve",
+            "jenkins",
+            "cassandra",
+            "stone",
+            "ezekiel"
+        ],
+        "estadoContenido": "catalogo"
+    },
+    {
+        "id": "s4e12",
+        "temporada": 4,
+        "episodio": 12,
+        "tituloOriginal": "And the Echoes of Memory",
+        "fechaEmision": "2018-02-07",
+        "sinopsis": "El mundo se transforma en una realidad donde la Biblioteca nunca existió. Eve debe reunir de nuevo a los Bibliotecarios antes de que ese mundo sin conocimiento se convierta en permanente.",
+        "personajesRelacionados": [
+            "eve",
+            "flynn",
+            "jenkins",
+            "cassandra",
+            "stone",
+            "ezekiel"
+        ],
+        "estadoContenido": "catalogo"
+    }
+],
   "protagonistas": [
     "flynn",
     "eve",

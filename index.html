@@ -129,6 +129,9 @@
           <button class="tab-btn" data-tab="tab-villanos" role="tab" aria-selected="false" aria-controls="tab-villanos">
             <svg class="ico" aria-hidden="true"><use href="#i-serpiente"/></svg> Archivo de Amenazas
           </button>
+          <button class="tab-btn" data-tab="tab-enciclopedia" role="tab" aria-selected="false" aria-controls="tab-enciclopedia">
+            <svg class="ico" aria-hidden="true"><use href="#i-pergamino"/></svg> Enciclopedia
+          </button>
           <button class="tab-btn" data-tab="tab-bitacora" role="tab" aria-selected="false" aria-controls="tab-bitacora">
             <svg class="ico" aria-hidden="true"><use href="#i-pergamino"/></svg> Bitácora del Destino
           </button>
@@ -138,7 +141,7 @@
         </nav>
       </div>
       <div id="tab-misiones" class="seccion-anexo activa" role="tabpanel" aria-labelledby="tab-misiones">
-        <h3 class="seccion-titulo">Tomos de las 7 Crónicas Sagradas</h3>
+        <h3 class="seccion-titulo">Estanterías del Archivo Cinematográfico y las Temporadas</h3>
         <div id="estanteria-misiones" class="cuadricula-tomos"></div>
       </div>
       <div id="tab-equipo" class="seccion-anexo" role="tabpanel" aria-labelledby="tab-equipo">
@@ -152,6 +155,11 @@
       <div id="tab-villanos" class="seccion-anexo" role="tabpanel" aria-labelledby="tab-villanos">
         <h3 class="seccion-titulo">Expedientes de la Hermandad y Entidades Oscuras</h3>
         <div id="archivo-villanos" class="cuadricula-villanos"></div>
+      </div>
+      <div id="tab-enciclopedia" class="seccion-anexo" role="tabpanel" aria-labelledby="tab-enciclopedia">
+        <h3 class="seccion-titulo">Enciclopedia de la Biblioteca</h3>
+        <p class="enciclopedia-intro">Los registros se incorporan a tu archivo personal a medida que descubres sus historias. Consulta sus vínculos con personajes, reliquias, amenazas y lugares.</p>
+        <div id="enciclopedia-biblioteca" class="enciclopedia-contenido"></div>
       </div>
       <div id="tab-bitacora" class="seccion-anexo" role="tabpanel" aria-labelledby="tab-bitacora">
         <h3 class="seccion-titulo">Registro Histórico del Telar</h3>
@@ -214,7 +222,7 @@
       <h2 id="radio-titulo">Radio del Anexo</h2>
       <button id="btn-cerrar-radio" class="btn-micro" aria-label="Cerrar la radio">✕</button>
     </div>
-    <p class="radio-intro">¿Te has atascado? Llama a quien quieras: te ayudará poco a poco hasta que salgas, sin perder nada. Si pasas 2 minutos en el mismo sitio, alguien de tu equipo te llamará.</p>
+    <p class="radio-intro">Contacta con cualquier miembro del equipo para pedir orientación, escuchar su opinión o simplemente charlar. Si alguien intenta localizarte durante una misión, podrás responder a su llamada cuando quieras.</p>
     <div class="radio-aparato" aria-hidden="true">
       <span id="radio-led" class="radio-led"></span>
       <div class="radio-dial"><span id="radio-frecuencia" class="radio-frecuencia">Canal libre · 88.0</span><span id="radio-aguja" class="radio-aguja"></span></div>
@@ -222,11 +230,18 @@
     </div>
     <div id="radio-voces" class="radio-voces"></div>
     <div id="radio-acciones" class="radio-acciones" hidden>
-      <button class="radio-accion" data-accion="pista">Dame una pista</button>
+      <button class="radio-accion" data-accion="pista">Ayúdame con esto</button>
       <button class="radio-accion" data-accion="opina">¿Qué opinas?</button>
       <button class="radio-accion" data-accion="animo">Necesito ánimo</button>
       <button class="radio-accion" data-accion="confianza">¿Confías en mí?</button>
     </div>
+    <aside id="radio-llamada" class="radio-llamada" role="status" aria-live="polite" hidden>
+      <p id="radio-llamada-texto">Alguien del equipo intenta contactar contigo.</p>
+      <div class="radio-llamada-acciones">
+        <button id="btn-radio-responder" class="radio-accion">Responder</button>
+        <button id="btn-radio-rechazar" class="radio-accion radio-accion-secundaria">Ahora no</button>
+      </div>
+    </aside>
     <div id="radio-mensajes" class="radio-mensajes" aria-live="polite"></div>
   </aside>
   <aside id="notificacion-toast" class="toast-guardado" aria-live="polite"></aside>

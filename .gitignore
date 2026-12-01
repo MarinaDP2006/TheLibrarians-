@@ -1,1 +1,7 @@
 .hallmark/
+
+# Partidas privadas: nunca versionar progreso, perfiles ni exportaciones
+partidas-guardadas/
+**/partidas-guardadas/
+*.partida.json
+TheLibrarians_*.json

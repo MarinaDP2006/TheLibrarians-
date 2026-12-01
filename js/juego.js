@@ -32,6 +32,7 @@ const EstadoJuego = {
     },
     misionesCompletadas: [],
     artefactosObtenidos: [],
+    descubrimientosBiblioteca: [],
     conocimiento: 0,
     corazones: 5,
     corazonesMax: 5,
@@ -77,7 +78,7 @@ const EstadoJuego = {
     const e = this.estado;
     e.perfil = e.perfil || { nombre: "Bibliotecaria Aspirante" };
     if (e.perfil.oc === undefined) e.perfil.oc = null;
-    ["historial", "puzlesResueltos", "escenasVisitadas", "misionesCompletadas", "artefactosObtenidos", "equipoSeleccionado"].forEach(k => {
+    ["historial", "puzlesResueltos", "escenasVisitadas", "misionesCompletadas", "artefactosObtenidos", "descubrimientosBiblioteca", "equipoSeleccionado"].forEach(k => {
       if (!Array.isArray(e[k])) e[k] = [];
     });
     e.equipoSeleccionado = e.equipoSeleccionado.filter(id => DATOS_JUEGO.personajes[id]).slice(0, 3);
@@ -144,16 +145,17 @@ const EstadoJuego = {
     return this.estado && this.estado.misionActual !== null ? DATOS_JUEGO.misiones.find(m => m.id === this.estado.misionActual) : null;
   },
 
-  // Quién juegas ahora: en los Relatos de Flynn, Flynn; en la serie, tu personaje
+  // El personaje elegido es el avatar jugable también en los relatos cinematográficos.
+  // Flynn conserva su papel en la historia, pero deja de ser un bloqueo de selección.
   protagonista() {
+    const oc = this.oc();
+    if (oc) return { nombre: oc.nombre, genero: oc.genero || "chica", canon: oc.tipo === "canon" ? oc.canonId : null };
     const m = this.misionEnCurso();
     if (m && m.protagonistaFijo) {
       const p = DATOS_JUEGO.personajes[m.protagonistaFijo];
       return { nombre: p.nombre.split(" ")[0], genero: "chico", canon: m.protagonistaFijo };
     }
-    const oc = this.oc();
-    if (!oc) return { nombre: "Bibliotecaria", genero: "chica" };
-    return { nombre: oc.nombre, genero: oc.genero, canon: oc.tipo === "canon" ? oc.canonId : null };
+    return { nombre: "Bibliotecaria", genero: "chica" };
   },
 
   // Cambia [masculino|femenino] y {nombre} en los textos
@@ -193,7 +195,9 @@ const EstadoJuego = {
 
   miembrosActivos() {
     const m = this.misionEnCurso();
-    const lista = m && m.protagonistaFijo ? [m.protagonistaFijo] : (this.oc() ? ["oc"] : []);
+    const oc = this.oc();
+    const principal = oc ? (oc.tipo === "canon" ? oc.canonId : "oc") : (m && m.protagonistaFijo);
+    const lista = principal ? [principal] : [];
     return lista.concat(this.estado ? this.estado.equipoSeleccionado.filter(id => !lista.includes(id)) : []);
   },
 
@@ -226,7 +230,7 @@ const EstadoJuego = {
     const base = (escena && escena.opciones) || [];
     const m = this.misionEnCurso();
     const oc = this.oc();
-    if (!escena || !escena.decisionMoral || !oc || oc.tipo === "canon" || (m && m.protagonistaFijo) || !base.length) return base;
+    if (!escena || !escena.decisionMoral || !oc || oc.tipo === "canon" || !base.length) return base;
     const o = DATOS_JUEGO.origenesOC[oc.origen];
     if (!o || !o.opcionDecision) return base;
     const cerc = (o.cercanos || []).filter(id => !m || (m.disponibles || []).includes(id));
@@ -242,7 +246,6 @@ const EstadoJuego = {
     const c = this.estado.confianza;
     if (c[id] === undefined) return;
     const m = this.misionEnCurso();
-    if (m && m.protagonistaFijo) return; // en los relatos juegas como Flynn: no cuenta para ti
     c[id] = Math.max(0, Math.min(100, c[id] + delta));
     if (m) {
       const cm = this.estado.confianzaMision[m.id] = this.estado.confianzaMision[m.id] || {};
@@ -260,10 +263,6 @@ const EstadoJuego = {
     if (!panel) return;
     const m = this.misionEnCurso();
     if (!m) { panel.innerHTML = ""; return; }
-    if (m.protagonistaFijo) {
-      panel.innerHTML = `<h4 class="confianza-titulo">${icono("libro")} Relato de Flynn</h4><p class="confianza-nota">Flynn te cuenta esta historia en el Anexo. Aquí juegas como él; la confianza en ti empieza con la serie.</p>`;
-      return;
-    }
     const ids = this.estado.equipoSeleccionado.concat(["eve", "flynn", "jenkins"]).filter((x, i, a) => a.indexOf(x) === i && this.estado.confianza[x] !== undefined && (m.disponibles || []).includes(x));
     const cm = this.estado.confianzaMision[m.id] || {};
     panel.innerHTML = `<h4 class="confianza-titulo">${icono("corazon")} Confianza en ti</h4>` + ids.map(id => {
@@ -431,10 +430,11 @@ const EstadoJuego = {
   // PREPARAR LA EXPEDICIÓN (compañeros por misión, máx. 3)
   // ==========================================
   mostrarPreparacion(mision) {
-    const prota = mision.protagonistaFijo ? DATOS_JUEGO.personajes[mision.protagonistaFijo] : this.personajeOC();
-    const excluir = mision.protagonistaFijo || (this.oc() && this.oc().canonId);
+    const prota = this.personajeOC() || (mision.protagonistaFijo ? DATOS_JUEGO.personajes[mision.protagonistaFijo] : null);
+    if (!prota) return;
+    const excluir = this.oc() && this.oc().tipo === "canon" ? this.oc().canonId : null;
     const disponibles = (mision.disponibles || Object.keys(DATOS_JUEGO.personajes)).filter(id => id !== excluir);
-    const fijos = mision.protagonistaFijo ? [] : this.cercanos().filter(id => disponibles.includes(id));
+    const fijos = this.cercanos().filter(id => disponibles.includes(id));
     let sel = (mision.equipoPorDefecto || []).filter(id => disponibles.includes(id) && !fijos.includes(id)).slice(0, 3);
     const capa = document.createElement("div");
     capa.className = "capa-modal";
@@ -447,13 +447,13 @@ const EstadoJuego = {
           <p class="prep-dificultad">Dificultad de los enigmas: ${"★".repeat(Math.min(4, mision.dificultad || 1))}${"☆".repeat(Math.max(0, 4 - (mision.dificultad || 1)))} · ${Object.keys(mision.escenas).length} escenas</p>
           <h3 class="prep-sub">Elige hasta 3 compañeros <span>(${sel.length}/3)</span></h3>
           <div class="prep-equipo">
-            <div class="prep-pj fijo">${this.retratoHTML(prota)}<b>${escHTML(prota.nombre)}</b><small>${mision.protagonistaFijo ? "Juegas como Flynn" : "Tú"} · ${prota.habilidades.join(", ")}</small></div>
+            <div class="prep-pj fijo">${this.retratoHTML(prota)}<b>${escHTML(prota.nombre)}</b><small>Tú · ${prota.habilidades.join(", ")}</small></div>
             ${fijos.map(id => { const p = DATOS_JUEGO.personajes[id]; return `<div class="prep-pj fijo activo">${this.retratoHTML(p)}<b>${escHTML(p.nombre)}</b><small>Siempre a tu lado · no cuenta en los 3</small></div>`; }).join("")}
             ${disponibles.filter(id => !fijos.includes(id)).map(id => {
               const p = DATOS_JUEGO.personajes[id];
               const on = sel.includes(id);
               const c = this.estado.confianza[id];
-              const conf = !mision.protagonistaFijo && c !== undefined ? `<span class="prep-confianza" title="${escHTML(this.nivelConfianza(c))}"><span style="width:${c}%"></span></span>` : "";
+              const conf = c !== undefined ? `<span class="prep-confianza" title="${escHTML(this.nivelConfianza(c))}"><span style="width:${c}%"></span></span>` : "";
               return `<button class="prep-pj ${on ? "activo" : ""}" data-id="${id}">
                 ${this.retratoHTML(p)}<b>${escHTML(p.nombre)}</b><small>${p.habilidades.join(", ")}</small>${conf}</button>`;
             }).join("")}
@@ -483,22 +483,73 @@ const EstadoJuego = {
   },
 
   // ==========================================
-  // SISTEMA DE GUARDADO, IMPORTACIÓN Y EXPORTACIÓN
+  // SISTEMA DE GUARDADO POR PERFIL + JSON
   // ==========================================
-  // Nada se guarda solo: el estado vive en memoria hasta que lo exportas a .json
+  // Cada bibliotecario u OC tiene una clave independiente en este navegador.
+  clavePerfilActual() {
+    const perfil = (this.estado && this.estado.perfil) || {};
+    const oc = perfil.oc;
+    if (oc && oc.tipo === "canon" && oc.canonId) return "canon-" + oc.canonId;
+    if (oc && oc.id) return "oc-" + oc.id;
+    if (oc && oc.nombre) return "oc-" + oc.nombre.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+    return "canon-" + ((this.estado && this.estado.personajeActivo) || "sin-seleccionar");
+  },
+
   guardarPartida() {
     if (!this.estado) return;
     if (this.estado.conocimiento > this.estado.recordConocimiento) {
       this.estado.recordConocimiento = this.estado.conocimiento;
     }
-    this.sinGuardar = true;
-    const aviso = document.getElementById("aviso-sin-guardar");
-    if (aviso) aviso.hidden = false;
+    try {
+      if (typeof localStorage === "undefined") throw new Error("Almacenamiento local no disponible");
+      const clave = this.clavePerfilActual();
+      const prefijo = "TheLibrarians_Perfil_v2:";
+      localStorage.setItem(prefijo + clave, JSON.stringify(this.estado));
+      const indice = JSON.parse(localStorage.getItem("TheLibrarians_Perfiles_v2") || "{}");
+      indice[clave] = {
+        clave,
+        nombre: this.estado.perfil.nombre || "Bibliotecario",
+        tipo: this.estado.perfil.oc && this.estado.perfil.oc.tipo === "canon" ? "canon" : (this.estado.perfil.oc ? "oc" : "pendiente"),
+        canonId: this.estado.perfil.oc && this.estado.perfil.oc.canonId || this.estado.personajeActivo || null,
+        actualizado: new Date().toISOString()
+      };
+      localStorage.setItem("TheLibrarians_Perfiles_v2", JSON.stringify(indice));
+      localStorage.setItem("TheLibrarians_PerfilActivo_v2", clave);
+      this.sinGuardar = false;
+      const aviso = document.getElementById("aviso-sin-guardar");
+      if (aviso) aviso.hidden = true;
+    } catch (error) {
+      this.sinGuardar = true;
+      const aviso = document.getElementById("aviso-sin-guardar");
+      if (aviso) aviso.hidden = false;
+      console.warn("No se pudo guardar la partida en este navegador.", error);
+    }
   },
 
-  cargarPartida() {
+  cargarPartida(claveSolicitada) {
+    const prefijo = "TheLibrarians_Perfil_v2:";
+    if (typeof localStorage === "undefined") { this.estado = JSON.parse(JSON.stringify(this.datosPorDefecto)); this.estado.perfil.fechaCreacion = new Date().toISOString(); return false; }
+    let clave = claveSolicitada;
+    try { clave = clave || localStorage.getItem("TheLibrarians_PerfilActivo_v2"); }
+    catch (error) { console.warn("No se pudo consultar el perfil local.", error); }
+    if (clave) {
+      try {
+        const guardada = localStorage.getItem(prefijo + clave);
+        if (guardada) {
+          const datos = JSON.parse(guardada);
+          if (this.validarEstructuraPartida(datos)) {
+            this.estado = datos;
+            this.sinGuardar = false;
+            return true;
+          }
+        }
+      } catch (error) {
+        console.warn("La partida local no se pudo recuperar.", error);
+      }
+    }
     this.estado = JSON.parse(JSON.stringify(this.datosPorDefecto));
     this.estado.perfil.fechaCreacion = new Date().toISOString();
+    this.sinGuardar = false;
     return false;
   },
 
@@ -547,6 +598,7 @@ const EstadoJuego = {
         this.detenerTemporizadores();
         this.estado = contenido;
         this.normalizarPartida();
+        this.guardarPartida();
         this.pilaAtras = [];
         this.sinGuardar = false;
         const aviso = document.getElementById("aviso-sin-guardar");
@@ -730,6 +782,7 @@ const EstadoJuego = {
     this.renderizarEstanteriaMisiones();
     this.renderizarVitrinaArtefactos();
     this.renderizarArchivoVillanos();
+    this.renderizarEnciclopedia();
     this.renderizarSelectorEquipo();
     this.renderizarBitacora();
     this.comprobarCertificadoFinal();
@@ -780,6 +833,15 @@ const EstadoJuego = {
     const base = DATOS_JUEGO.personajes[idPersonaje];
     if (!base) return;
 
+    // Cada bibliotecario conserva su propia partida: guarda la identidad actual
+    // antes de cambiar y recupera el perfil del personaje elegido, si ya existe.
+    const claveDestino = "canon-" + idPersonaje;
+    if (this.clavePerfilActual() !== claveDestino) {
+      this.guardarPartida();
+      this.cargarPartida(claveDestino);
+      this.normalizarPartida();
+    }
+
     const identidadAnterior = this.oc();
     this.estado.perfil.oc = {
       tipo: "canon",
@@ -795,9 +857,8 @@ const EstadoJuego = {
     this.guardarPartida();
     this.actualizarBarraSuperior();
 
-    // Los tres relatos iniciales pertenecen a Flynn. El resto del equipo
-    // comienza en la primera crónica de la Biblioteca que admite a este protagonista.
-    const rango = idPersonaje === "flynn" ? [1, 2, 3, 4, 5, 6, 7] : [4, 5, 6, 7];
+    // Todos los protagonistas pueden recorrer las películas y las cuatro temporadas.
+    const rango = [1, 2, 3, 4, 5, 6, 7];
     const siguiente = rango.map(id => DATOS_JUEGO.misiones.find(m => m.id === id)).find(m => m && !this.estado.misionesCompletadas.includes(m.id))
       || DATOS_JUEGO.misiones.find(m => m.id === rango[0]);
     this.renderizarEstanteriaMisiones();
@@ -813,13 +874,7 @@ const EstadoJuego = {
   iniciarMision(idMision) {
     const mision = DATOS_JUEGO.misiones.find(m => m.id === idMision);
     if (!mision) return;
-    const canonSeleccionado = this.oc() && this.oc().tipo === "canon" ? this.oc().canonId : null;
-    if (canonSeleccionado && canonSeleccionado !== "flynn" && idMision < 4) {
-      this.mostrarNotificacionGuardado("Los tres Relatos de Flynn solo pueden jugarse como Flynn.", 3500);
-      return;
-    }
-    const primeraRuta = canonSeleccionado && canonSeleccionado !== "flynn" ? 4 : 1;
-    if (idMision > primeraRuta && !this.estado.misionesCompletadas.includes(idMision - 1)) {
+    if (idMision > 1 && !this.estado.misionesCompletadas.includes(idMision - 1)) {
       this.mostrarNotificacionGuardado("Este tomo sigue sellado. Completa primero el anterior.", 3000);
       return;
     }
@@ -933,7 +988,7 @@ const EstadoJuego = {
       aviso.innerHTML = `<span class="historia-oc-titulo">${icono("pergamino")} Decisión con consecuencias</span><p>Lo que elijas aquí cambia el Vínculo o el Caos, y la última crónica lo recordará. No hay prisa.</p>`;
       elContenedorOpciones.parentNode.insertBefore(aviso, elContenedorOpciones);
       const oc = this.oc();
-      const orig = oc && oc.tipo !== "canon" && !mision.protagonistaFijo ? DATOS_JUEGO.origenesOC[oc.origen] : null;
+      const orig = oc && oc.tipo !== "canon" ? DATOS_JUEGO.origenesOC[oc.origen] : null;
       if (orig && orig.pensamiento) {
         const piensa = document.createElement("aside");
         piensa.className = "historia-oc";
@@ -1097,7 +1152,7 @@ const EstadoJuego = {
       contenidoHTML += `
         <p class="puzle-enunciado">${this.texto(puzle.pregunta)}</p>
         <div id="palabra-zona">${yaResuelto ? `<div class="fichas"><span class="palabra-grupo">${[...puzle.solucion].map(c => `<span class="ficha fija">${c}</span>`).join("")}</span></div>` : this.htmlPalabra()}</div>
-        ${puzle.pista ? `<p class="puzle-pista oculta" id="pista-palabra">${icono("vela")} Pista: <em>${puzle.pista}</em></p>` : ""}
+
       `;
     } else if (puzle.tipo === "acertijo") {
       contenidoHTML += `
@@ -1106,7 +1161,7 @@ const EstadoJuego = {
           <input type="text" id="input-puzle-acertijo" class="input-pergamino" placeholder="Escribe tu respuesta..." ${yaResuelto ? 'disabled value="' + puzle.solucion + '"' : ''}>
           <button id="btn-resolver-acertijo" class="boton-dorado" ${yaResuelto ? 'disabled' : ''}>Comprobar</button>
         </div>
-        ${puzle.pista ? `<button type="button" class="boton-secundario-sm btn-mostrar-pista" data-pista="pista-acertijo">Consultar pista</button><p class="puzle-pista oculta" id="pista-acertijo">${icono("vela")} Pista del Libro: <em>${puzle.pista}</em></p>` : ''}
+
       `;
     } else if (puzle.tipo === "cifrado") {
       contenidoHTML += `
@@ -1115,7 +1170,7 @@ const EstadoJuego = {
           <input type="text" id="input-puzle-cifrado" class="input-pergamino" placeholder="Palabra descifrada..." ${yaResuelto ? 'disabled value="' + puzle.solucion + '"' : ''}>
           <button id="btn-resolver-cifrado" class="boton-dorado" ${yaResuelto ? 'disabled' : ''}>Descifrar</button>
         </div>
-        ${puzle.pista ? `<button type="button" class="boton-secundario-sm btn-mostrar-pista" data-pista="pista-cifrado">Consultar pista de Jenkins</button><p class="puzle-pista oculta" id="pista-cifrado">${icono("vela")} Pista de Jenkins: <em>${puzle.pista}</em></p>` : ''}
+
       `;
     } else if (puzle.tipo === "secuencia") {
       contenidoHTML += `
@@ -1128,7 +1183,7 @@ const EstadoJuego = {
           <button id="btn-limpiar-secuencia" class="boton-secundario-sm" ${yaResuelto ? 'disabled' : ''}>Borrar Secuencia</button>
           <button id="btn-comprobar-secuencia" class="boton-dorado-sm" ${yaResuelto ? 'disabled' : ''}>Verificar Secuencia</button>
         </div>
-        ${puzle.ayuda ? `<p class="puzle-pista ${puzle.ayudaSiempre || dif <= 1 ? "" : "oculta"}" id="ayuda-secuencia">${icono("vela")} Ayuda: <em>${puzle.ayuda}</em></p>` : ''}
+
       `;
     } else if (puzle.tipo === "test") {
       contenidoHTML += `
@@ -1146,10 +1201,6 @@ const EstadoJuego = {
     contenidoHTML += `<div id="puzle-feedback" class="puzle-feedback"></div>`;
     tarjeta.innerHTML = contenidoHTML;
     contenedor.appendChild(tarjeta);
-    tarjeta.querySelectorAll(".btn-mostrar-pista").forEach(btn => btn.addEventListener("click", () => {
-      const pista = document.getElementById(btn.dataset.pista);
-      if (pista) { pista.classList.remove("oculta"); btn.disabled = true; btn.textContent = "Pista consultada"; }
-    }));
 
     if (yaResuelto) {
       const fb = document.getElementById("puzle-feedback");
@@ -1245,10 +1296,8 @@ const EstadoJuego = {
 
     } else {
       this.fallosPuzle = (this.fallosPuzle || 0) + 1;
-      const ayuda = document.getElementById("ayuda-secuencia");
-      if (ayuda) ayuda.classList.remove("oculta");
       fb.className = "puzle-feedback error";
-      fb.textContent = "Respuesta incorrecta: el mecanismo reacciona y pierdes un corazón. La prueba sigue abierta; puedes estudiar las pistas y volver a intentarlo.";
+      fb.textContent = "Respuesta incorrecta: el mecanismo reacciona y pierdes un corazón. La prueba sigue abierta; puedes pedir orientación por radio y volver a intentarlo.";
       this.sonido("fallo");
       this.estado.equipoSeleccionado.forEach(id => this.cambiarConfianza(id, -1));
       this.cambiarDestino("caos", 1);
@@ -1302,7 +1351,7 @@ const EstadoJuego = {
     const larga = Math.max(...grupos.map(g => g.length));
     return `<div class="fichas" style="--n:${larga}">${grupos.map(g => `<span class="palabra-grupo">${g.join("")}</span>`).join("")}</div>
       <div class="letras">${P.letras.map((l, i) => `<button class="letra ${l.usada ? "usada" : ""}" data-letra="${i}" ${l.usada ? "disabled" : ""}>${l.c}</button>`).join("")}</div>
-      <div class="palabra-acciones"><button class="boton-secundario-sm" id="palabra-borrar">Borrar</button><button class="boton-secundario-sm" id="palabra-pista">${icono("vela")} Pista</button></div>`;
+      <div class="palabra-acciones"><button class="boton-secundario-sm" id="palabra-borrar">Borrar</button></div>`;
   },
 
   vincularPalabra(puzle, mision, escena) {
@@ -1331,7 +1380,6 @@ const EstadoJuego = {
       fb.className = "puzle-feedback error";
       fb.textContent = "Alguna letra no encaja. ¡Sin perder corazones, prueba otra vez!";
       this.fallosPuzle = (this.fallosPuzle || 0) + 1;
-      if (this.fallosPuzle >= 1) { const p = document.getElementById("pista-palabra"); if (p) p.classList.remove("oculta"); }
       this.programarTemporizadorEscena(() => { mal.forEach(h => { P.letras[h.de].usada = false; h.v = ""; h.mal = false; }); refrescar(); }, 900);
     };
     const enlazar = () => {
@@ -1349,8 +1397,6 @@ const EstadoJuego = {
       }));
       const borrar = zona.querySelector("#palabra-borrar");
       if (borrar) borrar.addEventListener("click", () => { P.huecos.forEach(h => { if (h.ok) h.v = ""; }); P.letras.forEach(l => (l.usada = false)); refrescar(); });
-      const pista = zona.querySelector("#palabra-pista");
-      if (pista) pista.addEventListener("click", () => { const p = document.getElementById("pista-palabra"); if (p) p.classList.remove("oculta"); });
     };
     enlazar();
   },
@@ -1611,57 +1657,37 @@ const EstadoJuego = {
       this.mensajeRadio(id, `${v.saludo} Aquí ya está todo hecho. Vuelve al Anexo cuando quieras.`);
       return;
     }
-    let mejor = opciones.findIndex(o => o.req && !this.motivoReq(o.req));
-    if (mejor < 0) mejor = opciones.findIndex(o => o.nec && this.equipoTieneHabilidad(o.nec));
-    if (mejor < 0) mejor = opciones.findIndex(o => !o.coste && !this.motivoReq(o.req) && !o.nec);
-    if (mejor < 0) mejor = opciones.findIndex(o => !this.motivoReq(o.req) && (!o.nec || this.equipoTieneHabilidad(o.nec)));
-    botones.forEach(b => b.classList.remove("radio-marca"));
-    if (mejor >= 0 && botones[mejor]) {
-      botones[mejor].classList.add("radio-marca");
-      const o = opciones[mejor];
-      const por = o.nec ? ` Usa ${o.nec.toLowerCase()}: trabajar en equipo os une.` : o.coste ? " Cuesta corazones y suma Caos, pero no queda otra." : "";
-      this.mensajeRadio(id, `${estilo} yo iría por "${this.texto(o.texto)}".${por} Te la he marcado.`);
+    const disponibles = opciones.filter(o => !this.motivoReq(o.req) && (!o.nec || this.equipoTieneHabilidad(o.nec)));
+    const sinCoste = disponibles.filter(o => !o.coste);
+    if (sinCoste.length) {
+      this.mensajeRadio(id, `${estilo} revisa qué opción aprovecha mejor las habilidades de tu equipo y qué consecuencias puede tener más adelante. No te precipites: las decisiones también cuentan.`);
+    } else if (disponibles.length) {
+      this.mensajeRadio(id, `${estilo} todas las salidas disponibles tienen un coste. Comprueba tus recursos y las consecuencias antes de decidir.`);
     } else {
-      this.mensajeRadio(id, `${estilo} ahora mismo no veo salida con este equipo. Vuelve al Anexo y elige otros compañeros.`);
+      this.mensajeRadio(id, `${estilo} no parece que este equipo tenga ahora la habilidad necesaria. Quizá convenga volver al Anexo y reorganizarlo.`);
     }
   },
 
   pistaPuzle(P) {
     const { puzle } = P;
-    P.pistas++;
+    P.pistas = (P.pistas || 0) + 1;
+    // La radio orienta sin marcar opciones, introducir letras ni revelar la solución.
+    if (P.pistas === 1 && puzle.pista) return this.texto(puzle.pista);
     if (puzle.tipo === "palabra") {
-      if (P.pistas === 1 && puzle.pista) return `${this.texto(puzle.pista)} Si sigues sin verlo, vuelve a llamar y te pongo una letra.`;
-      return this.ayudaPalabra && this.ayudaPalabra() ? "Te he puesto la siguiente letra en su sitio. Llama otra vez si quieres más." : "La palabra ya está completa: compruébala.";
+      return "Lee otra vez el enunciado y observa los huecos y las letras disponibles. Busca primero la palabra que encaje con el contexto; no hace falta colocar letras al azar.";
     }
     if (puzle.tipo === "secuencia") {
-      const hecho = this.secuenciaJugador || [];
-      const bien = hecho.every((x, i) => x === puzle.patron[i]);
-      document.querySelectorAll(".btn-secuencia").forEach(b => b.classList.remove("radio-marca"));
-      if (!bien) return "Algo de lo que has marcado no va ahí. Pulsa «Borrar Secuencia» y vuelve a llamarme.";
-      if (hecho.length >= puzle.patron.length) return "¡Ya la tienes! Pulsa «Verificar Secuencia».";
-      const sig = puzle.patron[hecho.length];
-      const b = document.querySelector(`.btn-secuencia[data-val="${CSS.escape(sig)}"]`);
-      if (b) b.classList.add("radio-marca");
-      return `el paso ${hecho.length + 1} es ${sig.toUpperCase()}. Te lo he iluminado.`;
+      return "Compara los elementos y busca qué regla determina el orden. Revisa si hay una relación histórica, simbólica o lógica entre ellos antes de introducir el siguiente.";
     }
     if (puzle.tipo === "test") {
-      const malos = [...document.querySelectorAll(".boton-opcion-test")].filter(b => +b.dataset.idx !== puzle.respuestaCorrecta && !b.classList.contains("descartada"));
-      if (malos.length > 1) {
-        malos[0].classList.add("descartada"); malos[0].disabled = true;
-        return `"${malos[0].textContent.trim()}" seguro que no es. Lo he tachado.`;
-      }
-      const buena = document.querySelector(`.boton-opcion-test[data-idx="${puzle.respuestaCorrecta}"]`);
-      if (buena) buena.classList.add("radio-marca");
-      return puzle.pista ? `${puzle.pista} Es la que te he marcado.` : "Es la que te he marcado.";
+      return "Vuelve a leer exactamente qué pregunta el expediente. Contrasta cada opción con los datos que ya has encontrado y descarta las que contradigan las pruebas.";
     }
-    // Acertijo o cifrado: primero se ofrece una pista conceptual; solo después se revela la solución gradualmente.
-    if (P.pistas === 1 && puzle.pista) return puzle.pista;
-    const sol = String(puzle.solucion);
-    const n = Math.min(sol.length, P.pistas - 1);
-    const input = document.getElementById(puzle.tipo === "cifrado" ? "input-puzle-cifrado" : "input-puzle-acertijo");
-    if (input && n > 0) input.value = sol.slice(0, n);
-    return n >= sol.length ? `la respuesta es ${sol.toUpperCase()}. Pulsa comprobar.` : n > 0 ? `la respuesta empieza por "${sol.slice(0, n).toUpperCase()}".` : "Revisa la inscripción y relaciona las pistas antes de responder.";
+    if (puzle.tipo === "cifrado") {
+      return "No confundas el texto cifrado con la clave. Comprueba qué transformación se ha aplicado y trabaja letra por letra antes de escribir el resultado.";
+    }
+    return "Separa los datos del enunciado, identifica qué relación tienen y comprueba qué interpretación encaja con todas las pruebas. No te quedes con la primera asociación.";
   },
+
 
   // ==========================================
   // MÚSICA Y SONIDO (WebAudio, compuesto en tiempo real, sin archivos)
@@ -1878,49 +1904,544 @@ const EstadoJuego = {
   // ==========================================
   // RENDERIZADO DEL ANEXO
   // ==========================================
+  renderizarSalaBiblioteca3D() {
+    const contenedor = document.getElementById("estanteria-misiones");
+    if (!contenedor) return;
+    const sala = document.createElement("section");
+    sala.className = "biblioteca-sala-3d";
+    sala.setAttribute("aria-label", "Vista tridimensional de la Biblioteca");
+    sala.innerHTML = `
+      <div class="sala-3d-cabecera">
+        <div>
+          <span class="estanteria-kicker">EL ANEXO · SALA DE COLECCIONES</span>
+          <h4>La Biblioteca</h4>
+          <p>Explora los lomos de las crónicas y abre el volumen que buscas.</p>
+        </div>
+        <div class="sala-3d-controles" aria-label="Controles de perspectiva">
+          <button type="button" data-giro="-1" aria-label="Girar la sala a la izquierda">‹</button>
+          <button type="button" data-restablecer aria-label="Restablecer perspectiva">Vista frontal</button>
+          <button type="button" data-giro="1" aria-label="Girar la sala a la derecha">›</button>
+        </div>
+      </div>
+      <div class="sala-3d-ventana">
+        <div class="sala-3d-escena">
+          <div class="sala-3d-pared sala-3d-pared-fondo"></div>
+          <div class="sala-3d-pared sala-3d-pared-izquierda"></div>
+          <div class="sala-3d-pared sala-3d-pared-derecha"></div>
+          <div class="sala-3d-techo"></div>
+          <div class="sala-3d-suelo"></div>
+          <div class="sala-3d-arco sala-3d-arco-izquierdo"></div>
+          <div class="sala-3d-arco sala-3d-arco-derecho"></div>
+          <div class="sala-3d-lampara" aria-hidden="true"><span></span></div>
+          <div class="sala-3d-estanteria sala-3d-estanteria-superior">
+            <div class="sala-3d-letrero">ARCHIVO CINEMATOGRÁFICO</div>
+            <div class="sala-3d-libros" data-coleccion="peliculas"></div>
+          </div>
+          <div class="sala-3d-estanteria sala-3d-estanteria-inferior">
+            <div class="sala-3d-letrero">CRÓNICAS DE LAS CUATRO TEMPORADAS</div>
+            <div class="sala-3d-libros" data-coleccion="temporadas"></div>
+          </div>
+        </div>
+      </div>
+      <p class="sala-3d-ayuda">Usa las flechas para girar la perspectiva. Selecciona un libro para abrir su ficha o campaña.</p>
+    `;
+    const ventana = sala.querySelector(".sala-3d-ventana");
+    const escena = sala.querySelector(".sala-3d-escena");
+    let giro = 0;
+    const aplicarGiro = () => { escena.style.setProperty("--sala-giro", giro + "deg"); };
+    sala.querySelectorAll("[data-giro]").forEach(boton => boton.addEventListener("click", () => {
+      giro = Math.max(-14, Math.min(14, giro + Number(boton.dataset.giro) * 7));
+      aplicarGiro();
+    }));
+    sala.querySelector("[data-restablecer]").addEventListener("click", () => { giro = 0; aplicarGiro(); });
+
+    const colecciones = [
+      { tipo:"peliculas", ids:[1,2,3], etiqueta:"Película" },
+      { tipo:"temporadas", ids:[4,5,6,7], etiqueta:"Temporada" }
+    ];
+    colecciones.forEach(coleccion => {
+      const estante = sala.querySelector('[data-coleccion="' + coleccion.tipo + '"]');
+      coleccion.ids.forEach((id,index) => {
+        const mision = DATOS_JUEGO.misiones.find(m => m.id === id);
+        if (!mision) return;
+        const desbloqueada = id === 1 || this.estado.misionesCompletadas.includes(id - 1) || this.estado.misionesCompletadas.includes(id);
+        const boton = document.createElement("button");
+        boton.type = "button";
+        boton.className = "sala-3d-libro " + (desbloqueada ? "" : "sellado");
+        boton.disabled = !desbloqueada;
+        boton.dataset.mision = String(id);
+        boton.style.setProperty("--libro-orden", String(index));
+        boton.innerHTML = `
+          <span class="sala-3d-libro-banda">${coleccion.etiqueta} ${index + 1}</span>
+          <span class="sala-3d-libro-titulo">${escHTML(mision.titulo.replace(/^(Relato \d+:|Misión \d+:)\s*/, ""))}</span>
+          <span class="sala-3d-libro-sello" aria-hidden="true">${desbloqueada ? "✦" : "✧"}</span>
+        `;
+        boton.setAttribute("aria-label", (desbloqueada ? "Abrir " : "Bloqueado: ") + coleccion.etiqueta + " " + (index + 1) + ", " + mision.titulo);
+        boton.addEventListener("click", () => {
+          const destino = document.querySelector("#tomo-mision-" + id + " .boton-tapa-libro");
+          if (destino && !destino.disabled) {
+            destino.scrollIntoView({behavior:"smooth",block:"center"});
+            destino.click();
+          }
+        });
+        estante.appendChild(boton);
+      });
+    });
+
+    // Arrastre suave de la perspectiva: solo se inicia desde el fondo de la sala.
+    let inicioX = null;
+    ventana.addEventListener("pointerdown", event => {
+      if (event.target.closest("button")) return;
+      inicioX = event.clientX;
+      ventana.setPointerCapture(event.pointerId);
+    });
+    ventana.addEventListener("pointerup", event => {
+      if (inicioX === null) return;
+      const delta = event.clientX - inicioX;
+      inicioX = null;
+      giro = Math.max(-14, Math.min(14, giro + delta * .045));
+      aplicarGiro();
+    });
+    contenedor.appendChild(sala);
+  },
+
   renderizarEstanteriaMisiones() {
     const contenedor = document.getElementById("estanteria-misiones");
     if (!contenedor) return;
     contenedor.innerHTML = "";
+    this.renderizarSalaBiblioteca3D();
 
-    DATOS_JUEGO.misiones.forEach((mision, index) => {
-      const estaCompletada = this.estado.misionesCompletadas.includes(mision.id);
-      const canonSeleccionado = this.oc() && this.oc().tipo === "canon" ? this.oc().canonId : null;
-      const rutaSoloTemporadas = Boolean(canonSeleccionado && canonSeleccionado !== "flynn");
-      // Los relatos 1-3 son exclusivos de Flynn. Los demás protagonistas entran
-      // en la historia de la Biblioteca desde la misión 4; después se respeta el orden.
-      const perteneceRuta = !rutaSoloTemporadas || mision.id >= 4;
-      const anteriorCompletada = mision.id === (rutaSoloTemporadas ? 4 : 1)
-        || this.estado.misionesCompletadas.includes(mision.id - 1);
-      const estaDesbloqueada = perteneceRuta && (anteriorCompletada || estaCompletada);
+    // La Biblioteca separa la colección cinematográfica de las cuatro temporadas.
+    // Cada tomo conserva su campaña y sus escenas jugables existentes.
+    const colecciones = [
+      { id: "peliculas", titulo: "Archivo cinematográfico", subtitulo: "Los tres relatos que abrieron el camino de la Biblioteca.", ids: [1, 2, 3], etiqueta: "Película" },
+      { id: "temporadas", titulo: "Crónicas de la serie", subtitulo: "Los cuatro volúmenes correspondientes a las temporadas.", ids: [4, 5, 6, 7], etiqueta: "Temporada" }
+    ];
 
-      const libro = document.createElement("div");
-      libro.className = `tomo-mision ${estaCompletada ? 'completada' : ''} ${!estaDesbloqueada ? 'bloqueada' : ''}`;
-      libro.innerHTML = `
-        <div class="lomo-libro">
-          <span class="numero-tomo">Tomo ${mision.id}</span>
-          <span class="titulo-tomo">${mision.titulo.replace(/^Misión \d+:\s*/, '')}</span>
-          <span class="icono-estado">${estaCompletada ? icono("hecho") + " Asegurado" : (estaDesbloqueada ? icono("libro") + " Abierto" : icono("candado") + " Sellado")}</span>
-        </div>
-        <div class="detalle-libro">
-          <p class="subtitulo-libro">${mision.subtitulo}</p>
-          <p class="origen-libro">${mision.relato ? "Relato de Flynn · juegas como él" : (this.oc() && this.oc().tipo === "canon" ? `Protagonista: ${escHTML(this.personajeOC().nombre)}` : "Tu crónica")} · ${Object.keys(mision.escenas).length} escenas</p>
-          <button class="boton-abrir-mision boton-dorado" ${!estaDesbloqueada ? 'disabled' : ''}>
-            ${estaCompletada ? 'Rejugar Misión' : 'Emprender Misión'}
-          </button>
-        </div>
+    colecciones.forEach(coleccion => {
+      const seccion = document.createElement("section");
+      seccion.className = "estanteria-coleccion estanteria-" + coleccion.id;
+      seccion.innerHTML = `
+        <header class="estanteria-cabecera">
+          <span class="estanteria-kicker">CATÁLOGO DEL ANEXO · ${coleccion.id === "peliculas" ? "COLECCIÓN I" : "COLECCIÓN II"}</span>
+          <h4>${coleccion.titulo}</h4>
+          <p>${coleccion.subtitulo}</p>
+        </header>
+        <div class="estanteria-fila" role="list"></div>
       `;
+      const fila = seccion.querySelector(".estanteria-fila");
 
-      if (estaDesbloqueada) {
-        libro.querySelector(".boton-abrir-mision").addEventListener("click", () => {
+      coleccion.ids.forEach((id, index) => {
+        const mision = DATOS_JUEGO.misiones.find(m => m.id === id);
+        if (!mision) return;
+        const estaCompletada = this.estado.misionesCompletadas.includes(mision.id);
+        const anteriorCompletada = mision.id === 1 || this.estado.misionesCompletadas.includes(mision.id - 1);
+        const estaDesbloqueada = anteriorCompletada || estaCompletada;
+        const libro = document.createElement("article");
+        libro.id = "tomo-mision-" + mision.id;
+        libro.className = `tomo-mision ${estaCompletada ? "completada" : ""} ${!estaDesbloqueada ? "bloqueada" : ""}`;
+        libro.setAttribute("role", "listitem");
+        const numero = coleccion.id === "peliculas" ? index + 1 : index + 1;
+        const tipo = coleccion.etiqueta + " " + numero;
+        const escenas = Object.keys(mision.escenas || {}).length;
+
+        libro.innerHTML = `
+          <button class="lomo-libro boton-tapa-libro" type="button" aria-label="Consultar ${escHTML(tipo)}: ${escHTML(mision.titulo)}" ${!estaDesbloqueada ? "disabled" : ""}>
+            <span class="numero-tomo">${tipo}</span>
+            <span class="titulo-tomo">${escHTML(mision.titulo.replace(/^(Relato \d+:|Misión \d+:)\s*/, ""))}</span>
+            <span class="icono-estado">${estaCompletada ? icono("hecho") + " Descubierto" : (estaDesbloqueada ? icono("libro") + " Disponible" : icono("candado") + " Sellado")}</span>
+            <span class="adorno-lomo" aria-hidden="true">✦</span>
+          </button>
+          <div class="detalle-libro">
+            <p class="subtitulo-libro">${escHTML(mision.subtitulo || "")}</p>
+            <p class="origen-libro">${coleccion.id === "peliculas" ? "Película · relato de Flynn" : "Temporada " + numero} · ${escenas} escenas jugables</p>
+            ${coleccion.id === "peliculas" ? '<button class="boton-ficha-pelicula" type="button">Consultar archivo cinematográfico</button>' : ""}
+            <button class="boton-abrir-mision boton-dorado" type="button" ${!estaDesbloqueada ? "disabled" : ""}>
+              ${estaCompletada ? "Volver a explorar" : "Abrir este tomo"}
+            </button>
+          </div>
+        `;
+
+        const abrir = () => {
+          if (!estaDesbloqueada) return;
           if (!this.oc()) { this.mostrarCreadorOC(true); return; }
           this.sonido("libro");
           this.mostrarPreparacion(mision);
-        });
-      }
-
-      contenedor.appendChild(libro);
+        };
+        libro.querySelector(".boton-tapa-libro").addEventListener("click", abrir);
+        libro.querySelector(".boton-abrir-mision").addEventListener("click", abrir);
+        const botonFicha = libro.querySelector(".boton-ficha-pelicula");
+        if (botonFicha) {
+          const ficha = (DATOS_JUEGO.archivoPeliculas || []).find(p => p.misionId === mision.id);
+          botonFicha.addEventListener("click", () => this.mostrarFichaPelicula(ficha));
+        }
+        fila.appendChild(libro);
+      });
+      contenedor.appendChild(seccion);
     });
+
+    // Índice físico de los 42 episodios: cada temporada se despliega como una balda propia.
+    const temporadas = [1, 2, 3, 4];
+    const archivoEpisodios = document.createElement("section");
+    archivoEpisodios.className = "archivo-episodios";
+    archivoEpisodios.innerHTML = `
+      <header class="estanteria-cabecera">
+        <span class="estanteria-kicker">ÍNDICE DE LA SERIE · 42 REGISTROS</span>
+        <h4>Los volúmenes de las cuatro temporadas</h4>
+        <p>Cada episodio ocupa su propio libro. Los títulos originales se conservan para evitar traducciones inventadas.</p>
+      </header>
+    `;
+
+    temporadas.forEach(numeroTemporada => {
+      const episodios = (DATOS_JUEGO.episodiosSerie || []).filter(ep => ep.temporada === numeroTemporada);
+      const volumen = document.createElement("section");
+      volumen.className = "estanteria-temporada";
+      const boton = document.createElement("button");
+      boton.className = "tapa-temporada";
+      boton.type = "button";
+      boton.setAttribute("aria-expanded", "false");
+      boton.innerHTML = `
+        <span class="tapa-temporada-kicker">COLECCIÓN II · VOLUMEN ${numeroTemporada}</span>
+        <span class="tapa-temporada-titulo">The Librarians · Temporada ${numeroTemporada}</span>
+        <span class="tapa-temporada-meta">${episodios.length} episodios catalogados</span>
+        <span class="tapa-temporada-accion">Abrir índice <span aria-hidden="true">⌄</span></span>
+      `;
+      const indice = document.createElement("div");
+      indice.className = "indice-episodios";
+      indice.hidden = true;
+      indice.setAttribute("aria-label", "Episodios de la temporada " + numeroTemporada);
+      const balda = document.createElement("div");
+      balda.className = "estanteria-fila estanteria-fila-episodios";
+
+      episodios.forEach(ep => {
+        const tomo = document.createElement("article");
+        tomo.className = "tomo-episodio";
+        const fecha = new Date(ep.fechaEmision + "T12:00:00").toLocaleDateString("es-ES", {day:"2-digit",month:"short",year:"numeric"});
+        tomo.innerHTML = `
+          <button class="libro-episodio" type="button" aria-label="Abrir ficha del episodio ${ep.temporada} por ${ep.episodio}: ${escHTML(ep.tituloOriginal)}">
+            <span class="libro-episodio-numero">S${String(ep.temporada).padStart(2,"0")} · E${String(ep.episodio).padStart(2,"0")}</span>
+            <span class="libro-episodio-titulo">${escHTML(ep.tituloOriginal)}</span>
+            <span class="libro-episodio-fecha">${fecha}</span>
+            <span class="libro-episodio-simbolo" aria-hidden="true">✦</span>
+          </button>
+        `;
+        tomo.querySelector("button").addEventListener("click", () => this.mostrarFichaEpisodio(ep));
+        balda.appendChild(tomo);
+      });
+      indice.appendChild(balda);
+      boton.addEventListener("click", () => {
+        const abierto = boton.getAttribute("aria-expanded") === "true";
+        boton.setAttribute("aria-expanded", String(!abierto));
+        indice.hidden = abierto;
+        boton.querySelector(".tapa-temporada-accion").innerHTML = abierto
+          ? 'Abrir índice <span aria-hidden="true">⌄</span>'
+          : 'Cerrar índice <span aria-hidden="true">⌃</span>';
+        if (!abierto) this.sonido("libro");
+      });
+      volumen.append(boton, indice);
+      archivoEpisodios.appendChild(volumen);
+    });
+    contenedor.appendChild(archivoEpisodios);
+  },
+
+  mostrarFichaPelicula(pelicula) {
+    if (!pelicula) return;
+    this.sonido("pagina");
+    let dialogo = document.getElementById("dialogo-ficha-pelicula");
+    if (!dialogo) {
+      dialogo = document.createElement("dialog");
+      dialogo.id = "dialogo-ficha-pelicula";
+      dialogo.className = "dialogo-ficha-pelicula";
+      document.body.appendChild(dialogo);
+    }
+    const renderEtiquetas = (ids, origen) => (ids || []).map(id => origen[id]).filter(Boolean)
+      .map(item => `<span class="ficha-pelicula-etiqueta">${escHTML(item.nombre)}</span>`).join("")
+      || '<span class="ficha-pelicula-vacio">Sin registros relacionados.</span>';
+    const artefactos = renderEtiquetas(pelicula.artefactosRelacionados, DATOS_JUEGO.artefactos);
+    const personajes = renderEtiquetas(pelicula.personajesRelacionados, DATOS_JUEGO.personajes);
+    const antagonistas = renderEtiquetas(pelicula.antagonistasRelacionados, DATOS_JUEGO.villanos);
+    dialogo.innerHTML = `
+      <article class="ficha-pelicula-marco">
+        <button class="cerrar-ficha-pelicula" type="button" aria-label="Cerrar ficha">×</button>
+        <span class="estanteria-kicker">ARCHIVO CINEMATOGRÁFICO · ${pelicula.anio}</span>
+        <h3>${escHTML(pelicula.titulo)}</h3>
+        <p class="ficha-pelicula-titulo-es">${escHTML(pelicula.tituloEspanol)}</p>
+        <div class="ficha-pelicula-separador" aria-hidden="true">✦</div>
+        <p class="ficha-pelicula-resumen">${escHTML(pelicula.sinopsis)}</p>
+        <section class="ficha-pelicula-seccion">
+          <h4>Personajes</h4><div class="ficha-pelicula-etiquetas">${personajes}</div>
+        </section>
+        <section class="ficha-pelicula-seccion">
+          <h4>Antagonistas</h4><div class="ficha-pelicula-etiquetas">${antagonistas}</div>
+        </section>
+        <section class="ficha-pelicula-seccion">
+          <h4>Artefactos</h4><div class="ficha-pelicula-etiquetas">${artefactos}</div>
+        </section>
+        <section class="ficha-pelicula-seccion">
+          <h4>Escenarios y lugares</h4>
+          <ul class="ficha-pelicula-lugares">${(pelicula.lugares || []).map(lugar => `<li>${escHTML(lugar)}</li>`).join("")}</ul>
+        </section>
+        <section class="ficha-pelicula-conexion">
+          <h4>Conexión con la Biblioteca</h4>
+          <p>${escHTML(pelicula.conexion)}</p>
+          <span>Campaña vinculada: ${pelicula.misionId} · ${escHTML((DATOS_JUEGO.misiones.find(m => m.id === pelicula.misionId) || {}).titulo || "Sin campaña")}</span>
+        </section>
+        <p class="ficha-pelicula-nota">Ficha de archivo cinematográfico. La campaña vinculada conserva sus propias escenas y progreso; esta ficha no desbloquea contenido por sí sola.</p>
+      </article>
+    `;
+    const cerrar = () => dialogo.close();
+    dialogo.querySelector(".cerrar-ficha-pelicula").addEventListener("click", cerrar);
+    dialogo.onclick = event => { if (event.target === dialogo) cerrar(); };
+    if (!dialogo.open) dialogo.showModal();
+  },
+
+  mostrarFichaEpisodio(episodio) {
+    if (!episodio) return;
+    this.sonido("pagina");
+    const fecha = new Date(episodio.fechaEmision + "T12:00:00").toLocaleDateString("es-ES", {day:"numeric",month:"long",year:"numeric"});
+    let dialogo = document.getElementById("dialogo-ficha-episodio");
+    if (!dialogo) {
+      dialogo = document.createElement("dialog");
+      dialogo.id = "dialogo-ficha-episodio";
+      dialogo.className = "dialogo-ficha-episodio";
+      document.body.appendChild(dialogo);
+    }
+    dialogo.innerHTML = `
+      <div class="ficha-episodio-marco">
+        <button class="cerrar-ficha-episodio" type="button" aria-label="Cerrar ficha">×</button>
+        <span class="estanteria-kicker">ARCHIVO DE LA BIBLIOTECA · REGISTRO S${String(episodio.temporada).padStart(2,"0")}E${String(episodio.episodio).padStart(2,"0")}</span>
+        <h3>${escHTML(episodio.tituloOriginal)}</h3>
+        <p class="ficha-episodio-fecha">Primera emisión: ${fecha}</p>
+        <div class="ficha-episodio-separador" aria-hidden="true">✦</div>
+        <p class="ficha-episodio-resumen">${escHTML(episodio.sinopsis || "Este registro todavía no contiene una sinopsis.")}</p>
+        <section class="ficha-episodio-relaciones" aria-label="Personajes relacionados">
+          <h4>Personajes relacionados</h4>
+          <div class="ficha-episodio-etiquetas">${(episodio.personajesRelacionados || []).map(id => DATOS_JUEGO.personajes[id]).filter(Boolean).map(personaje => `<span class="ficha-episodio-etiqueta">${escHTML(personaje.nombre)}</span>`).join("") || "<span class='ficha-episodio-sin-datos'>Sin personajes indexados en este registro.</span>"}</div>
+        </section>
+        <p class="ficha-episodio-nota">Registro de catálogo de la temporada ${episodio.temporada}. Esta ficha describe el episodio de la serie; no es una aventura jugable individual. Para considerarlo jugable tendrá que contar con escenas, decisiones y acertijos propios.</p>
+        <button class="boton-dorado cerrar-ficha-episodio-final" type="button">Volver a la estantería</button>
+      </div>
+    `;
+    const cerrar = () => { if (dialogo.open) dialogo.close(); };
+    dialogo.querySelector(".cerrar-ficha-episodio").addEventListener("click", cerrar);
+    dialogo.querySelector(".cerrar-ficha-episodio-final").addEventListener("click", cerrar);
+    dialogo.addEventListener("click", event => { if (event.target === dialogo) cerrar(); }, {once:true});
+    if (!dialogo.open) dialogo.showModal();
+  },
+
+  // ==========================================
+  // ENCICLOPEDIA INTERCONECTADA DE LA BIBLIOTECA
+  // ==========================================
+  obtenerRegistrosEnciclopedia() {
+    const registros = [];
+    const porId = new Map();
+    const agregar = registro => {
+      registro.relaciones = registro.relaciones || [];
+      registros.push(registro);
+      porId.set(registro.id, registro);
+      return registro;
+    };
+    const relacionar = (a, b) => {
+      const origen = porId.get(a);
+      const destino = porId.get(b);
+      if (!origen || !destino || a === b) return;
+      if (!origen.relaciones.includes(b)) origen.relaciones.push(b);
+      if (!destino.relaciones.includes(a)) destino.relaciones.push(a);
+    };
+
+    Object.values(DATOS_JUEGO.personajes).forEach(p => agregar({
+      id: "personaje:" + p.id, tipo: "personaje", clave: p.id,
+      nombre: p.nombre, subtitulo: p.rol, descripcion: p.descripcion,
+      imagen: p.imagen || "", relaciones: []
+    }));
+    Object.values(DATOS_JUEGO.artefactos).forEach(a => agregar({
+      id: "artefacto:" + a.id, tipo: "artefacto", clave: a.id,
+      nombre: a.nombre, subtitulo: a.origen || "Reliquia catalogada",
+      descripcion: a.poder, imagen: a.imagen || "", relaciones: []
+    }));
+    Object.values(DATOS_JUEGO.villanos).forEach(v => agregar({
+      id: "antagonista:" + v.id, tipo: "antagonista", clave: v.id,
+      nombre: v.nombre, subtitulo: v.titulo || "Expediente de amenaza",
+      descripcion: v.descripcion, imagen: v.imagen || "", relaciones: []
+    }));
+
+    (DATOS_JUEGO.archivoPeliculas || []).forEach(pelicula => {
+      const ids = [];
+      (pelicula.personajesRelacionados || []).forEach(id => ids.push("personaje:" + id));
+      (pelicula.antagonistasRelacionados || []).forEach(id => ids.push("antagonista:" + id));
+      (pelicula.artefactosRelacionados || []).forEach(id => ids.push("artefacto:" + id));
+      (pelicula.lugares || []).forEach((nombre, indice) => {
+        const id = "lugar:" + pelicula.id + ":" + indice;
+        agregar({
+          id, tipo: "lugar", clave: id, nombre,
+          subtitulo: pelicula.tituloEspanol,
+          descripcion: "Escenario registrado en el archivo cinematográfico. " + pelicula.conexion,
+          imagen: "", relaciones: []
+        });
+        ids.push(id);
+      });
+      for (let i = 0; i < ids.length; i++) {
+        for (let j = i + 1; j < ids.length; j++) relacionar(ids[i], ids[j]);
+      }
+    });
+
+    (DATOS_JUEGO.episodiosSerie || []).forEach(episodio => {
+      const ids = (episodio.personajesRelacionados || []).map(id => "personaje:" + id);
+      for (let i = 0; i < ids.length; i++) {
+        for (let j = i + 1; j < ids.length; j++) relacionar(ids[i], ids[j]);
+      }
+    });
+
+    (DATOS_JUEGO.misiones || []).forEach(mision => {
+      const relacionados = [];
+      if (mision.villano) relacionados.push("antagonista:" + mision.villano);
+      if (mision.artefacto) relacionados.push("artefacto:" + mision.artefacto);
+      const pelicula = (DATOS_JUEGO.archivoPeliculas || []).find(p => p.misionId === mision.id);
+      if (pelicula) {
+        (pelicula.personajesRelacionados || []).forEach(id => relacionados.push("personaje:" + id));
+        (pelicula.antagonistasRelacionados || []).forEach(id => relacionados.push("antagonista:" + id));
+        (pelicula.artefactosRelacionados || []).forEach(id => relacionados.push("artefacto:" + id));
+        (pelicula.lugares || []).forEach((_, indice) => relacionados.push("lugar:" + pelicula.id + ":" + indice));
+      } else if (mision.id >= 4 && mision.id <= 7) {
+        (DATOS_JUEGO.episodiosSerie || []).filter(ep => ep.temporada === mision.id - 3)
+          .forEach(ep => (ep.personajesRelacionados || []).forEach(id => relacionados.push("personaje:" + id)));
+      }
+      for (let i = 0; i < relacionados.length; i++) {
+        for (let j = i + 1; j < relacionados.length; j++) relacionar(relacionados[i], relacionados[j]);
+      }
+    });
+
+    return registros;
+  },
+
+  sincronizarDescubrimientosBiblioteca() {
+    if (!this.estado) return [];
+    const antes = Array.isArray(this.estado.descubrimientosBiblioteca)
+      ? this.estado.descubrimientosBiblioteca.slice() : [];
+    const descubiertos = new Set(antes);
+    const agregar = id => { if (id) descubiertos.add(id); };
+    const protagonista = this.oc();
+    const idProtagonista = protagonista && protagonista.tipo === "canon"
+      ? protagonista.canonId : this.estado.personajeActivo;
+    if (idProtagonista && DATOS_JUEGO.personajes[idProtagonista]) agregar("personaje:" + idProtagonista);
+    (this.estado.equipoSeleccionado || []).forEach(id => agregar("personaje:" + id));
+    (this.estado.artefactosObtenidos || []).forEach(id => agregar("artefacto:" + id));
+
+    (this.estado.misionesCompletadas || []).forEach(idMision => {
+      const mision = DATOS_JUEGO.misiones.find(m => m.id === idMision);
+      if (!mision) return;
+      if (mision.villano) agregar("antagonista:" + mision.villano);
+      if (mision.artefacto) agregar("artefacto:" + mision.artefacto);
+      const pelicula = (DATOS_JUEGO.archivoPeliculas || []).find(p => p.misionId === idMision);
+      if (pelicula) {
+        (pelicula.personajesRelacionados || []).forEach(id => agregar("personaje:" + id));
+        (pelicula.antagonistasRelacionados || []).forEach(id => agregar("antagonista:" + id));
+        (pelicula.artefactosRelacionados || []).forEach(id => agregar("artefacto:" + id));
+        (pelicula.lugares || []).forEach((_, indice) => agregar("lugar:" + pelicula.id + ":" + indice));
+      } else if (idMision >= 4 && idMision <= 7) {
+        (DATOS_JUEGO.episodiosSerie || []).filter(ep => ep.temporada === idMision - 3)
+          .forEach(ep => (ep.personajesRelacionados || []).forEach(id => agregar("personaje:" + id)));
+      }
+    });
+
+    const despues = [...descubiertos];
+    const cambio = despues.length !== antes.length;
+    this.estado.descubrimientosBiblioteca = despues;
+    if (cambio) this.guardarPartida();
+    return despues;
+  },
+
+  renderizarEnciclopedia() {
+    const contenedor = document.getElementById("enciclopedia-biblioteca");
+    if (!contenedor) return;
+    const registros = this.obtenerRegistrosEnciclopedia();
+    const descubiertos = new Set(this.sincronizarDescubrimientosBiblioteca());
+    const grupos = [
+      { tipo: "personaje", titulo: "Personajes", etiqueta: "Personaje" },
+      { tipo: "artefacto", titulo: "Artefactos", etiqueta: "Artefacto" },
+      { tipo: "antagonista", titulo: "Antagonistas", etiqueta: "Antagonista" },
+      { tipo: "lugar", titulo: "Lugares y escenarios", etiqueta: "Lugar" }
+    ];
+    contenedor.innerHTML = grupos.map(grupo => {
+      const items = registros.filter(r => r.tipo === grupo.tipo);
+      const conocidos = items.filter(r => descubiertos.has(r.id)).length;
+      return `
+        <section class="enciclopedia-grupo" aria-label="${grupo.titulo}">
+          <header class="enciclopedia-grupo-cabecera">
+            <h4>${grupo.titulo}</h4>
+            <span>${conocidos} / ${items.length} descubiertos</span>
+          </header>
+          <div class="enciclopedia-grid">
+            ${items.map(registro => {
+              const abierto = descubiertos.has(registro.id);
+              return `
+                <button class="enciclopedia-registro ${abierto ? "descubierto" : "sellado"}" type="button"
+                  data-enciclopedia-id="${escHTML(registro.id)}" aria-label="${abierto ? "Consultar " + escHTML(registro.nombre) : "Registro sellado"}">
+                  <span class="enciclopedia-sello" aria-hidden="true">${abierto ? "✦" : "✧"}</span>
+                  <span class="enciclopedia-tipo">${grupo.etiqueta}</span>
+                  <strong>${abierto ? escHTML(registro.nombre) : "Registro sellado"}</strong>
+                  <span class="enciclopedia-subtitulo">${abierto ? escHTML(registro.subtitulo || "") : "Continúa explorando para descubrirlo"}</span>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        </section>`;
+    }).join("");
+
+    const dialogo = document.getElementById("dialogo-enciclopedia") || document.createElement("dialog");
+    if (!dialogo.id) {
+      dialogo.id = "dialogo-enciclopedia";
+      dialogo.className = "dialogo-enciclopedia";
+      document.body.appendChild(dialogo);
+    }
+    const mapa = new Map(registros.map(r => [r.id, r]));
+    contenedor.querySelectorAll("[data-enciclopedia-id]").forEach(boton => {
+      boton.addEventListener("click", () => this.mostrarFichaEnciclopedia(boton.dataset.enciclopediaId, mapa, descubiertos));
+    });
+  },
+
+  mostrarFichaEnciclopedia(id, mapa, descubiertos) {
+    const registro = mapa.get(id);
+    if (!registro) return;
+    let dialogo = document.getElementById("dialogo-enciclopedia");
+    if (!dialogo) {
+      dialogo = document.createElement("dialog");
+      dialogo.id = "dialogo-enciclopedia";
+      dialogo.className = "dialogo-enciclopedia";
+      document.body.appendChild(dialogo);
+    }
+    const abierto = descubiertos.has(registro.id);
+    const relaciones = abierto ? registro.relaciones.map(ref => mapa.get(ref))
+      .filter(item => item && descubiertos.has(item.id)) : [];
+    dialogo.innerHTML = `
+      <article class="enciclopedia-ficha">
+        <button class="enciclopedia-cerrar" type="button" aria-label="Cerrar ficha">×</button>
+        <span class="estanteria-kicker">ARCHIVO PERSONAL · ${escHTML(registro.tipo.toUpperCase())}</span>
+        <h3>${abierto ? escHTML(registro.nombre) : "Registro sellado"}</h3>
+        ${abierto ? `
+          <p class="enciclopedia-ficha-subtitulo">${escHTML(registro.subtitulo || "")}</p>
+          <p class="enciclopedia-ficha-descripcion">${escHTML(registro.descripcion || "No hay más datos en este registro.")}</p>
+          <section class="enciclopedia-relaciones">
+            <h4>Registros relacionados</h4>
+            <div class="enciclopedia-relaciones-lista">
+              ${relaciones.length ? relaciones.map(item => `
+                <button type="button" data-enciclopedia-ref="${escHTML(item.id)}">
+                  <span>${escHTML(item.tipo)}</span>${escHTML(item.nombre)}
+                </button>`).join("") : "<p>Este registro todavía no tiene conexiones descubiertas.</p>"}
+            </div>
+          </section>
+        ` : `<p class="enciclopedia-bloqueo">Este expediente aún no forma parte de tu conocimiento. Continúa con las crónicas y vuelve cuando hayas descubierto más.</p>`}
+        <button class="boton-dorado enciclopedia-volver" type="button">Volver a la enciclopedia</button>
+      </article>`;
+    const cerrar = () => { if (dialogo.open) dialogo.close(); };
+    dialogo.querySelector(".enciclopedia-cerrar").addEventListener("click", cerrar);
+    dialogo.querySelector(".enciclopedia-volver").addEventListener("click", cerrar);
+    dialogo.onclick = event => {
+      if (event.target === dialogo) { cerrar(); return; }
+      const enlace = event.target.closest("[data-enciclopedia-ref]");
+      if (enlace) this.mostrarFichaEnciclopedia(enlace.dataset.enciclopediaRef, mapa, descubiertos);
+    };
+    if (!dialogo.open) dialogo.showModal();
   },
 
   renderizarVitrinaArtefactos() {
@@ -2070,7 +2591,7 @@ const EstadoJuego = {
     }
     if (elConocimiento) elConocimiento.innerHTML = `${icono("libro")} <span class="num">${this.estado.conocimiento}</span>`;
     if (elEquipo) {
-      const nombresEquipo = (this.oc() ? [this.misionEnCurso() && this.misionEnCurso().protagonistaFijo ? "Flynn" : "Tú"] : []).concat(this.estado.equipoSeleccionado
+      const nombresEquipo = (this.oc() ? [this.protagonista().nombre] : []).concat(this.estado.equipoSeleccionado
         .map(id => DATOS_JUEGO.personajes[id] ? DATOS_JUEGO.personajes[id].nombre.split(" ")[0] : id))
         .join(", ");
       elEquipo.innerHTML = `${icono("equipo")} ${escHTML(nombresEquipo)}`;

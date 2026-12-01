@@ -66,7 +66,27 @@ const DIALOGOS = {
       baja: ["Te tengo vigilado, {nombre}. Los ladrones reconocemos a otros.", "Aún no sé si eres de fiar. Yo no lo soy, así que sé de qué hablo."],
       animo: ["Fallar es parte del plan. Del plan B. O del C.", "Nadie es perfecto. Excepto yo. Pero tú vas bien.", "Venga, que hasta yo me equivoco. Una vez. En 2009."]
     }
-  },
+,
+    judson: {
+      inicio: ["La Biblioteca rara vez reúne a las personas por casualidad. Escucho, adelante.", "Te oigo. Y sospecho que la pregunta es más importante que la respuesta."],
+      puzle: ["No busques únicamente lo que el símbolo representa. Pregúntate por qué está aquí.", "Una pista no es una respuesta, sino una puerta. Observa qué conocimiento te falta."],
+      peligro: ["La prudencia también es una forma de valentía. No confundas avanzar con precipitarse.", "Mantén la calma. La Biblioteca ha sobrevivido a amenazas peores, y tú no estás sola."],
+      decision: ["El conocimiento no decide por nosotros. Solo nos permite comprender el peso de la elección.", "Piensa en aquello que deseas proteger, no solo en aquello que deseas conseguir."],
+      general: ["He visto generaciones de Bibliotecarios llegar con preguntas distintas y la misma curiosidad.", "Hay respuestas que conviene dejar reposar antes de abrir el siguiente libro."],
+      alta: ["Has aprendido a escuchar antes de actuar. Es una cualidad poco común.", "La Biblioteca confía en ti. Yo también."],
+      baja: ["Todavía confundes la urgencia con la intuición. Tómate un instante.", "No necesito que estés de acuerdo conmigo; necesito que pienses por ti misma."],
+      animo: ["No tienes que conocer todas las respuestas para merecer estar aquí.", "Incluso los mejores Bibliotecarios dudan. La diferencia está en lo que hacen después."]
+    },
+    charlene: {
+      inicio: ["Charlene al habla. Espero que sea importante; los formularios no se rellenan solos.", "Te escucho. Y sí, ya he anotado que has vuelto a meterte en problemas."],
+      puzle: ["Lee el expediente completo antes de improvisar. Está para algo.", "Comprueba los datos, las fechas y las fuentes. La intuición no sustituye al trabajo."],
+      peligro: ["No hagas nada heroico sin avisar. La documentación posterior es insoportable.", "Sal de ahí entera. No pienso redactar otro informe de desaparición."],
+      decision: ["Registra las consecuencias antes de elegir. Luego nadie recuerda quién tomó la decisión.", "No confundas una opción llamativa con una opción sensata."],
+      general: ["La Biblioteca está en orden. Más o menos. No preguntes por el ala oeste.", "He archivado tu último informe. Necesita correcciones, pero he visto cosas peores."],
+      alta: ["Has mejorado. No esperes que lo convierta en un discurso.", "Confío en tu criterio. Eso no significa que vaya a dejar de revisar tus informes."],
+      baja: ["Necesito hechos, no improvisaciones. Dame motivos para cambiar de opinión.", "Todavía no me has demostrado que sepas seguir un procedimiento."],
+      animo: ["Respira, revisa los datos y vuelve a intentarlo. Un error no es el fin del expediente.", "No tienes que hacerlo perfecto. Solo tienes que hacerlo con cabeza."]
+    }  },
 
   // Los tuyos, según tu historia
   familia: {

@@ -71,8 +71,13 @@ assert(todosLosPuzles.every(p => p.tipo !== "test" || (p.opciones?.length >= 4 &
 assert(todosLosPuzles.every(p => p.tipo !== "cifrado" || (p.cifrado && p.solucion && Number.isInteger(p.desplazamiento))), "Los cifrados tienen texto, solución y desplazamiento definidos");
 assert(DATOS.misiones.every(m => Object.values(m.escenas).filter(e => e.puzle).length >= 3), "Cada campaña incluye al menos tres pruebas encadenadas");
 assert(Object.keys(DATOS.personajes).length === 11, `Existen exactamente 11 personajes (Encontrados: ${Object.keys(DATOS.personajes).length})`);
-assert(Object.keys(DATOS.villanos).length === 9, `Existen exactamente 9 villanos (Encontrados: ${Object.keys(DATOS.villanos).length})`);
-assert(Object.keys(DATOS.artefactos).length === 9, `Existen exactamente 9 artefactos (Encontrados: ${Object.keys(DATOS.artefactos).length})`);
+assert(Object.keys(DATOS.villanos).length === 11, `Existen exactamente 11 villanos (Encontrados: ${Object.keys(DATOS.villanos).length})`);
+assert(Object.keys(DATOS.artefactos).length === 11, `Existen exactamente 11 artefactos (Encontrados: ${Object.keys(DATOS.artefactos).length})`);
+assert(Object.values(DATOS.artefactos).every(a => !a.imagen || fs.existsSync(path.join(baseDir, a.imagen))),
+  "Los artefactos solo referencian imágenes existentes o usan el recurso alternativo");
+assert(Object.values(DATOS.villanos).every(v => !v.imagen || fs.existsSync(path.join(baseDir, v.imagen))),
+  "Los antagonistas solo referencian imágenes existentes o usan el recurso alternativo");
+
 
 ["decision_lanza", "decision_salomon", "decision_caliz"].forEach(id => {
   const coincidencias = [...contenidoDatos.matchAll(new RegExp(`["']?${id}["']?\\s*:`, "g"))];
@@ -202,12 +207,39 @@ assert(!html.includes('class="anexo-bajada"') && !html.includes('class="seccion-
 console.log("\n4. Validación de lógica del motor y seguridad de guardado:");
 const rutaJuego = path.join(baseDir, 'js/juego.js');
 const contenidoJuego = fs.readFileSync(rutaJuego, 'utf-8');
+const contenidoInmersion = fs.readFileSync(path.join(baseDir, 'js/inmersion.js'), 'utf-8');
+const contenidoDialogos = fs.readFileSync(path.join(baseDir, 'js/dialogos.js'), 'utf-8');
+const contenidoHTML = fs.readFileSync(path.join(baseDir, 'index.html'), 'utf-8');
 assert(/Math\.min\(4, Math\.max\(1, puzle\.dificultad/.test(contenidoJuego), "La interfaz muestra cuatro niveles de dificultad por acertijo");
-assert(/btn-mostrar-pista/.test(contenidoJuego), "Las pistas de acertijos y cifrados permanecen ocultas hasta solicitarlas");
+assert(!contenidoJuego.includes("btn-mostrar-pista") && !contenidoJuego.includes("palabra-pista") &&
+  !contenidoJuego.includes("puzle-pista"),
+  "Los acertijos no duplican las ayudas de la radio con pistas en pantalla");
 
 const juegoMod = await import(`file://${rutaJuego}`);
 const EstadoJuego = juegoMod.default || juegoMod;
 
+const inicioAyudaRadio = contenidoJuego.indexOf("  pistaPuzle(P) {");
+const finAyudaRadio = contenidoJuego.indexOf("\n  // ==========================================", inicioAyudaRadio);
+const codigoAyudaRadio = contenidoJuego.slice(inicioAyudaRadio, finAyudaRadio);
+assert(codigoAyudaRadio.includes("this.texto(puzle.pista)") &&
+  !codigoAyudaRadio.includes("puzle.solucion") &&
+  !codigoAyudaRadio.includes("radio-marca") &&
+  !codigoAyudaRadio.includes("ayudaPalabra"),
+  "La radio orienta sin revelar respuestas, marcar opciones ni colocar letras");
+assert(contenidoHTML.includes('data-accion="pista">Ayúdame con esto</button>'),
+  "La radio conserva la acción explícita para pedir ayuda");
+assert(contenidoHTML.includes('id="radio-llamada"') &&
+  contenidoHTML.includes('id="btn-radio-responder"') &&
+  contenidoHTML.includes('id="btn-radio-rechazar"'),
+  "Las llamadas entrantes permiten responder o rechazarlas sin interrumpir la misión");
+assert(contenidoInmersion.includes("if (this.llamadaPendiente || Date.now() - this.inicioEscena < 120000)") &&
+  !contenidoInmersion.includes("this.abrirRadio(true);\n    this.vozRadio = id;"),
+  "Las llamadas no abren la radio automáticamente ni fuerzan la conversación");
+assert(contenidoDialogos.includes("judson: {") && contenidoDialogos.includes("charlene: {"),
+  "Judson y Charlene tienen diálogos propios en la radio");
+assert(!contenidoInmersion.includes("mostrarDialogoEscena") &&
+  !contenidoInmersion.includes("oradorEscena"),
+  "Se elimina el comentario automático redundante en pantalla; las conversaciones quedan en la radio");
 assert(typeof EstadoJuego.validarEstructuraPartida === 'function', "EstadoJuego contiene función de validación de partidas");
 
 const inicioEjecutarOpcion = contenidoJuego.indexOf("  ejecutarOpcion(opc, mision, escena) {");
@@ -231,10 +263,10 @@ assert(["flynn", "eve", "jenkins", "cassandra", "stone", "ezekiel"].every(id => 
   "El selector permite jugar como los seis protagonistas establecidos");
 assert(bloqueSeleccion.includes("this.mostrarPreparacion(siguiente)"),
   "Elegir un protagonista abre la preparación de su primera misión disponible");
-assert(contenidoJuego.includes('const rutaSoloTemporadas = Boolean(canonSeleccionado && canonSeleccionado !== "flynn")'),
-  "Los protagonistas distintos de Flynn no pueden acceder a sus tres relatos");
-assert(contenidoJuego.includes("idMision < 4"),
-  "El motor bloquea por código las tres misiones exclusivas de Flynn");
+assert(!contenidoJuego.includes("rutaSoloTemporadas"),
+  "La Biblioteca no restringe las películas según el protagonista elegido");
+assert(!contenidoJuego.includes("idMision < 4"),
+  "El motor no bloquea las tres campañas cinematográficas para otros protagonistas");
 assert(contenidoJuego.includes("Date.now() - this.inicioEscena < 120000"),
   "La radio automática espera dos minutos en la misma escena");
 assert(contenidoJuego.includes("this.pedirAyuda(id, true)"),
@@ -260,6 +292,132 @@ for (const archivo of [
   'audio/ambientes/annex.wav','audio/ambientes/jungle.wav','audio/ambientes/mine.wav','audio/ambientes/crypt.wav',
   'audio/ambientes/castle.wav','audio/ambientes/storm.wav','audio/ambientes/egypt.wav','audio/ambientes/loom.wav'
 ]) assert(fs.existsSync(path.join(baseDir, archivo)), `Existe el recurso sonoro ${archivo}`);
+
+// Catálogo de episodios oficiales: 10 + 10 + 10 + 12 = 42.
+assert(Array.isArray(DATOS.episodiosSerie), "Existe un catálogo independiente de episodios");
+assert(DATOS.episodiosSerie.length === 42, "El catálogo contiene los 42 episodios de la serie original");
+[10, 10, 10, 12].forEach((total, index) => {
+  assert(DATOS.episodiosSerie.filter(ep => ep.temporada === index + 1).length === total,
+    `La temporada ${index + 1} contiene ${total} episodios`);
+});
+assert(DATOS.episodiosSerie.every(ep => ep.id && ep.tituloOriginal && ep.fechaEmision),
+  "Todos los episodios tienen identificador, título original y fecha de emisión");
+assert(DATOS.episodiosSerie.every(ep => typeof ep.sinopsis === "string" && ep.sinopsis.length >= 80),
+  "Los 42 episodios incluyen una sinopsis narrativa en español");
+assert(DATOS.episodiosSerie.every(ep => ep.estadoContenido === "catalogo"),
+  "Las fichas distinguen el catálogo de las aventuras jugables");
+assert(DATOS.episodiosSerie.every(ep => Array.isArray(ep.personajesRelacionados) &&
+  ep.personajesRelacionados.every(id => DATOS.personajes[id])),
+  "Las relaciones de personajes de los episodios apuntan a fichas existentes");
+assert(contenidoJuego.includes("episodio.sinopsis") && contenidoJuego.includes("episodio.personajesRelacionados"),
+  "Las fichas muestran sinopsis y personajes relacionados");
+
+assert(contenidoJuego.includes("mostrarFichaEpisodio") && contenidoJuego.includes("episodiosSerie"),
+  "La Biblioteca representa los episodios como libros consultables");
+assert(Array.isArray(DATOS.archivoPeliculas) && DATOS.archivoPeliculas.length === 3,
+  "El archivo cinematográfico contiene las tres películas");
+assert(DATOS.archivoPeliculas.every(p => p.id && p.titulo && p.tituloEspanol && p.anio && p.sinopsis.length >= 100),
+  "Cada película tiene títulos, año y sinopsis narrativa");
+assert(DATOS.archivoPeliculas.every(p => DATOS.misiones.some(m => m.id === p.misionId)),
+  "Cada película está vinculada a su campaña jugable correspondiente");
+assert(DATOS.archivoPeliculas.every(p =>
+  p.personajesRelacionados.every(id => DATOS.personajes[id]) &&
+  p.antagonistasRelacionados.every(id => DATOS.villanos[id]) &&
+  p.artefactosRelacionados.every(id => DATOS.artefactos[id]) &&
+  p.lugares.length >= 3),
+  "Las fichas cinematográficas solo enlazan personajes, antagonistas y artefactos existentes e incluyen escenarios");
+assert(contenidoJuego.includes("mostrarFichaPelicula") && contenidoJuego.includes("archivoPeliculas"),
+  "Las fichas cinematográficas se pueden abrir desde la Biblioteca");
+
+assert(contenidoJuego.includes("renderizarSalaBiblioteca3D") && contenidoJuego.includes("sala-3d-escena"),
+  "La Biblioteca incorpora una sala tridimensional con controles de perspectiva");
+
+assert(contenidoJuego.includes("renderizarEnciclopedia") && contenidoJuego.includes("obtenerRegistrosEnciclopedia"),
+  "La Biblioteca incorpora una enciclopedia con fichas interconectadas");
+assert(contenidoJuego.includes("descubrimientosBiblioteca") && contenidoJuego.includes("sincronizarDescubrimientosBiblioteca"),
+  "Los descubrimientos de la enciclopedia se guardan en el estado individual de cada partida");
+assert(html.includes('id="tab-enciclopedia"') && html.includes('id="enciclopedia-biblioteca"'),
+  "La enciclopedia tiene una pestaña y un panel propios en el Anexo");
+const registrosEnciclopedia = EstadoJuego.obtenerRegistrosEnciclopedia();
+const idsEnciclopedia = new Set(registrosEnciclopedia.map(r => r.id));
+assert(["personaje", "artefacto", "antagonista", "lugar"].every(tipo => registrosEnciclopedia.some(r => r.tipo === tipo)),
+  "La enciclopedia contiene personajes, artefactos, antagonistas y lugares");
+assert(registrosEnciclopedia.every(r => r.relaciones.every(id => idsEnciclopedia.has(id))),
+  "Todas las relaciones de la enciclopedia apuntan a registros existentes");
+assert(registrosEnciclopedia.some(r => r.id === "lugar:pelicula-1:0"),
+  "Los escenarios cinematográficos se incorporan como registros de lugar");
+
+const estadoEnciclopediaOriginal = EstadoJuego.estado;
+const guardarEnciclopediaOriginal = EstadoJuego.guardarPartida;
+const ocEnciclopediaOriginal = EstadoJuego.oc;
+let guardadoDescubrimientos = false;
+EstadoJuego.estado = {
+  perfil: { nombre: "Prueba de enciclopedia", oc: { tipo: "canon", canonId: "flynn" } },
+  personajeActivo: "flynn",
+  equipoSeleccionado: ["eve"],
+  misionesCompletadas: [1],
+  artefactosObtenidos: [],
+  descubrimientosBiblioteca: []
+};
+EstadoJuego.oc = () => EstadoJuego.estado.perfil.oc;
+EstadoJuego.guardarPartida = () => { guardadoDescubrimientos = true; };
+const descubrimientosPrueba = EstadoJuego.sincronizarDescubrimientosBiblioteca();
+assert(descubrimientosPrueba.includes("personaje:flynn") && descubrimientosPrueba.includes("personaje:eve"),
+  "La enciclopedia registra el protagonista y su equipo en el perfil activo");
+assert(descubrimientosPrueba.includes("antagonista:edward-wilde") &&
+  descubrimientosPrueba.includes("artefacto:lanza-del-destino") &&
+  descubrimientosPrueba.includes("lugar:pelicula-1:0"),
+  "Completar una campaña descubre sus amenazas, reliquias y escenarios relacionados");
+assert(guardadoDescubrimientos && EstadoJuego.estado.descubrimientosBiblioteca.length === descubrimientosPrueba.length,
+  "Los descubrimientos nuevos se guardan en la partida y no en datos globales");
+
+// La normalización de partidas antiguas y los datos JSON conservan el nuevo índice.
+const estadoAntesNormalizar = EstadoJuego.estado;
+EstadoJuego.estado = {
+  perfil: { nombre: "Partida migrada", oc: null },
+  misionesCompletadas: [1],
+  artefactosObtenidos: ["lanza-del-destino"],
+  equipoSeleccionado: [],
+  descubrimientosBiblioteca: ["personaje:flynn", "artefacto:lanza-del-destino"],
+  conocimiento: 20,
+  corazones: 5
+};
+EstadoJuego.normalizarPartida();
+assert(EstadoJuego.estado.descubrimientosBiblioteca.includes("personaje:flynn") &&
+  EstadoJuego.estado.descubrimientosBiblioteca.includes("artefacto:lanza-del-destino"),
+  "La normalización conserva los descubrimientos de una partida exportada e importada");
+const jsonDescubrimientos = JSON.parse(JSON.stringify(EstadoJuego.estado));
+assert(jsonDescubrimientos.descubrimientosBiblioteca.length === 2,
+  "La exportación JSON conserva el índice de descubrimientos del perfil");
+EstadoJuego.estado = {
+  perfil: { nombre: "Partida antigua", oc: null },
+  misionesCompletadas: [],
+  artefactosObtenidos: [],
+  equipoSeleccionado: [],
+  conocimiento: 0,
+  corazones: 5
+};
+EstadoJuego.normalizarPartida();
+assert(Array.isArray(EstadoJuego.estado.descubrimientosBiblioteca) &&
+  EstadoJuego.estado.descubrimientosBiblioteca.length === 0,
+  "Las partidas antiguas reciben un índice vacío sin perder compatibilidad");
+EstadoJuego.estado = estadoAntesNormalizar;
+EstadoJuego.estado = {
+  perfil: { nombre: "Perfil independiente", oc: null },
+  personajeActivo: "cassandra",
+  equipoSeleccionado: [],
+  misionesCompletadas: [],
+  artefactosObtenidos: [],
+  descubrimientosBiblioteca: []
+};
+EstadoJuego.oc = () => null;
+const descubrimientosPerfilNuevo = EstadoJuego.sincronizarDescubrimientosBiblioteca();
+assert(descubrimientosPerfilNuevo.length === 1 && descubrimientosPerfilNuevo[0] === "personaje:cassandra",
+  "Un perfil nuevo no hereda los descubrimientos de otra partida");
+EstadoJuego.estado = estadoEnciclopediaOriginal;
+EstadoJuego.guardarPartida = guardarEnciclopediaOriginal;
+EstadoJuego.oc = ocEnciclopediaOriginal;
+
 
 // Probar validador con objeto correcto
 const partidaValida = {
@@ -290,33 +448,59 @@ const misionSiete = DATOS.misiones.find(m => m.id === 7);
 assert(Object.keys(misionSiete.escenas).length >= 20, "La misión 7 conserva una estructura extensa y ramificada");
 assert(Object.values(misionSiete.escenas).some(e => e.cuentaAtras && e.cuentaAtras.segundos === 120 && e.cuentaAtras.aviso),
   "El clímax del Telar conserva su cuenta atrás de 120 segundos con aviso");
-assert(!contenidoJuego.includes("localStorage") && !contenidoJuego.includes("sessionStorage"),
-  "El motor no guarda automáticamente ni sincroniza mediante almacenamiento del navegador");
+assert(contenidoJuego.includes("TheLibrarians_Perfil_v2:") && contenidoJuego.includes("TheLibrarians_Perfiles_v2"),
+  "Las partidas se guardan automáticamente en el navegador con perfiles separados");
+assert(contenidoJuego.includes("exportarPartidaJSON") && contenidoJuego.includes("importarPartidaJSON"),
+  "La exportación e importación JSON siguen disponibles como copia portátil");
 
-// Prueba funcional aislada de la selección de protagonista: Eve debe abrir la misión 4.
+// Prueba funcional aislada de selección y aislamiento de perfiles de bibliotecario.
 const estadoOriginal = EstadoJuego.estado;
 const metodosOriginales = {};
-["iniciarConfianza", "registrarHistorial", "guardarPartida", "actualizarBarraSuperior",
- "renderizarEstanteriaMisiones", "sonido", "mostrarPreparacion"].forEach(k => {
-  metodosOriginales[k] = EstadoJuego[k];
-});
+["iniciarConfianza", "registrarHistorial", "guardarPartida", "cargarPartida", "normalizarPartida",
+ "clavePerfilActual", "oc", "actualizarBarraSuperior", "renderizarEstanteriaMisiones",
+ "sonido", "mostrarPreparacion"].forEach(k => { metodosOriginales[k] = EstadoJuego[k]; });
 let misionPreparada = null;
+let perfilGuardadoAntesDelCambio = false;
+let clavePerfilCargada = null;
 EstadoJuego.estado = {
   perfil: { nombre: "Prueba", oc: null },
   equipoSeleccionado: [],
   misionesCompletadas: [],
   personajeActivo: "flynn"
 };
+EstadoJuego.clavePerfilActual = () => "canon-flynn";
+EstadoJuego.guardarPartida = () => { perfilGuardadoAntesDelCambio = true; };
+EstadoJuego.cargarPartida = clave => {
+  clavePerfilCargada = clave;
+  EstadoJuego.estado = {
+    perfil: { nombre: "Bibliotecaria Aspirante", oc: null },
+    equipoSeleccionado: [],
+    misionesCompletadas: [],
+    artefactosObtenidos: [],
+    conocimiento: 0,
+    corazones: 5,
+    corazonesMax: 5,
+    personajeActivo: "flynn",
+    historial: [],
+    confianza: {},
+    confianzaMision: {},
+    decisiones: {},
+    finalesVistos: []
+  };
+};
+EstadoJuego.normalizarPartida = () => {};
+EstadoJuego.oc = () => EstadoJuego.estado.perfil.oc;
 EstadoJuego.iniciarConfianza = () => {};
 EstadoJuego.registrarHistorial = () => {};
-EstadoJuego.guardarPartida = () => {};
 EstadoJuego.actualizarBarraSuperior = () => {};
 EstadoJuego.renderizarEstanteriaMisiones = () => {};
 EstadoJuego.sonido = () => {};
 EstadoJuego.mostrarPreparacion = m => { misionPreparada = m.id; };
 EstadoJuego.seleccionarPersonajeActivo("eve");
+assert(perfilGuardadoAntesDelCambio, "El perfil actual se guarda antes de cambiar de bibliotecario");
+assert(clavePerfilCargada === "canon-eve", "El selector recupera la partida propia del bibliotecario elegido");
 assert(EstadoJuego.estado.perfil.oc.canonId === "eve", "La selección de Eve fija su identidad canónica");
-assert(misionPreparada === 4, "Eve entra por la misión 4 y no por los relatos de Flynn");
+assert(misionPreparada === 1, "Eve puede comenzar también por la primera película");
 EstadoJuego.estado = estadoOriginal;
 Object.entries(metodosOriginales).forEach(([k, v]) => { EstadoJuego[k] = v; });
 
@@ -325,6 +509,8 @@ Object.entries(metodosOriginales).forEach(([k, v]) => { EstadoJuego[k] = v; });
 // -----------------------------------------------------------------
 console.log("\n5. Validación de reglas CSS:");
 const css = fs.readFileSync(path.join(baseDir, 'css/estilo.css'), 'utf-8');
+assert(css.includes("transform-style:preserve-3d") && css.includes(".sala-3d-libro:hover"),
+  "La sala y los libros tienen profundidad y animación CSS 3D");
 assert(css.includes('.opcion-bloqueada'), "CSS define la clase .opcion-bloqueada");
 assert(css.includes('.badge-habilidad'), "CSS define la clase .badge-habilidad");
 assert(css.includes('.tarjeta-puzle'), "CSS define la clase .tarjeta-puzle");

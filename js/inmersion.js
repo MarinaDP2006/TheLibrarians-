@@ -61,16 +61,6 @@
     return frase;
   };
 
-  J.oradorEscena = function () {
-    const m = this.misionEnCurso();
-    const excluir = m && m.protagonistaFijo ? m.protagonistaFijo : "oc";
-    const equipo = this.miembrosActivos().filter(id => id !== excluir && DIALOGOS.personajes[id]);
-    if (!equipo.length) return null;
-    const suyos = equipo.filter(id => this.cercanos().includes(id));
-    if (suyos.length && Math.random() < 0.6) return azar(suyos);
-    return azar(equipo);
-  };
-
   // Escribe un texto letra a letra, como si lo dijeran en voz alta
   J.escribirTexto = function (el, texto, alTerminar) {
     if (reducido()) { el.textContent = texto; if (alTerminar) alTerminar(); return; }
@@ -84,25 +74,6 @@
       else if (alTerminar) alTerminar();
     };
     paso();
-  };
-
-  J.mostrarDialogoEscena = function (mision, escena) {
-    document.querySelectorAll(".dialogo-escena").forEach(n => n.remove());
-    if (!escena || escena.fin || typeof DIALOGOS === "undefined") return;
-    // No todas las escenas: la gente no habla sin parar
-    if (escena.id !== "inicio" && !escena.decisionMoral && Math.random() < 0.35) return;
-    const id = this.oradorEscena();
-    if (!id) return;
-    const frase = this.texto(this.fraseDe(id, this.contextoEscena(escena)));
-    if (!frase) return;
-    const p = DATOS_JUEGO.personajes[id];
-    const caja = document.createElement("aside");
-    caja.className = "dialogo-escena";
-    caja.innerHTML = `<img src="${p.imagen}" alt="" class="dialogo-retrato"><div class="dialogo-cuerpo"><span class="dialogo-nombre">${escHTML(p.nombre.split(" ")[0])}</span><p class="dialogo-texto"></p></div>`;
-    const opciones = document.getElementById("escena-opciones");
-    if (!opciones || !opciones.parentNode) return;
-    opciones.parentNode.insertBefore(caja, opciones);
-    this.escribirTexto(caja.querySelector(".dialogo-texto"), `«${frase}»`);
   };
 
   // ---------------------------------------------------------------
@@ -163,7 +134,7 @@
   J.accionRadio = function (accion) {
     const id = this.vozRadio;
     if (!id || this.conectandoRadio) return;
-    this.mensajeTuyo({ pista: "Dame una pista.", opina: "¿Qué opinas de esto?", animo: "Necesito ánimo…", confianza: "¿Confías en mí?" }[accion]);
+    this.mensajeTuyo({ pista: "Necesito ayuda con esto.", opina: "¿Qué opinas de esto?", animo: "Necesito ánimo…", confianza: "¿Confías en mí?" }[accion]);
     const m = this.misionEnCurso();
     const escena = m && m.escenas[this.estado.escenaActual];
     if (accion === "pista") { this.pedirAyuda(id); return; }
@@ -227,26 +198,41 @@
     }
   };
 
-  // La ayuda automática también suena como una llamada entrante
+  // Las llamadas entrantes son opcionales: nunca abren la radio ni interrumpen la escena.
   J.vigilarAtasco = function () {
     if (!this.estado || this.estado.misionActual === null || !this.inicioEscena) return;
     if (!document.getElementById("pantalla-mision").classList.contains("activa") || document.hidden) return;
-    if (Date.now() - this.inicioEscena < 120000) return;
-    this.inicioEscena = Date.now();
+    if (this.llamadaPendiente || Date.now() - this.inicioEscena < 120000) return;
+    const claveEscena = `${this.estado.misionActual}_${this.estado.escenaActual}`;
+    if (this.llamadaEscenaAvisada === claveEscena) return;
     const todas = this.miembrosActivos().filter(id => id !== "oc" && DATOS_JUEGO.radio[id]);
     const suyos = todas.filter(id => this.cercanos().includes(id));
     const voces = suyos.length ? suyos : todas;
     const id = voces.length ? azar(voces) : "jenkins";
-    this.abrirRadio(true);
-    this.vozRadio = id;
-    this.renderizarVocesRadio();
-    document.getElementById("radio-acciones").hidden = false;
-    document.getElementById("panel-radio").classList.add("conectada");
-    const led = document.getElementById("radio-led");
-    if (led) led.className = "radio-led encendido";
+    this.llamadaEscenaAvisada = claveEscena;
+    this.llamadaPendiente = id;
+    const aviso = document.getElementById("radio-llamada");
+    const texto = document.getElementById("radio-llamada-texto");
+    if (texto) texto.textContent = `${DATOS_JUEGO.radio[id].nombre} intenta contactar contigo. Puedes responder ahora o continuar con la misión.`;
+    if (aviso) aviso.hidden = false;
     this.sonido("radio");
-    this.pedirAyuda(id, true);
   };
+
+  const responder = document.getElementById("btn-radio-responder");
+  const rechazar = document.getElementById("btn-radio-rechazar");
+  const avisoLlamada = document.getElementById("radio-llamada");
+  if (responder) responder.addEventListener("click", () => {
+    const id = J.llamadaPendiente;
+    if (!id) return;
+    J.llamadaPendiente = null;
+    if (avisoLlamada) avisoLlamada.hidden = true;
+    J.abrirRadio(true);
+    J.conectarRadio(id);
+  });
+  if (rechazar) rechazar.addEventListener("click", () => {
+    J.llamadaPendiente = null;
+    if (avisoLlamada) avisoLlamada.hidden = true;
+  });
 
   // ---------------------------------------------------------------
   // ANIMACIONES: página que pasa, polvo en el aire, chispas
@@ -394,10 +380,12 @@
   const mostrarMisionOriginal = J.mostrarMision;
   J.mostrarMision = function (mision, idEscena) {
     mostrarMisionOriginal.call(this, mision, idEscena);
-    const escena = mision && mision.escenas[idEscena];
+    this.llamadaPendiente = null;
+    this.llamadaEscenaAvisada = null;
+    const avisoLlamada = document.getElementById("radio-llamada");
+    if (avisoLlamada) avisoLlamada.hidden = true;
     this.pasarPagina3D();
     this.iniciarPolvo();
-    this.mostrarDialogoEscena(mision, escena);
   };
 
   const resultadoOriginal = J.procesarResultadoPuzle;
