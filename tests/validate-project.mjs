@@ -305,6 +305,60 @@ assert(contenidoJuego.includes("mostrarFichaPelicula") && contenidoJuego.include
 assert(contenidoJuego.includes("renderizarSalaBiblioteca3D") && contenidoJuego.includes("sala-3d-escena"),
   "La Biblioteca incorpora una sala tridimensional con controles de perspectiva");
 
+assert(contenidoJuego.includes("renderizarEnciclopedia") && contenidoJuego.includes("obtenerRegistrosEnciclopedia"),
+  "La Biblioteca incorpora una enciclopedia con fichas interconectadas");
+assert(contenidoJuego.includes("descubrimientosBiblioteca") && contenidoJuego.includes("sincronizarDescubrimientosBiblioteca"),
+  "Los descubrimientos de la enciclopedia se guardan en el estado individual de cada partida");
+assert(html.includes('id="tab-enciclopedia"') && html.includes('id="enciclopedia-biblioteca"'),
+  "La enciclopedia tiene una pestaña y un panel propios en el Anexo");
+const registrosEnciclopedia = EstadoJuego.obtenerRegistrosEnciclopedia();
+const idsEnciclopedia = new Set(registrosEnciclopedia.map(r => r.id));
+assert(["personaje", "artefacto", "antagonista", "lugar"].every(tipo => registrosEnciclopedia.some(r => r.tipo === tipo)),
+  "La enciclopedia contiene personajes, artefactos, antagonistas y lugares");
+assert(registrosEnciclopedia.every(r => r.relaciones.every(id => idsEnciclopedia.has(id))),
+  "Todas las relaciones de la enciclopedia apuntan a registros existentes");
+assert(registrosEnciclopedia.some(r => r.id === "lugar:pelicula-1:0"),
+  "Los escenarios cinematográficos se incorporan como registros de lugar");
+
+const estadoEnciclopediaOriginal = EstadoJuego.estado;
+const guardarEnciclopediaOriginal = EstadoJuego.guardarPartida;
+const ocEnciclopediaOriginal = EstadoJuego.oc;
+let guardadoDescubrimientos = false;
+EstadoJuego.estado = {
+  perfil: { nombre: "Prueba de enciclopedia", oc: { tipo: "canon", canonId: "flynn" } },
+  personajeActivo: "flynn",
+  equipoSeleccionado: ["eve"],
+  misionesCompletadas: [1],
+  artefactosObtenidos: [],
+  descubrimientosBiblioteca: []
+};
+EstadoJuego.oc = () => EstadoJuego.estado.perfil.oc;
+EstadoJuego.guardarPartida = () => { guardadoDescubrimientos = true; };
+const descubrimientosPrueba = EstadoJuego.sincronizarDescubrimientosBiblioteca();
+assert(descubrimientosPrueba.includes("personaje:flynn") && descubrimientosPrueba.includes("personaje:eve"),
+  "La enciclopedia registra el protagonista y su equipo en el perfil activo");
+assert(descubrimientosPrueba.includes("antagonista:edward-wilde") &&
+  descubrimientosPrueba.includes("artefacto:lanza-del-destino") &&
+  descubrimientosPrueba.includes("lugar:pelicula-1:0"),
+  "Completar una campaña descubre sus amenazas, reliquias y escenarios relacionados");
+assert(guardadoDescubrimientos && EstadoJuego.estado.descubrimientosBiblioteca.length === descubrimientosPrueba.length,
+  "Los descubrimientos nuevos se guardan en la partida y no en datos globales");
+EstadoJuego.estado = {
+  perfil: { nombre: "Perfil independiente", oc: null },
+  personajeActivo: "cassandra",
+  equipoSeleccionado: [],
+  misionesCompletadas: [],
+  artefactosObtenidos: [],
+  descubrimientosBiblioteca: []
+};
+EstadoJuego.oc = () => null;
+const descubrimientosPerfilNuevo = EstadoJuego.sincronizarDescubrimientosBiblioteca();
+assert(descubrimientosPerfilNuevo.length === 1 && descubrimientosPerfilNuevo[0] === "personaje:cassandra",
+  "Un perfil nuevo no hereda los descubrimientos de otra partida");
+EstadoJuego.estado = estadoEnciclopediaOriginal;
+EstadoJuego.guardarPartida = guardarEnciclopediaOriginal;
+EstadoJuego.oc = ocEnciclopediaOriginal;
+
 
 // Probar validador con objeto correcto
 const partidaValida = {
