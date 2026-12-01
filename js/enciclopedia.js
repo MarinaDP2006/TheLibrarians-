@@ -132,7 +132,7 @@
   function iniciar() {
     registros=construirRegistros(); mapa=new Map(registros.map(r=>[r.id,r]));
     cargarPerfiles(); cargarDescubrimientos(); renderizar();
-    $("#enc-buscar").addEventListener("input",e=>{busqueda=e.target.value.trim().toLocaleLowerCase("es");renderizar();});
+    $("#enc-buscar").addEventListener("input",e=>{busqueda=normalizarTexto(e.target.value.trim());renderizar();});
     document.querySelectorAll("[data-filtro]").forEach(b=>b.addEventListener("click",()=>{
       filtro=b.dataset.filtro;
       document.querySelectorAll("[data-filtro]").forEach(x=>{const activo=x===b;x.classList.toggle("activo",activo);x.setAttribute("aria-pressed",String(activo));});
