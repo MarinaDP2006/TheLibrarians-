@@ -221,11 +221,17 @@
         const guard=addBox(g,1.05,.14,.22,materials.gold,0,.78,.02);guard.rotation.z=-.05;
         addCylinder(g,.11,.11,.75,materials.walnut,0,.3,0,18);
         const pommel=new THREE.Mesh(new THREE.SphereGeometry(.18,20,16),materials.gold);pommel.position.y=-.12;g.add(pommel);
-      }else if(kind==="ankh"){
-        const ring=new THREE.Mesh(new THREE.TorusGeometry(.43,.105,16,48),materials.gold);ring.position.y=1.55;g.add(ring);
-        addBox(g,.2,1.45,.18,materials.gold,0,.72,0);
-        addBox(g,1.02,.18,.2,materials.gold,0,.92,0);
-        addBox(g,.45,.12,.23,materials.brass,0,.15,0);
+      }else if(kind==="key"){
+        const bow=new THREE.Mesh(new THREE.TorusGeometry(.38,.09,14,40),materials.gold);bow.position.set(-.42,1.55,0);g.add(bow);
+        const shaft=addCylinder(g,.07,.07,1.45,materials.brass,.35,1.55,0,20);shaft.rotation.z=Math.PI/2;
+        addBox(g,.16,.34,.15,materials.gold,.95,1.1,0);addBox(g,.16,.28,.15,materials.gold,.68,1.08,0);
+        const collar=new THREE.Mesh(new THREE.TorusGeometry(.13,.04,10,28),materials.gold);collar.position.set(.05,1.55,0);collar.rotation.y=Math.PI/2;g.add(collar);
+      }else if(kind==="book"){
+        addBox(g,1.22,1.72,.24,materials.walnut,0,.88,0);
+        addBox(g,1.04,1.55,.08,materials.paper,0,.88,.15,false,false);
+        addBox(g,.13,1.78,.28,materials.gold,-.55,.88,0,false,false);
+        addBox(g,.78,.035,.025,materials.brass,0,1.28,.205,false,false);
+        addBox(g,.62,.025,.025,materials.brass,0,1.12,.205,false,false);
       }else if(kind==="box"){
         addBox(g,1.25,.9,1.0,materials.walnut,0,.48,0);
         addBox(g,1.34,.16,1.1,materials.gold,0,.96,0);
