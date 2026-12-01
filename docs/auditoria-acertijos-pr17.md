@@ -72,6 +72,6 @@ La tabla anterior conserva la fotografía inicial de la auditoría. Después de 
 - Los 35 acertijos se distribuyen ahora en niveles 1 (1 prueba), 2 (8), 3 (13) y 4 (13).
 - Se han añadido seis interacciones de cifrado César y se ha retirado la clave visible de la interfaz.
 - Las ayudas de las 11 secuencias se han normalizado y reescrito. La radio conserva la orientación contextual; no rellena letras ni resuelve pruebas automáticamente.
-- Los 35 acertijos se han reescrito en una segunda entrega con preguntas nuevas, disciplinas, evidencias y explicaciones. Las partidas manuales y la CI del commit final siguen pendientes.
+- Los 35 acertijos se han reescrito en una segunda entrega con preguntas nuevas, disciplinas, evidencias y explicaciones. CI del commit `b2f9ed1`: **677/677 pruebas superadas**. Solo queda la partida manual y el ajuste fino de dificultad.
 
 Para el estado actual debe consultarse `docs/REVISION-ACERTIJOS-POR-DIFICULTAD.md`. Esta auditoría se mantiene como registro de los problemas detectados al inicio.
