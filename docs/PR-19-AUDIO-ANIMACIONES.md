@@ -35,7 +35,7 @@ Las pruebas comprueban:
 
 ## Pendiente antes de cerrar
 
-- El commit integrado anterior `fa358ce` pasó **744/744 pruebas**. El head sincronizado `f52530c` también ha pasado la CI, incluidas las comprobaciones heredadas de acertijos y campañas.
+- El commit integrado anterior `fa358ce` pasó **744/744 pruebas**. El head sincronizado `80e94b3` también ha pasado la CI, incluidas las comprobaciones heredadas de acertijos y campañas.
 - Probar en navegador los cambios de ambiente durante una partida completa.
 - Escuchar los efectos con auriculares y altavoces de móvil para comprobar niveles, repetición y transiciones.
 - Revisar visualmente las animaciones con movimiento normal y con movimiento reducido.
