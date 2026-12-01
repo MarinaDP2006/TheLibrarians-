@@ -350,8 +350,8 @@ assert(/id=["']btn-intro-sonido["']/.test(html),
 
 assert(!html.includes('class="intro-insignia"'),
   "La intro no muestra el símbolo encima de Crónicas del Anexo");
-assert(!html.includes('class="intro-lema"') && !html.includes('class="intro-kicker"'),
-  "La intro elimina el lema y el encabezado redundantes");
+assert(html.includes('class="intro-lema"') && !html.includes('class="intro-kicker"'),
+  "La intro conserva el lema narrativo y evita un encabezado redundante");
 assert(!html.includes('class="anexo-bajada"') && !html.includes('class="seccion-intro"'),
   "El Anexo no muestra párrafos de instrucciones redundantes");
 
@@ -761,6 +761,18 @@ assert(jsEnciclopedia.includes("TheLibrarians_Perfil_v2:") &&
 assert(cssEnciclopedia.includes("@media(prefers-reduced-motion:reduce)") &&
   cssEnciclopedia.includes(".enc-card:hover"),
   "La enciclopedia incorpora microinteracciones y respeta movimiento reducido");
+
+// Renovación visual de la introducción y controles de interfaz.
+// Se normaliza el CSS porque las hojas del proyecto no requieren espacios entre tokens.
+const cssExperiencia = fs.readFileSync(path.join(baseDir, "css/experiencia.css"), "utf-8");
+const cssExperienciaNormalizado = cssExperiencia.replace(/\s+/g, "");
+assert(html.includes('href="css/experiencia.css"') && html.includes('class="intro-lema"'),
+  "La introducción carga su capa visual y presenta una línea narrativa");
+assert(cssExperiencia.includes(".intro-video") && cssExperiencia.includes(".intro-lema") &&
+  cssExperienciaNormalizado.includes("@media(prefers-reduced-motion:reduce)"),
+  "La introducción tiene tratamiento cinematográfico accesible y movimiento reducido");
+assert(cssExperiencia.includes(":focus-visible") && cssExperienciaNormalizado.includes("@media(max-width:700px)"),
+  "La interfaz renovada incorpora foco visible y ajustes para pantallas pequeñas");
 
 // -----------------------------------------------------------------
 // RESULTADOS FINALES

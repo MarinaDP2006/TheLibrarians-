@@ -6,7 +6,8 @@ Fan game web inmersivo inspirado en *The Librarians*.
 - **Render:** https://dashboard.render.com/static/srv-dc4v1eei0phs73bon7jg/deploys
 
 ## Experiencia
-- Introducción audiovisual y acceso al Anexo.
+
+- Introducción audiovisual con jerarquía narrativa, capas atmosféricas y transiciones refinadas.
 - Archivo enciclopédico independiente en `enciclopedia.html`, con consulta por categorías, búsqueda y fichas relacionadas.
 - Creación de personaje original y selección de bibliotecarios del equipo.
 - Biblioteca organizada en tres películas y cuatro temporadas.
