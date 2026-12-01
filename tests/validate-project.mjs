@@ -41,6 +41,7 @@ const archivosRequeridos = [
   'js/juego.js',
   'README.md',
   'intro.mp4',
+  'Intro-web.mp3',
 ];
 
 archivosRequeridos.forEach(relPath => {
@@ -858,15 +859,19 @@ assert(cssBiblioteca.includes(".portal-arquitectura") && cssBiblioteca.includes(
   "El portal incluye salas interactivas, diseño adaptable y respeto por movimiento reducido");
 
 assert(html.includes('class="portal-video"') && html.includes('src="intro.mp4"') &&
-  html.includes('poster="imagenes/escenarios/m4-anexo.jpg"'),
-  "El portal reproduce el vídeo ambiental de inicio con imagen de respaldo de la Biblioteca");
+  html.includes('poster="imagenes/escenarios/m1-biblioteca.jpg"') &&
+  cssBiblioteca.includes(".portal-video") && cssBiblioteca.includes("prefers-reduced-motion:reduce"),
+  "El portal integra el vídeo ambiental de inicio con imagen de respaldo y alternativa para movimiento reducido");
 assert(html.includes('id="btn-portal-sonido"') && contenidoJuego.includes('on("btn-portal-sonido", "click"') &&
-  contenidoJuego.includes('getElementById("btn-portal-sonido")'),
-  "La música ambiental MP3 se puede activar y silenciar desde el portal");
+  contenidoJuego.includes('getElementById("btn-portal-sonido")') &&
+  contenidoJuego.includes('M.play().then(() => actualizarBotonPortal(true)') &&
+  fs.existsSync(path.join(baseDir, "Intro-web.mp3")),
+  "La música MP3 de la Biblioteca se puede activar y silenciar desde un control visible y accesible");
 assert(html.includes('enciclopedia.html?categoria=artefacto') &&
-  html.includes('enciclopedia.html?categoria=lugar') &&
+  html.includes('enciclopedia.html?categoria=biblioteca') &&
+  html.includes('enciclopedia.html?categoria=dependencia') &&
   jsEnciclopedia.includes('new URLSearchParams(window.location.search)'),
-  "Las salas enlazan directamente con las categorías correspondientes del archivo");
+  "Las salas enlazan directamente con artefactos, bibliotecas y dependencias, sin enviar al visitante a categorías genéricas");
 assert(DATOS.lugaresTemporada.some(l => l.id === "anexo-jenkins" && l.imagen === "imagenes/escenarios/m4-anexo.jpg") &&
   DATOS.lugaresTemporada.some(l => l.id === "museo-cientifico-apep" && l.imagen === "imagenes/escenarios/m4-museo.jpg" && (l.episodiosRelacionados || []).includes("s3e01")) &&
   jsEnciclopedia.includes('imagen:l.imagen||escena&&escena.imagen||""'),
@@ -920,6 +925,19 @@ assert(["imagenes/escenarios/anexo-serbia.svg", "imagenes/escenarios/sala-antigu
   "imagenes/escenarios/ala-artefactos-modernos.svg", "imagenes/escenarios/confluencias-magicas.svg"]
   .every(ruta => fs.existsSync(path.join(baseDir, ruta))),
   "Las ilustraciones SVG de salas, Anexo y confluencias están presentes en el repositorio");
+
+assert(!html.includes('\\\\n  <link rel="stylesheet"') &&
+  html.includes('enciclopedia.html?categoria=linea') &&
+  html.includes('enciclopedia.html?categoria=magia') &&
+  html.includes("Cartografía de Líneas Ley") &&
+  html.includes("Laboratorio de Magia"),
+  "La cabecera HTML no contiene saltos de línea escapados y los accesos del portal apuntan a los índices correctos");
+assert(cssBiblioteca.includes(".portal-sala-lectura") &&
+  cssBiblioteca.includes("sala-antiguedades.svg") &&
+  cssBiblioteca.includes("corredor-puertas.svg") &&
+  cssBiblioteca.includes("seccion-restringida.svg") &&
+  cssBiblioteca.includes("confluencias-magicas.svg"),
+  "Las salas principales utilizan ilustraciones propias en lugar de fondos intercambiados");
 
 // Renovación visual de la introducción y controles de interfaz.
 const cssExperiencia = fs.readFileSync(path.join(baseDir, "css/experiencia.css"), "utf-8");
