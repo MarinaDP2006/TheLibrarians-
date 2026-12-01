@@ -716,43 +716,36 @@ const EstadoJuego = {
     document.body.classList.remove("en-biblioteca");
     document.body.classList.add("en-intro");
     intro.hidden = false;
-    intro.classList.remove("abierta", "cerrando");
-    document.getElementById("intro-menu").hidden = Boolean(directo);
-    document.getElementById("intro-menu-final").hidden = !directo;
+    intro.dataset.finalizada = "false";
+    intro.classList.remove("abierta", "cerrando", "puertas-abriendo", "puertas-abiertas");
+    intro.classList.add("video-activo");
+    const menu = document.getElementById("intro-menu");
+    const menuFinal = document.getElementById("intro-menu-final");
+    const botonInicio = document.getElementById("btn-intro-entrar");
+    if (menu) menu.hidden = true;
+    if (menuFinal) menuFinal.hidden = true;
+    if (botonInicio) botonInicio.hidden = true;
     const video = document.getElementById("intro-video");
-    intro.classList.add("puertas-abriendo");
     const portal = document.getElementById("portal-biblioteca");
     if (portal) portal.hidden = true;
     if (video) {
       video.pause();
       video.muted = true;
       video.currentTime = 0;
-      if (!directo) {
-        const esperaPuertas = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1450;
-        setTimeout(() => {
-          if (intro.hidden || !intro.isConnected) return;
-          intro.classList.remove("puertas-abriendo");
-          intro.classList.add("puertas-abiertas");
-          setTimeout(() => {
-            if (intro.hidden || !intro.isConnected) return;
-            intro.classList.add("video-activo");
-            const reproduccion = video.play();
-            if (reproduccion && typeof reproduccion.catch === "function") reproduccion.catch(() => {
-              const boton = document.getElementById("btn-intro-entrar");
-              if (boton) boton.hidden = false;
-            });
-          }, esperaPuertas);
-        }, esperaPuertas);
-      } else {
-        intro.classList.remove("puertas-abriendo");
-        intro.classList.add("video-activo", "abierta");
+      video.playsInline = true;
+      const reproduccion = video.play();
+      if (reproduccion && typeof reproduccion.catch === "function") {
+        reproduccion.catch(() => {
+          if (menu) menu.hidden = false;
+          if (botonInicio) botonInicio.hidden = false;
+        });
       }
     }
     const botonSonido = document.getElementById("btn-intro-sonido");
     if (botonSonido) {
       botonSonido.hidden = Boolean(directo);
-      botonSonido.textContent = video && !video.muted ? "SILENCIAR VÍDEO" : "ACTIVAR SONIDO";
-      botonSonido.setAttribute("aria-pressed", String(Boolean(video && !video.muted)));
+      botonSonido.textContent = "ACTIVAR SONIDO";
+      botonSonido.setAttribute("aria-pressed", "false");
     }
     if (directo) intro.classList.add("abierta");
   },
@@ -774,7 +767,8 @@ const EstadoJuego = {
 
   cerrarIntro() {
     const intro = document.getElementById("pantalla-intro");
-    if (!intro || intro.hidden) return;
+    if (!intro || intro.hidden || intro.dataset.finalizada === "true") return;
+    intro.dataset.finalizada = "true";
     intro.classList.add("cerrando");
     const video = document.getElementById("intro-video");
     if (video) video.pause();
@@ -786,6 +780,7 @@ const EstadoJuego = {
       if (portal) portal.hidden = false;
       document.body.classList.add("en-biblioteca");
       this.actualizarAccesoPartida();
+      window.dispatchEvent(new CustomEvent("biblioteca:entrada"));
     }, 700);
   },
 
@@ -2889,7 +2884,18 @@ const EstadoJuego = {
     on("cronicas-cargar", "change", (e) => { if (e.target.files.length) this.cargarDesdePortal(e.target.files[0]); e.target.value = ""; });
 
     // Intro heredada, conservada para compatibilidad.
-    on("btn-intro-entrar", "click", () => this.cerrarIntro());
+    on("btn-intro-entrar", "click", () => {
+      const video = document.getElementById("intro-video");
+      if (!video) { this.cerrarIntro(); return; }
+      video.muted = true;
+      video.play().then(() => {
+        const menu = document.getElementById("intro-menu");
+        if (menu) menu.hidden = true;
+      }).catch(() => {
+        const boton = document.getElementById("btn-intro-entrar");
+        if (boton) boton.textContent = "NO SE PUDO REPRODUCIR · OMITIR";
+      });
+    });
     on("btn-intro-saltar", "click", () => this.cerrarIntro());
     on("btn-intro-sonido", "click", () => {
       const video = document.getElementById("intro-video");
