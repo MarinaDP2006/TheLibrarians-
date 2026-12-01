@@ -872,6 +872,20 @@ assert(DATOS.lugaresTemporada.some(l => l.id === "anexo-jenkins" && l.imagen ===
   jsEnciclopedia.includes('imagen:l.imagen||escena&&escena.imagen||""'),
   "El archivo asigna imágenes disponibles a la sede del Anexo y al museo descrito en el episodio 3x01");
 
+assert(["biblioteca", "linea", "magia"].every(tipo => htmlEnciclopedia.includes('data-filtro="' + tipo + '"')) &&
+  ["bibliotecas", "lineasLey", "magia"].every(clave => contenidoDatos.includes('"' + clave + '"')),
+  "El archivo incluye categorías y catálogos de bibliotecas, líneas ley y magia");
+assert(jsEnciclopedia.includes('tipo:"biblioteca"') && jsEnciclopedia.includes('tipo:"linea"') &&
+  jsEnciclopedia.includes('tipo:"magia"') && jsEnciclopedia.includes("renderizarFuente"),
+  "Las fichas mágicas y de sedes se integran en la búsqueda y enlazan con sus fuentes");
+assert(html.includes('enciclopedia.html?categoria=linea') && html.includes('enciclopedia.html?categoria=magia') &&
+  html.includes("Cartografía de líneas ley") && html.includes("Laboratorio de magia"),
+  "El portal ofrece accesos directos a la cartografía mágica y sus expedientes");
+assert(DATOS.bibliotecas.some(x => x.id === "biblioteca-principal" && x.imagen === "imagenes/escenarios/m7-biblioteca.jpg") &&
+  DATOS.bibliotecas.some(x => x.id === "anexo-portland" && x.imagen === "imagenes/escenarios/m4-anexo.jpg") &&
+  DATOS.lineasLey.some(x => x.id === "lineas-ley") && DATOS.magia.some(x => x.id === "magia-restaurada"),
+  "Los registros de sedes, líneas ley y magia conservan sus recursos visuales y referencias");
+
 // Renovación visual de la introducción y controles de interfaz.
 const cssExperiencia = fs.readFileSync(path.join(baseDir, "css/experiencia.css"), "utf-8");
 assert(html.includes('href="css/experiencia.css"') && html.includes('class="intro-lema"'),
