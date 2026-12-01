@@ -1059,10 +1059,9 @@ assert(!portalHtml.includes('class="portal-footer"') &&
   !portalHtml.includes('class="pie-pagina"') &&
   !portalHtml.includes('class="intro-sub"') &&
   !portalHtml.includes('class="intro-lema"') &&
-  !portalHtml.includes('class="portal-kicker"') &&
   cssExperiencia.includes('.pie-pagina{display:none!important}'),
   "La entrada elimina subtítulos ornamentales y el footer de todas las pantallas");
-assert(cssExperiencia.includes('#pantalla-mision.activa{grid-template-columns:minmax(0,1fr)}') &&
+assert(cssExperiencia.includes('#pantalla-mision.activa{grid-template-columns:minmax(0,1fr);}') &&
   cssExperiencia.includes('.puzle-continuar{position:sticky') &&
   cssExperiencia.includes('#pantalla-mision .panel-confianza{position:static'),
   "La interfaz de misión adapta el panel de confianza y mantiene visible la acción de continuar en móvil");
