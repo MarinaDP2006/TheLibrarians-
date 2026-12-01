@@ -74,6 +74,12 @@ assert(todosLosPuzles.filter(p => p.tipo === "secuencia").every(p => p.pista && 
   "Las ayudas de secuencia están normalizadas para que la radio las pueda ofrecer sin revelar el orden");
 assert(todosLosPuzles.every(p => p.tipo !== "test" || (p.opciones?.length >= 4 && Number.isInteger(p.respuestaCorrecta) && p.opciones[p.respuestaCorrecta])), "Las pruebas de deducción tienen cuatro opciones plausibles y solución definida");
 assert(todosLosPuzles.every(p => p.tipo !== "cifrado" || (p.cifrado && p.solucion && Number.isInteger(p.desplazamiento))), "Los cifrados tienen texto, solución y desplazamiento definidos");
+const cifrados = todosLosPuzles.filter(p => p.tipo === "cifrado");
+const descifrarCesar = (texto, desplazamiento) => [...texto].map(letra =>
+  String.fromCharCode(65 + (letra.charCodeAt(0) - 65 - desplazamiento + 26) % 26)).join("");
+assert(cifrados.length === 6, `Hay seis retos de cifrado César (Encontrados: ${cifrados.length})`);
+assert(cifrados.every(p => descifrarCesar(p.cifrado, p.desplazamiento) === p.solucion.toUpperCase()),
+  "Los seis textos cifrados se descifran exactamente a su solución declarada");
 assert(DATOS.misiones.every(m => Object.values(m.escenas).filter(e => e.puzle).length >= 3), "Cada campaña incluye al menos tres pruebas encadenadas");
 assert(Object.keys(DATOS.personajes).length === 11, `Existen exactamente 11 personajes (Encontrados: ${Object.keys(DATOS.personajes).length})`);
 assert(Object.keys(DATOS.villanos).length === 11, `Existen exactamente 11 villanos (Encontrados: ${Object.keys(DATOS.villanos).length})`);
