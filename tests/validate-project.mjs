@@ -71,8 +71,8 @@ assert(todosLosPuzles.every(p => p.tipo !== "test" || (p.opciones?.length >= 4 &
 assert(todosLosPuzles.every(p => p.tipo !== "cifrado" || (p.cifrado && p.solucion && Number.isInteger(p.desplazamiento))), "Los cifrados tienen texto, solución y desplazamiento definidos");
 assert(DATOS.misiones.every(m => Object.values(m.escenas).filter(e => e.puzle).length >= 3), "Cada campaña incluye al menos tres pruebas encadenadas");
 assert(Object.keys(DATOS.personajes).length === 11, `Existen exactamente 11 personajes (Encontrados: ${Object.keys(DATOS.personajes).length})`);
-assert(Object.keys(DATOS.villanos).length === 9, `Existen exactamente 9 villanos (Encontrados: ${Object.keys(DATOS.villanos).length})`);
-assert(Object.keys(DATOS.artefactos).length === 9, `Existen exactamente 9 artefactos (Encontrados: ${Object.keys(DATOS.artefactos).length})`);
+assert(Object.keys(DATOS.villanos).length === 11, `Existen exactamente 11 villanos (Encontrados: ${Object.keys(DATOS.villanos).length})`);
+assert(Object.keys(DATOS.artefactos).length === 11, `Existen exactamente 11 artefactos (Encontrados: ${Object.keys(DATOS.artefactos).length})`);
 
 ["decision_lanza", "decision_salomon", "decision_caliz"].forEach(id => {
   const coincidencias = [...contenidoDatos.matchAll(new RegExp(`["']?${id}["']?\\s*:`, "g"))];
@@ -282,6 +282,21 @@ assert(contenidoJuego.includes("episodio.sinopsis") && contenidoJuego.includes("
 
 assert(contenidoJuego.includes("mostrarFichaEpisodio") && contenidoJuego.includes("episodiosSerie"),
   "La Biblioteca representa los episodios como libros consultables");
+assert(Array.isArray(DATOS.archivoPeliculas) && DATOS.archivoPeliculas.length === 3,
+  "El archivo cinematográfico contiene las tres películas");
+assert(DATOS.archivoPeliculas.every(p => p.id && p.titulo && p.tituloEspanol && p.anio && p.sinopsis.length >= 100),
+  "Cada película tiene títulos, año y sinopsis narrativa");
+assert(DATOS.archivoPeliculas.every(p => DATOS.misiones.some(m => m.id === p.misionId)),
+  "Cada película está vinculada a su campaña jugable correspondiente");
+assert(DATOS.archivoPeliculas.every(p =>
+  p.personajesRelacionados.every(id => DATOS.personajes[id]) &&
+  p.antagonistasRelacionados.every(id => DATOS.villanos[id]) &&
+  p.artefactosRelacionados.every(id => DATOS.artefactos[id]) &&
+  p.lugares.length >= 3),
+  "Las fichas cinematográficas solo enlazan personajes, antagonistas y artefactos existentes e incluyen escenarios");
+assert(contenidoJuego.includes("mostrarFichaPelicula") && contenidoJuego.includes("archivoPeliculas"),
+  "Las fichas cinematográficas se pueden abrir desde la Biblioteca");
+
 assert(contenidoJuego.includes("renderizarSalaBiblioteca3D") && contenidoJuego.includes("sala-3d-escena"),
   "La Biblioteca incorpora una sala tridimensional con controles de perspectiva");
 
