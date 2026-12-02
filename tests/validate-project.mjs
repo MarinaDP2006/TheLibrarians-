@@ -39,6 +39,7 @@ const archivosRequeridos = [
   'css/estilo.css',
   'js/datos.js',
   'js/juego.js',
+  'js/biblioteca-3d.js',
   'README.md',
   'intro.mp4',
   'Intro-web.mp3',
@@ -48,6 +49,15 @@ archivosRequeridos.forEach(relPath => {
   const fullPath = path.join(baseDir, relPath);
   assert(fs.existsSync(fullPath), `El archivo ${relPath} existe`);
 });
+
+const rutaBiblioteca3D = path.join(baseDir, 'js/biblioteca-3d.js');
+const codigoBiblioteca3D = fs.readFileSync(rutaBiblioteca3D, 'utf-8');
+assert(codigoBiblioteca3D.includes('biblioteca-3d-movil'),
+  "La Biblioteca 3D incluye controles táctiles para móvil");
+assert(codigoBiblioteca3D.includes('data-zoom="in"') && codigoBiblioteca3D.includes('data-zoom="out"'),
+  "La Biblioteca 3D ofrece controles táctiles para acercar y alejar");
+assert(codigoBiblioteca3D.includes('data-move="w"') && codigoBiblioteca3D.includes('data-move="d"'),
+  "La Biblioteca 3D ofrece desplazamiento táctil en cuatro direcciones");
 
 // -----------------------------------------------------------------
 // 2. VALIDACIÓN DE DATOS NARRATIVOS (datos.js)
