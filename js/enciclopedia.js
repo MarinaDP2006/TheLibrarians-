@@ -19,8 +19,8 @@
     const add = r => { agregar(lista, r); porId.set(r.id, r); };
     Object.values(D.personajes || {}).forEach(p => add({
       id:"personaje:"+p.id, tipo:"personaje", nombre:p.nombre, subtitulo:p.rol,
-      descripcion:p.descripcion, imagen:p.imagen || "", fuenteImagen:p.fuenteImagen || "", clave:p.id,
-      departamentos:clasificarDepartamento(p.rol), metadatos:[{etiqueta:"Época",valor:p.epoca},{etiqueta:"Cargo",valor:p.rol},{etiqueta:"Habilidades",valor:(p.habilidades||[]).join(" · ")},{etiqueta:"Cita",valor:p.cita}]
+      descripcion:p.descripcion, imagen:p.imagen || "", fuente:p.fuente || "", fuenteImagen:p.fuenteImagen || "", clave:p.id,
+      departamentos:clasificarDepartamento(p.rol), metadatos:[{etiqueta:"Época",valor:p.epoca},{etiqueta:"Cargo",valor:p.rol},{etiqueta:"Habilidades",valor:(p.habilidades||[]).join(" · ")},{etiqueta:"Frase de ambientación (no es diálogo literal)",valor:p.cita}]
     }));
     Object.values(D.artefactos || {}).forEach(a => add({
       id:"artefacto:"+a.id, tipo:"artefacto", nombre:a.nombre, subtitulo:a.origen || "Reliquia catalogada",
