@@ -1061,10 +1061,13 @@ assert(biblioteca3dJs.includes("WASD") || html.includes("<kbd>W</kbd>"),
 assert(html.includes('href="imagenes/logo.svg"') &&
   fs.readFileSync(path.join(baseDir,"imagenes/logo.svg"),"utf-8").includes('viewBox="0 0 256 256"'),
   "El icono del sitio usa el nuevo emblema de la puerta y el libro");
-assert(contenidoDatos.includes("ovationtv.com/app/uploads/2019/05/Noah_Wyle_as_Flynn_Carsen") &&
-  contenidoDatos.includes("ovationtv.com/app/uploads/2019/05/Rebecca_Romijn_as_Eve_Baird") &&
-  contenidoDatos.includes('"fuenteImagen": "https://ovationtv.com/librarians/"'),
-  "Los retratos principales usan fotografías reales con fuente oficial identificada");
+assert(["flynn","eve","cassandra","stone","ezekiel","jenkins"].every(id =>
+  DATOS.personajes[id].estadoImagen === "verificada" &&
+  DATOS.personajes[id].imagen === DATOS.personajes[id].fuenteImagen &&
+  DATOS.personajes[id].imagen.startsWith("https://ovationtv.com/app/uploads/2019/05/")),
+  "Los seis retratos principales enlazan directamente con la imagen oficial de Ovation y declaran su verificación");
+assert(["nicole","judson","charlene","emily","simone"].every(id => DATOS.personajes[id].estadoImagen === "pendiente"),
+  "Los otros cinco retratos no se presentan como verificados mientras su procedencia visual siga pendiente");
 
 // -----------------------------------------------------------------
 // 12. ARCHIVO EN VOLÚMENES Y PÁGINAS DE PERGAMINO
@@ -1074,8 +1077,11 @@ const archivoCss = fs.readFileSync(path.join(baseDir, "css/enciclopedia.css"), "
 const archivoHtml = fs.readFileSync(path.join(baseDir, "enciclopedia.html"), "utf-8");
 assert(archivoJs.includes("enc-libro-abierto") && archivoJs.includes("enc-pagina-izq") && archivoJs.includes("enc-pagina-der"),
   "Las fichas se abren como libros de dos páginas y no como tarjetas");
-assert(archivoJs.includes("fuenteImagen:p.fuenteImagen") && archivoJs.includes("Procedencia del retrato"),
-  "Los retratos de personajes conservan su procedencia dentro del archivo");
+assert(archivoJs.includes("fuenteImagen:p.fuenteImagen") &&
+  archivoJs.includes("Imagen original del retrato") &&
+  archivoJs.includes("Referencia de imagen pendiente de verificar") &&
+  archivoJs.includes("Estado del retrato"),
+  "Las fichas distinguen retratos oficiales verificados de referencias visuales pendientes");
 assert(archivoJs.includes('["biblioteca","Bibliotecas y Anexos"]') && archivoJs.includes('["dependencia","Salas y Dependencias"]') &&
   archivoJs.includes('["linea","Cartografía de Líneas Ley"]') && archivoJs.includes('["magia","Fenómenos y Prácticas Mágicas"]'),
   "El archivo muestra bibliotecas, dependencias, líneas ley y magia como colecciones consultables");
@@ -1089,9 +1095,8 @@ assert(archivoHtml.includes("El archivo está abierto desde el primer acceso") &
 
 assert(contenidoDatos.includes("m.media-amazon.com/images/M/MV5BMTg1MDkyMjQ3MF5BMl5BanBnXkFtZTYwNTY0MDg3") &&
   contenidoDatos.includes("m.media-amazon.com/images/M/MV5BNDA4NjU1NjcxNV5BanBnXkFtZTcwNzUwOTkwMg") &&
-  contenidoDatos.includes("Arqueóloga británica con veinticinco titulaciones") &&
-  contenidoDatos.includes("Cantante francesa de Nueva Orleans nacida en 1603"),
-  "Emily y Simone usan fotogramas verificados y descripciones ajustadas al canon");
+  DATOS.personajes.emily.estadoImagen === "pendiente" && DATOS.personajes.simone.estadoImagen === "pendiente",
+  "Los retratos atribuidos a Emily y Simone quedan marcados como pendientes de verificación visual");
 
 // -----------------------------------------------------------------
 // 13. CONTINUACIÓN VISIBLE, INTERFAZ MÓVIL Y AUSENCIA DE FOOTER

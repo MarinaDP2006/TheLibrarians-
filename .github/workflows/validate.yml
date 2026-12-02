@@ -28,3 +28,5 @@ jobs:
         run: node tests/validate-project.mjs
       - name: Auditar referencias y duplicados de imágenes
         run: node tests/audit-images.mjs
+      - name: Verificar retratos y procedencia de personajes
+        run: node tests/audit-character-portraits.mjs
