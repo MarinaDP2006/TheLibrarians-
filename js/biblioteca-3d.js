@@ -179,9 +179,110 @@
     buildDesk(mainRoom,-6,0,-3,.9);buildDesk(mainRoom,6,0,-3,.9);
     buildDesk(mainRoom,-6,0,5,.9);buildDesk(mainRoom,6,0,5,.9);
     // Fotogramas reales de la serie proyectados en el fondo; la geometría 3D crea paralaje.
-    addPhotoPanel(mainRoom,"imagenes/escenarios/m1-biblioteca.jpg",0,6.1,-15.32,15.5,8.2,0);
-    addPhotoPanel(mainRoom,"imagenes/escenarios/m7-biblioteca.jpg",-18.34,5.8,-4.2,4.4,3.2,Math.PI/2);
-    addPhotoPanel(mainRoom,"imagenes/escenarios/m1-biblioteca-secreta.jpg",18.34,5.8,-4.2,4.4,3.2,-Math.PI/2);
+    addPhotoPanel(mainRoom,"imagenes/escenarios/m1-biblioteca.jpg",0,6.1,-15.32,10.5,5.8,0);
+    addPhotoPanel(mainRoom,"imagenes/escenarios/m7-biblioteca.jpg",-18.34,5.8,-4.2,3.2,2.4,Math.PI/2);
+    addPhotoPanel(mainRoom,"imagenes/escenarios/m1-biblioteca-secreta.jpg",18.34,5.8,-4.2,3.2,2.4,-Math.PI/2);
+
+    // Rediseño arquitectónico: galerías, escalinatas, arcos y luminarias ornamentales.
+    // La geometría se construye en 3D; las fotografías quedan como cuadros de referencia.
+    const addRail=(parent,x1,z1,x2,z2,y,height=1.05)=>{
+      const dx=x2-x1,dz=z2-z1,length=Math.hypot(dx,dz),angle=Math.atan2(dx,dz);
+      const rail=new THREE.Group();rail.position.set((x1+x2)/2,y,(z1+z2)/2);rail.rotation.y=angle;parent.add(rail);
+      addBox(rail,.16,.16,length,materials.gold,0,height,0,false,false);
+      addBox(rail,.12,.12,length,materials.brass,0,.12,0,false,false);
+      const count=Math.max(2,Math.floor(length/.55));
+      for(let i=0;i<=count;i++){
+        const z=-length/2+length*i/count;
+        addBox(rail,.075,height-.12,.075,materials.brass,0,height/2,z,false,false);
+        const cap=new THREE.Mesh(new THREE.SphereGeometry(.075,10,8),materials.gold);cap.position.set(0,height-.03,z);rail.add(cap);
+      }
+    };
+    const addVaultArch=(parent,z)=>{
+      const points=[];
+      for(let i=0;i<=32;i++){
+        const x=-18+i*(36/32),ratio=x/18;
+        const y=9.35+3.45*Math.sqrt(Math.max(0,1-ratio*ratio));
+        points.push(new THREE.Vector3(x,y,z));
+      }
+      const curve=new THREE.CatmullRomCurve3(points);
+      const arch=new THREE.Mesh(new THREE.TubeGeometry(curve,64,.22,10,false),materials.oakLight);
+      arch.castShadow=true;parent.add(arch);
+      const inner=new THREE.Mesh(new THREE.TubeGeometry(curve,64,.065,8,false),materials.gold);
+      inner.position.y=-.24;parent.add(inner);
+    };
+    // Galerías perimetrales superiores con balaustrada y estanterías de consulta.
+    for(const side of [-1,1]){
+      addBox(mainRoom,3.2,.48,27,materials.walnut,side*16.1,7.15,0);
+      addBox(mainRoom,3.35,.12,27.15,materials.oakLight,side*16.1,7.43,0,false,false);
+      addRail(mainRoom,side*14.45,-13.1,side*14.45,13.1,7.45,1.12);
+      for(const z of [-10,-4,2,8]) {
+        addBox(mainRoom,.22,7.9,.28,materials.oakLight,side*14.55,3.95,z);
+        addBox(mainRoom,3.45,.18,.22,materials.gold,side*16.1,7.52,z);
+      }
+      // Estanterías altas sobre las galerías: continuidad visual entre plantas.
+      for(const z of [-9,0,9]) buildShelf(mainRoom,side*17.35,7.55,z,4.2,4.8,side<0?Math.PI/2:-Math.PI/2);
+    }
+    // Balcón posterior que cierra visualmente el segundo nivel.
+    addBox(mainRoom,29,.48,3.0,materials.walnut,0,7.15,-13.35);
+    addBox(mainRoom,29.2,.12,3.12,materials.oakLight,0,7.43,-13.35,false,false);
+    addRail(mainRoom,-14.5,-11.75,14.5,-11.75,7.45,1.08);
+    // Escalinatas monumentales laterales, con huellas de madera y pasamanos dorados.
+    for(const side of [-1,1]){
+      const stair=new THREE.Group();mainRoom.add(stair);
+      const steps=17,startZ=8.5,stepDepth=.78,stepRise=.43,x=side*12.35;
+      for(let i=0;i<steps;i++){
+        const z=startZ-i*stepDepth,y=.22+i*stepRise;
+        addBox(stair,3.25,.24,stepDepth+.06,materials.oakLight,x,y,z);
+        addBox(stair,3.28,.09,.09,materials.gold,x,y+.13,z+stepDepth/2-.04,false,false);
+        addBox(stair,.16,.28,stepDepth+.08,materials.darkWood,x-side*1.55,y-.12,z);
+      }
+      const railCurve=[];
+      for(let i=0;i<steps;i++)railCurve.push(new THREE.Vector3(x+side*1.72,.55+i*stepRise,startZ-i*stepDepth));
+      const handrail=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(railCurve),64,.095,10,false),materials.gold);
+      handrail.castShadow=true;stair.add(handrail);
+      for(let i=0;i<steps;i+=2){
+        const post=new THREE.Mesh(new THREE.CylinderGeometry(.045,.07,.7,10),materials.brass);
+        post.position.copy(railCurve[i]);post.position.y-=.32;stair.add(post);
+      }
+      const newel=new THREE.Mesh(new THREE.SphereGeometry(.24,16,12),materials.gold);
+      newel.position.set(x+side*1.72,.62,startZ+.12);stair.add(newel);
+    }
+    // Arcos de madera que rompen el techo plano y dan escala de gran salón.
+    for(const z of [-13,-7,-1,5,11]) addVaultArch(mainRoom,z);
+    for(const z of [-13,-7,-1,5,11]){
+      for(const x of [-17.8,17.8]){
+        const capital=addBox(mainRoom,.95,.34,1.0,materials.gold,x,10.9,z);
+        capital.rotation.y=Math.PI/4;
+        addBox(mainRoom,.72,.26,1.05,materials.oakLight,x,10.55,z);
+      }
+    }
+    // Candelabros más elaborados: brazos radiales, velas y cristales colgantes.
+    for(const x of [-9,0,9]){
+      const chandelier=new THREE.Group();chandelier.position.set(x,9.85,1.5);mainRoom.add(chandelier);
+      addCylinder(chandelier,.11,.16,1.15,materials.brass,0,.35,0,20);
+      for(let i=0;i<8;i++){
+        const a=i*Math.PI/4,px=Math.cos(a)*1.05,pz=Math.sin(a)*1.05;
+        const arm=addCylinder(chandelier,.045,.065,1.12,materials.gold,px/2,.05,pz/2,12);
+        arm.rotation.z=Math.PI/2;arm.rotation.y=-a;
+        addCylinder(chandelier,.07,.07,.38,materials.brass,px,.42,pz,12);
+        const flame=new THREE.Mesh(new THREE.SphereGeometry(.09,12,10),new THREE.MeshBasicMaterial({color:0xffd99a}));
+        flame.position.set(px,.66,pz);chandelier.add(flame);
+        addLight(chandelier,0xffc979,2.4,px,.7,pz,3.5);
+        const crystal=new THREE.Mesh(new THREE.OctahedronGeometry(.12),materials.glass);
+        crystal.position.set(px*.72,-.48,pz*.72);chandelier.add(crystal);
+      }
+      const crown=new THREE.Mesh(new THREE.TorusGeometry(1.22,.075,12,64),materials.gold);crown.position.y=.12;chandelier.add(crown);
+      addLight(chandelier,0xffd08a,5,0,.1,0,8);
+    }
+    // Molduras y paneles de madera en los muros para evitar superficies vacías.
+    for(const z of [-12,-6,0,6,12]){
+      for(const side of [-1,1]){
+        addBox(mainRoom,.12,3.8,.18,materials.gold,side*18.34,5.1,z);
+        addBox(mainRoom,.12,3.8,.18,materials.gold,side*18.34,5.1,z+2.6);
+        addBox(mainRoom,.14,.14,2.7,materials.brass,side*18.34,7,z+1.3);
+        addBox(mainRoom,.14,.14,2.7,materials.brass,side*18.34,3.2,z+1.3);
+      }
+    }
 
     const roomInfo={
       lectura:{title:"Sala de Lectura",text:"La mayor colección de libros de la Biblioteca y su imagen más reconocible. La sala conserva el conocimiento escrito a través de sus galerías y estanterías.",image:"imagenes/escenarios/m1-biblioteca.jpg",source:"https://thelibrarians.fandom.com/wiki/The_Library",category:"todos"},
